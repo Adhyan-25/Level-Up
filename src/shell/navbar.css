@@ -15,7 +15,6 @@ body>header nav{margin-left:auto}
 body:not(:has(.page:target:not(#home))) :is(#mascot-companion,#mascot-restart){display:none!important}
 body:not(:has(.page:target:not(#home))) footer .cta,body:not(:has(.page:target:not(#home))) footer>span{display:none}
 body:not(:has(.page:target:not(#home))) footer{justify-content:flex-end;border:0;padding-block:8px}
-#pet-choice{background:transparent;border:0;color:var(--soft);font-size:13px}
 @media(max-width:850px){
  html{scroll-padding-top:106px}
  body>header .head{gap:0 14px;padding-top:6px}
@@ -40,7 +39,6 @@ body>header .head nav a,body>header .head nav button{min-height:44px}
 .repo-star .ic{width:17px;height:17px}
 #home .starts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 body>footer{justify-content:flex-start;gap:14px}
-body>footer #pet-choice{margin-left:auto}
 .more-tests{padding:16px 0 18px;gap:4px 16px}
 @media(max-width:850px){html{scroll-padding-top:135px}body>header .head nav{height:74px;padding-top:30px}body>header .head nav #traveller{top:28px}}
 @media(pointer:fine){body{cursor:url("cursor.svg") 2 2,auto}a,button,summary,label:has(input[type=checkbox]),select{cursor:pointer}input:not([type=checkbox]):not([type=radio]),textarea{cursor:text}input[type=checkbox],input[type=radio]{cursor:pointer}.shot,.rendered{cursor:zoom-in}}

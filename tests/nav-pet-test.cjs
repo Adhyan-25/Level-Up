@@ -41,24 +41,18 @@ async function check(page,width){
     const page=await browser.newPage({viewport:{width:320,height:605},reducedMotion:'no-preference'});
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    await page.goto(pathToFileURL(path.resolve(__dirname,'../dist/index.html')).href);
+    await page.goto(pathToFileURL(path.resolve(__dirname,'../dist/index.html')).href+'#results');
     const track=page.locator('#traveller');
     await track.waitFor();
     await check(page,320);
-    await page.locator('#home .lab-caption a').click();
-    await page.waitForURL('**/index.html#results');
     for(const width of [390,1024,1440,320]){
       await page.evaluate(()=>scrollTo(0,document.body.scrollHeight));
       await check(page,width);
     }
-    const toggle=page.locator('#pet-choice');
-    await toggle.click();
+    assert.equal(await page.locator("#pet-choice").count(),0);
+    await page.emulateMedia({reducedMotion:"reduce"});
     await track.waitFor({state:'detached'});
-    await toggle.click();
-    await track.waitFor();
-    await page.emulateMedia({reducedMotion:'reduce'});
-    await track.waitFor({state:'detached'});
-    assert(await toggle.isHidden());
+    assert.equal(await page.locator("#pet-choice").count(),0);
     await page.emulateMedia({reducedMotion:'no-preference'});
     await track.waitFor();
     assert.deepEqual(errors,[]);

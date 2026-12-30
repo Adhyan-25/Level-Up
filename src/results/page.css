@@ -3,7 +3,6 @@
 @keyframes load-progress{from{transform:translateX(-100%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){#level-up-climber,#initial-loader .loader-mark::before{animation:none}}
 #traveller{position:fixed;right:3px;z-index:9;width:44px;height:2px;pointer-events:none;transition:right .48s ease-out,top .48s cubic-bezier(.22,.74,.3,1)}
-#pet-choice{font:600 14px system-ui;border:1px solid #aab49b;border-radius:6px;padding:9px 12px}
 body>header .brand img{width:124px}
 #results .design-bar,#results .live-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 14px;padding:0;border:0}
 #results .group{border:0;background:#edf0e4;border-radius:7px;padding:3px}

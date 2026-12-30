@@ -34,6 +34,7 @@ To reproduce locally, install Python 3.10+, Node 22 and Google Chrome, then run 
     node tests/landing-acceptance.cjs
     node tests/sheet-history.cjs
     node tests/arrival-focus.cjs
+    node tests/arrival-motion.cjs
     node tests/pixel-interaction.cjs
     node tests/nav-pet-test.cjs
 

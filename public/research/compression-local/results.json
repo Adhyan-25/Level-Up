@@ -1,0 +1,282 @@
+[
+  {
+    "arm": "Full log",
+    "index": 0,
+    "id": "birch",
+    "results": {
+      "atlas": {
+        "service": true,
+        "build": true,
+        "runner": true,
+        "shard": true,
+        "stage": true,
+        "case_id": true,
+        "expected": true,
+        "observed": true,
+        "error": true,
+        "owner": true,
+        "remedy": true,
+        "exit_code": true
+      },
+      "briar": {
+        "service": true,
+        "build": true,
+        "runner": true,
+        "shard": true,
+        "stage": true,
+        "case_id": true,
+        "expected": true,
+        "observed": true,
+        "error": true,
+        "owner": true,
+        "remedy": true,
+        "exit_code": true
+      },
+      "cobalt": {
+        "service": true,
+        "build": true,
+        "runner": true,
+        "shard": true,
+        "stage": true,
+        "case_id": true,
+        "expected": true,
+        "observed": true,
+        "error": true,
+        "owner": true,
+        "remedy": true,
+        "exit_code": true
+      }
+    },
+    "score": 36,
+    "receipt": {
+      "id": "birch",
+      "started": "2026-12-30T14:07:04.074831+00:00",
+      "prompt_sha256": "f52598119473116e1f879cd713a0337d8f1c0f7daad056e659fa2ac61a5c0a4e",
+      "usage": {
+        "input_tokens": 20352,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 356,
+        "reasoning_output_tokens": 0
+      },
+      "tool_calls": [],
+      "status": "complete",
+      "seconds": 16.984,
+      "exit_code": 0,
+      "answer_sha256": "413c6ea134a304a1871e148015bb95eb04576dfc8f6fa008e850ee4326d9a282"
+    },
+    "log_bytes": 28825,
+    "retained": 39,
+    "prompt_bytes": 29628
+  },
+  {
+    "arm": "Head + tail",
+    "index": 1,
+    "id": "beech",
+    "results": {
+      "atlas": {
+        "service": true,
+        "build": true,
+        "runner": false,
+        "shard": false,
+        "stage": false,
+        "case_id": false,
+        "expected": false,
+        "observed": false,
+        "error": false,
+        "owner": false,
+        "remedy": false,
+        "exit_code": true
+      },
+      "briar": {
+        "service": true,
+        "build": true,
+        "runner": false,
+        "shard": false,
+        "stage": false,
+        "case_id": false,
+        "expected": false,
+        "observed": false,
+        "error": false,
+        "owner": false,
+        "remedy": false,
+        "exit_code": true
+      },
+      "cobalt": {
+        "service": true,
+        "build": true,
+        "runner": false,
+        "shard": false,
+        "stage": false,
+        "case_id": false,
+        "expected": false,
+        "observed": false,
+        "error": false,
+        "owner": false,
+        "remedy": false,
+        "exit_code": true
+      }
+    },
+    "score": 9,
+    "receipt": {
+      "id": "beech",
+      "started": "2026-12-30T14:06:17.473491+00:00",
+      "prompt_sha256": "f1263f3d7b4dd673e641cbfcc8408a47913ef92820d0538d9c910913709c7798",
+      "usage": {
+        "input_tokens": 15192,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 285,
+        "reasoning_output_tokens": 0
+      },
+      "tool_calls": [],
+      "status": "complete",
+      "seconds": 14.563,
+      "exit_code": 0,
+      "answer_sha256": "530ae1aedbd7b8275fb1904b805f58689915cb9775594987f817fe2835d3ef1c"
+    },
+    "log_bytes": 2327,
+    "retained": 12,
+    "prompt_bytes": 3130
+  },
+  {
+    "arm": "Lossless",
+    "index": 2,
+    "id": "larch",
+    "results": {
+      "atlas": {
+        "service": true,
+        "build": true,
+        "runner": true,
+        "shard": true,
+        "stage": true,
+        "case_id": true,
+        "expected": true,
+        "observed": true,
+        "error": true,
+        "owner": true,
+        "remedy": true,
+        "exit_code": true
+      },
+      "briar": {
+        "service": true,
+        "build": true,
+        "runner": true,
+        "shard": true,
+        "stage": true,
+        "case_id": true,
+        "expected": true,
+        "observed": true,
+        "error": true,
+        "owner": true,
+        "remedy": true,
+        "exit_code": true
+      },
+      "cobalt": {
+        "service": true,
+        "build": true,
+        "runner": true,
+        "shard": true,
+        "stage": true,
+        "case_id": true,
+        "expected": true,
+        "observed": true,
+        "error": true,
+        "owner": true,
+        "remedy": true,
+        "exit_code": true
+      }
+    },
+    "score": 36,
+    "receipt": {
+      "id": "larch",
+      "started": "2026-12-30T14:06:32.061491+00:00",
+      "prompt_sha256": "775220f9acfb0c95b9f7b1df8d24c809a30ee06743cef8a4d4ac1e82fb8f131f",
+      "usage": {
+        "input_tokens": 15422,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 356,
+        "reasoning_output_tokens": 0
+      },
+      "tool_calls": [],
+      "status": "complete",
+      "seconds": 16.172,
+      "exit_code": 0,
+      "answer_sha256": "413c6ea134a304a1871e148015bb95eb04576dfc8f6fa008e850ee4326d9a282"
+    },
+    "log_bytes": 2327,
+    "retained": 39,
+    "prompt_bytes": 3130
+  },
+  {
+    "arm": "Lossless + advice",
+    "index": 3,
+    "id": "maple",
+    "results": {
+      "atlas": {
+        "service": true,
+        "build": true,
+        "runner": true,
+        "shard": true,
+        "stage": true,
+        "case_id": true,
+        "expected": true,
+        "observed": true,
+        "error": true,
+        "owner": true,
+        "remedy": true,
+        "exit_code": true
+      },
+      "briar": {
+        "service": true,
+        "build": true,
+        "runner": true,
+        "shard": true,
+        "stage": true,
+        "case_id": true,
+        "expected": true,
+        "observed": true,
+        "error": true,
+        "owner": true,
+        "remedy": true,
+        "exit_code": true
+      },
+      "cobalt": {
+        "service": true,
+        "build": true,
+        "runner": true,
+        "shard": true,
+        "stage": true,
+        "case_id": true,
+        "expected": true,
+        "observed": true,
+        "error": true,
+        "owner": true,
+        "remedy": true,
+        "exit_code": true
+      }
+    },
+    "score": 36,
+    "receipt": {
+      "id": "maple",
+      "started": "2026-12-30T14:06:48.247032+00:00",
+      "prompt_sha256": "10af3704c17493e15fcea0bbc79f0c298ee5b592a6ce94b0fc91c418e5378769",
+      "usage": {
+        "input_tokens": 15454,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 356,
+        "reasoning_output_tokens": 0
+      },
+      "tool_calls": [],
+      "status": "complete",
+      "seconds": 15.812,
+      "exit_code": 0,
+      "answer_sha256": "413c6ea134a304a1871e148015bb95eb04576dfc8f6fa008e850ee4326d9a282"
+    },
+    "log_bytes": 2327,
+    "retained": 39,
+    "prompt_bytes": 3318
+  }
+]

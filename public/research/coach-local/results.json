@@ -1,0 +1,302 @@
+{
+  "protocol": {
+    "frozen": {
+      "calibration.json": "780a8e57e08caaec808c427b1344f64f123d23c3e1bcc6c4cb179292cf184c57",
+      "calibration.py": "fb0f6e481ab4375d34f31f095c86a24207457832d96fadaa3f9fa62c5a55327a",
+      "grade.py": "bbed665079a342359922d1269fb09a0639b00adee614ffd08091d4ca31d8445e",
+      "starter.html": "4c17078e2e5bd1f68700c32c3212bc00172fba92085a89fab0fa40e25a226191",
+      "ref.html": "4378f4b534087fb24aad11584c133a3379b286d566e3ab7cdf5625cbe08ad6a3",
+      "Coach.md": "a7a0fa7c78ee5961691f4e23d1288aec7bc4df37434aa896d5a97df38df9cabb",
+      "brief.txt": "71610809250ae81883279e07c4385a3495e62d8b14db38e169eb815735754a68",
+      "driver.py": "23829182d766d07bfc5fb96d3f8d38f68317f5ea3e1ad13df46ceaf246fdb9f5",
+      "trials.py": "45871d0ab70703828a3c588f85f4e4a84a4b00215c90570bc9c79903e472b110",
+      "mutants/adult-name.html": "d85d1cc011df8c1d85b463556b9e5136f989c1b6ec42b5c01de197214cfb24bb",
+      "mutants/child-price.html": "29ec9443e8fec849ff67ea63bff7e55a7d58ed2992d8b995ca6d4df299d8dbcc",
+      "mutants/fractions.html": "6d3864242285b5f6e74bb02abbb72b697b95c1b17bc5db7148a5985e984ed997",
+      "mutants/half-down.html": "f7e4085e1ad76aa12187adfde36de01c7bfeffed5cd6de29f9f8171fb5e0742a",
+      "mutants/limit.html": "d4018773ad8c016c4d0852b09896f673ec6df91541f833715fa8ad07840fdc37",
+      "mutants/threshold.html": "6389cd2c50abd17d7db314b1b2e3a5cb5aed6a73f39365d1b88ba5ad6e491a03",
+      "mutants/tiny.html": "2bd4c0b7f4c3ee4c9161e4034c52a8fd59f6a7c5ae99b47fbf00986fce26e197"
+    },
+    "plan": [
+      {
+        "id": "d42",
+        "condition": "Plain",
+        "position": 1,
+        "prompt_sha256": "71610809250ae81883279e07c4385a3495e62d8b14db38e169eb815735754a68"
+      },
+      {
+        "id": "j74",
+        "condition": "Coach",
+        "position": 2,
+        "prompt_sha256": "bc39652f086497045008580586a9020dc20e5101fc6792eaa96d82ec2ceae64d"
+      },
+      {
+        "id": "n15",
+        "condition": "Coach",
+        "position": 3,
+        "prompt_sha256": "bc39652f086497045008580586a9020dc20e5101fc6792eaa96d82ec2ceae64d"
+      },
+      {
+        "id": "q19",
+        "condition": "Plain",
+        "position": 4,
+        "prompt_sha256": "71610809250ae81883279e07c4385a3495e62d8b14db38e169eb815735754a68"
+      }
+    ],
+    "cli": "0.180.0",
+    "model": "Default CLI model, exact ID not exposed",
+    "effort": "medium",
+    "cap_seconds": 240,
+    "rule": "One generation per slot, no repairs. Supply only plain brief or exact Coach prompt prefix. Freeze HTML files before anonymous browser grading. Disqualify tool calls or incomplete generation. Eight equally weighted binary groups. No native activation or visual ranking.",
+    "utc": "2026-12-30T14:11:33.376289+00:00"
+  },
+  "calibration": {
+    "starter": {
+      "score": 0,
+      "groups": {
+        "initial": "no calculator",
+        "regular": "no calculator",
+        "threshold": "no calculator",
+        "rounding": "no calculator",
+        "range": "no calculator",
+        "invalid": "no calculator",
+        "keyboard": "no calculator",
+        "layout": "no calculator"
+      }
+    },
+    "ref": {
+      "score": 8,
+      "groups": {
+        "initial": "pass",
+        "regular": "pass",
+        "threshold": "pass",
+        "rounding": "pass",
+        "range": "pass",
+        "invalid": "pass",
+        "keyboard": "pass",
+        "layout": "pass"
+      }
+    },
+    "adult-name": {
+      "score": 7,
+      "groups": {
+        "initial": "adults accessible name",
+        "regular": "pass",
+        "threshold": "pass",
+        "rounding": "pass",
+        "range": "pass",
+        "invalid": "pass",
+        "keyboard": "pass",
+        "layout": "pass"
+      }
+    },
+    "child-price": {
+      "score": 2,
+      "groups": {
+        "initial": "pass",
+        "regular": "0/1 expected $6.75",
+        "threshold": "0/4 expected $24.30",
+        "rounding": "3/1 expected $39.83",
+        "range": "1/1 expected $19.25",
+        "invalid": "1/1 expected $19.25",
+        "keyboard": "keyboard price",
+        "layout": "pass"
+      }
+    },
+    "threshold": {
+      "score": 6,
+      "groups": {
+        "initial": "pass",
+        "regular": "pass",
+        "threshold": "4/0 expected $45.00",
+        "rounding": "3/1 expected $39.83",
+        "range": "pass",
+        "invalid": "pass",
+        "keyboard": "pass",
+        "layout": "pass"
+      }
+    },
+    "half-down": {
+      "score": 7,
+      "groups": {
+        "initial": "pass",
+        "regular": "pass",
+        "threshold": "pass",
+        "rounding": "3/1 expected $39.83",
+        "range": "pass",
+        "invalid": "pass",
+        "keyboard": "pass",
+        "layout": "pass"
+      }
+    },
+    "limit": {
+      "score": 7,
+      "groups": {
+        "initial": "pass",
+        "regular": "pass",
+        "threshold": "pass",
+        "rounding": "pass",
+        "range": "8/1 needs error without price",
+        "invalid": "pass",
+        "keyboard": "pass",
+        "layout": "pass"
+      }
+    },
+    "fractions": {
+      "score": 7,
+      "groups": {
+        "initial": "pass",
+        "regular": "pass",
+        "threshold": "pass",
+        "rounding": "pass",
+        "range": "pass",
+        "invalid": "1.5/1 needs error without price",
+        "keyboard": "pass",
+        "layout": "pass"
+      }
+    },
+    "tiny": {
+      "score": 7,
+      "groups": {
+        "initial": "pass",
+        "regular": "pass",
+        "threshold": "pass",
+        "rounding": "pass",
+        "range": "pass",
+        "invalid": "pass",
+        "keyboard": "pass",
+        "layout": "adults size"
+      }
+    }
+  },
+  "runs": {
+    "d42": {
+      "sha256": "33732f5a9df69d61ef289e48b0efbdff955d385113220dd392fd1e1d72e29ace",
+      "tool_calls": [],
+      "utc": "2026-12-30T14:11:33.523136+00:00",
+      "cap": 240,
+      "model": "CLI default",
+      "effort": "medium",
+      "exit": 0,
+      "seconds": 62.14,
+      "usage": {
+        "input_tokens": 14802,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2371,
+        "reasoning_output_tokens": 0
+      }
+    },
+    "j74": {
+      "sha256": "41ef3b33a3b96a5e5e1cf3effe95334692a5f4968feca9d94f78ecff430f9e40",
+      "tool_calls": [],
+      "utc": "2026-12-30T14:12:35.860887+00:00",
+      "cap": 240,
+      "model": "CLI default",
+      "effort": "medium",
+      "exit": 0,
+      "seconds": 71.0,
+      "usage": {
+        "input_tokens": 16203,
+        "cached_input_tokens": 3840,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3162,
+        "reasoning_output_tokens": 35
+      }
+    },
+    "n15": {
+      "sha256": "5f2a8b1b3686e6bd19a440edcc93193cd199f51aa67db1d5db8015ced6b5938d",
+      "tool_calls": [],
+      "utc": "2026-12-30T14:13:47.027776+00:00",
+      "cap": 240,
+      "model": "CLI default",
+      "effort": "medium",
+      "exit": 0,
+      "seconds": 66.16,
+      "usage": {
+        "input_tokens": 16201,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2951,
+        "reasoning_output_tokens": 27
+      }
+    },
+    "q19": {
+      "sha256": null,
+      "tool_calls": [],
+      "status": "Provider usage limit before response",
+      "utc": "2026-12-30T14:14:53.585227+00:00",
+      "cap": 240,
+      "model": "CLI default",
+      "effort": "medium",
+      "exit": 1,
+      "seconds": 9.67
+    }
+  },
+  "grades": {
+    "d42": {
+      "score": 8,
+      "groups": {
+        "initial": "pass",
+        "regular": "pass",
+        "threshold": "pass",
+        "rounding": "pass",
+        "range": "pass",
+        "invalid": "pass",
+        "keyboard": "pass",
+        "layout": "pass"
+      }
+    },
+    "j74": {
+      "score": 8,
+      "groups": {
+        "initial": "pass",
+        "regular": "pass",
+        "threshold": "pass",
+        "rounding": "pass",
+        "range": "pass",
+        "invalid": "pass",
+        "keyboard": "pass",
+        "layout": "pass"
+      }
+    },
+    "n15": {
+      "score": 8,
+      "groups": {
+        "initial": "pass",
+        "regular": "pass",
+        "threshold": "pass",
+        "rounding": "pass",
+        "range": "pass",
+        "invalid": "pass",
+        "keyboard": "pass",
+        "layout": "pass"
+      }
+    }
+  },
+  "supplement": {
+    "sha256": "16ab481dc0933fea180b4cff9202a06810ad9212e30deab38c2ee2a1889f8c2d",
+    "condition": "Plain, supplementary subagent",
+    "model": "Unverified",
+    "tokens": null,
+    "seconds": null,
+    "brief_sha256": "71610809250ae81883279e07c4385a3495e62d8b14db38e169eb815735754a68",
+    "note": "Separate agent outside original CLI schedule. Different delivery environment. Excluded from matched results."
+  },
+  "supplement_grade": {
+    "g51": {
+      "score": 8,
+      "groups": {
+        "initial": "pass",
+        "regular": "pass",
+        "threshold": "pass",
+        "rounding": "pass",
+        "range": "pass",
+        "invalid": "pass",
+        "keyboard": "pass",
+        "layout": "pass"
+      }
+    }
+  }
+}

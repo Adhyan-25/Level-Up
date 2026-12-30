@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../../icon.svg"><title>FORMA C1 · Compact digital camera</title>
+  <link rel="stylesheet" href="camera.css">
+  <script defer src="bag.js"></script><script defer src="camera.js"></script>
+</head>
+<body>
+<header>
+  <a class="mark" href="#camera" aria-label="Forma home"><i></i>FORMA</a>
+  <nav><a href="#gallery">Gallery</a><a href="#specs">Specs</a></nav>
+  <button class="bag" id="bag">Bag <span data-bag-count>0</span></button>
+</header>
+<main>
+  <section id="camera">
+    <div class="title"><div class="tag"><i></i> Compact digital camera</div>
+      <h1>C1<span>.</span></h1>
+      <p>Wide eyes.<br>Pocket size.</p>
+    </div>
+    <div class="stage">
+      <div class="dial"></div>
+      <div class="product">
+        <img src="citrus.webp" alt="Citrus orange FORMA C1" width="1120" height="870" fetchpriority="high">
+        <img src="silver.webp" alt="Silver FORMA C1" width="1120" height="870" aria-hidden="true">
+        <img src="ocean.webp" alt="Ocean blue FORMA C1" width="1120" height="870" aria-hidden="true">
+      </div>
+      <span class="counter">01 / 03</span><button id="inspect">View in 3D ↗</button><span class="focal">28 MM &nbsp; ƒ/2.8</span>
+    </div>
+    <div class="purchase">
+      <div class="options" role="group" aria-label="Finish">
+        <button aria-label="Citrus orange" aria-pressed="true"></button>
+        <button aria-label="Silver" aria-pressed="false"></button>
+        <button aria-label="Ocean blue" aria-pressed="false"></button>
+        <output>Citrus orange</output>
+      </div>
+      <button id="add">Add to bag <span>$349</span></button>
+    </div>
+  </section>
+  <section id="gallery" aria-label="Product gallery">
+    <div class="detail"><img loading="lazy" src="lens.webp" alt="Close-up of the engraved lens ring"></div>
+    <div class="gallery-copy">
+      <div class="tag">C1 &nbsp; / &nbsp; In detail</div>
+      <div aria-live="polite"><h2>The lens.</h2><p>A wide 28 mm view keeps the street in the portrait. Open up to ƒ/2.8 as the light fades.</p></div>
+      <div class="arrows"><button aria-label="Previous detail">←</button><span>01 / 03</span><button aria-label="Next detail">→</button></div>
+    </div>
+  </section>
+  <section id="specs">
+    <h2>Specifications</h2>
+    <dl><dt>Sensor</dt><dd>24 MP</dd><dt>Lens</dt><dd>28 mm ƒ/2.8</dd><dt>Screen</dt><dd>3 inches</dd><dt>Finishes</dt><dd>Citrus, Silver, Ocean</dd></dl>
+  </section>
+</main>
+<footer><a href="#camera">↑ Back to C1</a><span>Concept store · No payments</span></footer>
+<dialog id="viewer" aria-label="Inspect the camera">
+  <div class="tools"><b>FORMA C1</b><button id="exit3d" autofocus>Close ×</button></div>
+  <div id="canvas-wrap"><span role="status">Loading the model…</span></div>
+  <div class="tools"><button id="left" aria-label="Rotate left">←</button><button id="reset">Reset view</button><button id="right" aria-label="Rotate right">→</button></div>
+  <p>Drag to turn, pinch or scroll to zoom.</p>
+</dialog>
+</body></html>

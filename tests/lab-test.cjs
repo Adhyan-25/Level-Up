@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path'),assert=require('assert/strict'),{chromium}=require('playwright');
 const local=require('url').pathToFileURL(path.resolve(__dirname,'../dist/index.html')).href;
 const base=process.argv[2]||local;
-const online=base.startsWith('https:');
+const online=['http:','https:'].includes(new URL(base).protocol);
 const calls=[],issues=[];
 (async()=>{
  const b=await chromium.launch({channel:'chrome',chromiumSandbox:true});
@@ -53,7 +53,7 @@ const calls=[],issues=[];
  await p.click('[data-notebook=pdf]');await verify('pdf');
  await p.click('a[href="research/context.html"]');await p.waitForSelector('a[href$="#research"]');await p.locator('a[href$="#research"]').first().click();
  await p.waitForSelector('#research:visible');
- await p.click('nav [href="#playbook"]');await p.click('#playbook .labJump');await p.waitForSelector('#planTask:visible');
+ await p.click('#open-coach');await p.waitForSelector('#planTask:visible');
  console.log('Lab passed',width);
  await c.close();
  }

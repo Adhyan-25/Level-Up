@@ -1,0 +1,268 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Runtime and memory · Level Up</title>
+<style>*{box-sizing:border-box}body{margin:auto;padding:28px 5vw 72px;max-width:1050px;background:#fafaf4;color:#19251f;font:17px/1.55 system-ui}a{color:#165340;text-underline-offset:4px}header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-bottom:3px solid;padding-bottom:14px;font:700 14px monospace;text-transform:uppercase}h1,h2{letter-spacing:-.045em;line-height:1.09;margin:1em 0 .45em}h1{font-size:clamp(38px,6vw,72px);max-width:21ch}h2{font-size:clamp(26px,4vw,38px)}mark{color:inherit;background:#c5fa71}p{max-width:75ch}div{overflow:auto}table{border-collapse:collapse;text-align:left;width:100%;font-variant-numeric:tabular-nums}td,th{padding:12px 8px;border-bottom:1px solid #b3c1b6}td{white-space:nowrap}thead,details{background:#e6eddc}summary{cursor:pointer;font-weight:650}details{padding:15px;margin:8px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fafaf4;padding:12px;font-size:14px}@media(max-width:620px){table{font-size:14px}body{font-size:16px}}</style>
+<header><a href="../../index.html#backend">← Level Up</a><span>Backend / Local pilot 01</span></header>
+<main><h1>Three faster solutions. <mark>One broken answer.</mark></h1>
+<p>Four fresh sessions optimized a Python function that counts transactions and totals signed amounts within a time window. Each received the same correct starting code. Three replaced repeated scans with a sorted index and running totals, trading more memory for faster queries.</p>
+<p>The plain prompt response called <code>answer.append()</code> with no argument. Only empty inputs passed. We preserved that answer and excluded it from timing. With one submission per prompt, the study cannot establish a reliable prompt ranking.</p>
+<h2>Runtime and memory</h2>
+<div tabindex=0 role=region aria-label="Runtime results"><table><thead><tr><th>Approach</th><th>Checks</th><th>Time</th><th>Speedup</th><th>Peak allocation</th></tr></thead><tbody><tr><th>Original code</th><td>14/14</td><td>8,791.6 ms</td><td>1.0×</td><td>0.18 MiB</td></tr><tr><th>Plain prompt</th><td>2/14</td><td colspan=3>Excluded after 12 errors</td></tr><tr><th>Expert prompt</th><td>14/14</td><td>89.1 ms</td><td>98.6×</td><td>1.61 MiB</td></tr><tr><th>Performance guidance</th><td>14/14</td><td>73.9 ms</td><td>119.0×</td><td>1.57 MiB</td></tr><tr><th>Expert + guidance</th><td>14/14</td><td>78.3 ms</td><td>112.3×</td><td>2.05 MiB</td></tr></tbody></table></div>
+<p>Each workload used 12,000 events and 1,600 queries. One spread activity across 64 accounts, another concentrated about 95% on one account and a third sampled from 6,000 accounts. Timings include index construction. We added the median time for each workload across five rotated rounds in fresh processes. Speedup compares that sum with the original code.</p>
+<p>Peak allocation is the largest additional Python allocation footprint measured separately using tracemalloc. Every eligible program stayed below the 64 MiB cap. The JSON includes full process peak working sets as a separate measurement. Other activity on the Windows machine could affect timings.</p>
+<h2>Generation time and tokens</h2>
+<div tabindex=0 role=region aria-label="Generation data"><table><thead><tr><th>Approach</th><th>Elapsed</th><th>Input</th><th>Cached input</th><th>Output</th></tr></thead><tbody><tr><th>Plain prompt</th><td>19.8 s</td><td>14,768</td><td>7,424</td><td>355</td></tr><tr><th>Expert prompt</th><td>16.3 s</td><td>14,779</td><td>7,424</td><td>273</td></tr><tr><th>Performance guidance</th><td>19.2 s</td><td>14,806</td><td>7,424</td><td>372</td></tr><tr><th>Expert + guidance</th><td>15.7 s</td><td>14,823</td><td>7,424</td><td>303</td></tr></tbody></table></div>
+<p>Elapsed time includes CLI startup. Input totals include cached tokens. We used two concurrent slots, Codex CLI 0.180.0, medium effort and a 240-second limit per response. The CLI did not confirm the model ID or price. Performance guidance was a supplied prompt. No tools ran inside the four sessions.</p>
+<h2>Inspect each submission</h2>
+<p>This new local task replaces a cloud exercise whose files were unavailable. Before generation, the grader caught all 13 planted defects and accepted the reference. It checks exact integer arithmetic, query order, duplicate events, boundaries and input preservation. Each timed output also had to match the reference.</p>
+<p><a download href="runtime-proof.zip">Download replay kit (ZIP)</a> · <a href="measurements.json">Raw measurements (JSON)</a></p>
+<details><summary>Original code</summary><p>uniform 1697.42 ms · hot 4537.00 ms · sparse 2557.18 ms</p><h3>Source</h3><pre>def summarize(events, queries):
+    answer = []
+    for account, begin, end in queries:
+        count = total = 0
+        for user, stamp, cents in events:
+            if user == account and begin &lt;= stamp &lt; end:
+                count += 1
+                total += cents
+        answer.append((count, total))
+    return answer
+</pre></details><details><summary>Plain prompt</summary><p>No runtime or memory result</p><h3>Prompt</h3><pre>Optimize the correct Python 3.10 function below for lower runtime on large batches while keeping memory reasonable. Preserve the public API and exact behavior. Each call receives two ordinary lists of tuples, potentially unsorted with repeats. Event tuples contain a case-sensitive account string, integer timestamp and signed integer cents. Queries contain an account string and integer begin and end times. Return a list in query order of (count, sum_in_cents) tuples for that account in [begin, end). Empty or reversed intervals yield (0, 0). Do not modify inputs or retain state between calls. The workload contains thousands of events and queries, with both sparse and concentrated account activity. Include preprocessing in your runtime considerations.
+Only reply with Python source defining summarize and any helpers, without Markdown or explanation. You may import only bisect, collections and itertools. No tools, filesystem, network, tests or outside context.
+def summarize(events, queries):
+    answer = []
+    for account, begin, end in queries:
+        count = total = 0
+        for user, stamp, cents in events:
+            if user == account and begin &lt;= stamp &lt; end:
+                count += 1
+                total += cents
+        answer.append((count, total))
+    return answer
+
+</pre><h3>Source</h3><pre>from bisect import bisect_left
+from collections import defaultdict
+from itertools import accumulate
+
+
+def summarize(events, queries):
+    if not queries:
+        return []
+    if not events:
+        return [(0, 0)] * len(queries)
+
+    groups = defaultdict(list)
+    for account, stamp, cents in events:
+        groups[account].append((stamp, cents))
+
+    indexes = {}
+    answer = []
+    append = answer.append()
+
+    for account, begin, end in queries:
+        if begin &gt;= end:
+            append((0, 0))
+            continue
+
+        index = indexes.get(account)
+        if index is None:
+            rows = groups.get(account)
+            if not rows:
+                append((0, 0))
+                continue
+
+            if len(rows) == 1:
+                stamp, cents = rows[0]
+                append((1, cents) if begin &lt;= stamp &lt; end else (0, 0))
+                continue
+
+            rows.sort()
+            stamps, amounts = zip(*rows)
+            prefix = list(accumulate(amounts, initial=0))
+            indexes[account] = stamps, prefix
+            del groups[account]
+        else:
+            stamps, prefix = index
+
+        left = bisect_left(stamps, begin)
+        right = bisect_left(stamps, end, left)
+        append((right - left, prefix[right] - prefix[left]))
+
+    return answer
+</pre></details><details><summary>Expert prompt</summary><p>uniform 29.01 ms · hot 36.78 ms · sparse 23.33 ms</p><h3>Prompt</h3><pre>Optimize the correct Python 3.10 function below for lower runtime on large batches while keeping memory reasonable. Preserve the public API and exact behavior. Each call receives two ordinary lists of tuples, potentially unsorted with repeats. Event tuples contain a case-sensitive account string, integer timestamp and signed integer cents. Queries contain an account string and integer begin and end times. Return a list in query order of (count, sum_in_cents) tuples for that account in [begin, end). Empty or reversed intervals yield (0, 0). Do not modify inputs or retain state between calls. The workload contains thousands of events and queries, with both sparse and concentrated account activity. Include preprocessing in your runtime considerations.
+Only reply with Python source defining summarize and any helpers, without Markdown or explanation. You may import only bisect, collections and itertools. No tools, filesystem, network, tests or outside context.
+def summarize(events, queries):
+    answer = []
+    for account, begin, end in queries:
+        count = total = 0
+        for user, stamp, cents in events:
+            if user == account and begin &lt;= stamp &lt; end:
+                count += 1
+                total += cents
+        answer.append((count, total))
+    return answer
+
+Act as an experienced backend engineer. Reason through edge cases and verify the public contract before answering.
+</pre><h3>Source</h3><pre>from bisect import bisect_left
+from collections import defaultdict
+from itertools import accumulate
+
+
+def summarize(events, queries):
+    if not queries:
+        return []
+    if not events:
+        return [(0, 0)] * len(queries)
+
+    groups = defaultdict(list)
+    for account, stamp, cents in events:
+        groups[account].append((stamp, cents))
+
+    indexes = {}
+    answer = []
+    append = answer.append
+
+    for account, begin, end in queries:
+        if begin &gt;= end:
+            append((0, 0))
+            continue
+
+        index = indexes.get(account)
+        if index is None:
+            rows = groups.pop(account, None)
+            if rows is None:
+                append((0, 0))
+                continue
+
+            rows.sort()
+            stamps, amounts = zip(*rows)
+            index = stamps, list(accumulate(amounts, initial=0))
+            indexes[account] = index
+
+        stamps, prefix = index
+        left = bisect_left(stamps, begin)
+        right = bisect_left(stamps, end, left)
+        append((right - left, prefix[right] - prefix[left]))
+
+    return answer
+</pre></details><details><summary>Performance guidance</summary><p>uniform 23.88 ms · hot 31.18 ms · sparse 18.81 ms</p><h3>Prompt</h3><pre>Optimize the correct Python 3.10 function below for lower runtime on large batches while keeping memory reasonable. Preserve the public API and exact behavior. Each call receives two ordinary lists of tuples, potentially unsorted with repeats. Event tuples contain a case-sensitive account string, integer timestamp and signed integer cents. Queries contain an account string and integer begin and end times. Return a list in query order of (count, sum_in_cents) tuples for that account in [begin, end). Empty or reversed intervals yield (0, 0). Do not modify inputs or retain state between calls. The workload contains thousands of events and queries, with both sparse and concentrated account activity. Include preprocessing in your runtime considerations.
+Only reply with Python source defining summarize and any helpers, without Markdown or explanation. You may import only bisect, collections and itertools. No tools, filesystem, network, tests or outside context.
+def summarize(events, queries):
+    answer = []
+    for account, begin, end in queries:
+        count = total = 0
+        for user, stamp, cents in events:
+            if user == account and begin &lt;= stamp &lt; end:
+                count += 1
+                total += cents
+        answer.append((count, total))
+    return answer
+
+Performance guidance: identify repeated work, quantify the expected complexity and trade a bounded amount of extra memory for faster queries. Avoid unnecessary copies, and check both skewed and uniform data.
+</pre><h3>Source</h3><pre>from bisect import bisect_left
+
+
+def summarize(events, queries):
+    if not queries:
+        return []
+    if not events:
+        return [(0, 0)] * len(queries)
+
+    groups = {}
+    for account, stamp, cents in events:
+        if account in groups:
+            groups[account].append((stamp, cents))
+        else:
+            groups[account] = [(stamp, cents)]
+
+    index = {}
+    answer = []
+    append = answer.append
+    lookup = index.get
+    pop = groups.pop
+
+    for account, begin, end in queries:
+        if begin &gt;= end:
+            append((0, 0))
+            continue
+
+        entry = lookup(account)
+        if entry is None:
+            records = pop(account, None)
+            if records is None:
+                append((0, 0))
+                continue
+
+            records.sort()
+            prefix = [0]
+            total = 0
+            for i, (stamp, cents) in enumerate(records):
+                records[i] = stamp
+                total += cents
+                prefix.append(total)
+
+            entry = index[account] = (records, prefix)
+
+        stamps, prefix = entry
+        if end &lt;= stamps[0] or begin &gt; stamps[-1]:
+            append((0, 0))
+            continue
+
+        left = bisect_left(stamps, begin)
+        right = bisect_left(stamps, end, left)
+        append((right - left, prefix[right] - prefix[left]))
+
+    return answer
+</pre></details><details><summary>Expert + guidance</summary><p>uniform 21.51 ms · hot 28.32 ms · sparse 28.44 ms</p><h3>Prompt</h3><pre>Optimize the correct Python 3.10 function below for lower runtime on large batches while keeping memory reasonable. Preserve the public API and exact behavior. Each call receives two ordinary lists of tuples, potentially unsorted with repeats. Event tuples contain a case-sensitive account string, integer timestamp and signed integer cents. Queries contain an account string and integer begin and end times. Return a list in query order of (count, sum_in_cents) tuples for that account in [begin, end). Empty or reversed intervals yield (0, 0). Do not modify inputs or retain state between calls. The workload contains thousands of events and queries, with both sparse and concentrated account activity. Include preprocessing in your runtime considerations.
+Only reply with Python source defining summarize and any helpers, without Markdown or explanation. You may import only bisect, collections and itertools. No tools, filesystem, network, tests or outside context.
+def summarize(events, queries):
+    answer = []
+    for account, begin, end in queries:
+        count = total = 0
+        for user, stamp, cents in events:
+            if user == account and begin &lt;= stamp &lt; end:
+                count += 1
+                total += cents
+        answer.append((count, total))
+    return answer
+
+Act as an experienced backend engineer. Reason through edge cases and verify the public contract before answering.
+Performance guidance: identify repeated work, quantify the expected complexity and trade a bounded amount of extra memory for faster queries. Avoid unnecessary copies, and check both skewed and uniform data.
+</pre><h3>Source</h3><pre>from bisect import bisect_left
+from collections import defaultdict
+
+
+def summarize(events, queries):
+    if not events or not queries:
+        return [(0, 0)] * len(queries)
+
+    groups = defaultdict(list)
+    for account, stamp, cents in events:
+        groups[account].append((stamp, cents))
+
+    index = {}
+    for account, entries in groups.items():
+        entries.sort()
+        prefix = [0]
+        total = 0
+        for i, (stamp, cents) in enumerate(entries):
+            entries[i] = stamp
+            total += cents
+            prefix.append(total)
+        index[account] = (entries, prefix)
+
+    answer = []
+    for account, begin, end in queries:
+        if begin &gt;= end:
+            answer.append((0, 0))
+            continue
+
+        data = index.get(account)
+        if data is None:
+            answer.append((0, 0))
+            continue
+
+        stamps, prefix = data
+        left = bisect_left(stamps, begin)
+        right = bisect_left(stamps, end, left)
+        answer.append((right - left, prefix[right] - prefix[left]))
+
+    return answer
+</pre></details></main></html>

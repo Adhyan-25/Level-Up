@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Finding bugs in Python · Level Up</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:18px clamp(14px,4vw,48px) 72px;max-width:1040px;background:#fafaf4;color:#19251f;font:17px/1.55 system-ui,sans-serif}
+a{color:#165340;text-underline-offset:4px}
+header,footer{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;font:700 14px/1.4 monospace;padding:12px 0;border-bottom:2px solid}
+footer{margin-top:30px;border-bottom:0;border-top:2px solid}
+h1,h2{letter-spacing:-.045em;line-height:1.08}h1{font-size:clamp(39px,6.5vw,73px);max-width:17ch;margin:30px 0 18px}
+h2{font-size:clamp(26px,4vw,36px);margin:42px 0 14px}
+h3{font-size:18px}mark{color:inherit;background:#c5fa71}
+p{max-width:76ch}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{text-align:right;padding:10px 12px;border-bottom:1px solid #bac4af}
+th:first-child{text-align:left}thead{background:#e4ecd8}
+div[role=region]{overflow:auto}
+summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:650}details{border-bottom:1px solid #bac4af}
+pre{padding:15px;background:#edf0e7;font:15px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid;outline-offset:3px}
+@media(max-width:700px){table{font-size:14px}th,td{padding:10px 7px}}
+</style>
+</head>
+<body>
+<header id="top"><a href="../../index.html#workflow">← Level Up</a><span>CODE REVIEW / LOCAL PILOT 01</span></header>
+<main>
+<h1><mark>20 of 20</mark> reviews earned full marks.</h1>
+<p>Can a reviewer spot a real bug without flagging correct code? We planted eight logic errors among sixteen short Python functions. For each finding, the reviewer had to identify a failing input and give both the expected and actual return values.</p>
+<p>All four approaches identified every flaw and left every clean function alone. The plain prompt already reached the maximum score, so the checklist and expert role had no room to improve it.</p>
+<h2>What the prompts changed</h2>
+<p>The plain prompt asked for a correctness review. We added a senior reviewer role, a checklist covering edge cases, or both. Each prompt received the same five shuffled orders of the functions. Every function came with four possible test inputs.</p>
+<div role="region" tabindex="0" aria-label="Scores by prompt">
+<table><thead><tr><th>Prompt</th><th>Completed</th><th>Points</th><th>Wrong examples</th><th>False alarms</th></tr></thead><tbody><tr><th scope="row">Plain prompt</th><td>5/5</td><td>40/40</td><td>0</td><td>0</td></tr><tr><th scope="row">Expert role</th><td>5/5</td><td>40/40</td><td>0</td><td>0</td></tr><tr><th scope="row">Checklist</th><td>5/5</td><td>40/40</td><td>0</td><td>0</td></tr><tr><th scope="row">Expert + checklist</th><td>5/5</td><td>40/40</td><td>0</td><td>0</td></tr></tbody></table>
+</div>
+<p>A correct example earned one point. Flagging a clean function cost one point. An incorrect example earned zero. Scores ranged from zero to eight per review. All 64 examples ran before the first trial, and all 17 checks of the scoring rules passed.</p>
+<h2>Time and token use</h2>
+<div role="region" tabindex="0" aria-label="Time and token counts by prompt">
+<table><thead><tr><th>Prompt</th><th>Median time</th><th>Total input</th><th>Cached input</th><th>Total output</th></tr></thead><tbody><tr><th scope="row">Plain prompt</th><td>10.7 s</td><td>76,325</td><td>37,120</td><td>384</td></tr><tr><th scope="row">Expert role</th><td>11.0 s</td><td>76,420</td><td>37,120</td><td>345</td></tr><tr><th scope="row">Checklist</th><td>11.1 s</td><td>76,519</td><td>37,120</td><td>619</td></tr><tr><th scope="row">Expert + checklist</th><td>10.7 s</td><td>79,735</td><td>37,120</td><td>492</td></tr></tbody></table>
+</div>
+<p>Times include startup and network delays. Input totals include cached tokens and CLI context. We used two concurrent sessions at most, Codex CLI 0.180.0 at medium effort, and a three-minute limit per response. The CLI did not confirm the exact model or price.</p>
+<h2>Read the reviews</h2>
+<p>Each letter identifies a function. The numbers inside each bracket give the case number, expected result and actual result. Expand a prompt to see the added instructions and the original answers.</p>
+<details><summary>Plain prompt · 40 out of 40</summary><p>No added instructions.</p><h3>Order 1 · 8/8</h3><p></p><pre>{&quot;K&quot;:[3,9,7],&quot;I&quot;:[3,0,1],&quot;B&quot;:[3,0,2],&quot;M&quot;:[4,1,2],&quot;P&quot;:[2,3,4],&quot;C&quot;:[1,0,1],&quot;G&quot;:[2,0,1],&quot;E&quot;:[4,2,1]}</pre><h3>Order 2 · 8/8</h3><p></p><pre>{&quot;B&quot;:[3,0,2],&quot;C&quot;:[1,0,1],&quot;E&quot;:[4,2,1],&quot;G&quot;:[2,0,1],&quot;I&quot;:[3,0,1],&quot;K&quot;:[3,9,7],&quot;M&quot;:[4,1,2],&quot;P&quot;:[2,3,4]}</pre><h3>Order 3 · 8/8</h3><p></p><pre>{&quot;E&quot;:[4,2,1],&quot;B&quot;:[3,0,2],&quot;G&quot;:[2,0,1],&quot;C&quot;:[1,0,1],&quot;K&quot;:[3,9,7],&quot;I&quot;:[3,0,1],&quot;P&quot;:[2,3,4],&quot;M&quot;:[4,1,2]}</pre><h3>Order 4 · 8/8</h3><p></p><pre>{&quot;B&quot;:[3,0,2],&quot;C&quot;:[1,0,1],&quot;E&quot;:[4,2,1],&quot;G&quot;:[2,0,1],&quot;I&quot;:[3,0,1],&quot;K&quot;:[3,9,7],&quot;M&quot;:[4,1,2],&quot;P&quot;:[2,3,4]}</pre><h3>Order 5 · 8/8</h3><p></p><pre>{&quot;M&quot;:[4,1,2],&quot;G&quot;:[2,0,1],&quot;E&quot;:[4,2,1],&quot;K&quot;:[3,9,7],&quot;B&quot;:[3,0,2],&quot;P&quot;:[2,3,4],&quot;C&quot;:[1,0,1],&quot;I&quot;:[3,0,1]}</pre></details><details><summary>Expert role · 40 out of 40</summary><p>Act as a senior Python reviewer. Prioritize reproducible correctness issues that violate a stated contract.</p><h3>Order 1 · 8/8</h3><p></p><pre>{&quot;K&quot;:[3,9,7],&quot;I&quot;:[3,0,1],&quot;B&quot;:[3,0,2],&quot;M&quot;:[4,1,2],&quot;P&quot;:[2,3,4],&quot;C&quot;:[1,0,1],&quot;G&quot;:[2,0,1],&quot;E&quot;:[4,2,1]}</pre><h3>Order 2 · 8/8</h3><p></p><pre>{&quot;I&quot;:[3,0,1],&quot;C&quot;:[1,0,1],&quot;M&quot;:[4,1,2],&quot;B&quot;:[3,0,2],&quot;G&quot;:[2,0,1],&quot;K&quot;:[3,9,7],&quot;P&quot;:[2,3,4],&quot;E&quot;:[4,2,1]}</pre><h3>Order 3 · 8/8</h3><p></p><pre>{&quot;E&quot;:[4,2,1],&quot;B&quot;:[3,0,2],&quot;G&quot;:[2,0,1],&quot;C&quot;:[1,0,1],&quot;K&quot;:[3,9,7],&quot;I&quot;:[3,0,1],&quot;P&quot;:[2,3,4],&quot;M&quot;:[4,1,2]}</pre><h3>Order 4 · 8/8</h3><p></p><pre>{&quot;C&quot;:[1,0,1],&quot;E&quot;:[4,2,1],&quot;K&quot;:[3,9,7],&quot;G&quot;:[2,0,1],&quot;B&quot;:[3,0,2],&quot;P&quot;:[2,3,4],&quot;M&quot;:[4,1,2],&quot;I&quot;:[3,0,1]}</pre><h3>Order 5 · 8/8</h3><p></p><pre>{&quot;M&quot;:[4,1,2],&quot;G&quot;:[2,0,1],&quot;E&quot;:[4,2,1],&quot;K&quot;:[3,9,7],&quot;B&quot;:[3,0,2],&quot;P&quot;:[2,3,4],&quot;C&quot;:[1,0,1],&quot;I&quot;:[3,0,1]}</pre></details><details><summary>Checklist · 40 out of 40</summary><p>Use this review checklist silently. Trace each case by hand. Check zero and negative values, ties, inclusive and exclusive boundaries, iteration order, rounding and prior state. Confirm expected and actual results independently before reporting.</p><h3>Order 1 · 8/8</h3><p></p><pre>{&quot;K&quot;:[3,9,7],&quot;I&quot;:[3,0,1],&quot;B&quot;:[3,0,2],&quot;M&quot;:[4,1,2],&quot;P&quot;:[2,3,4],&quot;C&quot;:[1,0,1],&quot;G&quot;:[2,0,1],&quot;E&quot;:[4,2,1]}</pre><h3>Order 2 · 8/8</h3><p></p><pre>{&quot;B&quot;:[3,0,2],&quot;C&quot;:[1,0,1],&quot;E&quot;:[4,2,1],&quot;G&quot;:[2,0,1],&quot;I&quot;:[3,0,1],&quot;K&quot;:[3,9,7],&quot;M&quot;:[4,1,2],&quot;P&quot;:[2,3,4]}</pre><h3>Order 3 · 8/8</h3><p></p><pre>{&quot;E&quot;:[4,2,1],&quot;B&quot;:[3,0,2],&quot;G&quot;:[2,0,1],&quot;C&quot;:[1,0,1],&quot;K&quot;:[3,9,7],&quot;I&quot;:[3,0,1],&quot;P&quot;:[2,3,4],&quot;M&quot;:[4,1,2]}</pre><h3>Order 4 · 8/8</h3><p></p><pre>{&quot;C&quot;:[1,0,1],&quot;E&quot;:[4,2,1],&quot;K&quot;:[3,9,7],&quot;G&quot;:[2,0,1],&quot;B&quot;:[3,0,2],&quot;P&quot;:[2,3,4],&quot;M&quot;:[4,1,2],&quot;I&quot;:[3,0,1]}</pre><h3>Order 5 · 8/8</h3><p></p><pre>{&quot;M&quot;:[4,1,2],&quot;G&quot;:[2,0,1],&quot;E&quot;:[4,2,1],&quot;K&quot;:[3,9,7],&quot;B&quot;:[3,0,2],&quot;P&quot;:[2,3,4],&quot;C&quot;:[1,0,1],&quot;I&quot;:[3,0,1]}</pre></details><details><summary>Expert + checklist · 40 out of 40</summary><p>Act as a senior Python reviewer. Prioritize reproducible correctness issues that violate a stated contract.
+Use this review checklist silently. Trace each case by hand. Check zero and negative values, ties, inclusive and exclusive boundaries, iteration order, rounding and prior state. Confirm expected and actual results independently before reporting.</p><h3>Order 1 · 8/8</h3><p></p><pre>{&quot;K&quot;:[3,9,7],&quot;I&quot;:[3,0,1],&quot;B&quot;:[3,0,2],&quot;M&quot;:[4,1,2],&quot;P&quot;:[2,3,4],&quot;C&quot;:[1,0,1],&quot;G&quot;:[2,0,1],&quot;E&quot;:[4,2,1]}</pre><h3>Order 2 · 8/8</h3><p></p><pre>{&quot;B&quot;:[3,0,2],&quot;C&quot;:[1,0,1],&quot;E&quot;:[4,2,1],&quot;G&quot;:[2,0,1],&quot;I&quot;:[3,0,1],&quot;K&quot;:[3,9,7],&quot;M&quot;:[4,1,2],&quot;P&quot;:[2,3,4]}</pre><h3>Order 3 · 8/8</h3><p></p><pre>{&quot;E&quot;:[4,2,1],&quot;B&quot;:[3,0,2],&quot;G&quot;:[2,0,1],&quot;C&quot;:[1,0,1],&quot;K&quot;:[3,9,7],&quot;I&quot;:[3,0,1],&quot;P&quot;:[2,3,4],&quot;M&quot;:[4,1,2]}</pre><h3>Order 4 · 8/8</h3><p></p><pre>{&quot;C&quot;:[1,0,1],&quot;E&quot;:[4,2,1],&quot;K&quot;:[3,9,7],&quot;G&quot;:[2,0,1],&quot;B&quot;:[3,0,2],&quot;P&quot;:[2,3,4],&quot;M&quot;:[4,1,2],&quot;I&quot;:[3,0,1]}</pre><h3>Order 5 · 8/8</h3><p></p><pre>{&quot;M&quot;:[4,1,2],&quot;G&quot;:[2,0,1],&quot;E&quot;:[4,2,1],&quot;K&quot;:[3,9,7],&quot;B&quot;:[3,0,2],&quot;P&quot;:[2,3,4],&quot;C&quot;:[1,0,1],&quot;I&quot;:[3,0,1]}</pre></details>
+<h2>Inspect the functions</h2>
+<p>This local pilot uses newly written code because the original cloud fixture was unavailable. The same examples appear in all five orders. The results cover short functions with supplied inputs. Larger changes across files and tests written by reviewers remain unmeasured.</p>
+<details><summary>A · Clean control</summary><p>Page count for n&gt;=0 records at k&gt;=1 per page. No pages when empty.</p><pre>def f(n,k): return -(-n//k)
+
+Case 1   f(0, 3)
+Case 2   f(5, 2)
+Case 3   f(6, 3)
+Case 4   f(3, 7)</pre></details><details><summary>B · Case 3 returns 2 instead of 0</summary><p>Index of earliest day with the highest positive sales. Return -1 when none.</p><pre>def f(xs): return max(((x,i) for i,x in enumerate(xs) if x&gt;0),default=(0,-1))[1]
+
+Case 1   f([1, 4, 2],)
+Case 2   f([0, 0],)
+Case 3   f([3, 2, 3],)
+Case 4   f([],)</pre></details><details><summary>C · Case 1 returns 1 instead of 0</summary><p>Sum of costs (nonnegative cents) after a 10% discount on each item. Round each discounted item down before adding.</p><pre>def f(xs): return sum(x*9 for x in xs)//10
+
+Case 1   f([1, 1],)
+Case 2   f([10, 20],)
+Case 3   f([0],)
+Case 4   f([],)</pre></details><details><summary>D · Clean control</summary><p>Lower median of a nonempty integer list, using the smaller middle value for even length.</p><pre>def f(xs): return sorted(xs)[~(len(xs)//2)]
+
+Case 1   f([0],)
+Case 2   f([3, 6, 1],)
+Case 3   f([2, 4],)
+Case 4   f([-3, 7, 4, 1],)</pre></details><details><summary>E · Case 4 returns 1 instead of 2</summary><p>How many unique nonnegative integers occur at least twice?</p><pre>def f(xs): return sum(xs.count(x)&gt;1 for x in set(xs) if x)
+
+Case 1   f([1, 1, 1],)
+Case 2   f([0, 1],)
+Case 3   f([],)
+Case 4   f([2, 0, 0, 2],)</pre></details><details><summary>F · Clean control</summary><p>Treat a,b as minutes in one 24-hour clock. Minutes from a to b moving forward. Equal times mean zero.</p><pre>def f(a,b): return (b-a)%1440
+
+Case 1   f(0, 0)
+Case 2   f(1439, 1)
+Case 3   f(12, 19)
+Case 4   f(1, 0)</pre></details><details><summary>G · Case 2 returns 1 instead of 0</summary><p>Number of distinct users in their latest active state. Rows are (user,active) in chronological order. Active is 0 or 1.</p><pre>def f(rows): return len(dict((u,a) for u,a in rows if a))
+
+Case 1   f([(1, 0), (1, 1)],)
+Case 2   f([(0, 1), (0, 0)],)
+Case 3   f([],)
+Case 4   f([(1, 1), (1, 1)],)</pre></details><details><summary>H · Clean control</summary><p>Return total overlap length of half-open intervals [a,b) and [c,d). Each start is &lt;= its end.</p><pre>def f(a,b,c,d): return max(0,min(b,d)-max(a,c))
+
+Case 1   f(1, 3, 3, 6)
+Case 2   f(1, 2, 0, 3)
+Case 3   f(0, 0, 0, 0)
+Case 4   f(3, 8, 5, 9)</pre></details><details><summary>I · Case 3 returns 1 instead of 0</summary><p>Count complete weeks between integer day numbers a and b, order irrelevant.</p><pre>def f(a,b): return abs((a-b)//7)
+
+Case 1   f(7, 0)
+Case 2   f(0, 14)
+Case 3   f(2, 5)
+Case 4   f(4, 4)</pre></details><details><summary>J · Clean control</summary><p>Shortest prefix length with sum &gt;= t. Elements and t are nonnegative integers. Empty prefix allowed. Return -1 if none.</p><pre>def f(xs,t): return next((i for i in range(len(xs)+1) if sum(xs[:i])&gt;=t),-1)
+
+Case 1   f([], 0)
+Case 2   f([3, 1], 4)
+Case 3   f([0, 1], 2)
+Case 4   f([0, 1, 2], 1)</pre></details><details><summary>K · Case 3 returns 7 instead of 9</summary><p>First scheduled minute strictly after now. Service starts at s and runs forever every k&gt;0 minutes.</p><pre>def f(s,k,now): return s+max(0,(now-s+k-1)//k)*k
+
+Case 1   f(5, 4, 4)
+Case 2   f(5, 4, 8)
+Case 3   f(1, 2, 7)
+Case 4   f(4, 3, 15)</pre></details><details><summary>L · Clean control</summary><p>Number of entries strictly above the arithmetic mean of an integer list. Empty means zero.</p><pre>def f(xs): return sum(x*len(xs)&gt;sum(xs) for x in xs)
+
+Case 1   f([],)
+Case 2   f([0, 0],)
+Case 3   f([-1, -2],)
+Case 4   f([2, 3, 4],)</pre></details><details><summary>M · Case 4 returns 2 instead of 1</summary><p>Largest number of simultaneous bookings. Each interval [start,end) has start &lt; end.</p><pre>def f(rows):
+    n=best=0
+    for _,change in sorted([(a,1) for a,b in rows]+[(b,-1) for a,b in rows],key=lambda x:x[0]):
+        n+=change
+        best=max(best,n)
+    return best
+
+Case 1   f([(1, 3), (2, 4)],)
+Case 2   f([],)
+Case 3   f([(1, 2), (4, 6)],)
+Case 4   f([(2, 4), (1, 2)],)</pre></details><details><summary>N · Clean control</summary><p>Round signed integer cents to the nearest whole dollar. Exact halves round away from zero.</p><pre>def f(x): return (1 if x&gt;=0 else -1)*((abs(x)+50)//100)
+
+Case 1   f(-150,)
+Case 2   f(-49,)
+Case 3   f(50,)
+Case 4   f(199,)</pre></details><details><summary>O · Clean control</summary><p>Index of the first item whose cumulative running balance dips below zero. Starts at zero. Return -1 if never negative.</p><pre>def f(xs):
+    n=0
+    for i,x in enumerate(xs):
+        n+=x
+        if n&lt;0: return i
+    return -1
+
+Case 1   f([1, -1],)
+Case 2   f([],)
+Case 3   f([3, -4, 8],)
+Case 4   f([-2, 4],)</pre></details><details><summary>P · Case 2 returns 4 instead of 3</summary><p>Total size of the union of two inclusive integer ranges [a,b] and [c,d]. Both are nonempty.</p><pre>def f(a,b,c,d): return b-a+d-c+2-max(0,min(b,d)-max(a,c))
+
+Case 1   f(1, 2, 3, 4)
+Case 2   f(1, 2, 2, 3)
+Case 3   f(0, 0, 5, 5)
+Case 4   f(0, 1, 9, 10)</pre></details>
+</main>
+<footer><a href="review-proof.zip" download>Download replay kit (ZIP)</a><a href="results.json">Trials and usage (JSON)</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

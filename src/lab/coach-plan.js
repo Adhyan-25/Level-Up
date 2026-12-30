@@ -1,3 +1,9 @@
+  function useExample(prompt){
+    if(task.value!==prompt)resetEdit();
+    task.setCustomValidity('');
+    task.value=prompt;
+    plan();
+  }
   function plan(){
     if(!task.value.trim()){task.setCustomValidity('Describe what you want to change.');task.reportValidity();return}
     const example=['native','agents','browser','tests','impeccable','anthropic','uiux','tdd','docs'];
@@ -20,9 +26,9 @@
     list('Steps',p.steps,'ol');list('How to check the result',p.checks);list('Limits in this workspace',p.limitations);
   }
   pick('planForm').addEventListener('submit',e=>{e.preventDefault();plan()});
-  task.addEventListener('input',()=>{request=null;clearPreview();scratch.hidden=true;task.setCustomValidity('');pick('planStatus').textContent='Draft changed';pick('planResult').textContent='Choose Show my plan to update the steps.'});
+  task.addEventListener('input',()=>{request=null;resetEdit();scratch.hidden=true;task.setCustomValidity('');pick('planStatus').textContent='Draft changed';pick('planResult').textContent='Choose Show my plan to update the steps.'});
   tools.addEventListener('change',plan);
   for(const b of document.querySelectorAll('[data-example]'))b.addEventListener('click',()=>{
-    task.setCustomValidity('');task.value=b.dataset.example;plan();
+    useExample(b.dataset.example);
   });
   plan();

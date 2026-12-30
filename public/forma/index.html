@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../icon.svg"><title>Prompt alone vs Everything · Level Up</title>
+<link rel="stylesheet" href="compare.css">
+</head>
+<body>
+<header><a href="../index.html#home">← Level Up</a><span>FORMA C1 &nbsp; / &nbsp; CAMERA STORE</span></header>
+<main>
+<h1>One camera. Two builds.</h1>
+<p>Try the same task in both stores. Pick Ocean blue, add two cameras and check the subtotal. Each store has a separate bag.</p>
+<div class="pair">
+  <section>
+    <h2><a href="plain/index.html">Prompt alone ↗</a></h2>
+    <iframe title="Prompt alone camera store" src="plain/index.html" sandbox="allow-scripts"></iframe>
+    <p>One fresh coding session received the brief and a single-file delivery instruction. It drew its own camera in SVG. The submitted page is unchanged.</p>
+  </section>
+  <section>
+    <h2><a href="everything/index.html">Everything ↗</a></h2>
+    <iframe title="Everything camera store" src="everything/index.html" sandbox="allow-scripts"></iframe>
+    <p>The lead agent directed the design, built the camera in Blender and integrated a subagent’s shopping bag. Project rules, design guidance and browser checks shaped the result.</p>
+  </section>
+</div>
+<details open><summary>What changed in the prompt?</summary>
+  <h3>Shared brief</h3>
+  <blockquote>Build a beautiful, front-end-heavy responsive launch site for the fictional FORMA C1, a $349 compact digital camera with a 24 MP sensor, a 28 mm f/2.8 lens and a 3-inch screen. Show the camera prominently. Let me switch between Citrus orange, Silver and Ocean blue, explore an interactive gallery and specifications, and add the chosen finish to a working shopping bag with quantity, removal and subtotal. Make it feel great on desktop and mobile. This is a demo, no payments.</blockquote>
+  <h3>Prompt alone · delivery instruction</h3>
+  <blockquote>Return a single self-contained offline HTML document with inline CSS and JS. Output only HTML. No tools or external resources.</blockquote>
+  <h3>Everything · design direction</h3>
+  <blockquote>Build a product catalogue cover for a small independent camera maker. Pair oversized black type on warm paper with the physical camera floating across a calibrated frame. Use the camera finish as the only strong color. Give the close-ups a dark, edge-to-edge gallery with short optical captions. Controls should feel as direct as a shutter release. Show the selected finish and price next to purchase controls.</blockquote>
+  <h3>What the team used</h3>
+  <ul>
+    <li>Impeccable’s design guidance for composition and Apple Design’s guidance for responsive motion.</li>
+    <li>Blender MCP with a local headless Blender 4.5.3 runtime. Open View in 3D to rotate the model. Six renders show three finishes plus the lens, shutter and grip.</li>
+    <li>Shared rules for matching finishes, keyboard access, focus return and reduced motion. A separate agent built and tested the bag.</li>
+    <li>Chrome checks for layout, selection, gallery and bag behavior. Open either title for a full-size view.</li>
+  </ul>
+  <p>These examples compare two ways of working. The second had more time, tools, files and contributors. They cannot establish how much any one skill helped. The plain page took about six minutes to generate. Total time and cost for the assisted build were not measured.</p>
+</details>
+</main></body></html>

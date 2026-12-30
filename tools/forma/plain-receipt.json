@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-30T14:06:34.574457+00:00",
+  "cap": 480,
+  "model": "CLI default",
+  "effort": "medium",
+  "exit": 0,
+  "seconds": 360.53,
+  "usage": {
+    "input_tokens": 14638,
+    "cached_input_tokens": 7424,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 17627,
+    "reasoning_output_tokens": 139
+  }
+}

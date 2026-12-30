@@ -1,0 +1,1 @@
+Use the exact product facts in brief.txt. Keep the three finishes synchronized across camera, label, selection and bag. Make every action keyboard usable. Return focus after modal actions. Honor reduced motion. Test at 320, 390 and 1366 pixels. Keep the submitted plain page untouched. Check real interactions with local Chrome before publication.

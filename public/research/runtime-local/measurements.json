@@ -1,0 +1,461 @@
+{
+  "receipts": {
+    "plain": {
+      "started_utc": "2026-12-30T14:07:35.398133+00:00",
+      "duration_seconds": 19.834,
+      "exit_code": 0,
+      "usage": {
+        "input_tokens": 14768,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 355,
+        "reasoning_output_tokens": 61
+      },
+      "items": [
+        "agent_message"
+      ],
+      "prompt_sha256": "9898d03c9ce7bb981ae1eb62f7daf72670b3a673302be3e7fc042e21f8b9672c",
+      "code_sha256": "f6abc41ebd28607eafaf1d9c5739d51cd97d09c76e7b7e67ff31ff3a2ee1b59a"
+    },
+    "expert": {
+      "started_utc": "2026-12-30T14:07:19.022726+00:00",
+      "duration_seconds": 16.314,
+      "exit_code": 0,
+      "usage": {
+        "input_tokens": 14779,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 273,
+        "reasoning_output_tokens": 26
+      },
+      "items": [
+        "agent_message"
+      ],
+      "prompt_sha256": "fd25bb9e0dbcf24cadf48582bd8f101fe0d2b85235946ecaa72da10f1f0aa3ef",
+      "code_sha256": "69dd1958a2387c1e00748cbe66f079a6e706d89c54da931937371f61afd2db3e"
+    },
+    "guidance": {
+      "started_utc": "2026-12-30T14:07:19.022726+00:00",
+      "duration_seconds": 19.152,
+      "exit_code": 0,
+      "usage": {
+        "input_tokens": 14806,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 372,
+        "reasoning_output_tokens": 58
+      },
+      "items": [
+        "agent_message"
+      ],
+      "prompt_sha256": "4a86b5c0f556072088e0fd021ec84b96f3459c57e0aa15092faade27ea89f138",
+      "code_sha256": "e8af5b811a21c55cd9834eccfddda057b568b1176d51e66b425036de0dd73e49"
+    },
+    "combined": {
+      "started_utc": "2026-12-30T14:07:38.267232+00:00",
+      "duration_seconds": 15.724,
+      "exit_code": 0,
+      "usage": {
+        "input_tokens": 14823,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 303,
+        "reasoning_output_tokens": 54
+      },
+      "items": [
+        "agent_message"
+      ],
+      "prompt_sha256": "b3c72fc5f5218343fc6f62b697f819bcc19b759ccb68b356a1f5e3ae4753dc92",
+      "code_sha256": "482b2e407be90e70fae3023fe022116fec213ecaa920c46607cfe7898a735f27"
+    }
+  },
+  "results": {
+    "python": "3.10.11",
+    "os": "Windows",
+    "calibration": {
+      "inclusive_stop": [
+        "half_open",
+        "empty_window",
+        "ordered_repeats",
+        "concentrated"
+      ],
+      "exclusive_start": [
+        "half_open",
+        "duplicates",
+        "signed",
+        "ordered_repeats",
+        "large_ints",
+        "unicode",
+        "random",
+        "concentrated"
+      ],
+      "all_users": [
+        "missing",
+        "half_open",
+        "duplicates",
+        "signed",
+        "case",
+        "ordered_repeats",
+        "unicode",
+        "random",
+        "concentrated"
+      ],
+      "ignore_case": [
+        "duplicates",
+        "case",
+        "ordered_repeats"
+      ],
+      "unsigned": [
+        "half_open",
+        "signed",
+        "ordered_repeats",
+        "large_ints",
+        "random",
+        "concentrated"
+      ],
+      "deduplicate": [
+        "duplicates",
+        "ordered_repeats"
+      ],
+      "reverse_rows": [
+        "unicode",
+        "random",
+        "concentrated"
+      ],
+      "skip_empty": [
+        "empty",
+        "missing",
+        "empty_window",
+        "reverse",
+        "random",
+        "concentrated"
+      ],
+      "float_total": [
+        "half_open",
+        "duplicates",
+        "signed",
+        "case",
+        "ordered_repeats",
+        "large_ints",
+        "unicode",
+        "random",
+        "concentrated"
+      ],
+      "wrong_count": [
+        "half_open",
+        "duplicates",
+        "signed",
+        "case",
+        "ordered_repeats",
+        "large_ints",
+        "unicode",
+        "random",
+        "concentrated"
+      ],
+      "swapped": [
+        "half_open",
+        "duplicates",
+        "signed",
+        "case",
+        "ordered_repeats",
+        "large_ints",
+        "unicode",
+        "random",
+        "concentrated"
+      ],
+      "mutate": [
+        "no_queries",
+        "missing",
+        "half_open",
+        "empty_window",
+        "reverse",
+        "duplicates",
+        "signed",
+        "case",
+        "ordered_repeats",
+        "large_ints",
+        "unicode",
+        "random",
+        "concentrated"
+      ],
+      "reverse_accepted": [
+        "reverse"
+      ]
+    },
+    "workload_sha256": {
+      "uniform": "bdb23fc83fbb44bed9c67bef8b768bffdcd03a6e08abaf0d0e0649fe6462e838",
+      "hot": "53ec2b639fa3a693fcc7f3c7dd1890d1d4c37702fc7d23204d33c418861e2fcf",
+      "sparse": "8ca080e7a46ed2f712a3a09c6f581aa83bc77dc28c021c99fe5d34f3f0da0d83"
+    },
+    "checks": [
+      "empty",
+      "no_queries",
+      "missing",
+      "half_open",
+      "empty_window",
+      "reverse",
+      "duplicates",
+      "signed",
+      "case",
+      "ordered_repeats",
+      "large_ints",
+      "unicode",
+      "random",
+      "concentrated"
+    ],
+    "failed": {
+      "starter": [],
+      "expert": [],
+      "guidance": [],
+      "plain": [
+        "missing TypeError",
+        "half_open TypeError",
+        "empty_window TypeError",
+        "reverse TypeError",
+        "duplicates TypeError",
+        "signed TypeError",
+        "case TypeError",
+        "ordered_repeats TypeError",
+        "large_ints TypeError",
+        "unicode TypeError",
+        "random TypeError",
+        "concentrated TypeError"
+      ],
+      "combined": []
+    },
+    "runs": {
+      "starter": [
+        {
+          "uniform": 1712787900,
+          "hot": 4555745800,
+          "sparse": 2458729100
+        },
+        {
+          "uniform": 1697423000,
+          "hot": 4653767600,
+          "sparse": 2612609500
+        },
+        {
+          "uniform": 1891062400,
+          "hot": 4362880900,
+          "sparse": 2557182800
+        },
+        {
+          "uniform": 1656460100,
+          "hot": 4257452300,
+          "sparse": 2317735400
+        },
+        {
+          "uniform": 1558247000,
+          "hot": 4536998400,
+          "sparse": 2643935500
+        }
+      ],
+      "expert": [
+        {
+          "uniform": 30522000,
+          "hot": 28568800,
+          "sparse": 18003100
+        },
+        {
+          "uniform": 20222000,
+          "hot": 36782700,
+          "sparse": 19586400
+        },
+        {
+          "uniform": 29010700,
+          "hot": 41236900,
+          "sparse": 28718400
+        },
+        {
+          "uniform": 21434400,
+          "hot": 35561800,
+          "sparse": 23326600
+        },
+        {
+          "uniform": 36242400,
+          "hot": 42088000,
+          "sparse": 24694700
+        }
+      ],
+      "guidance": [
+        {
+          "uniform": 21406400,
+          "hot": 45255700,
+          "sparse": 19478500
+        },
+        {
+          "uniform": 23882600,
+          "hot": 28269000,
+          "sparse": 18213300
+        },
+        {
+          "uniform": 24967900,
+          "hot": 31180300,
+          "sparse": 18809100
+        },
+        {
+          "uniform": 20791200,
+          "hot": 24895000,
+          "sparse": 18292500
+        },
+        {
+          "uniform": 37900500,
+          "hot": 37471400,
+          "sparse": 29978600
+        }
+      ],
+      "combined": [
+        {
+          "uniform": 26872600,
+          "hot": 38549400,
+          "sparse": 28441600
+        },
+        {
+          "uniform": 20818300,
+          "hot": 26545000,
+          "sparse": 28118500
+        },
+        {
+          "uniform": 25562600,
+          "hot": 32878300,
+          "sparse": 29681700
+        },
+        {
+          "uniform": 21507600,
+          "hot": 28318900,
+          "sparse": 27560600
+        },
+        {
+          "uniform": 20894100,
+          "hot": 27692300,
+          "sparse": 33279800
+        }
+      ]
+    },
+    "sequence": [
+      [
+        "starter",
+        "expert",
+        "guidance",
+        "plain",
+        "combined"
+      ],
+      [
+        "expert",
+        "guidance",
+        "plain",
+        "combined",
+        "starter"
+      ],
+      [
+        "guidance",
+        "plain",
+        "combined",
+        "starter",
+        "expert"
+      ],
+      [
+        "plain",
+        "combined",
+        "starter",
+        "expert",
+        "guidance"
+      ],
+      [
+        "combined",
+        "starter",
+        "expert",
+        "guidance",
+        "plain"
+      ],
+      [
+        "starter",
+        "expert",
+        "guidance",
+        "plain",
+        "combined"
+      ]
+    ],
+    "memory": {
+      "starter": {
+        "uniform": 148244,
+        "hot": 188200,
+        "sparse": 119736,
+        "process_peak_working_set_bytes": 27258880
+      },
+      "expert": {
+        "uniform": 873444,
+        "hot": 1691328,
+        "sparse": 1534960,
+        "process_peak_working_set_bytes": 29245440
+      },
+      "guidance": {
+        "uniform": 857608,
+        "hot": 854888,
+        "sparse": 1644944,
+        "process_peak_working_set_bytes": 30511104
+      },
+      "combined": {
+        "uniform": 856632,
+        "hot": 854640,
+        "sparse": 2151140,
+        "process_peak_working_set_bytes": 30294016
+      }
+    },
+    "median_ns": {
+      "starter": {
+        "uniform": 1697423000,
+        "hot": 4536998400,
+        "sparse": 2557182800
+      },
+      "expert": {
+        "uniform": 29010700,
+        "hot": 36782700,
+        "sparse": 23326600
+      },
+      "guidance": {
+        "uniform": 23882600,
+        "hot": 31180300,
+        "sparse": 18809100
+      },
+      "combined": {
+        "uniform": 21507600,
+        "hot": 28318900,
+        "sparse": 28441600
+      }
+    }
+  },
+  "protocol": {
+    "version": "Local account-window study 1",
+    "trials": 1,
+    "order": [
+      "expert",
+      "guidance",
+      "plain",
+      "combined"
+    ],
+    "requested_model": "Codex CLI default, identity unconfirmed",
+    "effort": "medium",
+    "cli": "0.180.0",
+    "timeout_seconds": 240,
+    "correctness": "All 14 groups required, use exact integers, preserve list and tuple types and input order. Reference must pass. 13 seeded defects must all fail.",
+    "timing": "Fresh Python worker for each of 5 rotated rounds, no input generation or validation within clock, one warm-up on smaller data, median elapsed time per fixture, score is ratio of summed medians. Measure peak Python allocations separately via tracemalloc, report OS high water where available. No overall winner from one submission each. Reject results above 64 MiB peak additional tracked Python memory or any output mismatch.",
+    "workloads": [
+      "12000 events, 1600 queries, 64 groups",
+      "12000 events, 1600 queries, 95% concentrated on one group",
+      "12000 events, 1600 queries, 6000 groups"
+    ],
+    "fees": null
+  },
+  "frozen_sha256": {
+    "combined.txt": "b3c72fc5f5218343fc6f62b697f819bcc19b759ccb68b356a1f5e3ae4753dc92",
+    "expert.txt": "fd25bb9e0dbcf24cadf48582bd8f101fe0d2b85235946ecaa72da10f1f0aa3ef",
+    "guidance.txt": "4a86b5c0f556072088e0fd021ec84b96f3459c57e0aa15092faade27ea89f138",
+    "plain.txt": "9898d03c9ce7bb981ae1eb62f7daf72670b3a673302be3e7fc042e21f8b9672c",
+    "protocol.json": "4ff89d0323a47c70d731806ce75c34dcb5f9dd1a303ee586e3fdad9038c8dee0",
+    "reference.py": "070d8557cff940b84c044ab617366616d92534122f6f866b1af49e918a9e8485",
+    "starter.py": "05a35f1e52b39b1ea356aa5b645c43784e7f7775b37e7f654a2ef84f8e2283b4",
+    "verify.py": "54351a86400b046398ec53c5e331fd71462bd28a130d439256e0d9caadd1c631"
+  }
+}

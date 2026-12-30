@@ -1,0 +1,1 @@
+FORMA C1 is a fictional compact camera launch for people comparing finishes before adding a camera to a demo bag. Both versions use brief.txt. No payments, external services or invented customer claims.

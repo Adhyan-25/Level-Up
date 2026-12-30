@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f8f5">
+<title>FORMA C1 — Take it everywhere.</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1b1c19;--muted:#777972;--paper:#f8f8f5;--line:#dedfd9;--accent:#f47731;--body:#f57932;--light:#ffab68;--dark:#c74812;--edge:#e85b1b;--deep:#8e310d;--letter:#29231e}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+button,a,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #287bbd;outline-offset:5px}
+a{text-decoration:none}
+button{transition:background .2s,color .2s,transform .2s,border-color .2s}
+button:active{transform:scale(.97)}
+svg{display:block}
+[hidden]{display:none!important}
+.wrap{width:min(1450px,92%);margin:auto}
+.header{height:88px;display:flex;align-items:center;justify-content:space-between;position:relative;border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-size:27px;font-weight:900;letter-spacing:-1.8px;line-height:1}
+.mark{display:flex;gap:3px;transform:skew(-18deg);margin:0 3px}
+.mark i{display:block;width:6px;height:22px;background:currentColor}
+.mark i:nth-child(2){height:16px}
+.mark i:nth-child(3){height:10px}
+.nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:38px;font-size:14px}
+.nav a{color:#73746f;position:relative;padding:10px 0;transition:color .2s}
+.nav a:hover,.nav a.active{color:var(--ink)}
+.nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor}
+.bag-trigger{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500;padding:10px 0 10px 12px}
+.bag-trigger svg{width:21px;height:21px}
+.count{display:grid;place-items:center;background:var(--ink);color:white;border-radius:99px;min-width:21px;height:21px;padding:0 5px;font-size:11px}
+.hero{display:grid;grid-template-columns:1.65fr 1fr;gap:clamp(35px,5.5vw,96px);align-items:center;padding:32px 0 40px}
+.gallery{position:relative;isolation:isolate;background:radial-gradient(ellipse at 48% 38%,#f4f3ef 0%,#eeede8 61%,#e8e7e2 100%);border-radius:20px;overflow:hidden;aspect-ratio:1.22;min-width:0;display:flex;align-items:center;justify-content:center;touch-action:pan-y;user-select:none}
+.gallery:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(143deg,#ffffff30,transparent 50%,#b9b7aa0a)}
+.gallery-top{position:absolute;z-index:2;top:25px;left:27px;right:25px;display:flex;align-items:center;justify-content:space-between}
+.view-label,.mono{font:11px/1.4 "Courier New",monospace;letter-spacing:1.25px;text-transform:uppercase}
+.view-label{color:#777871;display:flex;align-items:center;gap:10px}
+.view-label:before{content:"";width:5px;height:5px;background:#8d8d86;border-radius:50%}
+.round{width:43px;height:43px;border:1px solid #d5d5cf;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.round svg{width:19px;height:19px}
+.round:hover{background:white;border-color:#c9c9c4}
+.expand{background:#ffffff66;border-color:transparent}
+.art{width:100%;height:100%;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.art>svg{width:100%;height:100%;overflow:visible}
+.art.animate{animation:arrive .42s cubic-bezier(.2,.7,.25,1)}
+@keyframes arrive{from{opacity:.25;transform:translateY(7px) scale(.98)}to{opacity:1;transform:none}}
+.gallery-bottom{position:absolute;left:27px;right:25px;bottom:24px;display:flex;align-items:center;justify-content:space-between;z-index:2}
+.pagination{display:flex;gap:7px;align-items:center}
+.pagination button{width:26px;height:28px;position:relative}
+.pagination button:after{content:"";position:absolute;left:0;top:13px;width:100%;height:2px;background:#cdcec7;border-radius:3px;transition:background .2s}
+.pagination button.selected:after,.pagination button:hover:after{background:var(--ink)}
+.gallery-arrows{display:flex;align-items:center;gap:9px}
+.gallery-index{color:#878780;font-size:12px;letter-spacing:1px;font-family:"Courier New",monospace;margin-right:10px}
+.gallery-index b{color:var(--ink);font-weight:500}
+.details{max-width:435px;padding:15px 0}
+.eyebrow{display:flex;gap:9px;align-items:center;color:#777972;font-size:11px;letter-spacing:1.8px;text-transform:uppercase;font-weight:500}
+.eyebrow:before{content:"";width:22px;height:1px;background:#8c8c85}
+h1,h2,p{margin:0}
+h1{font-size:clamp(56px,5.3vw,88px);font-weight:500;line-height:1.05;letter-spacing:-.071em;margin:19px 0 13px;white-space:nowrap}
+.price{font-size:25px;letter-spacing:-.75px;display:flex;gap:9px;align-items:baseline}
+.price small{font-size:11px;color:#868781;letter-spacing:1px}
+.description{font-size:16px;line-height:1.65;color:#666862;max-width:378px;margin:23px 0 29px;letter-spacing:-.18px}
+.finish{border-top:1px solid var(--line);padding-top:24px}
+.finish-heading{display:flex;align-items:center;gap:9px;font-size:14px}
+.finish-heading strong{font-weight:600}
+.finish-heading span{color:#777972}
+.finish-heading .divider{color:#b7b8b2}
+.swatches{display:flex;align-items:center;gap:13px;margin:17px 0 29px}
+.swatch{position:relative;width:43px;height:43px;border:1.5px solid transparent;border-radius:50%;display:grid;place-items:center}
+.swatch[aria-checked=true]{border-color:var(--ink)}
+.swatch:hover{transform:translateY(-2px)}
+.swatch i{width:33px;height:33px;border-radius:50%;display:block;background:var(--swatch);box-shadow:inset 0 1px 2px #ffffff55,inset 0 0 0 1px #0000000b,0 1px 2px #0000000a}
+.swatch[aria-checked=true] i:after{content:"";display:block;width:8px;height:4px;border-left:1.7px solid white;border-bottom:1.7px solid white;transform:translate(12px,13px) rotate(-45deg)}
+.swatch[data-color=silver] i:after{border-color:#373a38!important}
+.add{width:100%;height:61px;background:var(--ink);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 23px;border-radius:10px;font-size:16px;letter-spacing:-.2px}
+.add:hover{background:#343531}
+.add svg{width:23px;height:23px;transition:transform .2s}
+.add:hover svg{transform:translateX(4px)}
+.availability{display:flex;gap:8px;justify-content:center;align-items:center;font-size:12px;color:#777972;margin-top:17px}
+.availability i{display:block;width:6px;height:6px;background:#6b8d58;border-radius:50%}
+.availability span{color:#b2b3ad;margin:0 2px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:32px 0}
+.feature{display:flex;gap:18px;align-items:center;justify-content:center;border-right:1px solid var(--line);padding:6px 12px}
+.feature:last-child{border:0}
+.feature>svg{width:34px;height:34px;stroke-width:1.35;flex-shrink:0}
+.feature strong{display:block;font-size:20px;font-weight:500;letter-spacing:-.65px;line-height:1.3}
+.feature span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.sections{padding:100px 0 90px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:32px}
+.section-head h2,.spec-intro h2{font-size:clamp(38px,4.3vw,63px);font-weight:500;letter-spacing:-.065em;line-height:1.1}
+.section-head p{font-size:15px;line-height:1.6;color:var(--muted);max-width:290px}
+.tiles{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
+.tile{position:relative;background:#eaeae5;border-radius:15px;overflow:hidden;aspect-ratio:1/1.04;display:flex;align-items:center;justify-content:center;cursor:zoom-in}
+.tile:first-child{aspect-ratio:auto;background:#e9e5dd}
+.tile:last-child{background:#e5e8e8}
+.tile>svg{width:100%;height:100%;transition:transform .55s cubic-bezier(.2,.65,.25,1)}
+.tile:hover>svg{transform:scale(1.055)}
+.tile .caption{position:absolute;left:20px;bottom:19px;font-size:13px}
+.tile .plus{position:absolute;right:16px;bottom:14px;display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#ffffff99;font-size:20px;font-weight:300}
+.specs{display:grid;grid-template-columns:1fr 1.4fr;gap:10%;padding:80px 0 110px;border-top:1px solid var(--line)}
+.spec-intro .eyebrow{margin-bottom:20px}
+.spec-intro p{color:var(--muted);font-size:15px;line-height:1.6;margin-top:20px;max-width:285px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:23px 0;font-size:19px;letter-spacing:-.45px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:25px;font-weight:300;line-height:1}
+details[open] summary:after{content:"−"}
+dl{margin:0 0 20px;font-size:14px}
+dl div{display:grid;grid-template-columns:1fr 1.3fr;gap:12px;padding:9px 0;line-height:1.45}
+dt{color:var(--muted)}
+dd{margin:0}
+footer{border-top:1px solid var(--line);padding:30px 0 42px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+footer .brand{font-size:22px}
+footer small{color:var(--muted);font-size:12px;line-height:1.5}
+footer>a:last-child{font-size:13px;display:flex;gap:8px;align-items:center}
+footer>a:last-child svg{width:16px;height:16px;transform:rotate(-90deg)}
+dialog{color:var(--ink);border:0;padding:0;max-width:none;max-height:none;background:var(--paper);margin:0}
+dialog::backdrop{background:#17191368;backdrop-filter:blur(4px)}
+body:has(dialog[open]){overflow:hidden}
+.drawer{inset:0 0 0 auto;width:min(470px,100%);height:100%;height:100dvh}
+.drawer[open]{display:flex;flex-direction:column;animation:slide .3s ease}
+@keyframes slide{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:25px 28px;border-bottom:1px solid var(--line)}
+.drawer-head h2{font-size:26px;letter-spacing:-1px;font-weight:500}
+.drawer-head h2 span{color:var(--muted);font-size:17px}
+.bag-content{flex:1;overflow:auto;padding:0 28px;display:flex;flex-direction:column}
+.bag-item{display:grid;grid-template-columns:116px 1fr;gap:17px;padding:25px 0;border-bottom:1px solid var(--line)}
+.bag-image{background:#ecece7;border-radius:10px;display:flex;align-items:center;overflow:hidden;min-height:106px}
+.bag-image svg{width:100%}
+.item-heading,.item-bottom{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.item-heading{font-size:16px;font-weight:500}
+.item-color{color:var(--muted);font-size:13px;margin:7px 0 18px;display:flex;gap:6px;align-items:center}
+.item-color i{width:10px;height:10px;border-radius:50%;background:var(--body)}
+.quantity{display:flex;align-items:center;border:1px solid #d5d5cd;border-radius:7px;overflow:hidden}
+.quantity button{width:30px;height:31px;display:grid;place-items:center;font-size:17px}
+.quantity button:hover{background:#e6e6e0}
+.quantity span{min-width:23px;text-align:center;font-size:13px}
+.remove{font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.remove:hover{color:var(--ink)}
+.drawer-foot{padding:25px 28px 30px;border-top:1px solid var(--line)}
+.total{display:flex;justify-content:space-between;font-size:21px;letter-spacing:-.5px;margin-bottom:14px}
+.drawer-foot p{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:20px}
+.drawer-foot .add{justify-content:center;height:54px}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center;gap:15px}
+.empty>svg{width:50px;height:50px;stroke-width:1.1}
+.empty h3{font-size:24px;font-weight:500;letter-spacing:-.8px;margin:3px 0 0}
+.empty p{font-size:14px;color:var(--muted)}
+.empty button{font-size:14px;border-bottom:1px solid;padding-bottom:3px;margin-top:10px}
+.lightbox{inset:0;width:100%;height:100%;height:100dvh;background:#eeede8}
+.lightbox[open]{display:flex;flex-direction:column;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.lightbox-head{display:flex;align-items:center;justify-content:space-between;padding:22px 3.5%;z-index:2}
+.lightbox-head strong{font-weight:500;font-size:19px;letter-spacing:-.6px}
+.lightbox-head strong span{color:var(--muted);font-size:14px;letter-spacing:0;margin-left:10px}
+.lightbox .art{flex:1;min-height:0;cursor:zoom-in;overflow:hidden;touch-action:pan-y}
+.lightbox .art>svg{transition:transform .35s ease;max-width:1330px}
+.lightbox .art.zoomed{cursor:zoom-out}
+.lightbox .art.zoomed>svg{transform:scale(1.65)}
+.lightbox-foot{display:flex;align-items:center;justify-content:center;gap:26px;padding:22px 20px 32px;z-index:2}
+.lightbox-foot .gallery-index{margin:0}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.icon{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:1600px){.hero{gap:100px}}
+@media(max-width:1100px){
+.hero{grid-template-columns:1.35fr 1fr;gap:4%}
+.gallery{aspect-ratio:1.07}
+.details{padding:10px 0}
+.description{margin:18px 0 23px;font-size:15px}
+.finish{padding-top:20px}
+.swatches{margin:14px 0 23px}
+.feature{gap:12px}
+.feature strong{font-size:18px}
+.feature span{font-size:12px}
+.feature>svg{width:29px;height:29px}
+}
+@media(max-width:800px){
+.wrap{width:91%}
+.header{height:72px}
+.nav{gap:22px;font-size:13px}
+.brand{font-size:24px}
+.hero{grid-template-columns:1fr;gap:30px;padding:23px 0 35px}
+.gallery{aspect-ratio:1.35}
+.details{max-width:none;padding:0;display:grid;grid-template-columns:1fr auto}
+.eyebrow,.description,.finish,.add,.availability{grid-column:1/-1}
+h1{font-size:60px;margin:13px 0 0}
+.price{align-self:end;margin-bottom:5px;font-size:24px}
+.description{max-width:510px;margin:16px 0 24px}
+.features{grid-template-columns:1fr 1fr;padding:9px 0}
+.feature{justify-content:start;padding:21px 8%}
+.feature:nth-child(2){border-right:0}
+.feature:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.feature>svg{width:32px;height:32px}
+.sections{padding:70px 0}
+.tiles{grid-template-columns:1fr 1fr}
+.tile:first-child{grid-column:1/-1;aspect-ratio:1.5}
+.tile{aspect-ratio:1}
+.specs{grid-template-columns:1fr;gap:38px;padding:65px 0 80px}
+.spec-intro p{max-width:none}
+}
+@media(max-width:560px){
+.wrap{width:calc(100% - 36px)}
+.header{height:67px}
+.brand{font-size:23px;gap:8px}
+.mark{gap:2px}
+.mark i{width:5px;height:19px}
+.mark i:nth-child(2){height:14px}
+.mark i:nth-child(3){height:9px}
+.nav{display:none}
+.bag-trigger{font-size:13px;gap:8px}
+.bag-trigger svg{width:19px;height:19px}
+.count{min-width:19px;height:19px;font-size:10px}
+.hero{padding:17px 0 29px;gap:27px}
+.gallery{aspect-ratio:1.04;border-radius:14px}
+.gallery-top{top:15px;left:17px;right:15px}
+.gallery-bottom{bottom:15px;left:17px;right:15px}
+.view-label{font-size:10px;letter-spacing:1px;gap:7px}
+.round{width:37px;height:37px}
+.round svg{width:17px;height:17px}
+.pagination{gap:5px}
+.pagination button{width:18px}
+.gallery-index{font-size:11px;margin-right:4px}
+.gallery-arrows{gap:7px}
+.gallery>.art>svg{width:108%;max-width:none;flex-shrink:0}
+.eyebrow{font-size:10px;letter-spacing:1.4px}
+h1{font-size:clamp(41px,11.2vw,58px);margin:12px 0 0}
+.price{font-size:22px;gap:5px;margin-bottom:3px}
+.price small{font-size:9px}
+.description{font-size:15px;line-height:1.55;margin:15px 0 21px}
+.finish{padding-top:20px}
+.swatches{gap:12px;margin:15px 0 23px}
+.add{height:56px;padding:0 20px}
+.availability{font-size:11px;margin-top:15px}
+.feature{gap:10px;padding:20px 7px}
+.feature:nth-child(even){padding-left:16px}
+.feature>svg{width:26px;height:26px}
+.feature strong{font-size:16px}
+.feature span{font-size:11px;margin-top:3px}
+.sections{padding:57px 0}
+.section-head{display:block;margin-bottom:23px}
+.section-head p{font-size:14px;margin-top:13px}
+.tiles{gap:10px}
+.tile{border-radius:11px;aspect-ratio:.85}
+.tile:first-child{aspect-ratio:1.25}
+.tile .caption{left:12px;bottom:13px;font-size:11px}
+.tile .plus{width:24px;height:24px;right:10px;bottom:9px;font-size:17px}
+.specs{padding:53px 0 65px;gap:30px}
+.spec-intro p{font-size:14px;margin-top:15px}
+summary{font-size:17px;padding:20px 0}
+dl{font-size:13px}
+footer{flex-wrap:wrap;padding:25px 0 33px}
+footer small{order:3;width:100%}
+.drawer-head,.drawer-foot{padding:21px 20px}
+.bag-content{padding:0 20px}
+.bag-item{grid-template-columns:98px 1fr;gap:13px}
+.item-heading{font-size:15px}
+.lightbox-head{padding:17px 18px}
+.lightbox-head strong{font-size:17px}
+.lightbox-head strong span{font-size:12px;margin-left:5px}
+}
+@media(max-width:360px){
+.price small{display:none}
+.feature{gap:7px}
+.feature:nth-child(even){padding-left:9px}
+.feature>svg{width:23px}
+.feature strong{font-size:15px}
+.feature span{font-size:10px}
+.bag-item{grid-template-columns:83px 1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+<defs>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 7.5h14l1.3 13H3.7L5 7.5Z"/><path d="M8.5 9V6a3.5 3.5 0 0 1 7 0v3"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-sensor" viewBox="0 0 40 40"><rect x="8" y="8" width="24" height="24" rx="3"/><rect x="13" y="13" width="14" height="14" rx="1.5"/><path d="M13 4v4m7-4v4m7-4v4M13 32v4m7-4v4m7-4v4M4 13h4m-4 7h4m-4 7h4m24-14h4m-4 7h4m-4 7h4"/></symbol>
+<symbol id="i-lens" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="11"/><path d="m15 10 7 10m7-6-7 6m7 6-7-6m-7 10 7-10M9 21l13-1"/></symbol>
+<symbol id="i-screen" viewBox="0 0 40 40"><rect x="3" y="7" width="34" height="26" rx="4"/><rect x="7" y="11" width="26" height="18" rx="1"/><path d="m12 24 16-8m-5-1 5 1-1 5m-10 4-5-1 1-5"/></symbol>
+<symbol id="i-pocket" viewBox="0 0 40 40"><path d="M7 7h26v20l-13 8-13-8V7Z"/><path d="M7 13h26M12 18v6l8 5 8-5v-6" stroke-dasharray="2 3"/></symbol>
+</defs>
+</svg>
+<header class="wrap header" id="top">
+<a href="#top" class="brand" aria-label="Forma home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>FORMA</a>
+<nav class="nav" aria-label="Main navigation">
+<a href="#overview" class="active">Overview</a>
+<a href="#gallery">Gallery</a>
+<a href="#specs">Specs</a>
+</nav>
+<button class="bag-trigger" id="openBag" aria-haspopup="dialog"><svg class="icon"><use href="#i-bag"/></svg>Bag <span class="count" id="count">0</span></button>
+</header>
+<main class="wrap">
+<section class="hero" id="overview" aria-label="Forma C1 camera">
+<div class="gallery" id="mainGallery" role="region" aria-roledescription="carousel" aria-label="Camera views">
+<div class="gallery-top">
+<span class="view-label" id="viewLabel">Front view</span>
+<button class="round expand" id="expand" aria-label="Open full-screen gallery"><svg class="icon"><use href="#i-expand"/></svg></button>
+</div>
+<button class="art" id="mainArt" aria-label="Enlarge camera image"></button>
+<div class="gallery-bottom">
+<div class="pagination" id="pagination" aria-label="Select camera view"></div>
+<div class="gallery-arrows">
+<span class="gallery-index" id="galleryIndex" aria-live="polite"></span>
+<button class="round previous" aria-label="Previous image"><svg class="icon" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></button>
+<button class="round next" aria-label="Next image"><svg class="icon"><use href="#i-arrow"/></svg></button>
+</div>
+</div>
+</div>
+<div class="details">
+<div class="eyebrow">Compact digital camera</div>
+<h1>FORMA C1</h1>
+<div class="price">$349 <small>USD</small></div>
+<p class="description">A little camera for the big and small moments. A sharp 28 mm lens, 24 megapixels, and a body that fits right in your pocket.</p>
+<div class="finish">
+<div class="finish-heading"><strong>Finish</strong><span class="divider">/</span><span id="finishName" aria-live="polite">Citrus orange</span></div>
+<div class="swatches" role="radiogroup" aria-label="Camera finish">
+<button class="swatch" data-color="citrus" role="radio" aria-checked="true" aria-label="Citrus orange" title="Citrus orange" style="--swatch:linear-gradient(135deg,#ff9755,#ed5d1f)"><i></i></button>
+<button class="swatch" data-color="silver" role="radio" aria-checked="false" aria-label="Silver" title="Silver" tabindex="-1" style="--swatch:linear-gradient(135deg,#e4e4e0,#b5b6b5)"><i></i></button>
+<button class="swatch" data-color="ocean" role="radio" aria-checked="false" aria-label="Ocean blue" title="Ocean blue" tabindex="-1" style="--swatch:linear-gradient(135deg,#6391ac,#24516d)"><i></i></button>
+</div>
+</div>
+<button class="add" id="addBag"><span>Add to bag</span><svg class="icon"><use href="#i-arrow"/></svg></button>
+<div class="availability"><i></i>In stock <span>·</span> Free standard shipping</div>
+</div>
+</section>
+<section class="features" aria-label="Camera highlights">
+<div class="feature"><svg class="icon"><use href="#i-sensor"/></svg><div><strong>24 MP</strong><span>Digital sensor</span></div></div>
+<div class="feature"><svg class="icon"><use href="#i-lens"/></svg><div><strong>28 mm ƒ/2.8</strong><span>Fixed prime lens</span></div></div>
+<div class="feature"><svg class="icon"><use href="#i-screen"/></svg><div><strong>3-inch</strong><span>Rear display</span></div></div>
+<div class="feature"><svg class="icon"><use href="#i-pocket"/></svg><div><strong>Pocket-sized</strong><span>Made for every day</span></div></div>
+</section>
+<section class="sections" id="gallery">
+<div class="section-head"><h2>A closer look.</h2><p>From the shutter to the screen, explore the C1 from every angle.</p></div>
+<div class="tiles">
+<button class="tile" data-view="1" aria-label="Explore the rear display"><span class="caption">The rear display</span><span class="plus">+</span></button>
+<button class="tile" data-view="2" aria-label="Explore the top controls"><span class="caption">The controls</span><span class="plus">+</span></button>
+<button class="tile" data-view="3" aria-label="Explore the lens detail"><span class="caption">The lens</span><span class="plus">+</span></button>
+</div>
+</section>
+<section class="specs" id="specs">
+<div class="spec-intro"><div class="eyebrow">FORMA C1</div><h2>Specifications.</h2><p>The essentials, in a compact camera you can carry anywhere.</p></div>
+<div>
+<details open>
+<summary>Image &amp; lens</summary>
+<dl><div><dt>Resolution</dt><dd>24 megapixels</dd></div><div><dt>Lens type</dt><dd>Fixed prime</dd></div><div><dt>Focal length</dt><dd>28 mm</dd></div><div><dt>Maximum aperture</dt><dd>ƒ/2.8</dd></div></dl>
+</details>
+<details>
+<summary>Display &amp; controls</summary>
+<dl><div><dt>Screen</dt><dd>3-inch rear display</dd></div><div><dt>Shutter</dt><dd>Physical shutter button</dd></div><div><dt>Navigation</dt><dd>Rear directional dial</dd></div><div><dt>Flash</dt><dd>Built-in</dd></div></dl>
+</details>
+<details>
+<summary>Body &amp; finishes</summary>
+<dl><div><dt>Form factor</dt><dd>Pocket-sized compact</dd></div><div><dt>Finishes</dt><dd>Citrus orange, Silver, Ocean blue</dd></div><div><dt>Model</dt><dd>FORMA C1</dd></div></dl>
+</details>
+<details>
+<summary>Price &amp; availability</summary>
+<dl><div><dt>Price</dt><dd>$349 USD</dd></div><div><dt>Shipping</dt><dd>Free standard shipping</dd></div><div><dt>Store</dt><dd>Demo only. No orders or payments are processed.</dd></div></dl>
+</details>
+</div>
+</section>
+</main>
+<footer class="wrap">
+<a href="#top" class="brand" aria-label="Forma home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>FORMA</a>
+<small>© 2026 FORMA. A fictional camera store. No payments.</small>
+<a href="#top">Back to top <svg class="icon"><use href="#i-arrow"/></svg></a>
+</footer>
+
+<dialog class="drawer" id="bag" aria-labelledby="bagTitle">
+<div class="drawer-head"><h2 id="bagTitle">Your bag <span id="bagHeadingCount"></span></h2><button class="round" data-close="bag" aria-label="Close bag"><svg class="icon"><use href="#i-close"/></svg></button></div>
+<div class="bag-content" id="items"></div>
+<div class="drawer-foot" id="bagFoot">
+<div class="total"><span>Subtotal</span><span id="subtotal" aria-live="polite">$0</span></div>
+<p>Free standard shipping. This is a demo store, so no payment or order will be processed.</p>
+<button class="add" data-close="bag">Continue shopping</button>
+</div>
+</dialog>
+<dialog class="lightbox" id="lightbox" aria-label="Full-screen camera gallery">
+<div class="lightbox-head"><strong>FORMA C1 <span id="lightboxColor"></span></strong><button class="round" data-close="lightbox" aria-label="Close gallery"><svg class="icon"><use href="#i-close"/></svg></button></div>
+<button class="art" id="largeArt" aria-label="Zoom in" aria-pressed="false"></button>
+<div class="lightbox-foot">
+<button class="round previous" aria-label="Previous image"><svg class="icon" style="transform:rotate(180deg)"><use href="#i-arrow"/></svg></button>
+<span class="gallery-index" id="largeIndex" aria-live="polite"></span>
+<button class="round next" aria-label="Next image"><svg class="icon"><use href="#i-arrow"/></svg></button>
+</div>
+</dialog>
+<div class="visually-hidden" id="announcement" role="status"></div>
+
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const colors={
+ citrus:{name:"Citrus orange",body:"#f47832",light:"#ffa765",dark:"#be4310",edge:"#e85d1e",deep:"#8d300b",letter:"#29231e"},
+ silver:{name:"Silver",body:"#c9caca",light:"#f4f4f0",dark:"#959897",edge:"#aeb0af",deep:"#6b6e6e",letter:"#292c2c"},
+ ocean:{name:"Ocean blue",body:"#3e718e",light:"#78a3b9",dark:"#20435c",edge:"#2d5874",deep:"#152e42",letter:"#f0f1e9"}
+};
+const views=["Front view","Rear view","Top view","Lens detail"];
+let color="citrus",view=0,serial=0,cart={};
+try{
+ const saved=JSON.parse(localStorage.getItem("forma-c1-bag")||"{}");
+ for(const key of Object.keys(colors))if(Number.isSafeInteger(saved[key])&&saved[key]>0&&saved[key]<=9999)cart[key]=saved[key];
+}catch{}
+const money=n=>"$"+n.toLocaleString("en-US");
+const digits=n=>String(n).padStart(2,"0");
+const ringTicks=(cx,cy,r,len,n,stroke,width=1)=>{
+ let out="";
+ for(let i=0;i<n;i++){
+  const a=2*Math.PI*i/n;
+  const x=Math.cos(a),y=Math.sin(a);
+  out+=`<path d="M${(cx+r*x).toFixed(2)} ${(cy+r*y).toFixed(2)}l${(len*x).toFixed(2)} ${(len*y).toFixed(2)}" stroke="${stroke}" stroke-width="${width}"/>`;
+ }
+ return out;
+};
+function camera(which,finish,context="main"){
+ const c=colors[finish],id="c"+(++serial)+"_";
+ const paint=n=>`url(#${id+n})`;
+ const stops=a=>a.map(([offset,col,opacity])=>`<stop offset="${offset}%" stop-color="${col}" stop-opacity="${opacity??1}"/>`).join("");
+ const linear=(n,s,dir='x1="0" y1="0" x2="0" y2="1"')=>`<linearGradient id="${id+n}" ${dir}>${stops(s)}</linearGradient>`;
+ const radial=(n,s,attrs="")=>`<radialGradient id="${id+n}" ${attrs}>${stops(s)}</radialGradient>`;
+ const h='x1="0" y1="0" x2="1" y2="0"';
+ const diag='x1="0" y1="0" x2=".85" y2="1"';
+ const defs=`
+ <defs>
+ ${linear("shell",[[0,c.light],[6,c.body],[45,c.body],[87,c.edge],[98,c.dark],[100,c.deep]])}
+ ${linear("front",[[0,c.light],[3,c.body],[62,c.body],[98,c.edge],[100,c.dark]],diag)}
+ ${linear("trim",[[0,c.deep],[1,c.dark],[3,c.light],[9,c.body],[75,c.body],[97,c.edge],[100,c.deep]],h)}
+ ${linear("top",[[0,c.light],[20,c.body],[87,c.edge],[100,c.dark]])}
+ ${linear("rim",[[0,"#171817"],[9,"#5f615f"],[21,"#222423"],[40,"#111211"],[64,"#323331"],[81,"#070807"],[96,"#4c4d49"],[100,"#161715"]],diag)}
+ ${linear("metal",[[0,"#747574"],[7,"#e9e9e6"],[17,"#a8aaa9"],[27,"#f5f5f3"],[55,"#b6b8b7"],[79,"#e0e0dd"],[96,"#909190"],[100,"#666866"]],h)}
+ ${linear("silver",[[0,"#f5f6f4"],[32,"#d8d9d6"],[87,"#9a9c9b"],[100,"#6b6d6d"]])}
+ ${linear("black",[[0,"#444644"],[17,"#252725"],[69,"#181a19"],[95,"#101110"],[100,"#050605"]])}
+ ${linear("face",[[0,"#383a38"],[32,"#262826"],[80,"#191a19"],[100,"#101110"]],diag)}
+ ${linear("flash",[[0,"#b2b5ad"],[18,"#f4f3e8"],[45,"#fbfbef"],[86,"#d3d4ca"],[100,"#9fa39b"]])}
+ ${linear("screen",[[0,"#243339"],[48,"#202729"],[100,"#101416"]],diag)}
+ ${radial("glass",[[0,"#091013"],[35,"#0d1518"],[58,"#162a30"],[77,"#172027"],[89,"#080d11"],[100,"#010304"]],'cx="46%" cy="43%" r="57%"')}
+ ${radial("optic",[[0,"#060b0c"],[50,"#0b1419"],[76,"#162832"],[93,"#26383c"],[100,"#070b0c"]])}
+ ${radial("shadow",[[0,"#252018",.33],[52,"#3f3526",.16],[80,"#51493c",.055],[100,"#51493c",0]])}
+ ${radial("contact",[[0,"#1e1813",.55],[60,"#31291e",.26],[100,"#382f23",0]])}
+ ${radial("flare",[[0,"#91c6d0",.56],[100,"#698da7",0]])}
+ ${linear("glint",[[0,"#bed9d7",.4],[100,"#5a8b8e",0]],diag)}
+ <pattern id="${id}grain" width="5" height="5" patternUnits="userSpaceOnUse">
+ <circle cx="1" cy="1" r=".58" fill="#fff" opacity=".16"/><circle cx="1.4" cy="1.7" r=".55" opacity=".12"/>
+ <circle cx="3.6" cy="3.5" r=".6" fill="#fff" opacity=".12"/><circle cx="4" cy="4.1" r=".6" opacity=".12"/>
+ </pattern>
+ <pattern id="${id}flashlines" width="3.6" height="3.5" patternUnits="userSpaceOnUse"><path d="M0 0v3.5" stroke="#777d75" stroke-width=".65" opacity=".55"/><path d="M1 0v3.5" stroke="#fff" stroke-width=".9" opacity=".9"/></pattern>
+ <pattern id="${id}knurl" width="3" height="8" patternUnits="userSpaceOnUse"><path d="M0 0v8" stroke="#000" stroke-width=".9" opacity=".55"/><path d="M1 0v8" stroke="#fff" stroke-width=".5" opacity=".45"/></pattern>
+ <filter id="${id}blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+ <filter id="${id}fine" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.1"/></filter>
+ <clipPath id="${id}screenclip"><rect x="159" y="204" width="326" height="217" rx="3"/></clipPath>
+ <path id="${id}arc1" d="M347 325a114 114 0 0 1 228 0"/>
+ <path id="${id}arc2" d="M347 325a114 114 0 0 0 228 0"/>
+ </defs>`;
+ const shadows=`<ellipse cx="390" cy="492" rx="332" ry="52" fill="${paint("shadow")}"/><ellipse cx="382" cy="480" rx="286" ry="17" fill="${paint("contact")}"/><ellipse cx="449" cy="481" rx="139" ry="13" fill="${paint("contact")}"/>`;
+ const screw=(x,y)=>`<g transform="translate(${x} ${y})"><circle r="4.3" fill="#202220" opacity=".7"/><circle cy="-.5" r="3.5" fill="${paint("silver")}"/><path d="M-2-1.5 2 1.5" stroke="#50534e" stroke-width="1.2"/></g>`;
+ const hardware=`
+ <g>
+ <rect x="139" y="131" width="81" height="16" rx="5" fill="${paint("metal")}"/>
+ <rect x="140" y="134" width="79" height="10" rx="3" fill="${paint("knurl")}"/>
+ <rect x="145" y="126" width="69" height="10" rx="5" fill="${paint("silver")}"/>
+ <path d="M152 127h54" stroke="#fff" stroke-width="1.3" opacity=".85"/>
+ <rect x="241" y="136" width="35" height="10" rx="3" fill="${paint("rim")}"/>
+ <rect x="580" y="132" width="65" height="15" rx="5" fill="${paint("black")}"/>
+ <rect x="582" y="134" width="61" height="11" rx="3" fill="${paint("knurl")}"/>
+ <rect x="584" y="130" width="57" height="5" rx="2.5" fill="#464845"/>
+ <path d="M590 131h46" stroke="#a4a5a1" stroke-width=".9"/>
+ </g>`;
+ const base=`
+ <g>
+ <rect x="89" y="180" width="21" height="39" rx="9" fill="${paint("metal")}" stroke="#676963" stroke-width="1"/>
+ <rect x="94" y="188" width="10" height="22" rx="5" fill="#676964"/><rect x="95" y="189" width="8" height="19" rx="4" fill="#d8d7d1"/>
+ <rect x="657" y="180" width="21" height="39" rx="9" fill="${paint("metal")}" stroke="#676963" stroke-width="1"/>
+ <rect x="665" y="188" width="9" height="22" rx="4" fill="#767872"/><rect x="666" y="189" width="7" height="19" rx="3" fill="#d8d7d1"/>
+ <rect x="102" y="144" width="562" height="338" rx="36" fill="${paint("shell")}" stroke="${c.deep}" stroke-width="1.2"/>
+ <rect x="103" y="142" width="560" height="334" rx="34" fill="${paint("trim")}"/>
+ <rect x="108" y="145" width="549" height="326" rx="30" fill="${paint("front")}"/>
+ <rect x="110" y="147" width="545" height="321" rx="28" fill="none" stroke="${c.light}" stroke-width="1.5" opacity=".55"/>
+ <path d="M106 179Q106 145 139 145H627Q655 145 659 171" fill="none" stroke="${c.light}" stroke-width="3" opacity=".8"/>
+ <path d="M107 439Q108 475 141 476H625Q658 475 661 441" stroke="${c.deep}" stroke-width="3" opacity=".3" fill="none"/>
+ <path d="M114 453Q121 469 141 469H625" stroke="${c.light}" stroke-width="1" fill="none" opacity=".5"/>
+ </g>`;
+ const lens=`
+ <g>
+ <circle cx="467" cy="335" r="154" fill="#3b1d0b" opacity=".35" filter="${paint("blur")}"/>
+ <circle cx="464" cy="329" r="152" fill="#291a10" opacity=".65" filter="${paint("fine")}"/>
+ <circle cx="461" cy="325" r="153" fill="${paint("rim")}"/>
+ <circle cx="461" cy="325" r="150.5" fill="#090b0a" stroke="#777a75" stroke-width="1"/>
+ <circle cx="461" cy="325" r="148" fill="${paint("face")}" stroke="#000" stroke-width="1.5"/>
+ ${ringTicks(461,325,140,7.5,180,"#090a09",1.8)}
+ ${ringTicks(461,325,140,6.8,180,"#696b66",.45)}
+ <circle cx="461" cy="325" r="139.5" fill="#111311" stroke="#6c6e69" stroke-width=".9"/>
+ <circle cx="461" cy="325" r="136" fill="${paint("rim")}" stroke="#050605" stroke-width="1.5"/>
+ <circle cx="461" cy="325" r="132.5" fill="${paint("face")}" stroke="#494c47" stroke-width="1"/>
+ <circle cx="461" cy="325" r="129" fill="none" stroke="#121412" stroke-width="1.5"/>
+ <g font-family="Arial, Helvetica, sans-serif" fill="#d5d6ce" font-weight="500" font-size="11.8" letter-spacing="2.3">
+ <text><textPath href="#${id}arc1" startOffset="50%" text-anchor="middle">FORMA  •  PRIME LENS</textPath></text>
+ <text><textPath href="#${id}arc2" startOffset="50%" text-anchor="middle">28 mm  1 : 2.8  Ø 40.5</textPath></text>
+ </g>
+ <circle cx="342" cy="325" r="2.3" fill="#aaa9a1"/>
+ <circle cx="580" cy="325" r="2.3" fill="#aaa9a1"/>
+ <circle cx="461" cy="325" r="105" fill="#0c0e0c" stroke="#42453f" stroke-width="1.2"/>
+ <circle cx="461" cy="325" r="100" fill="${paint("black")}" stroke="#000" stroke-width="2"/>
+ <circle cx="461" cy="325" r="96" fill="#151715" stroke="#51534e" stroke-width=".8"/>
+ <circle cx="461" cy="325" r="92" fill="#101210" stroke="#060706" stroke-width="2"/>
+ <circle cx="461" cy="325" r="88" fill="#151715" stroke="#393c36" stroke-width="1"/>
+ <circle cx="461" cy="325" r="84" fill="${paint("rim")}" stroke="#020302" stroke-width="2"/>
+ <circle cx="461" cy="325" r="79" fill="${paint("glass")}" stroke="#050807" stroke-width="3"/>
+ <circle cx="461" cy="325" r="71" fill="none" stroke="#50686e" opacity=".48"/>
+ <circle cx="461" cy="325" r="65" fill="#070e11" stroke="#182b2c" stroke-width="3"/>
+ <circle cx="461" cy="325" r="60" fill="${paint("optic")}"/>
+ <path d="M414 295Q426 267 461 267Q493 267 505 293Q460 273 414 295Z" fill="#548997" opacity=".22"/>
+ <circle cx="461" cy="325" r="48" fill="#071012" stroke="#2e4243" stroke-width="1"/>
+ <g opacity=".55" fill="#202e31" stroke="#060d10" stroke-width="1">
+ ${Array.from({length:7},(_,i)=>`<path d="M461 278Q493 285 505 311L480 326 465 302 442 300Z" transform="rotate(${i*360/7} 461 325)"/>`).join("")}
+ </g>
+ <circle cx="461" cy="325" r="30" fill="#04090b"/>
+ <circle cx="461" cy="325" r="24" fill="#05090a" stroke="#172226" stroke-width="2"/>
+ <ellipse cx="433" cy="290" rx="34" ry="20" transform="rotate(-35 433 290)" fill="${paint("flare")}"/>
+ <path d="M404 302Q418 265 452 259L461 280Q433 281 418 311Z" fill="${paint("glint")}"/>
+ <path d="M422 297Q433 279 449 278L452 283Q439 284 426 300Z" fill="#c9e5e5" opacity=".22"/>
+ <ellipse cx="477" cy="354" rx="22" ry="11" transform="rotate(-30 477 354)" fill="#576988" opacity=".2"/>
+ <ellipse cx="488" cy="358" rx="10" ry="4" transform="rotate(-30 488 358)" fill="#8cb0aa" opacity=".18"/>
+ <circle cx="447" cy="309" r="5" fill="#aec3bc" opacity=".3"/>
+ <circle cx="471" cy="338" r="3.5" fill="#6b907d" opacity=".27"/>
+ <path d="M390 294A78 78 0 0 1 455 248" stroke="#7c999b" stroke-width="1.7" opacity=".6" fill="none"/>
+ <path d="M521 365Q505 394 469 401" fill="none" stroke="#577b8b" stroke-width="1.2" opacity=".5"/>
+ <path d="M339 238A150 150 0 0 1 494 179" fill="none" stroke="#c8c8bc" stroke-width="1.2" opacity=".6"/>
+ </g>`;
+ const front=`
+ ${hardware}${base}
+ <path d="M108 232H656V439Q656 469 627 469H139Q108 469 108 438Z" fill="${paint("grain")}" opacity=".9"/>
+ <path d="M104 230H661" stroke="${c.deep}" opacity=".38" stroke-width="1.3"/>
+ <path d="M105 231.7H660" stroke="${c.light}" opacity=".5" stroke-width="1.2"/>
+ <g fill="${c.letter}">
+ <g transform="translate(139 179) skewX(-17)"><rect width="5" height="19"/><rect x="8" width="5" height="14"/><rect x="16" width="5" height="9"/></g>
+ <text x="163" y="198" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="900" letter-spacing="-1.5">FORMA</text>
+ </g>
+ <rect x="261" y="168" width="66" height="37" fill="${c.deep}" opacity=".5" rx="7"/>
+ <rect x="261" y="166" width="66" height="37" fill="${paint("rim")}" rx="7"/>
+ <rect x="264" y="169" width="60" height="31" fill="#777a70" rx="5"/>
+ <rect x="266" y="171" width="56" height="27" fill="${paint("flash")}" rx="4"/>
+ <rect x="267" y="172" width="54" height="25" fill="${paint("flashlines")}" rx="3"/>
+ <path d="M270 180h47m-47 7h47" stroke="#fff" opacity=".75" stroke-width="2"/>
+ <circle cx="350" cy="184" r="9" fill="${c.deep}" opacity=".55"/>
+ <circle cx="350" cy="183" r="8" fill="${paint("rim")}"/>
+ <circle cx="350" cy="183" r="5.5" fill="#1b2425"/>
+ <circle cx="348" cy="181" r="2" fill="#91a5a2" opacity=".5"/>
+ <g opacity=".8"><circle cx="623" cy="177" r="2.1" fill="${c.deep}"/><circle cx="632" cy="177" r="2.1" fill="${c.deep}"/><circle cx="641" cy="177" r="2.1" fill="${c.deep}"/></g>
+ <g>
+ <rect x="127" y="252" width="42" height="182" rx="21" fill="${c.deep}" opacity=".24" filter="${paint("fine")}"/>
+ <rect x="124" y="249" width="42" height="182" rx="21" fill="${paint("trim")}" stroke="${c.dark}" stroke-opacity=".35"/>
+ <rect x="127" y="252" width="35" height="175" rx="17.5" fill="${paint("grain")}"/>
+ <path d="M130 410V274Q130 256 143 255" fill="none" stroke="${c.light}" stroke-width="2" opacity=".45"/>
+ <path d="M161 273V410" stroke="${c.dark}" opacity=".4" stroke-width="1.3"/>
+ </g>
+ <text x="196" y="435" font-family="Arial,Helvetica,sans-serif" font-size="25" font-weight="500" letter-spacing="-1.6" fill="${c.letter}">C1</text>
+ ${lens}`;
+ const rear=`
+ ${hardware}${base}
+ <rect x="111" y="151" width="544" height="316" rx="28" fill="${paint("grain")}"/>
+ <rect x="131" y="170" width="383" height="281" rx="14" fill="${c.deep}" opacity=".5"/>
+ <rect x="130" y="167" width="383" height="281" rx="14" fill="${paint("rim")}"/>
+ <rect x="134" y="171" width="375" height="273" rx="11" fill="#181b1b" stroke="#4a4a45"/>
+ <rect x="144" y="183" width="354" height="249" rx="6" fill="#090d0e"/>
+ <rect x="159" y="204" width="326" height="217" rx="3" fill="${paint("screen")}"/>
+ <g clip-path="url(#${id}screenclip)">
+ <rect x="159" y="204" width="326" height="217" fill="#adcccf"/>
+ <path d="M159 294Q208 267 238 272L276 261 318 288 360 281 450 292 485 282V421H159Z" fill="#7e9993"/>
+ <path d="M159 306Q245 296 307 306T485 299V421H159Z" fill="#649499"/>
+ <path d="M159 326Q249 315 327 328T485 319M159 342Q206 334 284 342T485 341" fill="none" stroke="#c3d8d0" stroke-width="2" opacity=".65"/>
+ <path d="M159 290 206 277 244 303 254 340 297 355 320 380 377 394 395 421H159Z" fill="#697b65"/>
+ <path d="M159 314 206 302 230 333 257 362 315 388 368 421H159Z" fill="#3b5948"/>
+ <path d="M159 371Q204 358 230 372T302 410L336 421H159Z" fill="#bd9b70"/>
+ <circle cx="383" cy="248" r="19" fill="#f7e4b9"/>
+ <path d="M358 326h51m-48 7h39m-29 7h21" stroke="#f7e4b9" stroke-width="2" opacity=".65"/>
+ <path d="M159 204H485V421H159Z" fill="${paint("glint")}" opacity=".35"/>
+ <g stroke="#fff" opacity=".65" fill="none" stroke-width="1">
+ <path d="M267.7 204V421M376.3 204V421M159 276H485M159 349H485" opacity=".35"/>
+ <path d="M298 296v-8h10m28 0h10v8m0 30v8h-10m-28 0h-10v-8"/>
+ </g>
+ <g fill="#fff" font-size="10" font-family="Arial,sans-serif"><text x="171" y="222">P</text><text x="170" y="409">1/250</text><text x="232" y="409">F2.8</text><text x="407" y="409">ISO 100</text></g>
+ <rect x="454" y="213" width="18" height="8" fill="none" stroke="#fff"/><rect x="456" y="215" width="13" height="4" fill="#fff"/>
+ </g>
+ <text x="322" y="439" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="1.5" fill="#b7bab5">FORMA</text>
+ <rect x="541" y="168" width="89" height="40" rx="12" fill="${paint("black")}"/>
+ <rect x="546" y="173" width="79" height="27" rx="9" fill="${paint("knurl")}"/>
+ <g fill="${paint("rim")}" stroke="#0d0e0d" stroke-width="1">
+ <circle cx="547" cy="240" r="14"/><circle cx="611" cy="240" r="14"/>
+ <circle cx="579" cy="322" r="49"/>
+ <circle cx="547" cy="410" r="14"/><circle cx="611" cy="410" r="14"/>
+ </g>
+ <circle cx="547" cy="240" r="5" fill="#ce4834"/>
+ <path d="m607 235 9 5-9 5Z" fill="none" stroke="#ddd" stroke-width="1.5"/>
+ <circle cx="579" cy="322" r="44" fill="${paint("face")}" stroke="#70726e"/>
+ <circle cx="579" cy="322" r="24" fill="#111311" stroke="#5e605d"/>
+ <circle cx="579" cy="322" r="20" fill="${paint("black")}"/>
+ <g fill="#d4d5cd" font-family="Arial,sans-serif" text-anchor="middle">
+ <text x="579" y="326" font-size="11">OK</text><text x="579" y="291" font-size="11">+</text><text x="579" y="361" font-size="13">−</text>
+ <text x="547" y="413" font-size="7">MENU</text><text x="611" y="413" font-size="7">DISP</text>
+ </g>
+ <path d="m548 318-5 4 5 4m62-8 5 4-5 4" fill="none" stroke="#d4d5cd" stroke-width="1.5"/>
+ ${screw(121,187)}${screw(640,443)}`;
+ const top=`
+ <ellipse cx="383" cy="431" rx="327" ry="61" fill="${paint("shadow")}"/>
+ <ellipse cx="383" cy="418" rx="282" ry="24" fill="${paint("contact")}"/>
+ <rect x="310" y="156" width="302" height="157" rx="19" fill="${paint("rim")}"/>
+ <rect x="320" y="150" width="282" height="30" rx="10" fill="${paint("black")}"/>
+ <rect x="314" y="171" width="294" height="65" rx="7" fill="${paint("black")}"/>
+ <rect x="316" y="179" width="290" height="47" rx="4" fill="${paint("knurl")}"/>
+ <rect x="308" y="229" width="306" height="20" rx="6" fill="${paint("rim")}"/>
+ <path d="M318 174H604M313 232H609" stroke="#747570" stroke-width="1.5"/>
+ <rect x="92" y="300" width="582" height="49" rx="17" fill="${paint("metal")}"/>
+ <rect x="102" y="245" width="562" height="180" rx="34" fill="${paint("shell")}" stroke="${c.deep}"/>
+ <rect x="103" y="240" width="560" height="177" rx="34" fill="${paint("trim")}"/>
+ <rect x="109" y="243" width="548" height="169" rx="30" fill="${paint("front")}" stroke="${c.light}" stroke-width="1.5"/>
+ <path d="M109 377H656" stroke="${c.deep}" opacity=".5"/>
+ <rect x="153" y="396" width="352" height="21" rx="6" fill="${paint("black")}"/>
+ <g>
+ <circle cx="190" cy="316" r="47" fill="${c.deep}" opacity=".45"/>
+ <circle cx="190" cy="312" r="47" fill="${paint("metal")}"/>
+ ${ringTicks(190,312,41,5,75,"#62635f",1.3)}
+ <circle cx="190" cy="312" r="40" fill="${paint("silver")}" stroke="#6c6d69"/>
+ <circle cx="190" cy="312" r="34" fill="${paint("metal")}"/>
+ <circle cx="190" cy="312" r="31" fill="${paint("silver")}" stroke="#a3a5a1"/>
+ <circle cx="190" cy="312" r="26" fill="none" stroke="#f2f2ec" opacity=".6"/>
+ </g>
+ <circle cx="275" cy="313" r="19" fill="${c.dark}"/>
+ <circle cx="275" cy="311" r="18" fill="${paint("black")}"/>
+ <path d="M275 302v9m-5-6a8 8 0 1 0 10 0" stroke="#d5d6d0" stroke-width="1.7" fill="none"/>
+ <text x="382" y="320" font-size="30" font-weight="900" letter-spacing="-2" text-anchor="middle" fill="${c.letter}">FORMA</text>
+ <text x="382" y="341" font-size="10" font-weight="500" letter-spacing="3" text-anchor="middle" fill="${c.letter}">C1</text>
+ <circle cx="582" cy="317" r="53" fill="${c.deep}" opacity=".6"/>
+ <circle cx="582" cy="312" r="52" fill="${paint("rim")}"/>
+ ${ringTicks(582,312,46,5,90,"#868884",1.2)}
+ <circle cx="582" cy="312" r="45" fill="${paint("face")}" stroke="#0c0d0c"/>
+ <circle cx="582" cy="312" r="23" fill="none" stroke="#595b56"/>
+ ${["P","A","S","M","C","AUTO"].map((v,i)=>`<text x="582" y="281" transform="rotate(${i*60} 582 312)" font-size="${i===5?8:12}" text-anchor="middle" fill="${i===5?"#a4bd8f":"#e0e0db"}">${v}</text>`).join("")}
+ <path d="M582 250v9" stroke="${c.letter}" stroke-width="2"/>
+ ${screw(128,266)}${screw(637,392)}`;
+ let box="0 0 766 620";
+ if(which===3)box="230 93 465 465";
+ if(context==="thumb")box=which===1?"62 86 644 462":which===2?"45 0 680 600":"255 85 413 490";
+ if(context==="bag")box="35 68 696 474";
+ let content=which===2?top:shadows+(which===1?rear:front);
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="FORMA C1 in ${c.name}, ${views[which].toLowerCase()}">${defs}${content}</svg>`;
+}
+function animate(el){
+ el.classList.remove("animate");void el.offsetWidth;el.classList.add("animate");
+}
+function updateGallery(motion=true){
+ $("mainArt").innerHTML=camera(view,color);
+ $("mainArt").setAttribute("aria-label",`Enlarge ${views[view].toLowerCase()} of ${colors[color].name} FORMA C1`);
+ $("viewLabel").textContent=views[view];
+ const index=`<b>${digits(view+1)}</b> / ${digits(views.length)}`;
+ $("galleryIndex").innerHTML=index;
+ $("largeIndex").innerHTML=index;
+ document.querySelectorAll(".pagination button").forEach((b,i)=>{
+  b.classList.toggle("selected",i===view);
+  b.setAttribute("aria-current",String(i===view));
+ });
+ if(motion)animate($("mainArt"));
+ if($("lightbox").open){
+  resetZoom();
+  $("largeArt").innerHTML=camera(view,color);
+  $("lightboxColor").textContent=colors[color].name+" · "+views[view];
+  if(motion)animate($("largeArt"));
+ }
+}
+function move(amount){view=(view+amount+views.length)%views.length;updateGallery()}
+views.forEach((name,i)=>{
+ const b=document.createElement("button");
+ b.setAttribute("aria-label",name);
+ b.onclick=()=>{view=i;updateGallery()};
+ $("pagination").append(b);
+});
+document.querySelectorAll(".previous").forEach(b=>b.onclick=()=>move(-1));
+document.querySelectorAll(".next").forEach(b=>b.onclick=()=>move(1));
+function selectFinish(key,motion=true){
+ color=key;
+ $("finishName").textContent=colors[color].name;
+ document.documentElement.style.setProperty("--accent",colors[color].body);
+ document.querySelectorAll(".swatch").forEach(b=>{
+  const selected=b.dataset.color===color;
+  b.setAttribute("aria-checked",String(selected));b.tabIndex=selected?0:-1;
+ });
+ document.querySelectorAll(".tile").forEach(b=>{
+  b.querySelector("svg")?.remove();
+  b.insertAdjacentHTML("afterbegin",camera(Number(b.dataset.view),color,"thumb"));
+ });
+ updateGallery(motion);
+}
+const swatches=[...document.querySelectorAll(".swatch")];
+swatches.forEach((b,i)=>{
+ b.onclick=()=>selectFinish(b.dataset.color);
+ b.onkeydown=e=>{
+  if(!["ArrowRight","ArrowLeft","ArrowUp","ArrowDown"].includes(e.key))return;
+  e.preventDefault();
+  const next=swatches[(i+(["ArrowRight","ArrowDown"].includes(e.key)?1:-1)+swatches.length)%swatches.length];
+  selectFinish(next.dataset.color);next.focus();
+ };
+});
+function showGallery(n=view){
+ view=n;$("lightbox").showModal();updateGallery(false);
+}
+function resetZoom(){
+ $("largeArt").classList.remove("zoomed");
+ $("largeArt").setAttribute("aria-pressed","false");
+ $("largeArt").setAttribute("aria-label","Zoom in");
+}
+$("expand").onclick=()=>showGallery();
+$("mainArt").onclick=()=>showGallery();
+document.querySelectorAll(".tile").forEach(b=>b.onclick=()=>showGallery(Number(b.dataset.view)));
+$("largeArt").onclick=e=>{
+ const el=$("largeArt"),zoom=el.classList.toggle("zoomed"),rect=el.getBoundingClientRect();
+ const x=e.detail?(e.clientX-rect.left)/rect.width*100:50;
+ const y=e.detail?(e.clientY-rect.top)/rect.height*100:50;
+ el.querySelector("svg").style.transformOrigin=`${x}% ${y}%`;
+ el.setAttribute("aria-pressed",String(zoom));
+ el.setAttribute("aria-label",zoom?"Zoom out":"Zoom in");
+};
+$("lightbox").addEventListener("close",()=>{resetZoom();$("largeArt").innerHTML=""});
+document.addEventListener("keydown",e=>{
+ if($("bag").open||e.target.closest(".swatches"))return;
+ if($("lightbox").open||$("mainGallery").contains(document.activeElement)){
+  if(e.key==="ArrowRight"){e.preventDefault();move(1)}
+  if(e.key==="ArrowLeft"){e.preventDefault();move(-1)}
+ }
+});
+function swipe(el){
+ let start=null,suppress=false;
+ el.addEventListener("pointerdown",e=>{
+  if(e.pointerType==="mouse"||!e.isPrimary)return;
+  start={x:e.clientX,y:e.clientY};suppress=false;
+ });
+ el.addEventListener("pointerup",e=>{
+  if(!start)return;
+  const dx=e.clientX-start.x,dy=e.clientY-start.y;
+  start=null;
+  if(Math.abs(dx)>38&&Math.abs(dx)>Math.abs(dy)*1.35){
+   suppress=true;move(dx<0?1:-1);
+   setTimeout(()=>suppress=false,350);
+  }
+ });
+ el.addEventListener("pointercancel",()=>start=null);
+ el.addEventListener("click",e=>{if(suppress){e.preventDefault();e.stopImmediatePropagation();suppress=false}},true);
+}
+swipe($("mainArt"));swipe($("largeArt"));
+function renderCart(){
+ const keys=Object.keys(cart).filter(k=>cart[k]>0);
+ const total=keys.reduce((a,k)=>a+cart[k],0);
+ $("count").textContent=total;
+ $("openBag").setAttribute("aria-label",`Open bag, ${total} ${total===1?"item":"items"}`);
+ $("bagHeadingCount").textContent=`(${total})`;
+ $("subtotal").textContent=money(total*349);
+ $("bagFoot").hidden=!total;
+ $("items").innerHTML=total?keys.map(k=>`
+ <article class="bag-item" data-key="${k}">
+ <div class="bag-image">${camera(0,k,"bag")}</div>
+ <div>
+ <div class="item-heading"><span>FORMA C1</span><span>${money(cart[k]*349)}</span></div>
+ <div class="item-color"><i style="--body:${colors[k].body}"></i>${colors[k].name}</div>
+ <div class="item-bottom">
+ <div class="quantity">
+ <button data-action="minus" aria-label="Decrease ${colors[k].name} quantity">−</button>
+ <span aria-label="Quantity ${cart[k]}">${cart[k]}</span>
+ <button data-action="plus" aria-label="Increase ${colors[k].name} quantity" ${cart[k]>=9999?"disabled":""}>+</button>
+ </div>
+ <button class="remove" data-action="remove" aria-label="Remove ${colors[k].name} from bag">Remove</button>
+ </div>
+ </div>
+ </article>`).join(""):`
+ <div class="empty"><svg class="icon"><use href="#i-bag"/></svg><h3>Your bag is empty.</h3><p>Find your favorite finish for the C1.</p><button data-close="bag">Explore the camera</button></div>`;
+ try{localStorage.setItem("forma-c1-bag",JSON.stringify(cart))}catch{}
+}
+$("items").addEventListener("click",e=>{
+ const b=e.target.closest("[data-action]");if(!b)return;
+ const row=b.closest(".bag-item"),key=row.dataset.key,action=b.dataset.action;
+ const pos=[...$("items").children].indexOf(row);
+ if(action==="plus")cart[key]=Math.min(9999,cart[key]+1);
+ if(action==="minus")cart[key]--;
+ if(action==="remove"||!cart[key])delete cart[key];
+ renderCart();
+ const remaining=$("items").querySelectorAll(".bag-item");
+ const target=$("items").querySelector(`[data-key="${key}"] [data-action="${action}"]`)||remaining[Math.min(pos,remaining.length-1)]?.querySelector("button")||$("items").querySelector("button");
+ target?.focus();
+});
+$("addBag").onclick=()=>{
+ cart[color]=Math.min(9999,(cart[color]||0)+1);
+ renderCart();
+ $("announcement").textContent=`${colors[color].name} FORMA C1 added to bag`;
+ $("bag").showModal();
+};
+$("openBag").onclick=()=>{$("bag").showModal()};
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-close]");
+ if(b)$(b.dataset.close).close();
+});
+$("bag").addEventListener("click",e=>{
+ const r=$("bag").getBoundingClientRect();
+ if(e.target===$("bag")&&(e.clientX<r.left||e.clientX>r.right))$("bag").close();
+});
+const nav=[...document.querySelectorAll(".nav a")];
+function highlight(){
+ let current="overview";
+ for(const section of ["gallery","specs"])if($(section).getBoundingClientRect().top<innerHeight*.42)current=section;
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)current="specs";
+ nav.forEach(a=>a.classList.toggle("active",a.hash==="#"+current));
+}
+window.addEventListener("scroll",highlight,{passive:true});
+selectFinish(color,false);renderCart();highlight();
+})();
+</script>
+</body>
+</html>

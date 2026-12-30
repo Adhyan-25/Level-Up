@@ -1,0 +1,1364 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coach at the ticket desk · Level Up</title><style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;background:#fafaf4;color:#172820;padding:clamp(14px,4vw,44px);font:17px/1.55 system-ui}a{color:#15543b;text-underline-offset:4px}header,small{font:700 .86rem/1.5 monospace;text-transform:uppercase;letter-spacing:.06em}header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-bottom:3px solid;padding-block:12px}
+h1,h2{letter-spacing:-.04em;line-height:1.08;margin-bottom:14px}h1{font-size:clamp(38px,6.5vw,75px);max-width:21ch}h2{font-size:clamp(26px,4vw,36px);margin-top:42px}p{max-width:74ch}mark{background:#c5fa71;color:inherit;padding:0 .08em}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:12px 9px;border-bottom:1px solid #bcc8bf}thead{background:#e6eddc}th:first-child{text-align:left}details{border-top:1px solid #9fb0a5}summary{padding-block:15px;cursor:pointer;font-weight:bold}pre{background:#152b21;color:#f6fcee;font-size:14px;line-height:1.55;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}.scroll{overflow:auto}.links{display:flex;gap:18px;flex-wrap:wrap;border-top:2px solid;padding:18px 0;margin-top:22px}a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #588e17;outline-offset:2px}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;margin-bottom:18px}iframe{width:100%;height:610px;border:1px solid #9fb0a5;background:white}li{margin-bottom:8px}@media(max-width:700px){body{font-size:16px}table{font-size:14px}th,td{padding:9px 7px}header{font-size:.75rem}.pair{grid-template-columns:1fr}}
+</style></head><body><header><span>Level Up / Coach</span><a href="../../index.html#playbook">Back to Coach</a></header>
+<main><h1>Can Coach help at the ticket desk?</h1>
+<p>A theatre volunteer needs a calculator that works offline, applies a group discount and catches mistakes. We planned two plain runs and two runs with the complete Level Up Coach v2 instructions. A usage limit stopped the second plain run before it returned a calculator.</p>
+<p><mark>All three completed CLI submissions passed 8/8.</mark> The additional plain submission scored 8/8 in a separate environment. We excluded that submission from the CLI comparison. The uneven sample cannot establish a winner.</p>
+<h2>Three completed CLI runs</h2>
+<div class="scroll" tabindex="0" role="region" aria-label="Trial results, scroll horizontally on narrow screens"><table><thead><tr><th>Run</th><th>Passed</th><th>Input tokens</th><th>Cached input</th><th>Output tokens</th><th>Elapsed</th></tr></thead><tbody><tr><th>Plain 1</th><td><b>8/8</b></td><td>14,802</td><td>7,424</td><td>2,371</td><td>62.1s</td></tr><tr><th>Coach 1</th><td><b>8/8</b></td><td>16,203</td><td>3,840</td><td>3,162</td><td>71.0s</td></tr><tr><th>Coach 2</th><td><b>8/8</b></td><td>16,201</td><td>7,424</td><td>2,951</td><td>66.2s</td></tr><tr><th>Plain 2</th><td colspan="4">Usage limit before response</td><td>9.7s</td></tr></tbody></table></div>
+<p>Each score counts eight browser check groups. One failed case fails its whole group. The CLI reported tokens for the entire call, including its own context. Cached tokens are part of the input. Times include startup. Prices were unavailable.</p>
+<h2>Try the calculators</h2>
+<p>Enter three adults and one child. A $44.25 order qualifies for 10% off, so the final price should round up to $39.83. Then try an empty field and see whether the old price disappears.</p>
+<details><summary>Read the shared request</summary><pre>I run a small community theatre. Can you make me a simple ticket calculator my volunteers can use at the door, on a phone or a laptop, even if the internet goes down? We sell adult tickets at $12.50 and child tickets at $6.75. Give 10% off the whole order from four tickets onwards, rounding the final price to the nearest cent, half up. We only take 1 to 8 tickets per order. Start both counts at 0 and let us type over them. Don&#x27;t accept blanks, negative amounts or parts of a ticket. If we enter something wrong, tell us what to fix and hide the old price. We need to correct mistakes and calculate again. Make it easy to use with a keyboard too.
+
+Delivery format for our kiosk: return only one standalone HTML document with inline CSS and JavaScript, no tools, no external dependencies or network requests. Include two labelled numeric inputs with IDs adults and children, a Calculate button with ID calculate and separate elements with IDs total and error. After Calculate, show just the dollar amount in total (example $12.50) or a message in error, hiding or clearing the unused one. The inputs must have accessible names containing Adult and Child respectively. Tab through the two counts and Calculate, and allow Enter on Calculate. At 320px and 1280px keep all three controls in the viewport width and at least 44px high. Only the HTML will be saved.
+</pre></details>
+<details><summary>Plain 1 · 8/8</summary><div class="pair"><div><h3>Browser checks</h3><ul><li><b>Labels and initial values</b> · pass</li><li><b>Regular orders</b> · pass</li><li><b>Discount starts at four</b> · pass</li><li><b>Half-cent rounding</b> · pass</li><li><b>One to eight tickets</b> · pass</li><li><b>Reject invalid counts</b> · pass</li><li><b>Keyboard flow</b> · pass</li><li><b>Layout and offline load</b> · pass</li></ul><small>Sample d42</small></div><iframe sandbox="allow-scripts allow-forms" loading="lazy" title="Plain 1 ticket calculator" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Theatre Ticket Calculator&lt;/title&gt;
+  &lt;style&gt;
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: #f5f1eb;
+      color: #28212a;
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      width: 100%;
+      max-width: 460px;
+      min-width: 0;
+      padding: clamp(18px, 5vw, 36px);
+      background: #fff;
+      border: 1px solid #e3dcd5;
+      border-top: 6px solid #852344;
+      border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(55, 28, 35, 0.08);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -0.035em;
+    }
+
+    .instructions {
+      margin: 0 0 24px;
+      color: #605660;
+      font-size: 0.95rem;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4px 12px;
+      margin-bottom: 7px;
+      font-weight: 650;
+      font-size: 1.05rem;
+    }
+
+    .price {
+      color: #625761;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    input,
+    button {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      min-height: 54px;
+      border-radius: 10px;
+      font: inherit;
+    }
+
+    input {
+      padding: 10px 14px;
+      border: 2px solid #b9b0b5;
+      background: #fff;
+      color: #28212a;
+      font-size: 1.35rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[aria-invalid=&quot;true&quot;] {
+      border-color: #b42318;
+    }
+
+    input:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #1765b4;
+      outline-offset: 3px;
+    }
+
+    .discount {
+      margin: 0 0 20px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f8edf1;
+      color: #76213e;
+      font-size: 0.95rem;
+    }
+
+    button {
+      padding: 12px 16px;
+      border: 0;
+      background: #852344;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button:hover {
+      background: #701b38;
+    }
+
+    button:active {
+      background: #59142b;
+    }
+
+    .result {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid #e3dcd5;
+      text-align: center;
+    }
+
+    .result-label {
+      margin: 0;
+      color: #605660;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    #total {
+      margin: 4px 0 0;
+      color: #176043;
+      font-size: clamp(2.25rem, 9vw, 3rem);
+      font-weight: 750;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.035em;
+    }
+
+    #error {
+      margin: 18px 0 0;
+      padding: 12px 14px;
+      border: 1px solid #efb5b0;
+      border-radius: 10px;
+      background: #fff3f2;
+      color: #991b1b;
+      font-weight: 550;
+      overflow-wrap: anywhere;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-height: 600px) {
+      body {
+        align-items: flex-start;
+      }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Ticket calculator&lt;/h1&gt;
+    &lt;p class=&quot;instructions&quot; id=&quot;instructions&quot;&gt;
+      Enter whole numbers for 1 to 8 tickets per order.
+    &lt;/p&gt;
+
+    &lt;form id=&quot;ticket-form&quot; novalidate autocomplete=&quot;off&quot;&gt;
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label for=&quot;adults&quot;&gt;
+          &lt;span&gt;Adult tickets&lt;/span&gt;
+          &lt;span class=&quot;price&quot;&gt;$12.50 each&lt;/span&gt;
+        &lt;/label&gt;
+        &lt;input
+          type=&quot;number&quot;
+          id=&quot;adults&quot;
+          name=&quot;adults&quot;
+          value=&quot;0&quot;
+          min=&quot;0&quot;
+          max=&quot;8&quot;
+          step=&quot;1&quot;
+          inputmode=&quot;numeric&quot;
+          aria-describedby=&quot;instructions&quot;
+          required
+        &gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;field&quot;&gt;
+        &lt;label for=&quot;children&quot;&gt;
+          &lt;span&gt;Child tickets&lt;/span&gt;
+          &lt;span class=&quot;price&quot;&gt;$6.75 each&lt;/span&gt;
+        &lt;/label&gt;
+        &lt;input
+          type=&quot;number&quot;
+          id=&quot;children&quot;
+          name=&quot;children&quot;
+          value=&quot;0&quot;
+          min=&quot;0&quot;
+          max=&quot;8&quot;
+          step=&quot;1&quot;
+          inputmode=&quot;numeric&quot;
+          aria-describedby=&quot;instructions&quot;
+          required
+        &gt;
+      &lt;/div&gt;
+
+      &lt;p class=&quot;discount&quot;&gt;
+        &lt;strong&gt;10% off&lt;/strong&gt; the whole order when you buy 4 or more tickets.
+      &lt;/p&gt;
+
+      &lt;button type=&quot;submit&quot; id=&quot;calculate&quot;&gt;Calculate&lt;/button&gt;
+
+      &lt;div aria-live=&quot;polite&quot; aria-atomic=&quot;true&quot;&gt;
+        &lt;div class=&quot;result&quot; id=&quot;result&quot; hidden&gt;
+          &lt;p class=&quot;result-label&quot;&gt;Total to pay&lt;/p&gt;
+          &lt;p id=&quot;total&quot; hidden&gt;&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;p id=&quot;error&quot; role=&quot;alert&quot; aria-atomic=&quot;true&quot; hidden&gt;&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/main&gt;
+
+  &lt;script&gt;
+    &quot;use strict&quot;;
+
+    const form = document.getElementById(&quot;ticket-form&quot;);
+    const adults = document.getElementById(&quot;adults&quot;);
+    const children = document.getElementById(&quot;children&quot;);
+    const result = document.getElementById(&quot;result&quot;);
+    const total = document.getElementById(&quot;total&quot;);
+    const error = document.getElementById(&quot;error&quot;);
+
+    const ADULT_CENTS = 1250;
+    const CHILD_CENTS = 675;
+    const MAX_TICKETS = 8;
+    const DISCOUNT_THRESHOLD = 4;
+
+    function clearFeedback() {
+      total.textContent = &quot;&quot;;
+      total.hidden = true;
+      result.hidden = true;
+      error.textContent = &quot;&quot;;
+      error.hidden = true;
+
+      for (const input of [adults, children]) {
+        input.removeAttribute(&quot;aria-invalid&quot;);
+        input.setAttribute(&quot;aria-describedby&quot;, &quot;instructions&quot;);
+      }
+    }
+
+    function showError(message, fields) {
+      error.textContent = message;
+      error.hidden = false;
+
+      for (const field of fields) {
+        field.setAttribute(&quot;aria-invalid&quot;, &quot;true&quot;);
+        field.setAttribute(&quot;aria-describedby&quot;, &quot;instructions error&quot;);
+      }
+    }
+
+    function validateCount(input, ticketType) {
+      if (input.validity.badInput) {
+        return `Enter a whole number from 0 to 8 for ${ticketType} tickets.`;
+      }
+
+      if (input.value.trim() === &quot;&quot;) {
+        return `Enter the number of ${ticketType} tickets. Use 0 if there are none.`;
+      }
+
+      const count = input.valueAsNumber;
+
+      if (!Number.isFinite(count) || !Number.isInteger(count)) {
+        return `Enter a whole number for ${ticketType} tickets.`;
+      }
+
+      if (count &lt; 0) {
+        return `The number of ${ticketType} tickets cannot be negative.`;
+      }
+
+      if (count &gt; MAX_TICKETS) {
+        return `Enter no more than 8 ${ticketType} tickets.`;
+      }
+
+      return &quot;&quot;;
+    }
+
+    function formatDollars(cents) {
+      const dollars = Math.floor(cents / 100);
+      const remainder = String(cents % 100).padStart(2, &quot;0&quot;);
+      return `$${dollars}.${remainder}`;
+    }
+
+    for (const input of [adults, children]) {
+      input.addEventListener(&quot;input&quot;, clearFeedback);
+      input.addEventListener(&quot;focus&quot;, function () {
+        this.select();
+      });
+    }
+
+    form.addEventListener(&quot;submit&quot;, function (event) {
+      event.preventDefault();
+      clearFeedback();
+
+      const adultError = validateCount(adults, &quot;adult&quot;);
+      const childError = validateCount(children, &quot;child&quot;);
+
+      if (adultError || childError) {
+        const messages = [];
+        const invalidFields = [];
+
+        if (adultError) {
+          messages.push(adultError);
+          invalidFields.push(adults);
+        }
+
+        if (childError) {
+          messages.push(childError);
+          invalidFields.push(children);
+        }
+
+        showError(messages.join(&quot; &quot;), invalidFields);
+        return;
+      }
+
+      const adultCount = adults.valueAsNumber;
+      const childCount = children.valueAsNumber;
+      const ticketCount = adultCount + childCount;
+
+      if (ticketCount &lt; 1) {
+        showError(
+          &quot;Enter at least 1 adult or child ticket.&quot;,
+          [adults, children]
+        );
+        return;
+      }
+
+      if (ticketCount &gt; MAX_TICKETS) {
+        showError(
+          `You entered ${ticketCount} tickets. Reduce the combined total to 8 or fewer.`,
+          [adults, children]
+        );
+        return;
+      }
+
+      const subtotalCents =
+        adultCount * ADULT_CENTS + childCount * CHILD_CENTS;
+
+      // Use integer cents and round the discounted total half up.
+      const finalCents = ticketCount &gt;= DISCOUNT_THRESHOLD
+        ? Math.floor((subtotalCents * 9 + 5) / 10)
+        : subtotalCents;
+
+      total.textContent = formatDollars(finalCents);
+      total.hidden = false;
+      result.hidden = false;
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></div></details><details><summary>Coach 1 · 8/8</summary><div class="pair"><div><h3>Browser checks</h3><ul><li><b>Labels and initial values</b> · pass</li><li><b>Regular orders</b> · pass</li><li><b>Discount starts at four</b> · pass</li><li><b>Half-cent rounding</b> · pass</li><li><b>One to eight tickets</b> · pass</li><li><b>Reject invalid counts</b> · pass</li><li><b>Keyboard flow</b> · pass</li><li><b>Layout and offline load</b> · pass</li></ul><small>Sample j74</small></div><iframe sandbox="allow-scripts allow-forms" loading="lazy" title="Coach 1 ticket calculator" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;meta name=&quot;theme-color&quot; content=&quot;#143e36&quot;&gt;
+  &lt;title&gt;Box Office — Ticket Calculator&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      color-scheme: light;
+      --background: #f3f0e8;
+      --paper: #fffefa;
+      --ink: #19342e;
+      --muted: #52665f;
+      --green: #143e36;
+      --gold: #f7d58a;
+      --border: #c9d2cc;
+      --danger: #a12828;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background: var(--background);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      width: min(100%, 460px);
+      min-width: 0;
+      background: var(--paper);
+      border: 1px solid #dedfd5;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(28, 55, 44, 0.09);
+    }
+
+    header {
+      padding: 28px 30px;
+      background: var(--green);
+      color: #fffefa;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 10px;
+      color: var(--gold);
+      font-size: 0.75rem;
+      font-weight: 750;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow svg {
+      flex-shrink: 0;
+      transform: rotate(-12deg);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, &quot;Times New Roman&quot;, serif;
+      font-size: clamp(1.8rem, 7vw, 2.25rem);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    form {
+      padding: 26px 30px 30px;
+    }
+
+    .instructions {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .ticket-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(82px, 30%);
+      align-items: center;
+      gap: 12px;
+      padding: 16px 0;
+      border-top: 1px solid #e0e5df;
+    }
+
+    label {
+      display: block;
+      cursor: pointer;
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    .price {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 0.925rem;
+      font-weight: 450;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input,
+    button {
+      font: inherit;
+      min-width: 0;
+      width: 100%;
+      min-height: 56px;
+      border-radius: 10px;
+      touch-action: manipulation;
+    }
+
+    input {
+      padding: 8px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      text-align: center;
+      font-size: 1.375rem;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[aria-invalid=&quot;true&quot;] {
+      border-color: var(--danger);
+      background: #fff8f6;
+    }
+
+    input:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #176bb1;
+      outline-offset: 4px;
+    }
+
+    .discount {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0 22px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #edf3e9;
+      color: #28523c;
+      font-size: 0.9rem;
+    }
+
+    .discount svg {
+      flex-shrink: 0;
+    }
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border: 0;
+      background: var(--green);
+      color: white;
+      font-size: 1.125rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #20564a;
+    }
+
+    button:active {
+      background: #0c3029;
+    }
+
+    .result {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 2px dashed var(--border);
+    }
+
+    .result-label {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    #total {
+      display: block;
+      margin-top: 4px;
+      color: var(--green);
+      font-size: clamp(2.4rem, 10vw, 3rem);
+      font-weight: 750;
+      line-height: 1.2;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #error {
+      margin: 18px 0 0;
+      padding: 14px;
+      border: 1px solid #eac1bb;
+      border-radius: 10px;
+      background: #fff2ef;
+      color: var(--danger);
+      font-size: 0.975rem;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 380px) {
+      body {
+        padding: 12px;
+      }
+
+      header {
+        padding: 22px 20px;
+      }
+
+      form {
+        padding: 20px;
+      }
+
+      .ticket-row {
+        padding: 14px 0;
+      }
+
+      .discount {
+        padding: 12px;
+      }
+    }
+
+    @media (forced-colors: active) {
+      button {
+        border: 2px solid ButtonText;
+      }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;header&gt;
+      &lt;p class=&quot;eyebrow&quot;&gt;
+        &lt;svg width=&quot;24&quot; height=&quot;20&quot; viewBox=&quot;0 0 24 20&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+          &lt;path d=&quot;M2 3h20v4a3 3 0 0 0 0 6v4H2v-4a3 3 0 0 0 0-6Z&quot;/&gt;
+          &lt;path d=&quot;M15 3v2m0 4v2m0 4v2&quot;/&gt;
+        &lt;/svg&gt;
+        Box Office
+      &lt;/p&gt;
+      &lt;h1&gt;Ticket calculator&lt;/h1&gt;
+    &lt;/header&gt;
+
+    &lt;form id=&quot;ticket-form&quot; novalidate autocomplete=&quot;off&quot;&gt;
+      &lt;p class=&quot;instructions&quot; id=&quot;instructions&quot;&gt;Enter 1 to 8 tickets in total. Use 0 for any ticket type you don&#x27;t need.&lt;/p&gt;
+
+      &lt;div class=&quot;ticket-row&quot;&gt;
+        &lt;label for=&quot;adults&quot;&gt;
+          Adult
+          &lt;span class=&quot;price&quot;&gt;$12.50 each&lt;/span&gt;
+        &lt;/label&gt;
+        &lt;input
+          type=&quot;number&quot;
+          id=&quot;adults&quot;
+          name=&quot;adults&quot;
+          min=&quot;0&quot;
+          max=&quot;8&quot;
+          step=&quot;1&quot;
+          value=&quot;0&quot;
+          inputmode=&quot;numeric&quot;
+          aria-describedby=&quot;instructions&quot;
+          required
+        &gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;ticket-row&quot;&gt;
+        &lt;label for=&quot;children&quot;&gt;
+          Child
+          &lt;span class=&quot;price&quot;&gt;$6.75 each&lt;/span&gt;
+        &lt;/label&gt;
+        &lt;input
+          type=&quot;number&quot;
+          id=&quot;children&quot;
+          name=&quot;children&quot;
+          min=&quot;0&quot;
+          max=&quot;8&quot;
+          step=&quot;1&quot;
+          value=&quot;0&quot;
+          inputmode=&quot;numeric&quot;
+          aria-describedby=&quot;instructions&quot;
+          required
+        &gt;
+      &lt;/div&gt;
+
+      &lt;p class=&quot;discount&quot;&gt;
+        &lt;svg width=&quot;22&quot; height=&quot;22&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+          &lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;/&gt;
+          &lt;path d=&quot;m8 16 8-8&quot;/&gt;
+          &lt;circle cx=&quot;8.5&quot; cy=&quot;8.5&quot; r=&quot;1.3&quot;/&gt;
+          &lt;circle cx=&quot;15.5&quot; cy=&quot;15.5&quot; r=&quot;1.3&quot;/&gt;
+        &lt;/svg&gt;
+        &lt;span&gt;&lt;strong&gt;10% off&lt;/strong&gt; the whole order for 4 or more tickets.&lt;/span&gt;
+      &lt;/p&gt;
+
+      &lt;button id=&quot;calculate&quot; type=&quot;submit&quot;&gt;
+        Calculate
+        &lt;svg width=&quot;21&quot; height=&quot;21&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+          &lt;path d=&quot;M4 12h16m-6-6 6 6-6 6&quot;/&gt;
+        &lt;/svg&gt;
+      &lt;/button&gt;
+
+      &lt;div role=&quot;status&quot; aria-live=&quot;polite&quot; aria-atomic=&quot;true&quot;&gt;
+        &lt;div class=&quot;result&quot; id=&quot;result&quot; hidden&gt;
+          &lt;p class=&quot;result-label&quot; id=&quot;total-label&quot;&gt;Total due&lt;/p&gt;
+          &lt;output id=&quot;total&quot; for=&quot;adults children&quot; aria-labelledby=&quot;total-label&quot;&gt;&lt;/output&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;p id=&quot;error&quot; role=&quot;alert&quot; aria-atomic=&quot;true&quot; hidden&gt;&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/main&gt;
+
+  &lt;script&gt;
+    &quot;use strict&quot;;
+
+    const form = document.getElementById(&quot;ticket-form&quot;);
+    const adults = document.getElementById(&quot;adults&quot;);
+    const children = document.getElementById(&quot;children&quot;);
+    const total = document.getElementById(&quot;total&quot;);
+    const result = document.getElementById(&quot;result&quot;);
+    const error = document.getElementById(&quot;error&quot;);
+    const fields = [adults, children];
+
+    function clearFeedback() {
+      total.textContent = &quot;&quot;;
+      result.hidden = true;
+      error.textContent = &quot;&quot;;
+      error.hidden = true;
+
+      for (const field of fields) {
+        field.removeAttribute(&quot;aria-invalid&quot;);
+        field.setAttribute(&quot;aria-describedby&quot;, &quot;instructions&quot;);
+      }
+    }
+
+    function showError(message, invalidFields) {
+      error.textContent = message;
+      error.hidden = false;
+
+      for (const field of invalidFields) {
+        field.setAttribute(&quot;aria-invalid&quot;, &quot;true&quot;);
+        field.setAttribute(&quot;aria-describedby&quot;, &quot;instructions error&quot;);
+      }
+    }
+
+    function validateCount(field, ticketType) {
+      const raw = field.value;
+
+      if (field.validity.badInput) {
+        return &quot;Enter a whole number from 0 to 8 for &quot; + ticketType + &quot; tickets.&quot;;
+      }
+
+      if (raw === &quot;&quot;) {
+        return &quot;Enter the number of &quot; + ticketType + &quot; tickets. Use 0 if none.&quot;;
+      }
+
+      if (Number(raw) &lt; 0) {
+        return &quot;The number of &quot; + ticketType + &quot; tickets cannot be negative.&quot;;
+      }
+
+      if (!/^[0-9]+$/.test(raw) || !Number.isSafeInteger(Number(raw))) {
+        return &quot;Enter a whole number from 0 to 8 for &quot; + ticketType + &quot; tickets.&quot;;
+      }
+
+      if (Number(raw) &gt; 8) {
+        return &quot;Enter no more than 8 &quot; + ticketType + &quot; tickets.&quot;;
+      }
+
+      return &quot;&quot;;
+    }
+
+    for (const field of fields) {
+      field.addEventListener(&quot;input&quot;, clearFeedback);
+
+      field.addEventListener(&quot;focus&quot;, function () {
+        this.select();
+      });
+    }
+
+    form.addEventListener(&quot;submit&quot;, function (event) {
+      event.preventDefault();
+      clearFeedback();
+
+      const adultError = validateCount(adults, &quot;adult&quot;);
+      const childError = validateCount(children, &quot;child&quot;);
+
+      if (adultError || childError) {
+        const invalidFields = [];
+
+        if (adultError) invalidFields.push(adults);
+        if (childError) invalidFields.push(children);
+
+        showError([adultError, childError].filter(Boolean).join(&quot; &quot;), invalidFields);
+        return;
+      }
+
+      const adultCount = Number(adults.value);
+      const childCount = Number(children.value);
+      const ticketCount = adultCount + childCount;
+
+      if (ticketCount &lt; 1) {
+        showError(&quot;Enter at least 1 adult or child ticket.&quot;, fields);
+        return;
+      }
+
+      if (ticketCount &gt; 8) {
+        showError(
+          &quot;You entered &quot; + ticketCount + &quot; tickets. Reduce the total to 8 or fewer.&quot;,
+          fields
+        );
+        return;
+      }
+
+      // Work in integer cents and round the discounted total half up.
+      const subtotalCents = adultCount * 1250 + childCount * 675;
+      const finalCents = ticketCount &gt;= 4
+        ? Math.floor((subtotalCents * 9 + 5) / 10)
+        : subtotalCents;
+
+      const dollars = Math.floor(finalCents / 100);
+      const cents = String(finalCents % 100).padStart(2, &quot;0&quot;);
+
+      total.textContent = &quot;$&quot; + dollars + &quot;.&quot; + cents;
+      result.hidden = false;
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></div></details><details><summary>Coach 2 · 8/8</summary><div class="pair"><div><h3>Browser checks</h3><ul><li><b>Labels and initial values</b> · pass</li><li><b>Regular orders</b> · pass</li><li><b>Discount starts at four</b> · pass</li><li><b>Half-cent rounding</b> · pass</li><li><b>One to eight tickets</b> · pass</li><li><b>Reject invalid counts</b> · pass</li><li><b>Keyboard flow</b> · pass</li><li><b>Layout and offline load</b> · pass</li></ul><small>Sample n15</small></div><iframe sandbox="allow-scripts allow-forms" loading="lazy" title="Coach 2 ticket calculator" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Box Office | Ticket Calculator&lt;/title&gt;
+  &lt;style&gt;
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      color-scheme: light;
+      --paper: #fffdf8;
+      --ink: #28221f;
+      --muted: #655c55;
+      --wine: #77233e;
+      --wine-dark: #59162d;
+      --line: #ddd3c6;
+      --focus: #1765a0;
+      --success: #19513b;
+      --danger: #a12626;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(12px, 4vw, 40px);
+      background: #eee9e0;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, sans-serif;
+      line-height: 1.5;
+    }
+
+    main {
+      width: min(100%, 460px);
+      min-width: 0;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgb(55 37 24 / 9%);
+    }
+
+    header {
+      padding: 26px clamp(20px, 5vw, 32px);
+      background: var(--wine);
+      color: #fffaf1;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, &quot;Times New Roman&quot;, serif;
+      font-size: clamp(1.75rem, 7vw, 2.25rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+
+    form {
+      padding: 24px clamp(18px, 5vw, 32px) 28px;
+    }
+
+    .instructions {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .ticket-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(80px, 30%);
+      align-items: center;
+      gap: 12px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    label {
+      display: block;
+      font-size: 1.125rem;
+      font-weight: 650;
+    }
+
+    .price {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 0.925rem;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input,
+    button {
+      font: inherit;
+      border-radius: 9px;
+      min-height: 56px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    input {
+      padding: 8px 6px;
+      border: 1.5px solid #918579;
+      background: #fff;
+      color: var(--ink);
+      font-size: 1.375rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+
+    input[aria-invalid=&quot;true&quot;] {
+      border: 2px solid var(--danger);
+      background: #fff6f5;
+    }
+
+    input:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    .discount {
+      margin: 4px 0 22px;
+      padding: 13px 14px;
+      border-radius: 8px;
+      background: #f3ead8;
+      color: #594323;
+      font-size: 0.925rem;
+    }
+
+    button {
+      display: block;
+      padding: 14px 16px;
+      border: 0;
+      background: var(--wine);
+      color: #fff;
+      cursor: pointer;
+      font-size: 1.125rem;
+      font-weight: 650;
+      touch-action: manipulation;
+    }
+
+    button:hover {
+      background: var(--wine-dark);
+    }
+
+    button:active {
+      background: #431124;
+    }
+
+    .result {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 2px dashed var(--line);
+    }
+
+    .result-label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    #total {
+      color: var(--success);
+      font-family: Georgia, &quot;Times New Roman&quot;, serif;
+      font-size: clamp(2.5rem, 10vw, 3.25rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #error {
+      margin: 0;
+      padding: 12px 14px;
+      border-left: 4px solid var(--danger);
+      border-radius: 5px;
+      background: #fcece9;
+      color: #8b2020;
+      font-size: 1rem;
+      font-weight: 550;
+    }
+
+    #placeholder {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 360px) {
+      header {
+        padding-block: 20px;
+      }
+
+      form {
+        padding-block: 18px 22px;
+      }
+
+      .ticket-row {
+        padding-block: 13px;
+      }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;header&gt;
+      &lt;p class=&quot;eyebrow&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.7&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;
+          &lt;path d=&quot;M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4V5Z&quot;/&gt;
+          &lt;path d=&quot;M15 5v2m0 4v2m0 4v2&quot;/&gt;
+        &lt;/svg&gt;
+        Box office
+      &lt;/p&gt;
+      &lt;h1&gt;Ticket calculator&lt;/h1&gt;
+    &lt;/header&gt;
+
+    &lt;form id=&quot;ticket-form&quot; novalidate autocomplete=&quot;off&quot;&gt;
+      &lt;p class=&quot;instructions&quot; id=&quot;instructions&quot;&gt;Enter 1 to 8 tickets in total. Use whole numbers only.&lt;/p&gt;
+
+      &lt;div class=&quot;ticket-row&quot;&gt;
+        &lt;div&gt;
+          &lt;label for=&quot;adults&quot;&gt;Adult tickets&lt;/label&gt;
+          &lt;span class=&quot;price&quot; id=&quot;adult-price&quot;&gt;$12.50 each&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;input
+          type=&quot;number&quot;
+          id=&quot;adults&quot;
+          name=&quot;adults&quot;
+          min=&quot;0&quot;
+          max=&quot;8&quot;
+          step=&quot;1&quot;
+          value=&quot;0&quot;
+          inputmode=&quot;numeric&quot;
+          aria-describedby=&quot;adult-price instructions&quot;
+          required
+        &gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;ticket-row&quot;&gt;
+        &lt;div&gt;
+          &lt;label for=&quot;children&quot;&gt;Child tickets&lt;/label&gt;
+          &lt;span class=&quot;price&quot; id=&quot;child-price&quot;&gt;$6.75 each&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;input
+          type=&quot;number&quot;
+          id=&quot;children&quot;
+          name=&quot;children&quot;
+          min=&quot;0&quot;
+          max=&quot;8&quot;
+          step=&quot;1&quot;
+          value=&quot;0&quot;
+          inputmode=&quot;numeric&quot;
+          aria-describedby=&quot;child-price instructions&quot;
+          required
+        &gt;
+      &lt;/div&gt;
+
+      &lt;p class=&quot;discount&quot;&gt;&lt;strong&gt;10% off&lt;/strong&gt; your whole order for 4 or more tickets.&lt;/p&gt;
+
+      &lt;button type=&quot;submit&quot; id=&quot;calculate&quot;&gt;Calculate&lt;/button&gt;
+
+      &lt;div class=&quot;result&quot;&gt;
+        &lt;div id=&quot;amount-area&quot; role=&quot;status&quot; aria-live=&quot;polite&quot; aria-atomic=&quot;true&quot;&gt;
+          &lt;span class=&quot;result-label&quot; id=&quot;total-label&quot;&gt;Total due&lt;/span&gt;
+          &lt;output id=&quot;total&quot; for=&quot;adults children&quot; aria-labelledby=&quot;total-label&quot; hidden&gt;&lt;/output&gt;
+          &lt;p id=&quot;placeholder&quot;&gt;Enter ticket counts and select Calculate.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;p id=&quot;error&quot; role=&quot;alert&quot; aria-atomic=&quot;true&quot; hidden&gt;&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  &lt;/main&gt;
+
+  &lt;script&gt;
+    &quot;use strict&quot;;
+
+    const form = document.getElementById(&quot;ticket-form&quot;);
+    const adults = document.getElementById(&quot;adults&quot;);
+    const children = document.getElementById(&quot;children&quot;);
+    const total = document.getElementById(&quot;total&quot;);
+    const error = document.getElementById(&quot;error&quot;);
+    const placeholder = document.getElementById(&quot;placeholder&quot;);
+    const totalLabel = document.getElementById(&quot;total-label&quot;);
+    const inputs = [adults, children];
+
+    const ADULT_CENTS = 1250;
+    const CHILD_CENTS = 675;
+    const MAX_TICKETS = 8;
+
+    function clearResult() {
+      total.textContent = &quot;&quot;;
+      total.hidden = true;
+      error.textContent = &quot;&quot;;
+      error.hidden = true;
+      totalLabel.hidden = false;
+      placeholder.hidden = false;
+
+      for (const input of inputs) {
+        input.removeAttribute(&quot;aria-invalid&quot;);
+        input.removeAttribute(&quot;aria-errormessage&quot;);
+      }
+    }
+
+    function showError(message, invalidInputs) {
+      placeholder.hidden = true;
+      totalLabel.hidden = true;
+
+      for (const input of invalidInputs) {
+        input.setAttribute(&quot;aria-invalid&quot;, &quot;true&quot;);
+        input.setAttribute(&quot;aria-errormessage&quot;, &quot;error&quot;);
+      }
+
+      error.hidden = false;
+      error.textContent = message;
+    }
+
+    function validateCount(input, name) {
+      const value = input.value;
+
+      if (input.validity.badInput) {
+        return name + &quot; tickets must be a whole number from 0 to 8.&quot;;
+      }
+
+      if (value === &quot;&quot;) {
+        return &quot;Enter a &quot; + name.toLowerCase() + &quot; ticket count. Use 0 if there are none.&quot;;
+      }
+
+      if (!/^\d+$/.test(value)) {
+        return name + &quot; tickets must be a whole number from 0 to 8.&quot;;
+      }
+
+      if (Number(value) &gt; MAX_TICKETS) {
+        return &quot;Enter no more than 8 &quot; + name.toLowerCase() + &quot; tickets.&quot;;
+      }
+
+      return &quot;&quot;;
+    }
+
+    for (const input of inputs) {
+      input.addEventListener(&quot;input&quot;, clearResult);
+      input.addEventListener(&quot;focus&quot;, function () {
+        this.select();
+      });
+    }
+
+    form.addEventListener(&quot;submit&quot;, function (event) {
+      event.preventDefault();
+      clearResult();
+
+      const adultError = validateCount(adults, &quot;Adult&quot;);
+      const childError = validateCount(children, &quot;Child&quot;);
+
+      if (adultError || childError) {
+        const invalidInputs = [];
+        if (adultError) invalidInputs.push(adults);
+        if (childError) invalidInputs.push(children);
+
+        showError(
+          [adultError, childError].filter(Boolean).join(&quot; &quot;),
+          invalidInputs
+        );
+        return;
+      }
+
+      const adultCount = Number(adults.value);
+      const childCount = Number(children.value);
+      const ticketCount = adultCount + childCount;
+
+      if (ticketCount &lt; 1) {
+        showError(&quot;Enter at least 1 adult or child ticket.&quot;, inputs);
+        return;
+      }
+
+      if (ticketCount &gt; MAX_TICKETS) {
+        showError(
+          &quot;You entered &quot; + ticketCount + &quot; tickets. Reduce the total to 8 or fewer.&quot;,
+          inputs
+        );
+        return;
+      }
+
+      const subtotalCents =
+        adultCount * ADULT_CENTS + childCount * CHILD_CENTS;
+
+      // Apply the discount once, rounding half a cent upward.
+      const finalCents = ticketCount &gt;= 4
+        ? Math.floor((subtotalCents * 90 + 50) / 100)
+        : subtotalCents;
+
+      const dollars = Math.floor(finalCents / 100);
+      const cents = String(finalCents % 100).padStart(2, &quot;0&quot;);
+
+      placeholder.hidden = true;
+      total.hidden = false;
+      total.textContent = &quot;$&quot; + dollars + &quot;.&quot; + cents;
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;"></iframe></div></details><details><summary>Separate plain run · 8/8</summary><div class="pair"><div><h3>Browser checks</h3><ul><li><b>Labels and initial values</b> · pass</li><li><b>Regular orders</b> · pass</li><li><b>Discount starts at four</b> · pass</li><li><b>Half-cent rounding</b> · pass</li><li><b>One to eight tickets</b> · pass</li><li><b>Reject invalid counts</b> · pass</li><li><b>Keyboard flow</b> · pass</li><li><b>Layout and offline load</b> · pass</li></ul><small>Sample g51</small></div><iframe sandbox="allow-scripts allow-forms" loading="lazy" title="Separate plain run ticket calculator" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; img-src data:; form-action &#x27;none&#x27;&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Box Office • Ticket Calculator&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(12px,4vw,36px);min-height:100vh;min-height:100svh;display:flex;background:#192635;color:#20283a;font:1rem/1.45 system-ui,sans-serif}
+main{margin:auto;width:min(100%,460px);min-width:0;background:#fff9eb;border-radius:18px;overflow:hidden;box-shadow:0 16px 42px #0003}
+header,form{padding:clamp(18px,5vw,32px)}
+header{background:#862e41;color:white}
+header p{color:#ffdaaa;text-transform:uppercase;letter-spacing:.18em;font-size:.8rem;font-weight:750}
+h1,p{margin:0}
+h1{font: bold clamp(1.7rem,6vw,2.4rem)/1.2 Georgia,serif;margin-top:6px}
+#rules{margin-bottom:18px}
+label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;margin:14px 0}
+small{display:block;font-weight:450;color:#555666;font-size:.925rem}
+input,button{font:inherit;border-radius:9px;min-height:54px}
+input{width:42%;min-width:0;border:1.5px solid #777984;color:inherit;font-size:1.25rem;padding:8px;text-align:center}
+input[aria-invalid=true]{border:2px solid #a31734}
+button{margin-top:8px;width:100%;border:0;background:#862e41;color:white;font-size:1.1rem;font-weight:700;cursor:pointer}
+button:hover{background:#6d1e31}
+:focus-visible{outline:3px solid #0066af;outline-offset:3px}
+footer{border-top:2px dashed #c9bfae;margin-top:24px;padding-top:16px;min-height:70px;display:grid;align-items:center}
+#total{font-size:2rem;font-weight:750;color:#145740;text-align:center}
+#error{font-weight:650;color:#961933}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+&lt;header&gt;&lt;p&gt;Community Theatre&lt;/p&gt;&lt;h1&gt;Ticket Calculator&lt;/h1&gt;&lt;/header&gt;
+&lt;form novalidate&gt;
+&lt;p id=&quot;rules&quot;&gt;Enter 1–8 tickets per order. &lt;strong&gt;Save 10%&lt;/strong&gt; on the entire order with 4 or more tickets.&lt;/p&gt;
+&lt;label for=&quot;adults&quot;&gt;&lt;span&gt;Adult tickets&lt;small&gt;$12.50 each&lt;/small&gt;&lt;/span&gt;
+&lt;input id=&quot;adults&quot; type=&quot;number&quot; inputmode=&quot;numeric&quot; min=&quot;0&quot; max=&quot;8&quot; step=&quot;1&quot; value=&quot;0&quot; required aria-describedby=&quot;rules&quot;&gt;&lt;/label&gt;
+&lt;label for=&quot;children&quot;&gt;&lt;span&gt;Child tickets&lt;small&gt;$6.75 each&lt;/small&gt;&lt;/span&gt;
+&lt;input id=&quot;children&quot; type=&quot;number&quot; inputmode=&quot;numeric&quot; min=&quot;0&quot; max=&quot;8&quot; step=&quot;1&quot; value=&quot;0&quot; required aria-describedby=&quot;rules&quot;&gt;&lt;/label&gt;
+&lt;button type=&quot;submit&quot; id=&quot;calculate&quot;&gt;Calculate&lt;/button&gt;
+&lt;footer&gt;
+&lt;output id=&quot;total&quot; for=&quot;adults children&quot; aria-label=&quot;Total due&quot; aria-live=&quot;polite&quot;&gt;&lt;/output&gt;
+&lt;p id=&quot;error&quot; role=&quot;alert&quot;&gt;&lt;/p&gt;
+&lt;/footer&gt;
+&lt;/form&gt;
+&lt;/main&gt;
+&lt;script&gt;
+const form = document.querySelector(&#x27;form&#x27;);
+const fields = Array.from(form.querySelectorAll(&#x27;input&#x27;));
+const total = document.getElementById(&#x27;total&#x27;);
+const error = document.getElementById(&#x27;error&#x27;);
+function clearResult() {
+  total.textContent = &#x27;&#x27;;
+  error.textContent = &#x27;&#x27;;
+  for (const field of fields) field.removeAttribute(&#x27;aria-invalid&#x27;);
+}
+form.addEventListener(&#x27;input&#x27;, clearResult);
+for (const field of fields) field.addEventListener(&#x27;focus&#x27;, () =&gt; field.select());
+form.addEventListener(&#x27;submit&#x27;, event =&gt; {
+  event.preventDefault();
+  clearResult();
+  const messages = [];
+  fields.forEach((field, index) =&gt; {
+    if (!/^\d+$/.test(field.value) || field.valueAsNumber &gt; 8) {
+      field.setAttribute(&#x27;aria-invalid&#x27;, &#x27;true&#x27;);
+      messages.push(&#x27;Enter a whole number from 0 to 8 for &#x27; + (index ? &#x27;child&#x27; : &#x27;adult&#x27;) + &#x27; tickets.&#x27;);
+    }
+  });
+  if (messages.length) {
+    error.textContent = messages.join(&#x27; &#x27;);
+    return;
+  }
+  const [adults, children] = fields.map(field =&gt; field.valueAsNumber);
+  const count = adults + children;
+  if (count &lt; 1 || count &gt; 8) {
+    error.textContent = count === 0 ? &#x27;Add at least 1 ticket.&#x27; : &#x27;Reduce the combined ticket count to 8 or fewer.&#x27;;
+    return;
+  }
+  const cents = adults * 1250 + children * 675;
+  const due = count &gt;= 4 ? Math.floor((cents * 9 + 5) / 10) : cents;
+  total.textContent = &#x27;$&#x27; + (due / 100).toFixed(2);
+});
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe></div></details>
+<h2>What the checks cover</h2>
+<p>We checked named controls and zero starting values, regular prices, the four-ticket threshold, half-cent rounding, order limits, invalid entries and recovery, keyboard operation, and layout at 320 and 1280 pixels. The layout group also checked for unexpected network activity and script errors during initial display and resizing.</p>
+<p>Before generating any submissions, the starter scored 0/8 and a working reference scored 8/8. The grader caught seven intentional defects affecting labels, pricing, discount threshold, rounding, order limits, fractions and control height.</p>
+<p>We froze the task, scoring rules and run order before generation. The browser checker received the HTML documents under anonymous IDs. A fresh subagent completed the same plain request separately after the CLI interruption. Its delivery method differed, and we could not verify its exact model, time or token count. Chrome 159 and Playwright 1.66 ran against an isolated local origin with outside requests blocked. The interactive examples here use sandboxed frames. The archived HTML preserves each original submission. We did not grade appearance.</p>
+<p>This fresh local study uses a plain-language request with a shared technical delivery contract. Each scheduled run used a fresh read-only Codex CLI 0.180.0 session with medium effort requested and a 240-second cap. The default model ID was unavailable. The agent could only return HTML. We tested the effect of including Coach text. Automatic skill discovery, tool selection, recovery and native activation remain untested.</p>
+<p>Extract the ZIP and run <code>python verify.py</code> to check the saved files. To repeat the browser checks with Python Playwright and local Chrome, set <code>CHROME_PATH</code> to the executable and run <code>python verify.py --browser</code>.</p>
+<div class="links"><a href="evidence.zip" download>Download submissions and tests (ZIP)</a><a href="results.json">Read receipts (JSON)</a><a href="../../downloads/level-up-coach/SKILL.md" download>Download Coach v2</a></div></main></body></html>

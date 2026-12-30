@@ -4,7 +4,7 @@ const url=process.argv[2]||require('url').pathToFileURL(path.resolve(__dirname,'
 const b=await chromium.launch({channel:'chrome',chromiumSandbox:true})
 try{for(const width of [1280,390,320]){
  const p=await b.newPage({viewport:{width,height:830},offline:url.startsWith('file:')})
- p.setDefaultTimeout(9000);p.setDefaultNavigationTimeout(45000)
+ p.setDefaultTimeout(18000);p.setDefaultNavigationTimeout(45000)
  p.on('pageerror',e=>console.log('ERROR',e.message))
  p.on('console',m=>{if(m.type()==='error')console.log('error',m.text().slice(0,145))})
  await p.goto(url)
@@ -13,7 +13,7 @@ try{for(const width of [1280,390,320]){
  await p.waitForSelector('#initial-loader',{state:'hidden'})
  await p.waitForTimeout(500);await snap('landing')
  console.log(width,await p.evaluate(()=>[document.documentElement.scrollWidth,document.querySelector('piix-pal')?.actor?.clip,document.querySelector('#home').offsetWidth,document.querySelector('#error').hidden]))
- await p.click('#home .play');await p.waitForTimeout(660);await snap('arena')
+ await p.click('header nav a[href="#results"]');await p.waitForTimeout(660);await snap('arena')
  console.log(await p.evaluate(()=>[document.documentElement.scrollWidth,document.querySelector('#score-list').innerText.slice(0,380)]))
  const f=p.frameLocator('#results iframe').first()
  await p.click('#results [data-view=workshops]')

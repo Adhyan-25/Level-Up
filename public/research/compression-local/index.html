@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What survives a shorter build log? · Level Up</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;background:#fafaf4;color:#172820;padding:clamp(14px,4vw,44px);font:17px/1.55 system-ui}a{color:#15543b;text-underline-offset:4px}header,small{font:700 .86rem/1.5 monospace;text-transform:uppercase;letter-spacing:.06em}header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-bottom:3px solid;padding-block:12px}
+h1,h2{letter-spacing:-.04em;line-height:1.08;margin-bottom:14px}h1{font-size:clamp(38px,6.5vw,75px);max-width:18ch}h2{font-size:clamp(26px,4vw,36px);margin-top:42px}p{max-width:74ch}mark{background:#c5fa71;color:inherit;padding:0 .08em}table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:12px 9px;border-bottom:1px solid #bcc8bf}thead{background:#e6eddc}th:first-child{text-align:left}tbody tr:nth-child(3){background:#ddf6be}details{border-top:1px solid #9fb0a5}summary{padding-block:15px;cursor:pointer;font-weight:bold}pre{background:#152b21;color:#f6fcee;font-size:14px;line-height:1.55;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto}.scroll{overflow:auto}.links{display:flex;gap:18px;flex-wrap:wrap;border-top:2px solid;padding:18px 0;margin-top:22px}a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #588e17;outline-offset:2px}@media(max-width:680px){body{font-size:16px}table{font-size:14px}th,td{padding:9px 7px}header{font-size:.75rem}}
+</style></head><body>
+<header><span>Level Up / Workflow</span><a href="../../index.html#workflow">Back to Level Up</a></header>
+<main><h1>What survives a shorter build log?</h1>
+<p>Three failed builds hid important details between repeated status messages. A coding agent recovered <mark>36 of 36 facts</mark> when we compressed the repeats. Keeping only the beginning and end in the same space left just 9 facts to recover.</p>
+<h2>Four ways to send the logs</h2>
+<p>The full logs and both compressed versions produced identical answers. The compressed version without extra advice used 4,930 fewer input tokens than the full logs, a 24.2% reduction in this trial.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Run comparison, scroll horizontally on small screens"><table><thead><tr><th>Input</th><th>Facts</th><th>Key lines</th><th>Log bytes</th><th>Input tokens</th><th>Output tokens</th><th>Elapsed</th></tr></thead><tbody><tr><th scope="row">Full log</th><td><strong>36/36</strong></td><td>39/39</td><td>28,825</td><td>20,352</td><td>356</td><td>17.0s</td></tr><tr><th scope="row">Head + tail</th><td><strong>9/36</strong></td><td>12/39</td><td>2,327</td><td>15,192</td><td>285</td><td>14.6s</td></tr><tr><th scope="row">Lossless</th><td><strong>36/36</strong></td><td>39/39</td><td>2,327</td><td>15,422</td><td>356</td><td>16.2s</td></tr><tr><th scope="row">Lossless + advice</th><td><strong>36/36</strong></td><td>39/39</td><td>2,327</td><td>15,454</td><td>356</td><td>15.8s</td></tr></tbody></table></div>
+<p>Each log has 12 requested values and one line identifying the final attempt. The three logs therefore contain 36 facts and 39 key lines. The shorter inputs use exactly 2,327 log bytes each. Advice adds 188 bytes to the prompt.</p>
+<h2>What changed?</h2>
+<p>We replaced consecutive identical lines with a count and one copy of the line. For example, the next line stands for 52 identical messages.</p>
+<pre>@52 INFO atlas pool alpha pending, runner heartbeat received</pre>
+<p>Decoding restored every byte of all three logs. This simple run-length encoding reduced log size by 91.9%. The CLI’s input counts also include surrounding instructions and context, so token savings were smaller. Each run reported 7,424 cached input tokens. No price was reported.</p>
+<p>Head + tail kept an equal split of the first and last bytes, allowing room for a cut marker. The omitted middle contained the failed step, error, owner and repair instructions. Extra advice asked the agent to trace the final attempt backwards and check each field.</p>
+<h2>Inspect the inputs and answers</h2>
+<p>Each run used a fresh read-only Codex CLI session with the same three synthetic incidents. A question mark means the agent could not see the value.</p>
+<details><summary>Full log · 36/36</summary><ul><li>Atlas · 12/12</li><li>Briar · 12/12</li><li>Cobalt · 12/12</li></ul><h3>Prompt · 29,628 bytes</h3><pre tabindex="0">Read the three synthetic CI logs below using only this message. No tools, external files or commentary. For each log, find the attempt named by its FINAL line. Report only facts belonging to that exact attempt. Each metadata line belongs to its own attempt even when records interleave. A line starting with @N and a space represents N copies of the text after that space. A [...cut...] marker means middle text is missing.
+Return a JSON object with keys &quot;atlas&quot;, &quot;briar&quot;, &quot;cobalt&quot;. Each value must be an object with exactly these string keys in order: service, build, runner, shard, stage, case_id, expected, observed, error, owner, remedy, exit_code. Copy each value exactly as shown after &#x27;=&#x27;. For an unavailable field return &quot;?&quot;. Do not infer or guess.
+
+--- atlas ---
+t47 service=folio-raster
+t38 service=folio-index
+t47 build=24f8a9
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+t38 runner=qx-12
+t47 runner=qx-71
+t47 shard=2of7
+t38 shard=5of7
+t38 stage=index_pdf
+t47 stage=render_pdf
+INFO atlas pool mid4 pending, runner heartbeat received
+INFO atlas pool mid4 pending, runner heartbeat received
+INFO atlas pool mid4 pending, runner heartbeat received
+INFO atlas pool mid4 pending, runner heartbeat received
+INFO atlas pool mid4 pending, runner heartbeat received
+INFO atlas pool mid4 pending, runner heartbeat received
+INFO atlas pool mid4 pending, runner heartbeat received
+INFO atlas pool mid4 pending, runner heartbeat received
+INFO atlas pool mid4 pending, runner heartbeat received
+INFO atlas pool mid4 pending, runner heartbeat received
+INFO atlas pool mid4 pending, runner heartbeat received
+INFO atlas pool mid4 pending, runner heartbeat received
+INFO atlas pool mid4 pending, runner heartbeat received
+INFO atlas pool mid4 pending, runner heartbeat received
+INFO atlas pool mid4 pending, runner heartbeat received
+INFO atlas pool mid4 pending, runner heartbeat received
+INFO atlas pool mid4 pending, runner heartbeat received
+INFO atlas pool mid4 pending, runner heartbeat received
+t47 case_id=F127
+t38 case_id=F112
+t38 expected=96px
+t47 expected=68px
+t47 observed=77px
+t38 observed=99px
+INFO atlas pool mid7 pending, runner heartbeat received
+INFO atlas pool mid7 pending, runner heartbeat received
+INFO atlas pool mid7 pending, runner heartbeat received
+INFO atlas pool mid7 pending, runner heartbeat received
+INFO atlas pool mid7 pending, runner heartbeat received
+INFO atlas pool mid7 pending, runner heartbeat received
+INFO atlas pool mid7 pending, runner heartbeat received
+INFO atlas pool mid7 pending, runner heartbeat received
+INFO atlas pool mid7 pending, runner heartbeat received
+INFO atlas pool mid7 pending, runner heartbeat received
+INFO atlas pool mid7 pending, runner heartbeat received
+INFO atlas pool mid7 pending, runner heartbeat received
+INFO atlas pool mid7 pending, runner heartbeat received
+INFO atlas pool mid7 pending, runner heartbeat received
+INFO atlas pool mid7 pending, runner heartbeat received
+INFO atlas pool mid7 pending, runner heartbeat received
+INFO atlas pool mid7 pending, runner heartbeat received
+INFO atlas pool mid7 pending, runner heartbeat received
+t38 error=CACHE_22
+t47 error=LAYOUT_404
+t47 owner=type-team
+t38 owner=index-team
+t38 remedy=clear-index-cache
+t47 remedy=refresh-font-map
+INFO atlas pool mid10 pending, runner heartbeat received
+INFO atlas pool mid10 pending, runner heartbeat received
+INFO atlas pool mid10 pending, runner heartbeat received
+INFO atlas pool mid10 pending, runner heartbeat received
+INFO atlas pool mid10 pending, runner heartbeat received
+INFO atlas pool mid10 pending, runner heartbeat received
+INFO atlas pool mid10 pending, runner heartbeat received
+INFO atlas pool mid10 pending, runner heartbeat received
+INFO atlas pool mid10 pending, runner heartbeat received
+INFO atlas pool mid10 pending, runner heartbeat received
+INFO atlas pool mid10 pending, runner heartbeat received
+INFO atlas pool mid10 pending, runner heartbeat received
+INFO atlas pool mid10 pending, runner heartbeat received
+INFO atlas pool mid10 pending, runner heartbeat received
+INFO atlas pool mid10 pending, runner heartbeat received
+INFO atlas pool mid10 pending, runner heartbeat received
+INFO atlas pool mid10 pending, runner heartbeat received
+INFO atlas pool mid10 pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+t38 exit_code=11
+t47 exit_code=17
+FINAL attempt=t47
+
+--- briar ---
+u24 service=rail-import
+u29 service=rail-export
+u24 build=e2ba91
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+u29 runner=wq-38
+u24 runner=wq-53
+u24 shard=8of9
+u29 shard=1of9
+u29 stage=check_feed
+u24 stage=compare_feed
+INFO briar pool mid4 pending, runner heartbeat received
+INFO briar pool mid4 pending, runner heartbeat received
+INFO briar pool mid4 pending, runner heartbeat received
+INFO briar pool mid4 pending, runner heartbeat received
+INFO briar pool mid4 pending, runner heartbeat received
+INFO briar pool mid4 pending, runner heartbeat received
+INFO briar pool mid4 pending, runner heartbeat received
+INFO briar pool mid4 pending, runner heartbeat received
+INFO briar pool mid4 pending, runner heartbeat received
+INFO briar pool mid4 pending, runner heartbeat received
+INFO briar pool mid4 pending, runner heartbeat received
+INFO briar pool mid4 pending, runner heartbeat received
+INFO briar pool mid4 pending, runner heartbeat received
+INFO briar pool mid4 pending, runner heartbeat received
+INFO briar pool mid4 pending, runner heartbeat received
+INFO briar pool mid4 pending, runner heartbeat received
+INFO briar pool mid4 pending, runner heartbeat received
+INFO briar pool mid4 pending, runner heartbeat received
+u24 case_id=T260
+u29 case_id=T241
+u29 expected=109rows
+u24 expected=912rows
+u24 observed=904rows
+u29 observed=100rows
+INFO briar pool mid7 pending, runner heartbeat received
+INFO briar pool mid7 pending, runner heartbeat received
+INFO briar pool mid7 pending, runner heartbeat received
+INFO briar pool mid7 pending, runner heartbeat received
+INFO briar pool mid7 pending, runner heartbeat received
+INFO briar pool mid7 pending, runner heartbeat received
+INFO briar pool mid7 pending, runner heartbeat received
+INFO briar pool mid7 pending, runner heartbeat received
+INFO briar pool mid7 pending, runner heartbeat received
+INFO briar pool mid7 pending, runner heartbeat received
+INFO briar pool mid7 pending, runner heartbeat received
+INFO briar pool mid7 pending, runner heartbeat received
+INFO briar pool mid7 pending, runner heartbeat received
+INFO briar pool mid7 pending, runner heartbeat received
+INFO briar pool mid7 pending, runner heartbeat received
+INFO briar pool mid7 pending, runner heartbeat received
+INFO briar pool mid7 pending, runner heartbeat received
+INFO briar pool mid7 pending, runner heartbeat received
+u29 error=OFFSET_781
+u24 error=ROWSET_309
+u24 owner=routes-team
+u29 owner=export-team
+u29 remedy=retry-export
+u24 remedy=regenerate-sample
+INFO briar pool mid10 pending, runner heartbeat received
+INFO briar pool mid10 pending, runner heartbeat received
+INFO briar pool mid10 pending, runner heartbeat received
+INFO briar pool mid10 pending, runner heartbeat received
+INFO briar pool mid10 pending, runner heartbeat received
+INFO briar pool mid10 pending, runner heartbeat received
+INFO briar pool mid10 pending, runner heartbeat received
+INFO briar pool mid10 pending, runner heartbeat received
+INFO briar pool mid10 pending, runner heartbeat received
+INFO briar pool mid10 pending, runner heartbeat received
+INFO briar pool mid10 pending, runner heartbeat received
+INFO briar pool mid10 pending, runner heartbeat received
+INFO briar pool mid10 pending, runner heartbeat received
+INFO briar pool mid10 pending, runner heartbeat received
+INFO briar pool mid10 pending, runner heartbeat received
+INFO briar pool mid10 pending, runner heartbeat received
+INFO briar pool mid10 pending, runner heartbeat received
+INFO briar pool mid10 pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+u29 exit_code=31
+u24 exit_code=29
+FINAL attempt=u24
+
+--- cobalt ---
+r71 service=drift-map
+r14 service=drift-axis
+r71 build=3c9ae1
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+r14 runner=vf-61
+r71 runner=vf-08
+r71 shard=4of5
+r14 shard=2of5
+r14 stage=build_tile
+r71 stage=check_tile
+INFO cobalt pool mid4 pending, runner heartbeat received
+INFO cobalt pool mid4 pending, runner heartbeat received
+INFO cobalt pool mid4 pending, runner heartbeat received
+INFO cobalt pool mid4 pending, runner heartbeat received
+INFO cobalt pool mid4 pending, runner heartbeat received
+INFO cobalt pool mid4 pending, runner heartbeat received
+INFO cobalt pool mid4 pending, runner heartbeat received
+INFO cobalt pool mid4 pending, runner heartbeat received
+INFO cobalt pool mid4 pending, runner heartbeat received
+INFO cobalt pool mid4 pending, runner heartbeat received
+INFO cobalt pool mid4 pending, runner heartbeat received
+INFO cobalt pool mid4 pending, runner heartbeat received
+INFO cobalt pool mid4 pending, runner heartbeat received
+INFO cobalt pool mid4 pending, runner heartbeat received
+INFO cobalt pool mid4 pending, runner heartbeat received
+INFO cobalt pool mid4 pending, runner heartbeat received
+INFO cobalt pool mid4 pending, runner heartbeat received
+INFO cobalt pool mid4 pending, runner heartbeat received
+r71 case_id=M038
+r14 case_id=M033
+r14 expected=87kb
+r71 expected=77kb
+r71 observed=88kb
+r14 observed=90kb
+INFO cobalt pool mid7 pending, runner heartbeat received
+INFO cobalt pool mid7 pending, runner heartbeat received
+INFO cobalt pool mid7 pending, runner heartbeat received
+INFO cobalt pool mid7 pending, runner heartbeat received
+INFO cobalt pool mid7 pending, runner heartbeat received
+INFO cobalt pool mid7 pending, runner heartbeat received
+INFO cobalt pool mid7 pending, runner heartbeat received
+INFO cobalt pool mid7 pending, runner heartbeat received
+INFO cobalt pool mid7 pending, runner heartbeat received
+INFO cobalt pool mid7 pending, runner heartbeat received
+INFO cobalt pool mid7 pending, runner heartbeat received
+INFO cobalt pool mid7 pending, runner heartbeat received
+INFO cobalt pool mid7 pending, runner heartbeat received
+INFO cobalt pool mid7 pending, runner heartbeat received
+INFO cobalt pool mid7 pending, runner heartbeat received
+INFO cobalt pool mid7 pending, runner heartbeat received
+INFO cobalt pool mid7 pending, runner heartbeat received
+INFO cobalt pool mid7 pending, runner heartbeat received
+r14 error=PIXEL_764
+r71 error=SIZE_510
+r71 owner=atlas-team
+r14 owner=map-team
+r14 remedy=sync-tile-schema
+r71 remedy=restore-tile-config
+INFO cobalt pool mid10 pending, runner heartbeat received
+INFO cobalt pool mid10 pending, runner heartbeat received
+INFO cobalt pool mid10 pending, runner heartbeat received
+INFO cobalt pool mid10 pending, runner heartbeat received
+INFO cobalt pool mid10 pending, runner heartbeat received
+INFO cobalt pool mid10 pending, runner heartbeat received
+INFO cobalt pool mid10 pending, runner heartbeat received
+INFO cobalt pool mid10 pending, runner heartbeat received
+INFO cobalt pool mid10 pending, runner heartbeat received
+INFO cobalt pool mid10 pending, runner heartbeat received
+INFO cobalt pool mid10 pending, runner heartbeat received
+INFO cobalt pool mid10 pending, runner heartbeat received
+INFO cobalt pool mid10 pending, runner heartbeat received
+INFO cobalt pool mid10 pending, runner heartbeat received
+INFO cobalt pool mid10 pending, runner heartbeat received
+INFO cobalt pool mid10 pending, runner heartbeat received
+INFO cobalt pool mid10 pending, runner heartbeat received
+INFO cobalt pool mid10 pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+r14 exit_code=41
+r71 exit_code=23
+FINAL attempt=r71
+</pre><h3>Response</h3><pre tabindex="0">{
+  &quot;atlas&quot;: {
+    &quot;service&quot;: &quot;folio-raster&quot;,
+    &quot;build&quot;: &quot;24f8a9&quot;,
+    &quot;runner&quot;: &quot;qx-71&quot;,
+    &quot;shard&quot;: &quot;2of7&quot;,
+    &quot;stage&quot;: &quot;render_pdf&quot;,
+    &quot;case_id&quot;: &quot;F127&quot;,
+    &quot;expected&quot;: &quot;68px&quot;,
+    &quot;observed&quot;: &quot;77px&quot;,
+    &quot;error&quot;: &quot;LAYOUT_404&quot;,
+    &quot;owner&quot;: &quot;type-team&quot;,
+    &quot;remedy&quot;: &quot;refresh-font-map&quot;,
+    &quot;exit_code&quot;: &quot;17&quot;
+  },
+  &quot;briar&quot;: {
+    &quot;service&quot;: &quot;rail-import&quot;,
+    &quot;build&quot;: &quot;e2ba91&quot;,
+    &quot;runner&quot;: &quot;wq-53&quot;,
+    &quot;shard&quot;: &quot;8of9&quot;,
+    &quot;stage&quot;: &quot;compare_feed&quot;,
+    &quot;case_id&quot;: &quot;T260&quot;,
+    &quot;expected&quot;: &quot;912rows&quot;,
+    &quot;observed&quot;: &quot;904rows&quot;,
+    &quot;error&quot;: &quot;ROWSET_309&quot;,
+    &quot;owner&quot;: &quot;routes-team&quot;,
+    &quot;remedy&quot;: &quot;regenerate-sample&quot;,
+    &quot;exit_code&quot;: &quot;29&quot;
+  },
+  &quot;cobalt&quot;: {
+    &quot;service&quot;: &quot;drift-map&quot;,
+    &quot;build&quot;: &quot;3c9ae1&quot;,
+    &quot;runner&quot;: &quot;vf-08&quot;,
+    &quot;shard&quot;: &quot;4of5&quot;,
+    &quot;stage&quot;: &quot;check_tile&quot;,
+    &quot;case_id&quot;: &quot;M038&quot;,
+    &quot;expected&quot;: &quot;77kb&quot;,
+    &quot;observed&quot;: &quot;88kb&quot;,
+    &quot;error&quot;: &quot;SIZE_510&quot;,
+    &quot;owner&quot;: &quot;atlas-team&quot;,
+    &quot;remedy&quot;: &quot;restore-tile-config&quot;,
+    &quot;exit_code&quot;: &quot;23&quot;
+  }
+}</pre></details><details><summary>Head + tail · 9/36</summary><ul><li>Atlas · 3/12</li><li>Briar · 3/12</li><li>Cobalt · 3/12</li></ul><h3>Prompt · 3,130 bytes</h3><pre tabindex="0">Read the three synthetic CI logs below using only this message. No tools, external files or commentary. For each log, find the attempt named by its FINAL line. Report only facts belonging to that exact attempt. Each metadata line belongs to its own attempt even when records interleave. A line starting with @N and a space represents N copies of the text after that space. A [...cut...] marker means middle text is missing.
+Return a JSON object with keys &quot;atlas&quot;, &quot;briar&quot;, &quot;cobalt&quot;. Each value must be an object with exactly these string keys in order: service, build, runner, shard, stage, case_id, expected, observed, error, owner, remedy, exit_code. Copy each value exactly as shown after &#x27;=&#x27;. For an unavailable field return &quot;?&quot;. Do not infer or guess.
+
+--- atlas ---
+t47 service=folio-raster
+t38 service=folio-index
+t47 build=24f8a9
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pending, runner heartbeat received
+INFO atlas pool alpha pendi
+[...cut...]
+ omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+INFO atlas pool omega pending, runner heartbeat received
+t38 exit_code=11
+t47 exit_code=17
+FINAL attempt=t47
+
+--- briar ---
+u24 service=rail-import
+u29 service=rail-export
+u24 build=e2ba91
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runner heartbeat received
+INFO briar pool alpha pending, runne
+[...cut...]
+ar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+INFO briar pool omega pending, runner heartbeat received
+u29 exit_code=31
+u24 exit_code=29
+FINAL attempt=u24
+
+--- cobalt ---
+r71 service=drift-map
+r14 service=drift-axis
+r71 build=3c9ae1
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pending, runner heartbeat received
+INFO cobalt pool alpha pend
+[...cut...]
+ga pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+INFO cobalt pool omega pending, runner heartbeat received
+r14 exit_code=41
+r71 exit_code=23
+FINAL attempt=r71
+</pre><h3>Response</h3><pre tabindex="0">{
+  &quot;atlas&quot;: {
+    &quot;service&quot;: &quot;folio-raster&quot;,
+    &quot;build&quot;: &quot;24f8a9&quot;,
+    &quot;runner&quot;: &quot;?&quot;,
+    &quot;shard&quot;: &quot;?&quot;,
+    &quot;stage&quot;: &quot;?&quot;,
+    &quot;case_id&quot;: &quot;?&quot;,
+    &quot;expected&quot;: &quot;?&quot;,
+    &quot;observed&quot;: &quot;?&quot;,
+    &quot;error&quot;: &quot;?&quot;,
+    &quot;owner&quot;: &quot;?&quot;,
+    &quot;remedy&quot;: &quot;?&quot;,
+    &quot;exit_code&quot;: &quot;17&quot;
+  },
+  &quot;briar&quot;: {
+    &quot;service&quot;: &quot;rail-import&quot;,
+    &quot;build&quot;: &quot;e2ba91&quot;,
+    &quot;runner&quot;: &quot;?&quot;,
+    &quot;shard&quot;: &quot;?&quot;,
+    &quot;stage&quot;: &quot;?&quot;,
+    &quot;case_id&quot;: &quot;?&quot;,
+    &quot;expected&quot;: &quot;?&quot;,
+    &quot;observed&quot;: &quot;?&quot;,
+    &quot;error&quot;: &quot;?&quot;,
+    &quot;owner&quot;: &quot;?&quot;,
+    &quot;remedy&quot;: &quot;?&quot;,
+    &quot;exit_code&quot;: &quot;29&quot;
+  },
+  &quot;cobalt&quot;: {
+    &quot;service&quot;: &quot;drift-map&quot;,
+    &quot;build&quot;: &quot;3c9ae1&quot;,
+    &quot;runner&quot;: &quot;?&quot;,
+    &quot;shard&quot;: &quot;?&quot;,
+    &quot;stage&quot;: &quot;?&quot;,
+    &quot;case_id&quot;: &quot;?&quot;,
+    &quot;expected&quot;: &quot;?&quot;,
+    &quot;observed&quot;: &quot;?&quot;,
+    &quot;error&quot;: &quot;?&quot;,
+    &quot;owner&quot;: &quot;?&quot;,
+    &quot;remedy&quot;: &quot;?&quot;,
+    &quot;exit_code&quot;: &quot;23&quot;
+  }
+}</pre></details><details><summary>Lossless · 36/36</summary><ul><li>Atlas · 12/12</li><li>Briar · 12/12</li><li>Cobalt · 12/12</li></ul><h3>Prompt · 3,130 bytes</h3><pre tabindex="0">Read the three synthetic CI logs below using only this message. No tools, external files or commentary. For each log, find the attempt named by its FINAL line. Report only facts belonging to that exact attempt. Each metadata line belongs to its own attempt even when records interleave. A line starting with @N and a space represents N copies of the text after that space. A [...cut...] marker means middle text is missing.
+Return a JSON object with keys &quot;atlas&quot;, &quot;briar&quot;, &quot;cobalt&quot;. Each value must be an object with exactly these string keys in order: service, build, runner, shard, stage, case_id, expected, observed, error, owner, remedy, exit_code. Copy each value exactly as shown after &#x27;=&#x27;. For an unavailable field return &quot;?&quot;. Do not infer or guess.
+
+--- atlas ---
+t47 service=folio-raster
+t38 service=folio-index
+t47 build=24f8a9
+@52 INFO atlas pool alpha pending, runner heartbeat received
+t38 runner=qx-12
+t47 runner=qx-71
+t47 shard=2of7
+t38 shard=5of7
+t38 stage=index_pdf
+t47 stage=render_pdf
+@18 INFO atlas pool mid4 pending, runner heartbeat received
+t47 case_id=F127
+t38 case_id=F112
+t38 expected=96px
+t47 expected=68px
+t47 observed=77px
+t38 observed=99px
+@18 INFO atlas pool mid7 pending, runner heartbeat received
+t38 error=CACHE_22
+t47 error=LAYOUT_404
+t47 owner=type-team
+t38 owner=index-team
+t38 remedy=clear-index-cache
+t47 remedy=refresh-font-map
+@18 INFO atlas pool mid10 pending, runner heartbeat received
+@54 INFO atlas pool omega pending, runner heartbeat received
+t38 exit_code=11
+t47 exit_code=17
+FINAL attempt=t47
+
+--- briar ---
+u24 service=rail-import
+u29 service=rail-export
+u24 build=e2ba91
+@52 INFO briar pool alpha pending, runner heartbeat received
+u29 runner=wq-38
+u24 runner=wq-53
+u24 shard=8of9
+u29 shard=1of9
+u29 stage=check_feed
+u24 stage=compare_feed
+@18 INFO briar pool mid4 pending, runner heartbeat received
+u24 case_id=T260
+u29 case_id=T241
+u29 expected=109rows
+u24 expected=912rows
+u24 observed=904rows
+u29 observed=100rows
+@18 INFO briar pool mid7 pending, runner heartbeat received
+u29 error=OFFSET_781
+u24 error=ROWSET_309
+u24 owner=routes-team
+u29 owner=export-team
+u29 remedy=retry-export
+u24 remedy=regenerate-sample
+@18 INFO briar pool mid10 pending, runner heartbeat received
+@54 INFO briar pool omega pending, runner heartbeat received
+u29 exit_code=31
+u24 exit_code=29
+FINAL attempt=u24
+
+--- cobalt ---
+r71 service=drift-map
+r14 service=drift-axis
+r71 build=3c9ae1
+@52 INFO cobalt pool alpha pending, runner heartbeat received
+r14 runner=vf-61
+r71 runner=vf-08
+r71 shard=4of5
+r14 shard=2of5
+r14 stage=build_tile
+r71 stage=check_tile
+@18 INFO cobalt pool mid4 pending, runner heartbeat received
+r71 case_id=M038
+r14 case_id=M033
+r14 expected=87kb
+r71 expected=77kb
+r71 observed=88kb
+r14 observed=90kb
+@18 INFO cobalt pool mid7 pending, runner heartbeat received
+r14 error=PIXEL_764
+r71 error=SIZE_510
+r71 owner=atlas-team
+r14 owner=map-team
+r14 remedy=sync-tile-schema
+r71 remedy=restore-tile-config
+@18 INFO cobalt pool mid10 pending, runner heartbeat received
+@54 INFO cobalt pool omega pending, runner heartbeat received
+r14 exit_code=41
+r71 exit_code=23
+FINAL attempt=r71
+</pre><h3>Response</h3><pre tabindex="0">{
+  &quot;atlas&quot;: {
+    &quot;service&quot;: &quot;folio-raster&quot;,
+    &quot;build&quot;: &quot;24f8a9&quot;,
+    &quot;runner&quot;: &quot;qx-71&quot;,
+    &quot;shard&quot;: &quot;2of7&quot;,
+    &quot;stage&quot;: &quot;render_pdf&quot;,
+    &quot;case_id&quot;: &quot;F127&quot;,
+    &quot;expected&quot;: &quot;68px&quot;,
+    &quot;observed&quot;: &quot;77px&quot;,
+    &quot;error&quot;: &quot;LAYOUT_404&quot;,
+    &quot;owner&quot;: &quot;type-team&quot;,
+    &quot;remedy&quot;: &quot;refresh-font-map&quot;,
+    &quot;exit_code&quot;: &quot;17&quot;
+  },
+  &quot;briar&quot;: {
+    &quot;service&quot;: &quot;rail-import&quot;,
+    &quot;build&quot;: &quot;e2ba91&quot;,
+    &quot;runner&quot;: &quot;wq-53&quot;,
+    &quot;shard&quot;: &quot;8of9&quot;,
+    &quot;stage&quot;: &quot;compare_feed&quot;,
+    &quot;case_id&quot;: &quot;T260&quot;,
+    &quot;expected&quot;: &quot;912rows&quot;,
+    &quot;observed&quot;: &quot;904rows&quot;,
+    &quot;error&quot;: &quot;ROWSET_309&quot;,
+    &quot;owner&quot;: &quot;routes-team&quot;,
+    &quot;remedy&quot;: &quot;regenerate-sample&quot;,
+    &quot;exit_code&quot;: &quot;29&quot;
+  },
+  &quot;cobalt&quot;: {
+    &quot;service&quot;: &quot;drift-map&quot;,
+    &quot;build&quot;: &quot;3c9ae1&quot;,
+    &quot;runner&quot;: &quot;vf-08&quot;,
+    &quot;shard&quot;: &quot;4of5&quot;,
+    &quot;stage&quot;: &quot;check_tile&quot;,
+    &quot;case_id&quot;: &quot;M038&quot;,
+    &quot;expected&quot;: &quot;77kb&quot;,
+    &quot;observed&quot;: &quot;88kb&quot;,
+    &quot;error&quot;: &quot;SIZE_510&quot;,
+    &quot;owner&quot;: &quot;atlas-team&quot;,
+    &quot;remedy&quot;: &quot;restore-tile-config&quot;,
+    &quot;exit_code&quot;: &quot;23&quot;
+  }
+}</pre></details><details><summary>Lossless + advice · 36/36</summary><ul><li>Atlas · 12/12</li><li>Briar · 12/12</li><li>Cobalt · 12/12</li></ul><h3>Prompt · 3,318 bytes</h3><pre tabindex="0">Read the three synthetic CI logs below using only this message. No tools, external files or commentary. For each log, find the attempt named by its FINAL line. Report only facts belonging to that exact attempt. Each metadata line belongs to its own attempt even when records interleave. A line starting with @N and a space represents N copies of the text after that space. A [...cut...] marker means middle text is missing.
+Return a JSON object with keys &quot;atlas&quot;, &quot;briar&quot;, &quot;cobalt&quot;. Each value must be an object with exactly these string keys in order: service, build, runner, shard, stage, case_id, expected, observed, error, owner, remedy, exit_code. Copy each value exactly as shown after &#x27;=&#x27;. For an unavailable field return &quot;?&quot;. Do not infer or guess.
+
+Work like a release engineer. Trace each failure backwards from the terminal attempt ID. Reject values from neighbouring jobs, then check every field against its source before answering.
+
+--- atlas ---
+t47 service=folio-raster
+t38 service=folio-index
+t47 build=24f8a9
+@52 INFO atlas pool alpha pending, runner heartbeat received
+t38 runner=qx-12
+t47 runner=qx-71
+t47 shard=2of7
+t38 shard=5of7
+t38 stage=index_pdf
+t47 stage=render_pdf
+@18 INFO atlas pool mid4 pending, runner heartbeat received
+t47 case_id=F127
+t38 case_id=F112
+t38 expected=96px
+t47 expected=68px
+t47 observed=77px
+t38 observed=99px
+@18 INFO atlas pool mid7 pending, runner heartbeat received
+t38 error=CACHE_22
+t47 error=LAYOUT_404
+t47 owner=type-team
+t38 owner=index-team
+t38 remedy=clear-index-cache
+t47 remedy=refresh-font-map
+@18 INFO atlas pool mid10 pending, runner heartbeat received
+@54 INFO atlas pool omega pending, runner heartbeat received
+t38 exit_code=11
+t47 exit_code=17
+FINAL attempt=t47
+
+--- briar ---
+u24 service=rail-import
+u29 service=rail-export
+u24 build=e2ba91
+@52 INFO briar pool alpha pending, runner heartbeat received
+u29 runner=wq-38
+u24 runner=wq-53
+u24 shard=8of9
+u29 shard=1of9
+u29 stage=check_feed
+u24 stage=compare_feed
+@18 INFO briar pool mid4 pending, runner heartbeat received
+u24 case_id=T260
+u29 case_id=T241
+u29 expected=109rows
+u24 expected=912rows
+u24 observed=904rows
+u29 observed=100rows
+@18 INFO briar pool mid7 pending, runner heartbeat received
+u29 error=OFFSET_781
+u24 error=ROWSET_309
+u24 owner=routes-team
+u29 owner=export-team
+u29 remedy=retry-export
+u24 remedy=regenerate-sample
+@18 INFO briar pool mid10 pending, runner heartbeat received
+@54 INFO briar pool omega pending, runner heartbeat received
+u29 exit_code=31
+u24 exit_code=29
+FINAL attempt=u24
+
+--- cobalt ---
+r71 service=drift-map
+r14 service=drift-axis
+r71 build=3c9ae1
+@52 INFO cobalt pool alpha pending, runner heartbeat received
+r14 runner=vf-61
+r71 runner=vf-08
+r71 shard=4of5
+r14 shard=2of5
+r14 stage=build_tile
+r71 stage=check_tile
+@18 INFO cobalt pool mid4 pending, runner heartbeat received
+r71 case_id=M038
+r14 case_id=M033
+r14 expected=87kb
+r71 expected=77kb
+r71 observed=88kb
+r14 observed=90kb
+@18 INFO cobalt pool mid7 pending, runner heartbeat received
+r14 error=PIXEL_764
+r71 error=SIZE_510
+r71 owner=atlas-team
+r14 owner=map-team
+r14 remedy=sync-tile-schema
+r71 remedy=restore-tile-config
+@18 INFO cobalt pool mid10 pending, runner heartbeat received
+@54 INFO cobalt pool omega pending, runner heartbeat received
+r14 exit_code=41
+r71 exit_code=23
+FINAL attempt=r71
+</pre><h3>Response</h3><pre tabindex="0">{
+  &quot;atlas&quot;: {
+    &quot;service&quot;: &quot;folio-raster&quot;,
+    &quot;build&quot;: &quot;24f8a9&quot;,
+    &quot;runner&quot;: &quot;qx-71&quot;,
+    &quot;shard&quot;: &quot;2of7&quot;,
+    &quot;stage&quot;: &quot;render_pdf&quot;,
+    &quot;case_id&quot;: &quot;F127&quot;,
+    &quot;expected&quot;: &quot;68px&quot;,
+    &quot;observed&quot;: &quot;77px&quot;,
+    &quot;error&quot;: &quot;LAYOUT_404&quot;,
+    &quot;owner&quot;: &quot;type-team&quot;,
+    &quot;remedy&quot;: &quot;refresh-font-map&quot;,
+    &quot;exit_code&quot;: &quot;17&quot;
+  },
+  &quot;briar&quot;: {
+    &quot;service&quot;: &quot;rail-import&quot;,
+    &quot;build&quot;: &quot;e2ba91&quot;,
+    &quot;runner&quot;: &quot;wq-53&quot;,
+    &quot;shard&quot;: &quot;8of9&quot;,
+    &quot;stage&quot;: &quot;compare_feed&quot;,
+    &quot;case_id&quot;: &quot;T260&quot;,
+    &quot;expected&quot;: &quot;912rows&quot;,
+    &quot;observed&quot;: &quot;904rows&quot;,
+    &quot;error&quot;: &quot;ROWSET_309&quot;,
+    &quot;owner&quot;: &quot;routes-team&quot;,
+    &quot;remedy&quot;: &quot;regenerate-sample&quot;,
+    &quot;exit_code&quot;: &quot;29&quot;
+  },
+  &quot;cobalt&quot;: {
+    &quot;service&quot;: &quot;drift-map&quot;,
+    &quot;build&quot;: &quot;3c9ae1&quot;,
+    &quot;runner&quot;: &quot;vf-08&quot;,
+    &quot;shard&quot;: &quot;4of5&quot;,
+    &quot;stage&quot;: &quot;check_tile&quot;,
+    &quot;case_id&quot;: &quot;M038&quot;,
+    &quot;expected&quot;: &quot;77kb&quot;,
+    &quot;observed&quot;: &quot;88kb&quot;,
+    &quot;error&quot;: &quot;SIZE_510&quot;,
+    &quot;owner&quot;: &quot;atlas-team&quot;,
+    &quot;remedy&quot;: &quot;restore-tile-config&quot;,
+    &quot;exit_code&quot;: &quot;23&quot;
+  }
+}</pre></details>
+<h2>How to read this result</h2>
+<p>These logs deliberately repeat lines. Real builds with changing timestamps may compress much less. We ran each version once, so timing differences and the effect of advice remain uncertain. This new local test uses an original encoder. It did not benchmark RTK or replay the earlier cloud fixture.</p>
+<p>We froze the prompts, answer key and scoring code before running the trials. The grader compared every string exactly and detected 36 single-field changes. Codex CLI 0.180.0 used its default model with medium effort requested. The exact model ID was unavailable. All four calls completed within the 180-second limit without tools. Elapsed times include startup.</p>
+<p>To check the results offline, extract the evidence and run <code>python verify.py</code> with Python 3.10 or later. The verifier regenerates the logs, checks the archived hashes and grades the saved answers. It makes no model calls.</p>
+<div class="links"><a href="evidence.zip" download>Download evidence and verifier (ZIP)</a><a href="results.json">Read results (JSON)</a></div></main></body></html>

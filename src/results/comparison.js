@@ -2,8 +2,7 @@ function describeRun(row) {
   const misses = [...new Set(row.failed.map(label => label.split(' / ')[1]))];
   const prefix = row.partial ? 'Saved before interruption. ' : '';
   if (row.emptyBug) {
-    const keyboard = misses.includes('Keyboard and focus') ? ' Keyboard checks also failed.' : '';
-    return prefix + 'The no-matches message stays visible with results.' + keyboard;
+    return prefix + 'The no-matches message stays visible with results. Affected checks include ' + misses.join(', ').toLowerCase() + '.';
   }
   return prefix + (misses.length ? 'Missed ' + misses.join(', ').toLowerCase() + '.' : 'All checks passed.');
 }

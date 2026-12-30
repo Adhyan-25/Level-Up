@@ -1,4 +1,23 @@
 (() => {
+  // The app owns scroll positions. History must not restore a lower Home chapter.
+  history.scrollRestoration='manual'
+  const onHome=()=>!location.hash||location.hash==='#home'
+  function resetHome(){
+    if(!onHome())return
+    const url=new URL(location.href)
+    for(const key of ['lab','demo','a','b','view','at'])url.searchParams.delete(key)
+    if(url.href!==location.href)history.replaceState(history.state,'',url)
+    window.scrollTo({top:0,behavior:'instant'})
+  }
+  // Run before the page sections are parsed, preserving first visits to shared links.
+  if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
+    history.replaceState(history.state,'','#home')
+  }
+  resetHome()
+  window.addEventListener('pageshow',resetHome)
+  window.addEventListener('hashchange',resetHome)
+  window.addEventListener('popstate',()=>requestAnimationFrame(resetHome))
+
   const loader=document.getElementById('initial-loader')
   const art=loader.querySelector('.splash-art')
   const title=loader.querySelector('#loader-title')
@@ -40,6 +59,7 @@
     flight=null
     reaction?.cancel();reaction=null
     moving=false
+    resetHome()
     loader.hidden=true
     loader.classList.remove('landing')
     document.removeEventListener('keydown',splashKey,true)
@@ -77,7 +97,11 @@
   // Keep mouse presses from selecting or focusing the logo during its flight.
   title.addEventListener('mousedown',event=>event.preventDefault())
   title.addEventListener('dragstart',event=>event.preventDefault())
-  title.addEventListener('click',land)
+  title.addEventListener('click',()=>{
+    if(!onHome())location.hash='home'
+    resetHome()
+    land()
+  })
   play.addEventListener('click',hop)
   skip.addEventListener('click',finish)
   loader.addEventListener('click',e=>{if(e.target===loader)finish()})

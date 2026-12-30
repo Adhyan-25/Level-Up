@@ -29,7 +29,12 @@ const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path
   await p.goForward();await skills();
   assert.equal(await p.evaluate(()=>history.length),count);
   await p.goBack();await p.goBack();await tips();
-  await p.reload();await tips();
+  await p.reload();
+  await p.waitForSelector('#initial-loader',{state:'hidden'});
+  await p.waitForSelector('#home h1');
+  assert.equal(new URL(p.url()).hash,'#home');
+  assert.equal(new URL(p.url()).searchParams.has('lab'),false);
+  assert.equal(await p.evaluate(()=>scrollY),0);
   console.log('History navigation, active tab, title and reload passed');
  }finally{await b.close()}
 })();

@@ -31,13 +31,28 @@ const path=require('node:path');
     const dispatch=(type,...touchPoints)=>touch.send('Input.dispatchTouchEvent',{type,touchPoints});
     for(const [width,height] of [[390,844],[320,568],[844,390],[1366,768]]){
       await page.setViewportSize({width,height});
-      await page.waitForFunction(()=>{
-        const a=document.querySelector('#traveller piix-pal')?.actor;
-        return a&&Number(getComputedStyle(a.node).opacity)>.9&&['idle','look','sniff'].includes(a.clip);
-      },null,{timeout:8000});
+      // A resize can leave the previous frame's idle pose on screen until
+      // the next tick. Aim only after the new canvas position is stable.
+      await page.evaluate(async()=>{
+        const start=performance.now();
+        let last,stable=0;
+        while(performance.now()-start<10000){
+          await new Promise(requestAnimationFrame);
+          const a=document.querySelector('#traveller piix-pal')?.actor;
+          if(!a)continue;
+          const r=a.cv.getBoundingClientRect();
+          const idle=['idle','look','sniff'].includes(a.clip);
+          const same=last&&r.left===last.left&&r.top===last.top&&r.width===a.w;
+          stable=idle&&same&&Number(getComputedStyle(a.node).opacity)>.9?stable+1:0;
+          if(stable>=6)return;
+          last=r;
+        }
+        throw Error('No stable touch target after resize');
+      });
       const {x,y,width:rest,font,height:heading}=await size();
       await dispatch('touchStart',{x,y});
-      await page.waitForTimeout(125);
+      await page.waitForFunction(w=>document.querySelector('#traveller piix-pal').actor.cv
+        .getBoundingClientRect().width>w*1.16,rest,{timeout:1000});
       assert((await size()).width>rest*1.16,'touch should enlarge the actor');
       await dispatch('touchEnd');
       await page.waitForTimeout(400);

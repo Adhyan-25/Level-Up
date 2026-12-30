@@ -142,7 +142,7 @@ body .shell{width:min(90%,1190px)}
 
 /* Each home chapter occupies the space below the persistent navigation. */
 html:has(#home:target),html:not(:has(main>.page:target)){scroll-padding-top:var(--nav-height)}
-html:has(#home[data-paged]){
+html:has(#home[data-paged]):not(:has(main > .page:target:not(#home))){
   scroll-snap-type:y mandatory;
   touch-action:pan-x pinch-zoom;
 }

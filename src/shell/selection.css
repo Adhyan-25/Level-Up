@@ -36,8 +36,19 @@ body #home>.intro{
   #home .starts .play{padding:10px 14px}
   #home .pitch p{font-size:15px;line-height:1.4}
 }
-.study-switch{display:none;gap:6px;flex-wrap:wrap;padding-top:18px}
-main:has(>:is(#results,#scores,#design,#frontend,#backend,#workflow):target) .study-switch{display:flex}
+#study-menu[hidden]{display:none}
+#study-menu:not([hidden]){
+  position:fixed;z-index:40;display:grid;gap:2px;padding:5px;min-width:170px;
+  max-height:60dvh;overflow:auto;background:var(--paper);border:1px solid var(--line);
+  border-radius:10px;box-shadow:0 6px 20px #1e211819
+}
+#study-menu a{justify-content:flex-start;background:transparent;padding:10px 14px;font-size:15px}
+#study-menu a:is(:hover,:focus-visible,[aria-current]){background:#e5f4c9}
+body>header .head nav a[aria-controls="study-menu"]::before{
+  content:"";order:2;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  transform:rotate(45deg);margin:-3px 2px 0 5px
+}
+body>header .head nav a[aria-expanded=true]::before{transform:rotate(225deg);margin-top:3px}
 .study-switch a,#to-scores,#scores .intro a,.run-links a{
   display:inline-flex;align-items:center;justify-content:center;gap:5px;
   padding:9px 14px;border-radius:8px;background:#ebeee2;color:var(--ink);
@@ -101,8 +112,6 @@ main.shell>#viewer{width:100vw;margin-inline:calc(50% - 50vw);padding:0}
   .page>.run-grid .run-links a{padding:8px;font-size:14px}
 }
 @media(max-width:650px){
-  .study-switch{gap:4px;padding-top:12px}
-  .study-switch a{flex:1;padding:8px 3px;font-size:clamp(12px,3.4vw,15px)}
   main.shell>.page:not(#home)>.intro{padding:18px 0}
   main.shell>:is(#results,#scores)>.intro{display:flex;align-items:center}
   #results .intro h1,#scores .intro h1{font-size:clamp(26px,6vw,34px)}

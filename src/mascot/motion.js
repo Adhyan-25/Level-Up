@@ -41,8 +41,19 @@
           const top=Math.max(head.bottom,rect.top);
           if(rect.bottom>top)block({left:rect.left,right:rect.right,top,bottom:rect.bottom,width:rect.width,height:rect.bottom-top});
         };
-        hero.querySelectorAll('.pitch h1,.pitch p').forEach(el=>blockHero(el.getBoundingClientRect()));
-        hero.querySelectorAll('.pitch a,.pitch button,.lab-art').forEach(el=>{
+        // Collapse glyph rectangles into one obstacle per rendered line.
+        for(const el of hero.querySelectorAll('.pitch h1,.pitch p')){
+          const lines=new Map();
+          for(const r of textRects(el)){
+            const key=Math.round(r.top),line=lines.get(key);
+            if(line){
+              line.left=Math.min(line.left,r.left);line.right=Math.max(line.right,r.right);
+              line.width=line.right-line.left;
+            }else lines.set(key,r.toJSON());
+          }
+          lines.forEach(blockHero);
+        }
+        hero.querySelectorAll('.pitch a,.pitch button,.lab-art,.next-stop').forEach(el=>{
           if(visible(el))blockHero(el.getBoundingClientRect());
         });
       }
@@ -121,10 +132,10 @@
     let idle='idle',pointer=null,wasInside=false,geometryTime=0,lastScroll=-1,lastW=-1,lastH=-1,hash='';
     const setHop=(length,lift)=>{hop=hopLength=length;hopHeight=lift};
     let flight=null;
-    function jumpToLane(){
+    function jumpToLane(destination){
       // Start from the rendered feet, including any interrupted hop or jump.
       const from={x:actor.x,y:actor.y};
-      const to=g.spots.reduce((a,b)=>distance(a,from)<distance(b,from)?a:b);
+      const to=destination||g.spots.reduce((a,b)=>distance(a,from)<distance(b,from)?a:b);
       const length=distance(from,to);
       const bend=from.x<innerWidth/2?1:-1;
       flight={from,to,time:0,duration:clamp(.23+length/2400,.24,.53),
@@ -172,7 +183,8 @@
         if(!candidates.length)break;
       }
       // On a very tight mobile layout there may be no physical corridor.
-      // Fade between safe perches rather than crossing labels or shrinking.
+      // Jump to another open area when walking is blocked.
+      if(mode==='hero'&&candidates.length){jumpToLane(pick(candidates));return}
       path=[];wait=random(1.5,3);
     }
     function poke(px,py){
@@ -213,7 +225,7 @@
       if(e.type==='pointerup' && Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)<12){
         release=performance.now();
         if(start.pointerType==='touch'&&start.isPrimary)navigator.vibrate?.(20);
-        if(mode!=='hero')poke(e.clientX,e.clientY);
+        if(!playground.visiting)poke(e.clientX,e.clientY);
       }else pulseStart=release=-Infinity;
     }
     function consumeClick(e){
@@ -254,7 +266,7 @@
         position={x:u*u*from.x+2*u*t*x+t*t*to.x,
           y:Math.max(g.bounds.top,u*u*from.y+2*u*t*y+t*t*to.y)};
         face=u*(x-from.x)+t*(to.x-x)>0?1:-1;
-        if(progress===1){flight=null;handoff=false;wait=2.5;idle='idle'}
+        if(progress===1){flight=null;handoff=false;wait=mode==='hero'?random(.5,1.6):2.5;idle='idle'}
       }else if(held){
         speed=0;
       }else if(path.length){
@@ -304,7 +316,7 @@
           if(hasSpots)mode=g.mode;
           lastScroll=scrollY;lastW=innerWidth;lastH=innerHeight;hash=location.hash;
           if(!position&&g.spots.length){position=pick(g.spots);wait=random(.6,2.3)}
-          else if(position && hasSpots && (flight || narrow() || launch) &&
+          else if(position && hasSpots && (flight || (narrow()&&!playground.visiting) || launch) &&
             (relocate || needsNav || !g.clear(flight?.to ?? position))){
             jumpToLane();
           }else if(position&&(relocate||needsNav||path.length&&!g.segment(position,path[0]))){
@@ -317,7 +329,9 @@
         if(!position||!g.spots.length){playground.tick(false);actor.node.style.opacity='0';return}
         const now=performance.now();
         const held=tap&&now-pulseStart<1800;
+        const visiting=playground.visiting;
         const play=playground.tick(mode==='hero'&&scrollY<2,held);
+        if(visiting&&!play&&mode==='hero')jumpToLane(pick(g.spots));
         if(play){
           position={x:play.x,y:play.y};
           face=play.face;opacity=1;flight=null;handoff=false;path=[];hop=0;

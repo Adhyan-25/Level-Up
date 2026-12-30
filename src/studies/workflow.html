@@ -1,11 +1,11 @@
 <section class="page lab" id="workflow" aria-label="Workflow">
-    <div class="intro"><div><div class="kicker"><span>Workflow / Study 01</span><span class="tag">Pair verified</span></div><h1>Fix a broken filter</h1><p>One run each · Time includes review · Price unknown</p></div></div>
-    <div class="takeaway"><strong>Same score, more time</strong><p>Only the run with rules showed a failing test before the fix. It used 5,441 more tokens.</p></div>
+    <div class="intro"><div><div class="kicker"><span>Workflow / Study 01</span><span class="tag">Pair verified</span></div><h1>Fix a broken filter</h1><p>Both fixes passed all 16 checks.</p></div></div>
+
     <div class="run-grid"><article class="run-card" data-run="filter-default"><div class="run-heading"><i>A</i><h2>Prompt alone</h2><span>Recorded</span></div>
     <div class="run-numbers"><div><b>16<small>/16</small></b><span>Checks passed</span></div><div><b>54.41 s</b><span>Elapsed</span></div><div><b>7,950</b><span>Tokens</span></div></div>
-    <div class="run-facts"><div><span>Tested failure before edit</span><strong>No</strong></div><div><span>Model’s own tests</span><code>6/6</code></div></div>
+    <details class="trace"><summary>Run details <b aria-hidden="true">+</b></summary><div class="run-facts"><div><span>Tested failure before edit</span><strong>No</strong></div><div><span>Model’s own tests</span><code>6/6</code></div></div>
     <p>The run edited filter.js first, added five tests, then ran the full suite once.</p>
-    <details class="trace"><summary>Run details <b aria-hidden="true">+</b></summary>
+
     <ol class="run-log"><li><time>11.20 s</time>Read filter.js</li><li><time>13.25 s</time>Read tests.json</li><li><time>18.20 s</time>Edit filter.js</li><li><time>45.34 s</time>Edit tests.json</li><li><time>48.00 s</time>6/6 passed</li></ol>
     <dl><div><dt>Tools</dt><dd>5 calls · 0 retries</dd></div>
     <div><dt>Launch to verification</dt><dd>68.98 s</dd></div>
@@ -16,9 +16,9 @@
     <div class="links"><a href="evidence/study-01/filter-default-receipt.json" target="_blank" rel="noopener">Tool record <span aria-hidden="true">↗</span></a><a href="evidence/study-01/filter-default-checks.json" target="_blank" rel="noopener">Full checks <span aria-hidden="true">↗</span></a></div></details>
     <div class="links run-links"><a href="evidence/study-01/filter-default-changes.txt" target="_blank" rel="noopener">Code and tests <span aria-hidden="true">↗</span></a><a href="evidence/study-01/filter-default-checks.json" target="_blank" rel="noopener">Verification <span aria-hidden="true">↗</span></a></div></article><article class="run-card" data-run="filter-agents"><div class="run-heading"><i>B</i><h2>Project rules</h2><span>Recorded</span></div>
     <div class="run-numbers"><div><b>16<small>/16</small></b><span>Checks passed</span></div><div><b>59.92 s</b><span>Elapsed</span></div><div><b>13,391</b><span>Tokens</span></div></div>
-    <div class="run-facts"><div><span>Tested failure before edit</span><strong>Yes</strong></div><div><span>Model’s own tests</span><code>1/2 → 6/6</code></div></div>
+    <details class="trace"><summary>Run details <b aria-hidden="true">+</b></summary><div class="run-facts"><div><span>Tested failure before edit</span><strong>Yes</strong></div><div><span>Model’s own tests</span><code>1/2 → 6/6</code></div></div>
     <p>The first test run caught three incorrect matches. The same case passed after the edit.</p>
-    <details class="trace"><summary>Run details <b aria-hidden="true">+</b></summary>
+
     <ol class="run-log"><li><time>6.76 s</time>Read tests.json</li><li><time>9.02 s</time>Read filter.js</li><li><time>17.06 s</time>Edit tests.json</li><li><time>20.12 s</time>1/2 passed</li><li><time>27.66 s</time>Edit filter.js</li><li><time>46.91 s</time>Edit tests.json</li><li><time>49.48 s</time>6/6 passed</li></ol>
     <dl><div><dt>Tools</dt><dd>7 calls · 0 retries</dd></div>
     <div><dt>Launch to verification</dt><dd>109.57 s</dd></div>
@@ -28,8 +28,11 @@
     <div><dt>Final tests on fix</dt><dd>6/6 passed</dd></div></dl>
     <div class="links"><a href="evidence/study-01/filter-agents-receipt.json" target="_blank" rel="noopener">Tool record <span aria-hidden="true">↗</span></a><a href="evidence/study-01/filter-agents-checks.json" target="_blank" rel="noopener">Full checks <span aria-hidden="true">↗</span></a></div></details>
     <div class="links run-links"><a href="evidence/study-01/filter-agents-changes.txt" target="_blank" rel="noopener">Code and tests <span aria-hidden="true">↗</span></a><a href="evidence/study-01/filter-agents-checks.json" target="_blank" rel="noopener">Verification <span aria-hidden="true">↗</span></a></div></article></div>
-    
+
+    <p class="study-note">Only the version with project rules showed a failing test before the fix.</p>
+    <p class="study-scope">One attempt each · Times include review · Cost unknown</p>
     <details class="more-evidence"><summary>More evidence</summary>
+    <div class="takeaway"><strong>Same score, more time</strong><p>Only the run with rules showed a failing test before the fix. It used 5,441 more tokens.</p></div>
     <aside class="lab-context" aria-label="Hard workflow matrix"><strong>Harder task · Six prompt combinations</strong><span>GPT-6.2 Astra · Ultra · 4 min requested budget · Usage/time unavailable</span><a class="labJump" href="research/workflow-matrix-study/index.html">Inspect the 52-check workflow matrix &rarr;</a><a href="research/workflow-matrix-metadata.json">Run settings ↗</a></aside>
     <div class="lab-context"><strong>One run per version</strong><span>GPT-6.3 Astra · Medium · 6 min limit per run</span></div>
     <details class="proof planned"><summary><strong>Prompts and method</strong><span>Study 01</span><b aria-hidden="true">+</b></summary><div class="article">
@@ -46,7 +49,7 @@ After the smallest fix, exercise the intersection, an empty result, and Clear. R
     <div class="links"><a href="evidence/study-01/protocol.json" target="_blank" rel="noopener">Frozen protocol <span aria-hidden="true">↗</span></a><a href="evidence/study-01/summary.json" target="_blank" rel="noopener">All four runs <span aria-hidden="true">↗</span></a><a href="evidence/study-01/amendment.json" target="_blank" rel="noopener">Logging correction <span aria-hidden="true">↗</span></a></div>
     </div></details>
     <section class="reference-head"><div class="label-sm">Case explorer</div><h2>Taskboard filters</h2><p>Compare the starter with the reference fix. Both model outputs matched this fix on every case.</p></section>
-    
+
 <section id="filterSample" class="sampleBlock" hidden>
   <div><div class="eyeline">Live example / Study 01</div><h2>Try the task filters</h2>
     <p>Two tasks are still open. “Review routes” is already done. Search for “routes” with To do selected to see the original bug.</p>
@@ -1141,6 +1144,6 @@ After the smallest fix, exercise the intersection, an empty result, and Clear. R
 }</pre></details></div>
     </div></div><div class="lab-links"><span>v22.23.2 · 12:08:59 UTC</span>
     <a target="_blank" rel="noopener" href="evidence/fixtures-01/verify.json">Test receipt <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener" href="evidence/fixtures-01/before.json">Pre-fix run <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener" href="evidence/fixtures-01/cases.txt">Cases <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener" href="evidence/fixtures-01/protocol.json">Frozen hashes <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener" href="evidence/fixtures-01/reviewed.json">Reviewed fixes <span aria-hidden="true">↗</span></a></div>
-    
+
     </details>
 </section>

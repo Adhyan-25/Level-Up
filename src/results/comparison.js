@@ -5,12 +5,12 @@ function pairNote(rows) {
   const skills = rows.filter(row => row.rank !== 'default');
   if (!skills.length) return 'Two plain prompt attempts';
   if (skills.length === 2) {
-    const labels = skills.map(row => row.name + ' · run ' + row.num + ' · ' + formatScore(row) + '/30');
+    const labels = skills.map(row => row.name + ' · build ' + row.num + ' · ' + formatScore(row) + '/30');
     return labels.join(' vs ') + '.';
   }
   const result = verdict(skills[0].rank);
-  return skills[0].name + ' · ' + result.answer + ' · ' + result.points +
-    ' checks vs ' + verdict('default').points + ' across two runs.';
+  return skills[0].name + ' · ' + result.points + ' vs ' + verdict('default').points +
+    ' across two builds each · Helped? ' + result.answer;
 }
 
 function setupComparison(section) {

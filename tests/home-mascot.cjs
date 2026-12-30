@@ -15,8 +15,12 @@ const path=require('node:path');
       navigator.vibrate=ms=>window.pulses.push(ms);
     });
     await page.goto(pathToFileURL(path.resolve(__dirname,'../dist/index.html')).href);
-    await page.locator('#loader-hop').tap({timeout:1500});
-    await page.waitForSelector('.pixel-stairs .occupied');
+    await page.waitForSelector('#initial-loader',{state:'hidden'});
+    await page.locator('header .brand').click();
+    await page.locator('#loader-hop').tap();
+    await page.waitForSelector('#initial-loader',{state:'hidden'});
+    await page.waitForSelector('.pitch h1 i');
+    assert.equal(await page.locator('.pixel-stairs').count(),0);
     assert.deepEqual(await page.evaluate(()=>window.pulses),[20]);
     const size=()=>page.evaluate(()=>{
       const a=document.querySelector('#traveller piix-pal').actor;
@@ -27,7 +31,10 @@ const path=require('node:path');
     const dispatch=(type,...touchPoints)=>touch.send('Input.dispatchTouchEvent',{type,touchPoints});
     for(const [width,height] of [[390,844],[320,568],[844,390],[1366,768]]){
       await page.setViewportSize({width,height});
-      await page.waitForTimeout(240);
+      await page.waitForFunction(()=>{
+        const a=document.querySelector('#traveller piix-pal')?.actor;
+        return a&&Number(getComputedStyle(a.node).opacity)>.9&&['idle','look','sniff'].includes(a.clip);
+      },null,{timeout:8000});
       const {x,y,width:rest,font,height:heading}=await size();
       await dispatch('touchStart',{x,y});
       await page.waitForTimeout(125);
@@ -36,17 +43,11 @@ const path=require('node:path');
       await page.waitForTimeout(400);
       assert.equal((await size()).width,rest);
       assert.deepEqual(await page.evaluate(()=>window.pulses.splice(1)),[20]);
-      await dispatch('touchStart',{x,y});
-      await dispatch('touchMove',{x:x+22,y});
+      const point=await size();
+      await dispatch('touchStart',{x:point.x,y:point.y});
+      await dispatch('touchMove',{x:point.x+22,y:point.y});
       await dispatch('touchEnd');
       assert.deepEqual(await page.evaluate(()=>window.pulses.slice(1)),[]);
-      for(const n of [0,2,1]){
-        const step=page.locator('.pixel-stairs button').nth(n);
-        await step.tap();
-        await page.waitForFunction(n=>document.querySelectorAll('.pixel-stairs button')[n].classList.contains('occupied'),n,{timeout:1700});
-        const r=await step.boundingBox();
-        assert(Math.abs((await size()).x-r.x-r.width/2)<2);
-      }
       for(const n of [4,12]){
         const letters=page.locator('.pitch h1 i');
         await letters.nth(n).tap();
@@ -57,11 +58,17 @@ const path=require('node:path');
         assert(s.x-rest/2>=a.x+a.width-1&&s.x+rest/2<=b.x+1,JSON.stringify({width,n,a,b,s}));
       }
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
-      console.log('Touch, steps and full-size letter gaps passed',width);
+      console.log('Touch, free movement and full-size letter gaps passed',width);
     }
+    await page.waitForFunction(()=>![...document.querySelectorAll('.pitch h1 i')].some(el=>el.style.left));
+    const origin=await size();
+    await page.waitForFunction(({x,y})=>{
+      const a=document.querySelector('#traveller piix-pal').actor;
+      return Math.hypot(a.x-x,a.y-a.h/2-y)>35;
+    },origin,{timeout:8000});
     await page.emulateMedia({reducedMotion:'reduce'});
-    await page.locator('.pixel-stairs').waitFor({state:'detached',timeout:2000});
-    assert.equal(await page.locator('.pitch h1').textContent(),'Do AI skills actually help?');
+    await page.locator('.pitch h1 i').first().waitFor({state:'detached',timeout:2000});
+    assert.equal(await page.locator('.pitch h1').textContent(),'Vibecode better');
     assert.deepEqual(errors,[]);
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

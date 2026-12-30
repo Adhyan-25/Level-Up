@@ -5,6 +5,9 @@
   for(const [id,field] of pairs){
     for(const v of [...new Set(items.map(item=>item[field]))].sort())pick(id).add(new Option(v==='Unverified'?'Not tested':field==='kind'?kindLabel(v):v,v));
   }
+  for(const option of pick('catEvidence').options){
+    option.dataset.count=items.filter(item=>item.evidence===option.value).length;
+  }
   const destination={native:'design',impeccable:'design',uiux:'design',anthropic:'design',taste:'design',apple:'frontend',agents:'workflow',tdd:'backend',coach:'playbook'};
   const evidenceOrder=['Measured','Partial','One run','Reference','Unverified'];
   function itemView(item){

@@ -17,13 +17,14 @@
 /* INCLUDE guide/prompt-templates.js */
 /* INCLUDE guide/prompt-builder.js */
 /* INCLUDE guide/study-results.js */
+/* INCLUDE guide/proof.js */
   const sheets={
-    catalog:['Find a skill for your task','See what each skill does and whether we tested it.'],
-    tips:['Compare prompts','Add one change and compare the results.'],
-    coach:['Get a plan from Coach','Describe your task to get a plan.'],
-    shipping:['Does test-first guidance help?','We tested four approaches to the same shipping bug. Try the rules yourself.'],
-    pdf:['Search a PDF','We compared two ways to find the answers to 12 questions in the same document.'],
-    reading:['Check the sources','Read the published evidence and see where the guidance came from.']
+    catalog:['Find a skill for your task','Browse 76 skills, tools and guides by evidence.'],
+    tips:['Compare prompts','All five scored 120/120. The review loop used 13% fewer tokens than the plain request.'],
+    coach:['Get a plan from Coach','The updated planner matched three more requests. It still missed six.'],
+    shipping:['Does test-first guidance help?','Four approaches fixed the same bug in both rounds.'],
+    pdf:['Search a PDF','Both methods answered 12/12 questions correctly.'],
+    reading:['Check the sources','13 sources behind the experiments.']
   };
   const skills=q('header nav [href="#research"]');
   const tips=by('open-tips'),coach=by('open-coach');
@@ -34,6 +35,7 @@
     if(heading?.nodeType===3&&heading.data!==title)heading.data=title;
     const summary=q('p',intro);
     if(summary.textContent!==description)summary.textContent=description;
+    if(by('research').dataset.current!==active)paintProof(active);
     by('research').dataset.current=active;
     for(const control of [skills,tips,coach])control.removeAttribute('aria-current');
     if(location.hash==='#research'){
@@ -54,9 +56,17 @@
   by('send-plan').addEventListener('click',()=>{
     by('planTask').value=result.value;
     by('planTask').dispatchEvent(new Event('input'));
-    by('planForm').requestSubmit();go('coach');
+    by('planForm').requestSubmit();go('coach');showTool('coach');
   });
   document.addEventListener('sheet-change',paint);
+  q('#research .labTabs').addEventListener('click',e=>{
+    if(e.target.closest('[data-notebook]')){
+      window.scrollTo({top:0,behavior:'instant'});
+      const heading=q('h1',intro);
+      heading.tabIndex=-1;
+      heading.focus({preventScroll:true});
+    }
+  });
   window.addEventListener('hashchange',paint);
   coach.addEventListener('click',()=>go('coach'));
   tips.addEventListener('click',()=>go('tips'));

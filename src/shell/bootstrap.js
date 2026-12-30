@@ -78,7 +78,38 @@
   const routePage=()=>{const target=document.getElementById(location.hash.slice(1));return target?.classList.contains('page')?target:one('#home')||one('#design');};
   let previousPage=routePage(),routeAnimation;
   routeMotion.addEventListener('change',()=>{if(routeMotion.matches)routeAnimation?.cancel();});
+  const resultsLink=one('header nav a[href="#results"]');
+  const studyMenu=one('#study-menu');
+  function closeStudies(){
+    studyMenu.hidden=true;
+    if(resultsLink.hasAttribute('aria-controls'))resultsLink.setAttribute('aria-expanded','false');
+  }
+  resultsLink.addEventListener('click',event=>{
+    if(!resultsLink.hasAttribute('aria-controls')||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    if(!studyMenu.hidden){closeStudies();return}
+    studyMenu.hidden=false;
+    const rect=resultsLink.getBoundingClientRect();
+    studyMenu.style.left=Math.max(8,Math.min(rect.left,innerWidth-studyMenu.offsetWidth-8))+'px';
+    studyMenu.style.top=(rect.bottom+6)+'px';
+    resultsLink.setAttribute('aria-expanded','true');
+    if(event.detail===0)studyMenu.querySelector('a').focus({preventScroll:true});
+  });
+  document.addEventListener('click',event=>{
+    if(!studyMenu.hidden&&!resultsLink.contains(event.target))closeStudies();
+  });
+  document.addEventListener('focusin',event=>{
+    if(!studyMenu.hidden&&!studyMenu.contains(event.target)&&event.target!==resultsLink)closeStudies();
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&!studyMenu.hidden){
+      closeStudies();
+      resultsLink.focus({preventScroll:true});
+    }
+  });
+  window.addEventListener('resize',closeStudies);
   function navigate() {
+    closeStudies();
     const page=routePage();
     if(page!==previousPage){
       previousPage=page;routeAnimation?.cancel();
@@ -89,6 +120,18 @@
     const study = ['#backend','#workflow','#design','#frontend','#scores','#studies'].includes(location.hash);
     const current = study ? one('header [href="#results"]') :
       navigation.find(a => a.hash === location.hash) || one('.brand');
+    if(current===resultsLink){
+      resultsLink.setAttribute('aria-controls','study-menu');
+      resultsLink.setAttribute('aria-expanded','false');
+      const active=['#design','#scores','#frontend'].includes(location.hash)?'#results':location.hash;
+      for(const link of studyMenu.querySelectorAll('a')){
+        if(link.hash===active)link.setAttribute('aria-current','page');
+        else link.removeAttribute('aria-current');
+      }
+    }else{
+      resultsLink.removeAttribute('aria-controls');
+      resultsLink.removeAttribute('aria-expanded');
+    }
     for (const a of navigation) {
       if (a === current) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
@@ -102,7 +145,7 @@
     // Native keyboard activation already leaves focus on its link.
   }
   window.addEventListener('hashchange', navigate);
-  navigation.concat(one('.brand')).forEach(a => a.addEventListener('click', () => requestAnimationFrame(navigate)));
+  navigation.concat(one('.brand')).forEach(a => a.addEventListener('click', event => {if(!event.defaultPrevented)requestAnimationFrame(navigate)}));
   navigate();
   // Local Chrome may open a file: Markdown link as a page. Keep its canonical
   // static href, but save the checked, embedded copy when running from disk.

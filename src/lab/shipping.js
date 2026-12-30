@@ -29,5 +29,6 @@
     for(const run of runs)logs.append(link('R'+run.id.slice(-1)+' ↗','evidence/delivery-03/'+run.id+'.json'));
     const title=el('th',name);title.scope='row';
     tr.append(title,both(r=>r.passed+' of 60'),both(r=>r.first?'Yes':'No'),both(r=>(r.elapsedMs/1000).toFixed(2)+' s'),both(r=>numeric(r.tokens)),logs);
+    tr.dataset.total=runs.reduce((sum,run)=>sum+run.passed,0)+'/'+(runs.length*60);
     pick('shippingRows').append(tr);
   }

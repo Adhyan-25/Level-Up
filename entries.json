@@ -56,7 +56,8 @@
     "shell/navbar.css",
     "shell/wordmark.css",
     "shell/selection.css",
-    "guide/terms.css"
+    "guide/terms.css",
+    "guide/proof.css"
   ],
   "arrival.js": [
     "arrival/enter.js",

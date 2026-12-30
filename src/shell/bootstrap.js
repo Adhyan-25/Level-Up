@@ -73,14 +73,17 @@
     return 'evidence/pilot-01/' + files[key][frame()];
   };
   const label = key => names[key] + ' · ' + (mobile ? '390 × 844' : '1280 × 720') + ' · ' + (workshops ? 'Workshops' : 'Page top');
-  const navigation = all('nav a');
+  const navigation = all('nav a[href^="#"]');
   function navigate() {
     const current = navigation.find(a => a.hash === location.hash) || one('.brand');
     for (const a of navigation) {
       if (a === current) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     }
-    document.title = 'Level Up — ' + (current === one('.brand') ? 'The AI skills lab' : current.textContent);
+    // The guide names the active sheet, including repeat clicks on Skills.
+    if (location.hash !== '#research' || !one('#research')?.dataset.current) {
+      document.title = 'Level Up — ' + (current === one('.brand') ? 'The AI skills lab' : current.textContent);
+    }
     window.scrollTo({top:0,behavior:'instant'});
     // Do not programmatically focus a navigation control on load or pointer navigation.
     // Native keyboard activation already leaves focus on its link.

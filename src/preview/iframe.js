@@ -4,15 +4,27 @@
     entry.observer.disconnect();frames.delete(entry);entry.holder.remove();
   }
   function mount(parent,group,key,label,mobile,position,large=false){
-    if(!Object.hasOwn(pages,key))throw Error('Unknown Buildroom version');
     const holder=el('div','live-canvas');
     const frame=el('iframe');
+    frame.inert=true;
+    frame.tabIndex=-1;
     frame.setAttribute('sandbox','allow-same-origin');
     frame.referrerPolicy='no-referrer';frame.title=label+' — interactive workshop directory';
     frame.setAttribute('allow','camera '+ "'none'; microphone 'none'; geolocation 'none'");
     const sheet=el('div','live-sheet');
     const entry={group,key,frame,holder,sheet,label,mobile,position,observer:null};
     const waiting=el('span','live-wait','Opening preview…');
+    waiting.setAttribute('role','status');
+    function unavailable(){
+      if(!frames.has(entry)||!waiting.isConnected)return;
+      const fallback=group.arena?retry():btn('Show screenshots','',()=>{
+        const controls=group.linked.closest('.live-controls');
+        if(big)zoom.close();
+        group.show(false);
+        controls?.querySelector('.live-switch [aria-pressed="true"]')?.focus();
+      });
+      waiting.replaceChildren('Preview unavailable for '+label+'. ',fallback);
+    }
     frames.add(entry);
     if(large)big=entry;
     frame.addEventListener('load',()=>{
@@ -26,17 +38,19 @@
       entry.lastScroll=doc.defaultView.scrollY;
       doc.defaultView.addEventListener('scroll',()=>track(entry),{passive:true});
       clearTimeout(entry.timeout);
+      const restoreFocus=waiting.contains(document.activeElement);
+      frame.inert=false;
+      frame.removeAttribute('tabindex');
       waiting.remove();
+      if(restoreFocus)frame.focus({preventScroll:true});
     });
-    frame.srcdoc=pages[key];
+    const available=Object.hasOwn(pages,key)&&typeof pages[key]==='string'&&pages[key].trim();
+    if(available)frame.srcdoc=pages[key];
     sheet.append(frame);holder.append(sheet,waiting);parent.append(holder);
     entry.observer=new ResizeObserver(()=>fit(entry));
     entry.observer.observe(holder);
     fit(entry);
-    entry.timeout=setTimeout(()=>{
-      if(!waiting.isConnected)return;
-      if(group.arena){waiting.replaceChildren('Preview unavailable. ',btn('Reload','',()=>location.reload()));return}
-      waiting.replaceChildren('Preview unavailable. ',btn('Show screenshots','',()=>{if(big)zoom.close();group.show(false)}));
-    },5500);
+    if(available)entry.timeout=setTimeout(unavailable,5500);
+    else unavailable();
     return entry;
   }

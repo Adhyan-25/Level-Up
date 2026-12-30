@@ -2,10 +2,22 @@
   'use strict';
   const pages=window.LevelUpPages;
   delete window.LevelUpPages;
-  if(!pages||Object.keys(pages).length<8)return;
   const all=(q,p=document)=>Array.from(p.querySelectorAll(q));
   const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt)a.textContent=txt;return a};
   const btn=(name,cls,click)=>{const b=el('button',cls,name);b.type='button';b.addEventListener('click',click);return b};
+  const retry=()=>btn('Retry previews','live-reset',()=>location.reload());
+  if(!pages||Object.keys(pages).length<8){
+    // The earlier studies already render still images. Results relies on pages.js.
+    const pair=document.querySelector('#results .design-pair');
+    if(pair){
+      const notice=el('div','live-controls');
+      const status=el('span',null,'Interactive previews could not load. Scores and test records are still available below.');
+      status.setAttribute('role','status');
+      notice.append(status,retry());
+      pair.before(notice);
+    }
+    return;
+  }
   const zoom=el('dialog','live-dialog');
   const zoomTop=el('div','live-title');
   const heading=el('strong');heading.id='live-title';zoom.setAttribute('aria-labelledby',heading.id);

@@ -18,7 +18,7 @@ const calls=[],issues=[];
  const verify=async(name)=>{
    const met=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,document.querySelector('#error').hidden,document.querySelector('nav').scrollWidth,document.querySelector('nav').clientWidth]);
    assert(met[1]<=met[0]+1 && met[0]===width && met[2] && met[3]<=met[4]+1,JSON.stringify([name,width,met]));
-   if([1366,390,320].includes(width))await p.screenshot({path:path.join(__dirname,'lab-'+width+'-'+name+'.png')});
+   if(process.env.CAPTURE_STUDIO && [1366,390,320].includes(width))await p.screenshot({path:path.join(__dirname,'lab-'+width+'-'+name+'.png')});
  };
  await verify('shipping');
  assert.equal(await p.locator('#shippingRows tr').count(),4);

@@ -26,15 +26,23 @@ def render(name, stack=()):
 
 def build():
     plan = json.loads((ROOT / 'entries.json').read_text())
-    OUTPUT.mkdir(exist_ok=True)
-    shutil.copytree(ROOT / 'public', OUTPUT, dirs_exist_ok=True)
+    public = ROOT / 'public'
+    expected = set(plan) | {p.relative_to(public).as_posix()
+                            for p in public.rglob('*') if p.is_file()}
+    stale = {p.relative_to(OUTPUT).as_posix()
+             for p in OUTPUT.rglob('*') if p.is_file()} - expected
+    if stale:
+        raise ValueError(f'Unexpected files in dist: {stale}')
+    bundles = {}
     for name, parts in plan.items():
-        if Path(name).name != name or (ROOT / 'public' / name).exists():
+        if not name or name in ('.', '..') or Path(name).name != name or (public / name).exists():
             raise ValueError(f'Invalid bundle name: {name}')
-        content = ''.join(render(part) for part in parts)
-        (OUTPUT / name).write_bytes(content.encode())
-    expected = set(plan) | {p.relative_to(ROOT / 'public').as_posix()
-                            for p in (ROOT / 'public').rglob('*') if p.is_file()}
+        bundles[name] = ''.join(render(part) for part in parts).encode()
+
+    OUTPUT.mkdir(exist_ok=True)
+    shutil.copytree(public, OUTPUT, dirs_exist_ok=True)
+    for name, content in bundles.items():
+        (OUTPUT / name).write_bytes(content)
     actual = {p.relative_to(OUTPUT).as_posix() for p in OUTPUT.rglob('*') if p.is_file()}
     if actual != expected:
         raise ValueError(f'Unexpected files in dist: {actual ^ expected}')

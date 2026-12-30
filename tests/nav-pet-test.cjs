@@ -24,13 +24,15 @@ async function check(page,width){
          document.documentElement.scrollWidth>innerWidth){
         throw Error(JSON.stringify({width:innerWidth,scrollY,r,lane,bar}));
       }
-      samples.push([r.left,r.top,actor.clip]);
+      samples.push([r.left,r.top,actor.clip,r.width]);
     }
     return samples;
   },width===320?5500:3300);
   const x=samples.map(([left])=>left);
   assert(Math.max(...x)-Math.min(...x)>5,'Expected horizontal movement');
   if(width===320){
+    const restingWidth=samples.at(-1)[3];
+    assert(samples.some(sample=>sample[3]>restingWidth*1.06),'Expected a brief size increase on press');
     assert(samples.some(([, ,pose])=>pose==='hop'||pose==='eep'),'Expected a hop reaction');
   }
   console.log(width, samples.length, 'frames inside header');

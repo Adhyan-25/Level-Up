@@ -89,7 +89,7 @@
           }
       }
       return {clear,segment,corners,mode:heroSpots.length?'hero':'nav',spots:heroSpots.length?heroSpots:navSpots,
-        bounds};
+        bounds,lane};
     }
 
     // The obstacle-corner visibility graph is deliberately small; compute only
@@ -177,11 +177,29 @@
       if(inside&&!wasInside)poke(pointer.x,pointer.y);
       wasInside=inside;
     }
-    function pointerDown(e){if(hit(e.clientX,e.clientY))poke(e.clientX,e.clientY)}
+    let pulseStart=-Infinity, tap=null;
+    function pointerDown(e){
+      tap=null;
+      if(e.button!==0 || !hit(e.clientX,e.clientY))return;
+      pulseStart=performance.now();
+      poke(e.clientX,e.clientY);
+      if(e.pointerType==='touch' && e.isPrimary)tap=e;
+    }
+    function pointerEnd(e){
+      if(!tap || tap.pointerId!==e.pointerId)return;
+      const start=tap;
+      tap=null;
+      if(e.type==='pointerup' && e.timeStamp-start.timeStamp<500 &&
+         Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)<12){
+        navigator.vibrate?.(12);
+      }
+    }
     function pointerLeave(){pointer=null;wasInside=false}
     const passive={passive:true,capture:true};
     document.addEventListener('pointermove',pointerMove,passive);
     document.addEventListener('pointerdown',pointerDown,passive);
+    document.addEventListener('pointerup',pointerEnd,passive);
+    document.addEventListener('pointercancel',pointerEnd,passive);
     document.addEventListener('pointerleave',pointerLeave,{passive:true});
     return {
       awake:()=>true,
@@ -189,6 +207,8 @@
       destroy(){
         document.removeEventListener('pointermove',pointerMove,passive);
         document.removeEventListener('pointerdown',pointerDown,passive);
+        document.removeEventListener('pointerup',pointerEnd,passive);
+        document.removeEventListener('pointercancel',pointerEnd,passive);
         document.removeEventListener('pointerleave',pointerLeave);
       },
       tick(dt){
@@ -255,7 +275,17 @@
         const lift=hop?hopHeight*Math.sin(Math.PI*(1-hop/hopLength)):0;
         const lifted={x:position.x,y:position.y-lift};
         actor.x=position.x;actor.y=g.clear(lifted)?lifted.y:position.y;actor.face=face;
-        actor.sx=actor.sy=1;actor.rot=0;
+        // A short press pulse, independent of the longer hop cooldown.
+        const elapsed=performance.now()-pulseStart;
+        const pulse=elapsed<300 ? Math.sin(elapsed*Math.PI/150)*Math.exp(-elapsed/100) : 0;
+        actor.sx=1+.31*pulse;
+        actor.sy=Math.min(actor.sx,(actor.y-.5)/height);
+        if(pulse>0){
+          const edge=hw*actor.sx+.5;
+          const lane=mode==='nav'&&!handoff ? g.lane : {left:0,right:innerWidth};
+          actor.x=clamp(actor.x,lane.left+edge,lane.right-edge);
+        }
+        actor.rot=0;
         actor.play(startled>.25?'eep':(handoff||hop)?'hop':path.length?'walk':idle,{fps:path.length?10:5});
       }
     };

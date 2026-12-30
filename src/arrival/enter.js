@@ -28,6 +28,8 @@
   const climber=art.querySelector('#level-up-climber'),sprite=climber.firstElementChild
   const bounce=document.createElementNS('http://www.w3.org/2000/svg','g')
   climber.insertBefore(bounce,sprite);bounce.append(sprite)
+  bounce.style.transformBox='fill-box'
+  bounce.style.transformOrigin='center'
   let moving=false,timer,flight,reaction,replayTrigger
   function splashKey(e){
     if(e.key==='Escape'){
@@ -49,7 +51,14 @@
       return
     }
     reaction?.cancel()
-    reaction=bounce.animate([{transform:'translateY(0)'},{transform:'translateY(-13px)',offset:.4},{transform:'translateY(0)'}],{duration:300,easing:'cubic-bezier(.2,.72,.27,1)'})
+    if(e.pointerType==='touch')navigator.vibrate?.(12)
+    reaction=bounce.animate([
+      {transform:'translateY(0) scale(1)'},
+      {transform:'translateY(-7px) scale(1.15)',offset:.2},
+      {transform:'translateY(-13px) scale(1.04)',offset:.42},
+      {transform:'translateY(0) scale(.96)',offset:.78},
+      {transform:'translateY(0) scale(1)'}
+    ],{duration:320,easing:'ease-out'})
   }
   function finish(){
     const restoreFocus=loader.contains(document.activeElement) && replayTrigger

@@ -32,7 +32,14 @@ async function verify(browser,width,height,mobile) {
         return i === expected ? Math.abs(visible-(innerHeight-top))<1 &&
           Number(getComputedStyle(stop).opacity)>.99 : visible<1;
       });
-    },index,{timeout:4500});
+    },index,{timeout:4500}).catch(async error=>{
+      console.error({width,height,index},await page.evaluate(()=>({
+        scrollY,header:document.querySelector('header').offsetHeight,
+        paged:document.querySelector('#home').hasAttribute('data-paged'),
+        sizes:[...document.querySelectorAll('.home-stop')].map(el=>el.offsetHeight)
+      })));
+      throw error;
+    });
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
   }
   await settled(0);

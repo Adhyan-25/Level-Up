@@ -126,6 +126,7 @@
   window.visualViewport?.addEventListener('resize',measureChapters);
   measureChapters();
 
+  document.addEventListener('scrollend',()=>{lockedUntil=0});
   function canPage() {
     return home.hasAttribute('data-paged') && home.offsetHeight > 0 &&
       document.getElementById('initial-loader').hidden;

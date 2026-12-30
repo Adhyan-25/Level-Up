@@ -74,6 +74,16 @@ body .shell{width:min(90%,1190px)}
 #home .lab-screen{position:relative;overflow:hidden;aspect-ratio:16/9;border:3px solid var(--ink);background:#f7f8fc;isolation:isolate}
 #home .store-preview{position:absolute;inset:0 auto auto 0;width:100%;height:auto;pointer-events:none;visibility:hidden}
 #home .lab-screen[data-ready] .store-preview{visibility:visible}
+/* Match the two captures by scroll progress, independent of their different heights. */
+#home .lab-screen{container-type:size}
+@media(prefers-reduced-motion:no-preference){
+  #home .store-preview{animation:store-pan 8s ease-in-out infinite alternate paused}
+  #home .lab-display[data-playing] .store-preview{animation-play-state:running}
+  @keyframes store-pan{
+    0%,6%{transform:translateY(0)}
+    94%,100%{transform:translateY(min(0px,calc(100cqh - 100%)))}
+  }
+}
 #home .lab-screen[data-ready] .lab-wait{display:none}
 #home .lab-wait{position:absolute;inset:0;display:grid;place-items:center;padding:6px;text-align:center;font:600 11px/1.3 var(--mono);color:var(--soft)}
 #home .lab-screen-link{display:block;color:inherit;text-decoration:none;outline-offset:5px}

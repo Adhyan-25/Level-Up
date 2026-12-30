@@ -2,12 +2,26 @@
   const home = document.getElementById('home');
   if (!home) return;
   const frames = [...home.querySelectorAll('.store-preview')];
+  const display = home.querySelector('.lab-display');
+  const loader = document.getElementById('initial-loader');
+  let visible = false;
+  function updatePlayback() {
+    const ready = frames.every(img => img.complete);
+    display.toggleAttribute('data-playing', ready && visible && loader.hidden && !document.hidden);
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updatePlayback();
+  }).observe(display);
+  new MutationObserver(updatePlayback).observe(loader,{attributeFilter:['hidden']});
+  document.addEventListener('visibilitychange',updatePlayback);
   for(const frame of frames){
     const screen=frame.parentElement, status=screen.querySelector('.lab-wait');
     screen.setAttribute('aria-busy','true');
     status?.setAttribute('role','status');
     function settled(ok){
       screen.setAttribute('aria-busy','false');
+      updatePlayback();
       if(ok){ screen.setAttribute('data-ready',''); screen.removeAttribute('data-error'); }
       else { screen.setAttribute('data-error',''); screen.removeAttribute('data-ready'); if(status) status.textContent='Preview unavailable — open store'; }
     }

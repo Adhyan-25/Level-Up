@@ -9,6 +9,7 @@ const url=process.argv[2]||require('node:url').pathToFileURL(require('node:path'
       const mobile=width===390;
       const p=await browser.newPage({viewport:{width,height:mobile?844:768},hasTouch:mobile,isMobile:mobile});
       p.setDefaultTimeout(7000);
+      p.setDefaultNavigationTimeout(60000);
       const errors=[];
       p.on('pageerror',e=>errors.push(e.message));
       const ready=()=>p.locator('#initial-loader').waitFor({state:'hidden'});

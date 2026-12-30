@@ -17,7 +17,7 @@ const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path
    assert((await p.locator('#research h1').innerText()).startsWith(title));
    assert.equal(await p.title(),'Level Up — '+title);
   };
-  const tips=()=>verify('tips','#prompt-task','Prompt tips','Try a better prompt');
+  const tips=()=>verify('tips','#prompt-task','Prompt tips','Compare prompts');
   const skills=()=>verify('catalog','#catSearch','Skills','Find a skill for your task');
   await p.click('#open-tips');await tips();
   await p.click('header a[href="#results"]');await p.waitForSelector('#results h1');

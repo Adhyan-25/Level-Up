@@ -195,8 +195,11 @@
         geometryTime-=dt;
         const changed=lastScroll!==scrollY||lastW!==innerWidth||lastH!==innerHeight||hash!==location.hash;
         if(!g||changed||geometryTime<=0){
-          // A resize can leave an idle mascot stranded at its previous lane position.
-          if(lastW!==innerWidth && position && !path.length)wait=Math.min(wait,.6);
+          // A nearly finished route can leave the actor idle at the old lane's
+          // endpoint. Pick a destination in the resized lane even mid-stride.
+          if(lastW!==innerWidth && position && mode==='nav' && !handoff){
+            path=[];speed=0;wait=.3;
+          }
           const next=geometry(),hasSpots=next.spots.length>0;
           const needsNav=position&&hasSpots&&next.mode==='nav'&&position.y>bar.getBoundingClientRect().bottom&&!handoff;
           const relocate=hasSpots&&mode!==next.mode,launch=(mode==='hero'&&next.mode==='nav')||needsNav;

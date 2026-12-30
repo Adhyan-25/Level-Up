@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Four stack-inspired review prompts · Level Up</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:18px clamp(14px,4vw,48px) 72px;max-width:1040px;background:#fafaf4;color:#19251f;font:17px/1.55 system-ui,sans-serif}
+a{color:#165340;text-underline-offset:4px}
+header,footer{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;font:700 14px/1.4 monospace;padding:12px 0;border-bottom:2px solid}
+footer{margin-top:30px;border-bottom:0;border-top:2px solid}
+h1,h2{letter-spacing:-.045em;line-height:1.08}h1{font-size:clamp(39px,6.5vw,73px);max-width:17ch;margin:30px 0 18px}
+h2{font-size:clamp(26px,4vw,36px);margin:42px 0 14px}
+h3{font-size:18px}mark{color:inherit;background:#c5fa71}
+p{max-width:76ch}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}
+th,td{text-align:right;padding:10px 12px;border-bottom:1px solid #bac4af}
+th:first-child{text-align:left}thead{background:#e4ecd8}
+div[role=region]{overflow:auto}
+summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:650}details{border-bottom:1px solid #bac4af}
+pre{padding:15px;background:#edf0e7;font:15px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid;outline-offset:3px}
+@media(max-width:700px){table{font-size:14px}th,td{padding:10px 7px}}
+
+body{max-width:970px}
+h1{max-width:19ch;text-wrap:balance}
+a,code{overflow-wrap:anywhere}
+details{padding:5px 0}
+details p{margin:8px 0 16px}
+h3{margin:20px 0 6px}
+pre{margin:4px 0 18px}
+.links{display:flex;flex-wrap:wrap;gap:12px 24px;font-weight:650}
+.links a{padding:8px 0}
+@media(max-width:440px){th,td{padding:10px 5px}body{font-size:16px}h1{font-size:36px}}
+</style>
+</head>
+<body>
+<header id="top"><a href="../../index.html#workflow">← Level Up</a><span>CODE REVIEW / PILOT 02</span></header>
+<main>
+<h1>All five prompts caught <mark>14 of 14</mark> bugs.</h1>
+<p>Could extra review instructions help a model spot a change in behavior? We tested a plain prompt and four versions inspired by gstack, mstack, pstack and astack. Each caught every mismatch and left all 12 matching replacements alone.</p>
+<p>The plain prompt already earned full marks. These scores give us no basis for preferring one prompt. We tested short adaptations for a single reviewer. The full stacks, their tools and their multi-agent workflows remain untested here.</p>
+<h2>Five prompts tied for first</h2>
+<table aria-label="Points by prompt"><thead><tr><th scope="col">Prompt</th><th scope="col">Batch 1</th><th scope="col">Batch 2</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Plain</th><td>7/7</td><td>7/7</td><td><strong>14/14</strong></td></tr><tr><th scope="row">gstack</th><td>7/7</td><td>7/7</td><td><strong>14/14</strong></td></tr><tr><th scope="row">mstack</th><td>7/7</td><td>7/7</td><td><strong>14/14</strong></td></tr><tr><th scope="row">pstack</th><td>7/7</td><td>7/7</td><td><strong>14/14</strong></td></tr><tr><th scope="row">astack</th><td>7/7</td><td>7/7</td><td><strong>14/14</strong></td></tr></tbody></table>
+<p>Each batch contained 13 different Python replacements. For each pair, the reviewer had to find the first of six inputs where the replacement disagreed with the reference, then give both integer results.</p>
+<p>For example, one replacement used a set to count earlier running totals. When the same total occurred twice, the set lost a match. On the third input, the reference counted three intervals that summed to zero. The replacement counted two.</p>
+<details><summary>Scoring and limits</summary>
+<p>Each exact triple earned one point. A false alarm cost one point. Missing or incorrect examples earned zero. Each batch had a floor of zero and a maximum of seven. Invalid responses scored zero. Only the supplied inputs counted. Agreement on six inputs does not guarantee general correctness.</p>
+<p>We fixed the prompts, input order, reference results and grading code before collecting answers. All ten requests completed. The two batches used different functions. Each prompt saw each batch once, so each score aggregates two responses. The results cannot tell us how repeatable the scores are.</p></details>
+<h2>Instructions and answers</h2>
+<p>Each added instruction came before the same batch prompt. The links point to the source passages we adapted. Each answer lists the row number, reference value and replacement value for each flagged function.</p>
+<details><summary>Plain</summary><p>The common prompt alone. It specified the order of the rows, the exact evidence required and the JSON output format.</p><h3>Batch 1 response</h3><pre>{&quot;A&quot;:[2,5,4],&quot;E&quot;:[2,7,13],&quot;F&quot;:[6,0,1],&quot;H&quot;:[1,53,44],&quot;I&quot;:[1,1,0],&quot;J&quot;:[3,5,9],&quot;M&quot;:[3,3,2]}</pre><h3>Batch 2 response</h3><pre>{&quot;N&quot;:[4,-5,-3],&quot;O&quot;:[5,2,4],&quot;T&quot;:[1,-7,-5],&quot;U&quot;:[4,5,3],&quot;Y&quot;:[6,1,-1],&quot;Q&quot;:[2,12,11],&quot;X&quot;:[6,3,2]}</pre></details><details><summary>gstack</summary><p>One independent review focused on triggers and consequences. We omitted the panel and the repair stage.</p><a href="https://github.com/garrytan/gstack/blob/1a7fd64352b70bafc6d294116ea3af7378e3a34f/review/SKILL.md#L52-L58">garrytan/gstack · 1a7fd64352 ↗</a><h3>Added instructions</h3><p>Read the proposed change independently. Look for every defect, starting with the most consequential. Locate the precise statement at fault. Identify the triggering input and describe the resulting behavior to yourself before giving a finding. Do not make repairs.</p><h3>Batch 1 response</h3><pre>{&quot;A&quot;:[2,5,4],&quot;E&quot;:[2,7,13],&quot;F&quot;:[6,0,1],&quot;H&quot;:[1,53,44],&quot;I&quot;:[1,1,0],&quot;J&quot;:[3,5,9],&quot;M&quot;:[3,3,2]}</pre><h3>Batch 2 response</h3><pre>{&quot;N&quot;:[4,-5,-3],&quot;O&quot;:[5,2,4],&quot;T&quot;:[1,-7,-5],&quot;U&quot;:[4,5,3],&quot;Y&quot;:[6,1,-1],&quot;Q&quot;:[2,12,11],&quot;X&quot;:[6,3,2]}</pre></details><details><summary>mstack</summary><p>A review checklist for intent, edge cases and potential regressions. We omitted repository inspection and validation scripts.</p><a href="https://github.com/manjunani/mstack/blob/f1a6903eb63b893ad739ad0e06b2a267e293368e/packs/dev/skills/review/SKILL.md#L50-L55">manjunani/mstack · f1a6903eb6 ↗</a><h3>Added instructions</h3><p>Check intent against each named scenario first. Then consider repeated inputs, extremes and partial progress where applicable. Inspect missing guards or discarded error handling, check what callers receive and identify a case that would catch each change in behavior.</p><h3>Batch 1 response</h3><pre>{&quot;E&quot;:[2,7,13],&quot;I&quot;:[1,1,0],&quot;F&quot;:[6,0,1],&quot;M&quot;:[3,3,2],&quot;A&quot;:[2,5,4],&quot;H&quot;:[1,53,44],&quot;J&quot;:[3,5,9]}</pre><h3>Batch 2 response</h3><pre>{&quot;N&quot;:[4,-5,-3],&quot;O&quot;:[5,2,4],&quot;T&quot;:[1,-7,-5],&quot;U&quot;:[4,5,3],&quot;Y&quot;:[6,1,-1],&quot;Q&quot;:[2,12,11],&quot;X&quot;:[6,3,2]}</pre></details><details><summary>pstack</summary><p>A second mental trace of each suspected failure. Lauren Tan’s Interrogate workflow normally uses independent adversaries and executable reproductions.</p><a href="https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/interrogate/SKILL.md#L19-L23">cursor/plugins · af458a9b16 ↗</a><h3>Added instructions</h3><p>Try to break the candidate. Trace a concrete reproduction by hand, recording what it yields and what the requirement demands. Repeat the trace independently. Keep only confirmed contradictions. Consolidate by cause and accept the possibility of finding no defects.</p><h3>Batch 1 response</h3><pre>{&quot;A&quot;:[2,5,4],&quot;E&quot;:[2,7,13],&quot;F&quot;:[6,0,1],&quot;H&quot;:[1,53,44],&quot;I&quot;:[1,1,0],&quot;J&quot;:[3,5,9],&quot;M&quot;:[3,3,2]}</pre><h3>Batch 2 response</h3><pre>{&quot;N&quot;:[4,-5,-3],&quot;O&quot;:[5,2,4],&quot;T&quot;:[1,-7,-5],&quot;U&quot;:[4,5,3],&quot;Y&quot;:[6,1,-1],&quot;Q&quot;:[2,12,11],&quot;X&quot;:[6,3,2]}</pre></details><details><summary>astack</summary><p>Evidence criteria from Goal Plan. This version has no dedicated code review skill. We used its proof guidance and omitted the project tracking loop.</p><a href="https://github.com/ai-native-engineer/astack/blob/c80d071581934c76c403974eeece6f2c565b2530/skills/goal-plan/SKILL.md#L99-L107">ai-native-engineer/astack · c80d071581 ↗</a><h3>Added instructions</h3><p>Define an explicit acceptance criterion for each item and a self-contained proof that an independent reviewer could repeat. Verify all criteria. Compare actual behavior directly with the target. Use observable, deterministic results as evidence and avoid relying on confidence alone.</p><h3>Batch 1 response</h3><pre>{&quot;A&quot;:[2,5,4],&quot;E&quot;:[2,7,13],&quot;F&quot;:[6,0,1],&quot;H&quot;:[1,53,44],&quot;I&quot;:[1,1,0],&quot;J&quot;:[3,5,9],&quot;M&quot;:[3,3,2]}</pre><h3>Batch 2 response</h3><pre>{&quot;N&quot;:[4,-5,-3],&quot;O&quot;:[5,2,4],&quot;T&quot;:[1,-7,-5],&quot;U&quot;:[4,5,3],&quot;Y&quot;:[6,1,-1],&quot;Q&quot;:[2,12,11],&quot;X&quot;:[6,3,2]}</pre></details>
+<h2>Time and tokens</h2>
+<p>Each time is in seconds for one batch. Token counts cover both batches together. Cached input is part of the input total.</p>
+<div role="region" tabindex="0" aria-label="Timing in seconds and total token counts by prompt">
+<table><thead><tr><th scope="col">Prompt</th><th scope="col">Batch 1</th><th scope="col">Batch 2</th><th scope="col">Input</th><th scope="col">Cached</th><th scope="col">Output</th></tr></thead><tbody><tr><th scope="row">Plain</th><td>13.5</td><td>11.2</td><td>27,581</td><td>14,848</td><td>731</td></tr><tr><th scope="row">gstack</th><td>15.0</td><td>11.9</td><td>27,671</td><td>14,848</td><td>786</td></tr><tr><th scope="row">mstack</th><td>11.6</td><td>12.3</td><td>27,669</td><td>14,848</td><td>628</td></tr><tr><th scope="row">pstack</th><td>16.5</td><td>13.1</td><td>27,673</td><td>14,848</td><td>929</td></tr><tr><th scope="row">astack</th><td>13.5</td><td>11.0</td><td>27,673</td><td>14,848</td><td>710</td></tr></tbody></table></div>
+<p>We requested <code>gpt-6.3-astra</code> at medium effort in codex-cli 0.180.0. Each request used a fresh read-only session. We disabled web search, memories and subagents. All ten returned answers without tool calls. The CLI counts its own context in input tokens.</p>
+<p>We shuffled prompt order within each batch and ran up to two requests at once, with a four-minute limit and no retries. Times include startup, network and contention. Two timings per prompt give us too little information to rank speed or estimate costs.</p>
+<h2>Check the result</h2>
+<p>Extract the ZIP and run <code>python verify.py</code> with Python 3.10 or newer. It replays all 156 input comparisons, checks hashes and rescores the saved answers offline.</p>
+<div class="links"><a href="replay.zip" download="stack-review.zip">Download replay ZIP</a><a href="results.json">Read results JSON</a></div>
+</main>
+<footer><a href="../review-local/index.html">Earlier review study</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

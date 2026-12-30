@@ -1,0 +1,170 @@
+{
+  "protocol": {
+    "schedule": [
+      [
+        "115531",
+        "Plain"
+      ],
+      [
+        "645869",
+        "Ponytail"
+      ],
+      [
+        "697252",
+        "Plain"
+      ],
+      [
+        "169239",
+        "Ponytail"
+      ]
+    ],
+    "guidance_sha256": "9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509",
+    "task": "Two randomized blocks with two independent sessions per block. One complete JSON maintenance fixture per session. The only extra text for Ponytail is the complete installed SKILL.md supplied as text, followed by two LF characters. No native skill activation or tools.",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "limit_seconds": 300,
+    "decision": "One point per correctly resolved view (4 billing, 7 files, 3 layout), 28 total per condition. Invalid configuration structure or missing response fields score zero. Rank by correctness only, ties share rank. Report line churn as added plus removed lines in sorted-key JSON with two spaces per indent, only for fully passing patches. Usage and time are descriptive only. No ranking unless all four sessions complete without tools.",
+    "frozen": {
+      "brief.txt": "d48822a4192bc06675bed4089b6d2d65307f8cddc1e317f9db5f72b576c0a304",
+      "check.py": "9c05c3f6d76dd078f8b2a2658b06de3dfcf029649172bcf279993ae4bbcb0b15",
+      "run.py": "f4151fb5fde9c9a4ca202065296b444b85a6d43710e1e33224c0f980b50f6648",
+      "start.json": "479fcbb17a80302c0e834ec07633d37b551477573f6657c0fa170d0845c829bb"
+    }
+  },
+  "totals": {
+    "Plain": {
+      "rank": 1,
+      "score": 28,
+      "seconds": 27.36,
+      "input_tokens": 27130,
+      "cached_input_tokens": 14848,
+      "output_tokens": 708
+    },
+    "Ponytail": {
+      "rank": 1,
+      "score": 28,
+      "seconds": 26.83,
+      "input_tokens": 28736,
+      "cached_input_tokens": 14848,
+      "output_tokens": 715
+    }
+  },
+  "runs": {
+    "Plain": [
+      {
+        "id": "115531",
+        "points": {
+          "billing": 4,
+          "files": 7,
+          "layout": 3
+        },
+        "added": 6,
+        "removed": 6,
+        "receipt": {
+          "id": "115531",
+          "started": "2026-12-30T21:40:02.825848+00:00",
+          "prompt_sha256": "ddd8368610224d2279ded988151be2c3104d556a5b257e4ac3c3b318e21f2fa9",
+          "exit": 0,
+          "seconds": 13.97,
+          "items": [
+            "agent_message"
+          ],
+          "answer_sha256": "0f4b2d7142da8732e815f3cf5558355db4e86167c70bae7b10ae99eb2736ead1",
+          "usage": {
+            "input_tokens": 13565,
+            "cached_input_tokens": 7424,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 354,
+            "reasoning_output_tokens": 0
+          }
+        }
+      },
+      {
+        "id": "697252",
+        "points": {
+          "billing": 4,
+          "files": 7,
+          "layout": 3
+        },
+        "added": 6,
+        "removed": 6,
+        "receipt": {
+          "id": "697252",
+          "started": "2026-12-30T21:40:16.884517+00:00",
+          "prompt_sha256": "ddd8368610224d2279ded988151be2c3104d556a5b257e4ac3c3b318e21f2fa9",
+          "exit": 0,
+          "seconds": 13.39,
+          "items": [
+            "agent_message"
+          ],
+          "answer_sha256": "0f4b2d7142da8732e815f3cf5558355db4e86167c70bae7b10ae99eb2736ead1",
+          "usage": {
+            "input_tokens": 13565,
+            "cached_input_tokens": 7424,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 354,
+            "reasoning_output_tokens": 0
+          }
+        }
+      }
+    ],
+    "Ponytail": [
+      {
+        "id": "645869",
+        "points": {
+          "billing": 4,
+          "files": 7,
+          "layout": 3
+        },
+        "added": 6,
+        "removed": 6,
+        "receipt": {
+          "id": "645869",
+          "started": "2026-12-30T21:40:02.821850+00:00",
+          "prompt_sha256": "0d8f1fac9d7c7397676e15c4b177f5bae2d67998e48a93fde80c370a7cac698e",
+          "exit": 0,
+          "seconds": 13.41,
+          "items": [
+            "agent_message"
+          ],
+          "answer_sha256": "7b9f7395eafe9fc3441d967e46082b3cf08a9cecffae7974b0514b895d06aced",
+          "usage": {
+            "input_tokens": 14368,
+            "cached_input_tokens": 7424,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 365,
+            "reasoning_output_tokens": 11
+          }
+        }
+      },
+      {
+        "id": "169239",
+        "points": {
+          "billing": 4,
+          "files": 7,
+          "layout": 3
+        },
+        "added": 6,
+        "removed": 6,
+        "receipt": {
+          "id": "169239",
+          "started": "2026-12-30T21:40:16.913343+00:00",
+          "prompt_sha256": "0d8f1fac9d7c7397676e15c4b177f5bae2d67998e48a93fde80c370a7cac698e",
+          "exit": 0,
+          "seconds": 13.42,
+          "items": [
+            "agent_message"
+          ],
+          "answer_sha256": "460c097f3b5581d1c73510de9bcc8f96c82c02bdd4680e2d273dea9757a77439",
+          "usage": {
+            "input_tokens": 14368,
+            "cached_input_tokens": 7424,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 350,
+            "reasoning_output_tokens": 0
+          }
+        }
+      }
+    ]
+  }
+}

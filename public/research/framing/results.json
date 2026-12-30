@@ -1,0 +1,293 @@
+{
+  "scores": {
+    "Plain": 6,
+    "Grill me": 6,
+    "Reframe": 5
+  },
+  "rank": {
+    "Plain": 1,
+    "Grill me": 1,
+    "Reframe": 3
+  },
+  "runs": {
+    "Plain": [
+      {
+        "id": "813421",
+        "answer": {
+          "drafts": "BD",
+          "search": "BC",
+          "reports": "CE"
+        },
+        "points": {
+          "drafts": 1,
+          "search": 1,
+          "reports": 1
+        },
+        "receipt": {
+          "id": "813421",
+          "started": "2026-12-30T21:37:45.653743+00:00",
+          "prompt_sha256": "bfca58e108d631acacad95158e70e1cf3b204a5176cf59df65b430d9ec073988",
+          "exit": 0,
+          "seconds": 9.92,
+          "items": [
+            "agent_message"
+          ],
+          "answer_sha256": "358bc68aaa93bd133782d6ea55968209617733c921371319ab06492c932ec6d7",
+          "usage": {
+            "input_tokens": 13350,
+            "cached_input_tokens": 7424,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 172,
+            "reasoning_output_tokens": 152
+          }
+        }
+      },
+      {
+        "id": "519674",
+        "answer": {
+          "drafts": "BD",
+          "search": "BC",
+          "reports": "CE"
+        },
+        "points": {
+          "drafts": 1,
+          "search": 1,
+          "reports": 1
+        },
+        "receipt": {
+          "id": "519674",
+          "started": "2026-12-30T21:38:07.513828+00:00",
+          "prompt_sha256": "bfca58e108d631acacad95158e70e1cf3b204a5176cf59df65b430d9ec073988",
+          "exit": 0,
+          "seconds": 8.0,
+          "items": [
+            "agent_message"
+          ],
+          "answer_sha256": "358bc68aaa93bd133782d6ea55968209617733c921371319ab06492c932ec6d7",
+          "usage": {
+            "input_tokens": 13350,
+            "cached_input_tokens": 7424,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 113,
+            "reasoning_output_tokens": 93
+          }
+        }
+      }
+    ],
+    "Grill me": [
+      {
+        "id": "251583",
+        "answer": {
+          "drafts": "BD",
+          "search": "BC",
+          "reports": "CE"
+        },
+        "points": {
+          "drafts": 1,
+          "search": 1,
+          "reports": 1
+        },
+        "receipt": {
+          "id": "251583",
+          "started": "2026-12-30T21:37:45.656742+00:00",
+          "prompt_sha256": "247b835305d4b4bd04116425cab9d91130dacaaa06974d84c418bb2ba4841008",
+          "exit": 0,
+          "seconds": 10.56,
+          "items": [
+            "agent_message"
+          ],
+          "answer_sha256": "358bc68aaa93bd133782d6ea55968209617733c921371319ab06492c932ec6d7",
+          "usage": {
+            "input_tokens": 11658,
+            "cached_input_tokens": 7424,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 195,
+            "reasoning_output_tokens": 175
+          }
+        }
+      },
+      {
+        "id": "301637",
+        "answer": {
+          "drafts": "BD",
+          "search": "BC",
+          "reports": "CE"
+        },
+        "points": {
+          "drafts": 1,
+          "search": 1,
+          "reports": 1
+        },
+        "receipt": {
+          "id": "301637",
+          "started": "2026-12-30T21:37:56.288422+00:00",
+          "prompt_sha256": "247b835305d4b4bd04116425cab9d91130dacaaa06974d84c418bb2ba4841008",
+          "exit": 0,
+          "seconds": 9.17,
+          "items": [
+            "agent_message"
+          ],
+          "answer_sha256": "358bc68aaa93bd133782d6ea55968209617733c921371319ab06492c932ec6d7",
+          "usage": {
+            "input_tokens": 13390,
+            "cached_input_tokens": 7424,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 162,
+            "reasoning_output_tokens": 142
+          }
+        }
+      }
+    ],
+    "Reframe": [
+      {
+        "id": "843126",
+        "answer": {
+          "drafts": "BD",
+          "search": "BC",
+          "reports": "CE"
+        },
+        "points": {
+          "drafts": 1,
+          "search": 1,
+          "reports": 1
+        },
+        "receipt": {
+          "id": "843126",
+          "started": "2026-12-30T21:37:56.278403+00:00",
+          "prompt_sha256": "bde62198274bf4b9410ea389e4e400aed3a74f044289ee3aac9f88e3ffa9bdf9",
+          "exit": 0,
+          "seconds": 11.17,
+          "items": [
+            "agent_message"
+          ],
+          "answer_sha256": "358bc68aaa93bd133782d6ea55968209617733c921371319ab06492c932ec6d7",
+          "usage": {
+            "input_tokens": 13394,
+            "cached_input_tokens": 7424,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 235,
+            "reasoning_output_tokens": 215
+          }
+        }
+      },
+      {
+        "id": "759715",
+        "answer": {
+          "drafts": "BD",
+          "search": "AB",
+          "reports": "CE"
+        },
+        "points": {
+          "drafts": 1,
+          "search": 0,
+          "reports": 1
+        },
+        "receipt": {
+          "id": "759715",
+          "started": "2026-12-30T21:38:07.515978+00:00",
+          "prompt_sha256": "bde62198274bf4b9410ea389e4e400aed3a74f044289ee3aac9f88e3ffa9bdf9",
+          "exit": 0,
+          "seconds": 10.03,
+          "items": [
+            "agent_message"
+          ],
+          "answer_sha256": "584d8da29b79eeb3edab191e8976336c1929f7a01b89ddf4907c7b0363628c45",
+          "usage": {
+            "input_tokens": 13394,
+            "cached_input_tokens": 7424,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 211,
+            "reasoning_output_tokens": 191
+          }
+        }
+      }
+    ]
+  },
+  "protocol": {
+    "schedule": [
+      [
+        "251583",
+        "Grill me"
+      ],
+      [
+        "813421",
+        "Plain"
+      ],
+      [
+        "843126",
+        "Reframe"
+      ],
+      [
+        "301637",
+        "Grill me"
+      ],
+      [
+        "759715",
+        "Reframe"
+      ],
+      [
+        "519674",
+        "Plain"
+      ]
+    ],
+    "sources": {
+      "Grill me": "https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md",
+      "Reframe": "https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md"
+    },
+    "instructions": {
+      "Plain": "",
+      "Grill me": "Map the decision tree. Work in rounds, grouping independent decisions that are ready to ask now. Trace which later decisions depend on each answer. Use this approach to choose the pair within the required format.",
+      "Reframe": "Identify competing interpretations of the brief. Name each problem precisely and look for a sign that distinguishes it from the others. Prioritize distinctions that change what gets built. Use this approach to choose the pair within the required format."
+    },
+    "task": "Two randomized blocks of three separate sessions, each solving the same three question selection cases. All inputs are synthetic. Short benchmark-authored adaptations only.",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "limit_seconds": 300,
+    "decision": "One point per optimal pair. Parse the answer as a JSON object with the three exact keys. Other formats score zero. Only a sorted two-letter string matching the unique minimax pair earns a point for each case. Rank by total out of six with shared places for ties. Publish scores only with all six sessions complete and free of tool calls.",
+    "frozen": {
+      "brief.txt": "bfca58e108d631acacad95158e70e1cf3b204a5176cf59df65b430d9ec073988",
+      "check.py": "f4066526fca2a79f515ddd330185a4bf278b5b3423bf8aacbb49b1f09ac988bd",
+      "key.json": "d0cfa30a9a39a5e9cb29ce7f755d1cf22a15ba82eef00a090e7e37fb631165c3",
+      "run.py": "6f0572472ad3d801453280626d7d789ece9f0bfc6d19eef8c9b999e413db07a3"
+    }
+  },
+  "brief": "In each project the client has already picked one of 10 possible product specifications. Each row lists the answers that specification gives to the five yes/no questions in order A B C D E. You may ask exactly TWO different questions together, once per project. Minimize the largest number of specifications that could still fit the client's two replies, considering all possible replies. Choose a pair for each project. Output only one JSON object with keys drafts, search and reports. Each value must be a string of two distinct uppercase letters A to E in alphabetical order. No tools, markdown or explanation.\n\ndrafts - Make draft sync less surprising.\nA Should edits survive a browser restart?\nB Can a teammate overwrite an old draft?\nC Does autosave work offline?\nD Can a tablet resume a phone draft?\nE Do conflicted edits create a copy?\nNYNYN\nYYNNN\nNYNNN\nYNYNN\nNNYNN\nNYNNY\nNNNYY\nNNNNN\nNNYYN\nYYYYY\n\nsearch - Help shoppers find items faster.\nA Should unavailable items appear?\nB Do misspellings get corrected?\nC Do facets update as I type?\nD Should recent searches be saved?\nE Should synonyms match?\nNYYYN\nNYNYN\nNNYYN\nYNYNN\nYNNNN\nYNNNY\nYYNYN\nNYNYY\nYNNYN\nNNYYY\n\nreports - Make team reports more useful.\nA Do weeks begin on Sunday?\nB Can viewers export archived projects?\nC Should totals include pending work?\nD Should filters persist across sessions?\nE Should charts show incomplete weeks?\nNYYYY\nNYNNY\nYNYNN\nNNYYY\nNNYNN\nNNNYY\nNNYNY\nNYNYN\nYNNYY\nYNNYN",
+  "key": {
+    "drafts": {
+      "AB": 4,
+      "AC": 5,
+      "AD": 4,
+      "AE": 5,
+      "BC": 4,
+      "BD": 3,
+      "BE": 4,
+      "CD": 4,
+      "CE": 4,
+      "DE": 5
+    },
+    "search": {
+      "AB": 4,
+      "AC": 4,
+      "AD": 5,
+      "AE": 4,
+      "BC": 3,
+      "BD": 4,
+      "BE": 4,
+      "CD": 4,
+      "CE": 4,
+      "DE": 5
+    },
+    "reports": {
+      "AB": 4,
+      "AC": 4,
+      "AD": 4,
+      "AE": 5,
+      "BC": 4,
+      "BD": 4,
+      "BE": 4,
+      "CD": 4,
+      "CE": 3,
+      "DE": 4
+    }
+  }
+}

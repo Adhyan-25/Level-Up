@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Choosing better questions · Level Up</title>
+<link rel="stylesheet" href="../benchmarks/style.css"><link rel="icon" href="../../icon.svg"></head>
+<body><header><a href="../../index.html"><img src="../../wordmark-type.svg" alt="Level Up home"></a><a href="../benchmarks/index.html">← All benchmarks</a></header>
+<main><p class="kicker">Clarifying questions · Single-turn pilot</p>
+<h1>Which two questions would you ask?</h1>
+<p class="lead">Plain and Grill me picked the best pair <mark>6 out of 6</mark> times. Reframe missed one pair on product search. That single difference is too small to recommend one approach over another.</p>
+<p>Each brief had ten possible sets of requirements. The model saw five yes-or-no questions and a grid of how each possible client would answer. Its goal was to leave as few possibilities as it could, even in the worst case.</p>
+<div class="roll" role="region" tabindex="0" aria-label="Scores by method and task"><table><thead><tr><th scope="col">Prompt</th><th scope="col">Rank</th><th scope="col">Score</th><th scope="col">Draft sync</th><th scope="col">Search</th><th scope="col">Reports</th><th scope="col">Output tokens</th></tr></thead><tbody><tr><th scope="row">Plain</th><td>1</td><td><strong>6/6</strong></td><td>2/2</td><td>2/2</td><td>2/2</td><td>285</td></tr><tr><th scope="row">Grill me</th><td>1</td><td><strong>6/6</strong></td><td>2/2</td><td>2/2</td><td>2/2</td><td>357</td></tr><tr><th scope="row">Reframe</th><td>3</td><td><strong>5/6</strong></td><td>2/2</td><td>1/2</td><td>2/2</td><td>446</td></tr></tbody></table></div>
+<p>Each method had two fresh sessions with the same three cases. We awarded one point for each optimal pair. Equal scores share a place. Output tokens include reasoning across both sessions.</p>
+<h2>The one disagreement</h2>
+<p>For “Help shoppers find items faster,” every model response asked whether to correct misspellings. The second question made the difference.</p>
+<aside><strong>Should filters update while I type?</strong>
+<p>Paired with spelling correction, each possible combination of replies leaves at most <strong>three</strong> sets of requirements. Five of the six responses picked this pair.</p>
+<p><strong>Should unavailable items appear?</strong></p>
+<p>One Reframe response picked this instead. If the client wants unavailable items but no spelling correction, <strong>four</strong> possibilities remain.</p></aside>
+<details><summary>Check the four possible replies</summary>
+<p>Each count shows how many of the ten possible clients would answer that way. The first reply concerns spelling correction.</p>
+<div class="roll" tabindex="0" role="region" aria-label="Remaining possibilities by answer"><table><thead><tr><th scope="col">Second topic</th><th scope="col">Yes / yes</th><th scope="col">Yes / no</th><th scope="col">No / yes</th><th scope="col">No / no</th></tr></thead><tbody>
+<tr><th scope="row">Live filters</th><td>1</td><td>3</td><td>3</td><td>3</td></tr><tr><th scope="row">Availability</th><td>1</td><td>3</td><td>4</td><td>2</td></tr></tbody></table></div></details>
+<h2>What the prompts changed</h2>
+<p>Plain received just the task. We wrote two short variations based on <a href="https://www.skills.sh/mattpocock/skills/grill-me">Matt Pocock’s Grill me</a>, which delegates to <a href="https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md">Grilling</a>, and <a href="https://github.com/cursor/plugins/blob/main/pstack/skills/reframe/SKILL.md">Lauren Tan’s Reframe in pstack</a>.</p>
+<details><summary>Read the exact added instructions</summary>
+<h3>Grill me</h3><p>Map the decision tree. Work in rounds, grouping independent decisions that are ready to ask now. Trace which later decisions depend on each answer. Use this approach to choose the pair within the required format.</p>
+<h3>Reframe</h3><p>Identify competing interpretations of the brief. Name each problem precisely and look for a sign that distinguishes it from the others. Prioritize distinctions that change what gets built. Use this approach to choose the pair within the required format.</p></details>
+<p>We used Codex with GPT-6.3 Astra at medium effort, in two randomized blocks. We fixed the answer key before generation and checked every possible pair offline. The model had no tools and no chance to ask follow-up questions.</p>
+<p>Real interviews rarely supply a grid. This exercise measures selection from a fixed menu and rewards counting. It leaves open how well either full skill discovers unstated needs, explains unfamiliar concepts or adapts to a client’s replies.</p>
+</main><footer><a href="../benchmarks/index.html">All benchmarks</a><a href="results.json">Brief, answers and scores (JSON)</a><a download href="proof.zip">Download offline grader (ZIP)</a></footer></body></html>

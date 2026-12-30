@@ -1,0 +1,398 @@
+{
+  "protocol": {
+    "ids": [
+      {
+        "id": "41341",
+        "task": "seats",
+        "arm": "plain"
+      },
+      {
+        "id": "71807",
+        "task": "credit",
+        "arm": "plain"
+      },
+      {
+        "id": "20265",
+        "task": "credit",
+        "arm": "stretch"
+      },
+      {
+        "id": "39175",
+        "task": "merge",
+        "arm": "plain"
+      },
+      {
+        "id": "54987",
+        "task": "credit",
+        "arm": "feedback"
+      },
+      {
+        "id": "23575",
+        "task": "seats",
+        "arm": "feedback"
+      },
+      {
+        "id": "59777",
+        "task": "seats",
+        "arm": "stretch"
+      },
+      {
+        "id": "29447",
+        "task": "merge",
+        "arm": "feedback"
+      },
+      {
+        "id": "78386",
+        "task": "merge",
+        "arm": "stretch"
+      }
+    ],
+    "model": "gpt-6.3-astra",
+    "cli": "codex-cli 0.180.0",
+    "python": "3.10.11",
+    "sqlite": "3.40.1",
+    "args": [
+      "exec",
+      "--model",
+      "gpt-6.3-astra",
+      "--effort",
+      "medium",
+      "--sandbox",
+      "read-only",
+      "--no-read-memories",
+      "--web-search",
+      "disabled",
+      "--no-subagents",
+      "--ephemeral",
+      "--ignore-user-config",
+      "--skip-git-repo-check",
+      "--json",
+      "-"
+    ],
+    "timeout_seconds": 165,
+    "protocol": "One fresh CLI answer per arm per task. Three concurrent workers. No retries. Exclude transport error, tool usage, timeout or no completion, stop on quota after current group. No ranking unless all nine complete. Primary ranking by total held databases exactly correct (ordered rows, Python numeric equality), 40 per task, ties shared. Also report all-pass tasks and public examples separately. SQLite errors including malformed SQL or >5 million VM instructions per case count as failures. No statistical, latency or cost inference. Review SQL before local replay.",
+    "created": "2026-12-30T21:26:29.014+00:00"
+  },
+  "initial": {
+    "completed": [
+      "20265",
+      "41341",
+      "71807"
+    ],
+    "ranking": null,
+    "quota_stops": [
+      "39175",
+      "54987",
+      "23575"
+    ],
+    "unattempted": [
+      "59777",
+      "29447",
+      "78386"
+    ]
+  },
+  "continuation": {
+    "created": "2026-12-30T21:36:20.029+00:00",
+    "previous": "6eebbe8225ffc0b6c97a55263e6c49869ccbf9446fee4148840307fb871c6929",
+    "script": "a8b95c0445c82bee44780a6548fd20b9abe6ae7261f7310baed76803fdf684ba",
+    "rows": [
+      {
+        "id": "39175",
+        "task": "merge",
+        "arm": "plain"
+      },
+      {
+        "id": "54987",
+        "task": "credit",
+        "arm": "feedback"
+      },
+      {
+        "id": "23575",
+        "task": "seats",
+        "arm": "feedback"
+      },
+      {
+        "id": "59777",
+        "task": "seats",
+        "arm": "stretch"
+      },
+      {
+        "id": "29447",
+        "task": "merge",
+        "arm": "feedback"
+      },
+      {
+        "id": "78386",
+        "task": "merge",
+        "arm": "stretch"
+      }
+    ],
+    "amendment": "The original study stopped on quota and has no ranking. In this separate exploratory comparison, preserve three returned answers. Fill the six missing cells once each, three previously blocked by quota and three never attempted. Keep the same model, prompts, grade and ranking rule. Stop again if quota prevents any generation in a group. Compare totals only if complete."
+  },
+  "summary": {
+    "plain": {
+      "rank": 1,
+      "held_passed": 120,
+      "public_passed": 6,
+      "tasks_passed": 3,
+      "input_tokens": 39183,
+      "cached_input_tokens": 22272,
+      "output_tokens": 1142,
+      "median_seconds": 13.014
+    },
+    "feedback": {
+      "rank": 1,
+      "held_passed": 120,
+      "public_passed": 6,
+      "tasks_passed": 3,
+      "input_tokens": 40459,
+      "cached_input_tokens": 22272,
+      "output_tokens": 981,
+      "median_seconds": 12.851
+    },
+    "stretch": {
+      "rank": 1,
+      "held_passed": 120,
+      "public_passed": 6,
+      "tasks_passed": 3,
+      "input_tokens": 39524,
+      "cached_input_tokens": 22272,
+      "output_tokens": 1134,
+      "median_seconds": 12.561
+    }
+  },
+  "baseline_held_passed": {
+    "credit": 5,
+    "merge": 1,
+    "seats": 1
+  },
+  "held_per_task": 40,
+  "public_per_task": 2,
+  "submissions": [
+    {
+      "id": "41341",
+      "task": "seats",
+      "arm": "plain",
+      "stage": "initial",
+      "held_passed": 40,
+      "public_passed": 2,
+      "started": "2026-12-30T21:26:29.195+00:00",
+      "prompt_sha256": "674f255d12d3e74a705bd2b3e09645a4f8475a120186f447947ebfd10f2e8160",
+      "exit": 0,
+      "seconds": 15.873,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 12994,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 528,
+        "reasoning_output_tokens": 143
+      },
+      "complete": true,
+      "quota": false,
+      "response_sha256": "225826b1214ed3196a14345524b1791edd100eea085f4b370c3c7f9471938610"
+    },
+    {
+      "id": "71807",
+      "task": "credit",
+      "arm": "plain",
+      "stage": "initial",
+      "held_passed": 40,
+      "public_passed": 2,
+      "started": "2026-12-30T21:26:29.195+00:00",
+      "prompt_sha256": "1c8f450f0cbe45ac83aaa418ca06cb1de4b9fafcb07b3834015a78d14ea5a282",
+      "exit": 0,
+      "seconds": 11.039,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 12935,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 231,
+        "reasoning_output_tokens": 20
+      },
+      "complete": true,
+      "quota": false,
+      "response_sha256": "28899ec449573d4f1451e2a3151e0ca3b26132635c5c959fb502c5f1a6039077"
+    },
+    {
+      "id": "20265",
+      "task": "credit",
+      "arm": "stretch",
+      "stage": "initial",
+      "held_passed": 40,
+      "public_passed": 2,
+      "started": "2026-12-30T21:26:29.195+00:00",
+      "prompt_sha256": "45185ea3e4383e72ed90c7ba60ccd2f08190bec1973d11dd92ecaceb4f2f2b5a",
+      "exit": 0,
+      "seconds": 9.557,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 12960,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 232,
+        "reasoning_output_tokens": 29
+      },
+      "complete": true,
+      "quota": false,
+      "response_sha256": "cc933446447d73e01807dd7d578c6a407c06d01b0d5d1fc64634d90ba626bf50"
+    },
+    {
+      "id": "39175",
+      "task": "merge",
+      "arm": "plain",
+      "stage": "continuation",
+      "held_passed": 40,
+      "public_passed": 2,
+      "started": "2026-12-30T21:36:20.132+00:00",
+      "prompt_sha256": "96c944b03eb1586f762f4d3fa586bf6c89c74ce7b553ec6d5983315f9f4cba98",
+      "exit": 0,
+      "seconds": 13.014,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 13254,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 383,
+        "reasoning_output_tokens": 69
+      },
+      "complete": true,
+      "quota": false,
+      "response_sha256": "029657f26a0065dd42d87cdc34fb4f1ecbd35c13a1e693007381e0a35e4063c4"
+    },
+    {
+      "id": "54987",
+      "task": "credit",
+      "arm": "feedback",
+      "stage": "continuation",
+      "held_passed": 40,
+      "public_passed": 2,
+      "started": "2026-12-30T21:36:20.134+00:00",
+      "prompt_sha256": "23a8cbacfaa0a4f1e193d1cffa55fe321f4b6971d33dad506f681de7025fba1c",
+      "exit": 0,
+      "seconds": 10.162,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 13441,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 208,
+        "reasoning_output_tokens": 22
+      },
+      "complete": true,
+      "quota": false,
+      "response_sha256": "294211664ff72d38c556baa7872d5e96ecc6cbbb5a03fc9245c4852744f0c378"
+    },
+    {
+      "id": "23575",
+      "task": "seats",
+      "arm": "feedback",
+      "stage": "continuation",
+      "held_passed": 40,
+      "public_passed": 2,
+      "started": "2026-12-30T21:36:20.132+00:00",
+      "prompt_sha256": "8e4afc093ce01e0ca550abdd724faa512cc40999f02d875df6f1c6dc80dd46bc",
+      "exit": 0,
+      "seconds": 13.089,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 13576,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 388,
+        "reasoning_output_tokens": 53
+      },
+      "complete": true,
+      "quota": false,
+      "response_sha256": "a21b85e75f9669b63506b7a6f53888ba6ec9874c95d59b8632839000e154e5f4"
+    },
+    {
+      "id": "59777",
+      "task": "seats",
+      "arm": "stretch",
+      "stage": "continuation",
+      "held_passed": 40,
+      "public_passed": 2,
+      "started": "2026-12-30T21:36:33.264+00:00",
+      "prompt_sha256": "f5a8435e09648ca0db62008909d6484ffc97c6dc0c0b1b46516880c5808731d3",
+      "exit": 0,
+      "seconds": 17.673,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 13285,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 560,
+        "reasoning_output_tokens": 147
+      },
+      "complete": true,
+      "quota": false,
+      "response_sha256": "02d74ebde387e94ec558ed501097baf5f781cb97f844841a0fe49f73ab72702b"
+    },
+    {
+      "id": "29447",
+      "task": "merge",
+      "arm": "feedback",
+      "stage": "continuation",
+      "held_passed": 40,
+      "public_passed": 2,
+      "started": "2026-12-30T21:36:33.264+00:00",
+      "prompt_sha256": "f0e95b761e13a99bafbe2de86482582154b24425e783def4c31230d69f6b0b79",
+      "exit": 0,
+      "seconds": 12.851,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 13442,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 385,
+        "reasoning_output_tokens": 90
+      },
+      "complete": true,
+      "quota": false,
+      "response_sha256": "59115538686bbb27d7db000ff1bd227bb8867fac7f000a5c233b4820dfc26d35"
+    },
+    {
+      "id": "78386",
+      "task": "merge",
+      "arm": "stretch",
+      "stage": "continuation",
+      "held_passed": 40,
+      "public_passed": 2,
+      "started": "2026-12-30T21:36:33.264+00:00",
+      "prompt_sha256": "865bdaba7d676e4319717f4c78fe8be086568f2173b4c9f83f320a46de1d9273",
+      "exit": 0,
+      "seconds": 12.561,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 13279,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 342,
+        "reasoning_output_tokens": 21
+      },
+      "complete": true,
+      "quota": false,
+      "response_sha256": "7c8cc438d4c629184aa55fc8afb9b8e1e488e8cae98d3fae543a29ece4c03b60"
+    }
+  ]
+}

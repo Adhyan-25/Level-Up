@@ -1,0 +1,34 @@
+[
+  {
+    "tool": "Agent Browser",
+    "repeat": 1,
+    "seconds": 15.045,
+    "opened": "Which stack caught more bugs? \u00b7 Level Up",
+    "revealed": "Reveal the missed bug\n\nA local nonmember with a $0 subtotal still owes $6.50. One faulty version waived that fee. Testing just below and above the two thresholds never exposes it.",
+    "returned": "Prompts and coding stacks \u00b7 Level Up"
+  },
+  {
+    "tool": "Playwright",
+    "repeat": 1,
+    "seconds": 1.007,
+    "opened": "Which stack caught more bugs? \u00b7 Level Up",
+    "revealed": "Reveal the missed bug\n\nA local nonmember with a $0 subtotal still owes $6.50. One faulty version waived that fee. Testing just below and above the two thresholds never exposes it.",
+    "returned": "Prompts and coding stacks \u00b7 Level Up"
+  },
+  {
+    "tool": "Playwright",
+    "repeat": 2,
+    "seconds": 0.737,
+    "opened": "Which stack caught more bugs? \u00b7 Level Up",
+    "revealed": "Reveal the missed bug\n\nA local nonmember with a $0 subtotal still owes $6.50. One faulty version waived that fee. Testing just below and above the two thresholds never exposes it.",
+    "returned": "Prompts and coding stacks \u00b7 Level Up"
+  },
+  {
+    "tool": "Agent Browser",
+    "repeat": 2,
+    "seconds": 17.608,
+    "opened": "Which stack caught more bugs? \u00b7 Level Up",
+    "revealed": "Reveal the missed bug\n\nA local nonmember with a $0 subtotal still owes $6.50. One faulty version waived that fee. Testing just below and above the two thresholds never exposes it.",
+    "returned": "Prompts and coding stacks \u00b7 Level Up"
+  }
+]

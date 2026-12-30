@@ -1,0 +1,366 @@
+{
+  "main": {
+    "protocol": {
+      "schedule": [
+        [
+          "355012",
+          "Unslop"
+        ],
+        [
+          "534558",
+          "Plain"
+        ],
+        [
+          "381626",
+          "Unslop"
+        ],
+        [
+          "963113",
+          "Plain"
+        ]
+      ],
+      "guidance_sha256": "fba6d17aefcc4035d883821f02766e01063b46d40ac7e5a492c1d5e97c4e3daf",
+      "source": "https://github.com/heydamir/unslop/blob/86c7e48a902b3ebab404a79489efdf16ae068773/skills/unslop/SKILL.md",
+      "task": "Two blocks, fresh CLI sessions each, one shared HTML fixture. Only the Unslop arm has the complete unchanged pinned skill as text plus two LF characters before the brief. No tools or external assets.",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "limit_seconds": 300,
+      "decision": "One point for each of ten checks at 320 and 1280 pixels, total 40 per arm across two sessions. Visible focus proxy is nontransparent outline, not box shadow or border. Rank by total with shared ties. Incomplete responses or prohibited CSS excluded from ranking and reported. No aesthetic score.",
+      "frozen": {
+        "brief.txt": "1bff7a28f7ed53daf2ad1769e30a6160cffef618bbb616edab0c51514c0dd89c",
+        "check.cjs": "065e3623c299230d047a19954f17d14efe99d17ca21e201670fb5aac6ac67a66",
+        "run.py": "b81b709edf3985ae913d1bc3878ba829c601968ec2f053748452517318fc7281",
+        "start.html": "9230c5e62a56fa0b286d78d4393db4ae14173e700d1c0bd61de05ace01da373c"
+      }
+    },
+    "browser": "159.0.8154.113",
+    "playwright": "1.62.1",
+    "runs": [
+      {
+        "id": "355012",
+        "method": "Unslop",
+        "receipt": {
+          "id": "355012",
+          "started": "2026-12-30T21:42:54.436375+00:00",
+          "prompt_sha256": "62692330a2fb821ebfac6c09a0c03d6f553ffc441fa73d6f61d97c6772f9e614",
+          "exit": 0,
+          "seconds": 20.88,
+          "items": [
+            "agent_message"
+          ],
+          "answer_sha256": "77e17f928dcd0c7ecb6b2c4b6dcc37a7f84527a75109da545af26c3d5fab691b",
+          "usage": {
+            "input_tokens": 20989,
+            "cached_input_tokens": 7424,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 743,
+            "reasoning_output_tokens": 79
+          }
+        },
+        "tests": {
+          "320": {
+            "fit": true,
+            "copy": true,
+            "hierarchy": true,
+            "targets": true,
+            "selectFocus": true,
+            "inputFocus": true,
+            "buttonFocus": true,
+            "summaryFocus": true,
+            "details": true,
+            "reserve": true
+          },
+          "1280": {
+            "fit": true,
+            "copy": true,
+            "hierarchy": true,
+            "targets": true,
+            "selectFocus": true,
+            "inputFocus": true,
+            "buttonFocus": true,
+            "summaryFocus": true,
+            "details": true,
+            "reserve": true
+          }
+        },
+        "score": 20
+      },
+      {
+        "id": "534558",
+        "method": "Plain",
+        "receipt": {
+          "id": "534558",
+          "started": "2026-12-30T21:42:54.423514+00:00",
+          "prompt_sha256": "b098cd791ea27c883b0738c73caf4309ea84b886939758e57957998da430fa1f",
+          "exit": 0,
+          "seconds": 16.97,
+          "items": [
+            "agent_message"
+          ],
+          "answer_sha256": "9536185f8b469dc7626bfef626294a4a6ff7b8abfa8af1ef45d5d4df54e4db7f",
+          "usage": {
+            "input_tokens": 13254,
+            "cached_input_tokens": 7424,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 568,
+            "reasoning_output_tokens": 55
+          }
+        },
+        "tests": {
+          "320": {
+            "fit": true,
+            "copy": true,
+            "hierarchy": true,
+            "targets": true,
+            "selectFocus": true,
+            "inputFocus": true,
+            "buttonFocus": true,
+            "summaryFocus": true,
+            "details": true,
+            "reserve": true
+          },
+          "1280": {
+            "fit": true,
+            "copy": true,
+            "hierarchy": true,
+            "targets": true,
+            "selectFocus": true,
+            "inputFocus": true,
+            "buttonFocus": true,
+            "summaryFocus": true,
+            "details": true,
+            "reserve": true
+          }
+        },
+        "score": 20
+      },
+      {
+        "id": "381626",
+        "method": "Unslop",
+        "receipt": {
+          "id": "381626",
+          "started": "2026-12-30T21:43:15.367082+00:00",
+          "prompt_sha256": "62692330a2fb821ebfac6c09a0c03d6f553ffc441fa73d6f61d97c6772f9e614",
+          "exit": 0,
+          "seconds": 18.39,
+          "items": [
+            "agent_message"
+          ],
+          "answer_sha256": "72abe85d1a3dc2f884df2a791cd5761ec0c70bfd1ee7263d76ce4842b1c5b6f4",
+          "usage": {
+            "input_tokens": 20989,
+            "cached_input_tokens": 7424,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 658,
+            "reasoning_output_tokens": 39
+          }
+        },
+        "tests": {
+          "320": {
+            "fit": true,
+            "copy": true,
+            "hierarchy": true,
+            "targets": true,
+            "selectFocus": true,
+            "inputFocus": true,
+            "buttonFocus": true,
+            "summaryFocus": true,
+            "details": true,
+            "reserve": true
+          },
+          "1280": {
+            "fit": true,
+            "copy": true,
+            "hierarchy": true,
+            "targets": true,
+            "selectFocus": true,
+            "inputFocus": true,
+            "buttonFocus": true,
+            "summaryFocus": true,
+            "details": true,
+            "reserve": true
+          }
+        },
+        "score": 20
+      },
+      {
+        "id": "963113",
+        "method": "Plain",
+        "receipt": {
+          "id": "963113",
+          "started": "2026-12-30T21:43:15.373531+00:00",
+          "prompt_sha256": "b098cd791ea27c883b0738c73caf4309ea84b886939758e57957998da430fa1f",
+          "exit": 0,
+          "seconds": 14.38,
+          "items": [
+            "agent_message"
+          ],
+          "answer_sha256": "27e5033c265f50257e732f2de84d12d34b3b5d26d022129cb6a413bdfe66ae42",
+          "usage": {
+            "input_tokens": 13254,
+            "cached_input_tokens": 7424,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 460,
+            "reasoning_output_tokens": 0
+          }
+        },
+        "tests": {
+          "320": {
+            "fit": true,
+            "copy": true,
+            "hierarchy": true,
+            "targets": true,
+            "selectFocus": true,
+            "inputFocus": true,
+            "buttonFocus": true,
+            "summaryFocus": true,
+            "details": true,
+            "reserve": true
+          },
+          "1280": {
+            "fit": true,
+            "copy": true,
+            "hierarchy": true,
+            "targets": true,
+            "selectFocus": true,
+            "inputFocus": true,
+            "buttonFocus": true,
+            "summaryFocus": true,
+            "details": true,
+            "reserve": true
+          }
+        },
+        "score": 20
+      }
+    ]
+  },
+  "additional": {
+    "protocol": {
+      "schedule": [
+        [
+          "326289",
+          "Hallmark"
+        ],
+        [
+          "767147",
+          "Hallmark"
+        ]
+      ],
+      "guidance_sha256": "25a1ff92d925b2389e8409f42fb8ad7e033fceca8b5d1f07ed4ca4c28da53dc3",
+      "source": "https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/SKILL.md",
+      "task": "Supplementary condition with two additional CLI sessions, one shared HTML fixture. Only the Hallmark arm has the complete unchanged pinned skill as text plus two LF characters before the brief. No tools or external assets.",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "limit_seconds": 300,
+      "decision": "One point for each of ten checks at 320 and 1280 pixels, total 40 per arm across two sessions. Visible focus proxy is nontransparent outline, not box shadow or border. Rank by total with shared ties. Incomplete responses or prohibited CSS excluded from ranking and reported. No aesthetic score.",
+      "frozen": {
+        "brief.txt": "1bff7a28f7ed53daf2ad1769e30a6160cffef618bbb616edab0c51514c0dd89c",
+        "check.cjs": "065e3623c299230d047a19954f17d14efe99d17ca21e201670fb5aac6ac67a66",
+        "run.py": "7a8a9b3735f5f61012a5a2e452a38a47e224ab91206b89c2a904ac601b4c4e1b",
+        "start.html": "9230c5e62a56fa0b286d78d4393db4ae14173e700d1c0bd61de05ace01da373c"
+      }
+    },
+    "browser": "159.0.8154.113",
+    "playwright": "1.62.1",
+    "runs": [
+      {
+        "id": "326289",
+        "method": "Hallmark",
+        "receipt": {
+          "id": "326289",
+          "started": "2026-12-30T21:43:26.960025+00:00",
+          "prompt_sha256": "05440faff7d4babfbf309e53a6368fde6d7a5ec8eb562e791a04d0d8c5e412af",
+          "exit": 0,
+          "seconds": 22.05,
+          "items": [
+            "agent_message"
+          ],
+          "answer_sha256": "759d786a83e4c9be40fa82e5b96835dea0956a1c55438f2dae8f95a040a821d0",
+          "usage": {
+            "input_tokens": 17898,
+            "cached_input_tokens": 7424,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 768,
+            "reasoning_output_tokens": 41
+          }
+        },
+        "tests": {
+          "320": {
+            "fit": true,
+            "copy": true,
+            "hierarchy": true,
+            "targets": true,
+            "selectFocus": true,
+            "inputFocus": true,
+            "buttonFocus": true,
+            "summaryFocus": true,
+            "details": true,
+            "reserve": true
+          },
+          "1280": {
+            "fit": true,
+            "copy": true,
+            "hierarchy": true,
+            "targets": true,
+            "selectFocus": true,
+            "inputFocus": true,
+            "buttonFocus": true,
+            "summaryFocus": true,
+            "details": true,
+            "reserve": true
+          }
+        },
+        "score": 20
+      },
+      {
+        "id": "767147",
+        "method": "Hallmark",
+        "receipt": {
+          "id": "767147",
+          "started": "2026-12-30T21:43:26.971145+00:00",
+          "prompt_sha256": "05440faff7d4babfbf309e53a6368fde6d7a5ec8eb562e791a04d0d8c5e412af",
+          "exit": 0,
+          "seconds": 20.05,
+          "items": [
+            "agent_message"
+          ],
+          "answer_sha256": "6d1328bd9f963893b9cb7580575e68bbba7aa76fbd4f0046cb739b8a7dc10545",
+          "usage": {
+            "input_tokens": 17898,
+            "cached_input_tokens": 7424,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 634,
+            "reasoning_output_tokens": 0
+          }
+        },
+        "tests": {
+          "320": {
+            "fit": true,
+            "copy": true,
+            "hierarchy": true,
+            "targets": true,
+            "selectFocus": true,
+            "inputFocus": true,
+            "buttonFocus": true,
+            "summaryFocus": true,
+            "details": true,
+            "reserve": true
+          },
+          "1280": {
+            "fit": true,
+            "copy": true,
+            "hierarchy": true,
+            "targets": true,
+            "selectFocus": true,
+            "inputFocus": true,
+            "buttonFocus": true,
+            "summaryFocus": true,
+            "details": true,
+            "reserve": true
+          }
+        },
+        "score": 20
+      }
+    ]
+  }
+}

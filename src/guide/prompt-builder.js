@@ -13,9 +13,10 @@
     const measured=studies.rows.find(r=>r.group===study&&r.key===key);
     by('tip-note').textContent=note;
     const link=by('tip-reference');
-    link.textContent=measured?'See our test results':'Suggested technique · Read the guide';
+    const localStudy=source?.startsWith('research/');
+    link.textContent=measured?'See our test results':localStudy?'Read the related experiment':'Suggested technique · Read the guide';
     link.href=measured?'#prompt-scores':source||modelGuide;
-    link.target=measured?'_self':'_blank';
+    link.target=measured||localStudy?'_self':'_blank';
     link.onclick=measured?e=>{e.preventDefault();by('prompt-scores').closest('details').open=true;by('prompt-scores').scrollIntoView({block:'center'})}:null;
     result.value=[task.value.trim(),extra??measured?.prompt].filter(Boolean).join('\n\n');
     by('send-plan').disabled=by('copy-prompt').disabled=!task.value.trim();

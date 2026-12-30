@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>React Bits vs a hand-built spotlight · Level Up</title>
+<link rel="stylesheet" href="../benchmarks/style.css">
+<link rel="icon" href="../../icon.svg">
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../wordmark-type.svg" alt="Level Up"></a><a href="../benchmarks/index.html">← Benchmarks</a></header>
+<main>
+<p class="kicker">Browser check / React Bits</p>
+<h1>Two cards, one spotlight</h1>
+<p class="lead">React Bits added <mark>2,317 bytes</mark> after gzip. Both cards followed the pointer and highlighted keyboard focus. The difference appeared when we turned on reduced motion with the page already open.</p>
+<h2>Try changing motion mid-session</h2>
+<p>Open the card with normal motion, hover until the light settles, enable reduced motion, then move the pointer outside. The hand-built light disappeared immediately. The React Bits light still faded at both widths.</p>
+<div class="roll" tabindex="0" role="region" aria-label="Remaining light opacity after pointer exit">
+<table>
+<thead><tr><th scope="col">Reduced motion</th><th scope="col">Hand-built</th><th scope="col">React Bits</th></tr></thead>
+<tbody>
+<tr><th scope="row">On at load, 320 px</th><td>0%</td><td>0%</td></tr>
+<tr><th scope="row">On at load, 1280 px</th><td>0%</td><td>0%</td></tr>
+<tr><th scope="row">Switched on, 320 px</th><td>0%</td><td>12.8%</td></tr>
+<tr><th scope="row">Switched on, 1280 px</th><td>0%</td><td>12.1%</td></tr>
+</tbody>
+</table>
+</div>
+<p>We sampled the light layer’s CSS opacity after two animation frame callbacks following pointer exit. Its settled opacity was 15%. The exact intermediate readings depend on scheduling. Zero means the light had already disappeared.</p>
+<p>The <a href="https://github.com/DavidHDev/react-bits/blob/9dccc7e0f435e05c78c1464bce375cd37281b7d1/src/content/Components/SpotlightCard/SpotlightCard.jsx">React Bits component</a> reads the preference when it mounts. Our CSS media query responds to changes while the page stays open. Both still reposition the light on pointer movement under reduced motion.</p>
+<aside><strong>What to change</strong><p>If your app uses this revision, listen for changes to the motion preference and stop any remaining fade when the user enables it. Test the switch without reloading. A check that starts with reduced motion already on misses this case.</p></aside>
+<h2>What looked the same?</h2>
+<p>Both versions wrapped the same camera-study heading, text and native Compare button. The cards measured 280 × 190 pixels at the narrow width and 360 × 190 at the wide width. The button position matched in each pair. Neither page overflowed.</p>
+<p>Across all eight browser configurations, Tab reached the button, the shared 3-pixel outline appeared, Enter activated the button and the next Tab reached a link outside the card. The spotlight responded to focus and changed position between two pointer locations. We also inspected the narrow-screen focus and hover screenshots. The effects looked similar, with a brighter rim on React Bits.</p>
+<h2>Where the bytes went</h2>
+<div class="roll" tabindex="0" role="region" aria-label="Production bundle sizes in bytes">
+<table>
+<thead><tr><th scope="col">Build</th><th scope="col">JS</th><th scope="col">CSS</th><th scope="col">Combined</th><th scope="col">Gzip</th></tr></thead>
+<tbody>
+<tr><th scope="row">Hand-built</th><td>193,223</td><td>526</td><td>193,749</td><td>60,794</td></tr>
+<tr><th scope="row">React Bits</th><td>198,908</td><td>836</td><td>199,744</td><td>63,111</td></tr>
+</tbody>
+</table>
+</div>
+<p>Both builds include React and React DOM. We compressed JS and CSS separately at gzip level 9 and added their sizes. The common HTML shell is excluded. The byte difference does not establish a load-time difference.</p>
+<p>React Bits includes pointer smoothing, a glowing edge, proximity detection and a press effect. We kept its defaults. The hand-built version uses a single radial gradient and an opacity transition. Choose the smaller version for a basic hover and keyboard highlight. The stock component offers more effects if you need them.</p>
+<details><summary>Method and source revision</summary>
+<p>We used the official <a href="https://github.com/DavidHDev/react-bits/tree/9dccc7e0f435e05c78c1464bce375cd37281b7d1/src/content/Components/SpotlightCard">SpotlightCard JSX and CSS at 9dccc7e0f4</a> unchanged. Both isolated builds used React and React DOM 19.2.8 with esbuild 0.27.4, minified production mode and an ES2022 target.</p>
+<p>Playwright drove Chrome 159.0.8154.113 at 320 × 760 and 1280 × 760, once per card and starting motion setting. These were desktop browser viewports. We did not test physical touch devices, other browsers, screen readers, developer time or page load speed. One card cannot represent the whole library.</p>
+</details>
+<div class="links"><a href="results.json">Browser measurements and source hashes</a><a href="harness.zip" download>Download the test harness</a></div>
+</main>
+<footer><a href="../benchmarks/index.html">← All benchmarks</a><a href="https://reactbits.dev/components/spotlight-card">React Bits documentation ↗</a></footer>
+</body>
+</html>

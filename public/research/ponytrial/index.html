@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ponytail and patch size · Level Up</title><link rel="stylesheet" href="../benchmarks/style.css"><link rel="icon" href="../../icon.svg"></head>
+<body><header><a href="../../index.html"><img src="../../wordmark-type.svg" alt="Level Up home"></a><a href="../benchmarks/index.html">← All benchmarks</a></header>
+<main><p class="kicker">Ponytail · Maintenance pilot</p>
+<h1>Did Ponytail shrink the patch?</h1>
+<p class="lead">All four sessions returned <mark>the same configuration</mark>. Both prompts fixed the three bugs and preserved every unaffected view. Each patch added six lines and removed six.</p>
+<div class="roll" role="region" tabindex="0" aria-label="Correctness, line changes and session usage"><table><thead>
+<tr><th scope="col">Prompt</th><th scope="col">Rank</th><th scope="col">Checks</th><th scope="col">Lines per patch</th><th scope="col">Input tokens</th><th scope="col">Output tokens</th><th scope="col">Time</th></tr>
+</thead><tbody><tr><th scope="row">Plain</th><td>1</td><td><strong>28/28</strong></td><td>+6 / −6</td><td>27,130</td><td>708</td><td>27.36 s</td></tr><tr><th scope="row">Ponytail</th><td>1</td><td><strong>28/28</strong></td><td>+6 / −6</td><td>28,736</td><td>715</td><td>26.83 s</td></tr></tbody></table></div>
+<p>Correctness determines rank. Counts and elapsed times sum two sessions per prompt. Both totals include 14,848 cached input tokens. Sessions ran in pairs, so small time differences offer little evidence about speed.</p>
+<h2>Three fixes in one file</h2>
+<p>A synthetic app stores defaults in shared profiles. Individual views can override them. A small change to a default can fix multiple views or accidentally change an unrelated one.</p>
+<ul><li><strong>Billing · 4 views.</strong> Change the receipt profile to use the order currency in both languages. Keep the ledger on the base currency.</li>
+<li><strong>Files · 7 views.</strong> Reuse the existing recovery profile for failed and paused uploads. Leave imports and active transfers alone.</li>
+<li><strong>Layout · 3 views.</strong> Remove an override that blocked the paid sidebar and enable the trial sidebar separately. Preserve guest behavior and each account’s display density.</li></ul>
+<aside><strong>Why twelve changed lines?</strong><p>A replacement counts as one removal and one addition. Sorting JSON keys and formatting each file with two spaces per level makes the comparison consistent. Adding or removing a field can also change the comma on a neighboring line.</p></aside>
+<h2>What this tested</h2>
+<p>We gave Codex with GPT-6.3 Astra at medium effort the same file and brief in four fresh sessions. Two received the entire installed <a href="https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md">Ponytail</a> instruction file as extra prompt text. We disabled tools and required a complete JSON answer with a short note.</p>
+<p>Before generation we fixed the grader and scoring rule. It parses the data, applies each override, and compares every resolved view with its expected values. Notes do not affect the score. No generated code runs during grading.</p>
+<p>This was one small configuration task repeated twice per condition. It leaves larger refactors, codebase exploration and automatic skill activation untested. Plain already found the same narrow fix.</p>
+<details><summary>Verify the installed version</summary><p>The upstream link can change. The installed source used in the prompts has SHA-256 <code>9badd22a32e19cb884e46dfa8d3aae82bb81dfa5484105b8b4f0262df823a509</code>.</p><p>The download contains the fixture, responses, receipts and offline grader. A matching local skill file is optional for verifying the extra prompt text.</p></details>
+</main><footer><a href="../benchmarks/index.html">All benchmarks</a><a href="results.json">Scores and usage (JSON)</a><a href="proof.zip" download>Download offline grader (ZIP)</a></footer></body></html>

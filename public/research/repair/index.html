@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../icon.svg">
+<title>Repairing broken SQL · Level Up</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(90%,960px);background:#faf9f0;color:#1e2118;font:17px/1.55 system-ui,sans-serif;padding-bottom:64px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid;padding:18px 0;font:700 14px/1.4 Consolas,monospace}a{color:inherit;text-underline-offset:.2em}a:hover,mark{color:inherit;background:#c3f844}a:focus-visible,summary:focus-visible{outline:3px solid;outline-offset:3px}h1,h2{letter-spacing:-.05em;line-height:1.06;margin:1.25em 0 .4em}h1{font-size:clamp(38px,6.8vw,72px);max-width:20ch;margin-top:.75em}h2{font-size:clamp(27px,4vw,38px)}p{max-width:72ch;margin:.8em 0}.intro{font-size:clamp(18px,2.2vw,22px);max-width:63ch}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums;margin-top:20px}th,td{border-bottom:1px solid #c2c4b4;padding:13px 10px}th:first-child{text-align:left}thead{font-size:.92em;background:#e7e9da}tbody td:last-child{font-weight:740}caption{text-align:left;font:700 14px/1.5 Consolas,monospace;padding-bottom:8px}details{border-top:1px solid #b4b7a6;padding:0 4px}details:last-of-type{border-bottom:1px solid #b4b7a6}summary{cursor:pointer;padding:14px 0;font-weight:670}summary:hover{text-decoration:underline;text-underline-offset:4px}details p{margin-top:0}blockquote{margin:12px 0;padding:8px 14px;border-left:5px solid #98d016;font-size:16px;background:#fffef8}code{font: .93em Consolas,monospace;overflow-wrap:anywhere}.note,footer{font-size:15px;color:#515648}footer{margin-top:36px;border:0;border-top:2px solid #1e2118}.links{display:flex;flex-wrap:wrap;align-items:center;gap:18px;font-weight:670}.download{background:#c3f844;border:1.5px solid #1e2118;padding:10px 17px;box-shadow:3px 3px #1e2118;text-decoration:none}.download:hover{background:#d9fa86}
+@media(max-width:580px){body{font-size:16px}th,td{padding:11px 3px}table{font-size:14px}header{font-size:13px}h1{font-size:clamp(35px,9.5vw,46px)}}
+@media(max-width:400px){th,td{padding:10px 2px}table{font-size:13px}thead{font-size:1em}}a{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<header><a href="../../index.html">← Level Up</a><span>Prompt practices / Repair</span></header>
+<main>
+<h1>Do failing examples help fix broken SQL?</h1>
+<p class="intro"><mark>All three approaches tied at 120/120.</mark> Even with only a plain brief, the model fixed every case we checked. The original queries passed just 7 of those 120 cases.</p>
+<p>The <a href="../practices/index.html">first pilot</a> gave the model passing examples. This time we ran faulty code and gave one group the actual failures. We kept the broken query and the requirements identical across all three groups.</p>
+<table>
+<caption>Held-out databases passed · 40 per task</caption>
+<thead><tr><th scope="col">Prompt</th><th scope="col">Credit</th><th scope="col">Merge</th><th scope="col">Seats</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Plain</th><td>40</td><td>40</td><td>40</td><td>120</td></tr>
+<tr><th scope="row">Feedback</th><td>40</td><td>40</td><td>40</td><td>120</td></tr>
+<tr><th scope="row">Ambition</th><td>40</td><td>40</td><td>40</td><td>120</td></tr>
+</tbody></table>
+<p>Each approach solved all three tasks and passed all six example databases. We excluded those examples from the ranking. With one answer per task and approach, a shared first place gives us no basis to recommend a winner.</p>
+<p class="note">This is an exploratory comparison. A credit limit stopped the original trial after three answers. We kept those answers and filled the six missing slots in a separate continuation. The original trial has no ranking.</p>
+<h2>What changed in the prompt?</h2>
+<p><strong>Plain</strong> included the table, the rules and the broken SQL. Each answer had to be a single read-only SQLite query.</p>
+<p><strong>Feedback</strong> added two failing examples per task with the inputs, expected rows and actual rows. This adapts the testing advice in Lydia Hallie’s <a href="https://claude.dev/blog/rethinking-claude-code-best-practices/">Rethinking Claude Code best practices</a>. We tested one dose of feedback. Claude models, hooks and automated repair loops were outside this trial.</p>
+<p><strong>Ambition</strong> added a stretch goal inspired by <a href="https://x.com/poteto/status/2126754224843473374">Lauren Tan’s post</a>, via an <a href="https://poteto.fyi/en/prompts/prompts-should-feel-a-little-delusional/">unofficial transcript</a>. We wrote this wording. The billion is rhetorical.</p>
+<blockquote>Aim so high that even a billion adversarial databases would expose zero mistakes. Make the repair extraordinarily robust within the specified contract.</blockquote>
+<h2>Three ways the original queries failed</h2>
+<details><summary>Prepaid credit · 5/40 before repair</summary><p>Spend the oldest credit first and discard uncovered spending. In one example, a customer added 6 and 4 credits, then spent 7. The original query emptied both deposits. The correct balance was 3 on the second deposit.</p></details>
+<details><summary>Account merges · 1/40 before repair</summary><p>Accounts 3 and 11 pointed to each other. Account 1 pointed to 11 and had the newest setting. The migration had to store that setting under 3, the smallest ID in the cycle. The original query split the accounts into two groups.</p></details>
+<details><summary>Seat bookings · 1/40 before repair</summary><p>A party requested a seat twice before canceling. The original query gave it two seats. The repair had to reject the duplicate, free the first booking on cancellation and allow the party to reserve all 16 seats afterward.</p></details>
+<h2>What the CLI recorded</h2>
+<table><caption>Three completed calls per approach</caption>
+<thead><tr><th scope="col">Prompt</th><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Median</th></tr></thead>
+<tbody><tr><th scope="row">Plain</th><td>39,183</td><td>1,142</td><td>13.0 s</td></tr><tr><th scope="row">Feedback</th><td>40,459</td><td>981</td><td>12.9 s</td></tr><tr><th scope="row">Ambition</th><td>39,524</td><td>1,134</td><td>12.6 s</td></tr></tbody></table>
+<p class="note">Input and output are token totals. Input includes CLI context and cached tokens. The median is elapsed time per completed call, including startup and network time. Concurrent calls and the interruption limit comparisons of speed or cost.</p>
+<details><summary>Grading and the interrupted trial</summary>
+<p>Each call requested <code>gpt-6.3-astra</code> at medium effort in a fresh Codex CLI session. The nine answers used no tools. The initial group returned three answers, the next three calls hit a credit limit and the final three never started. We recorded the amendment before collecting the six missing answers. No completed answer was replaced.</p>
+<p>We froze the prompts, case files, scoring code and protocol before generation. For every database, a separate Python implementation computed the expected rows. Each query ran in a fresh in-memory SQLite 3.40.1 database under a read-only authorizer and a five-million-instruction limit. A point required all rows in order, using Python numeric equality.</p>
+<p>We reused the same 120 cases across approaches. Cases for one query depend on the same generated solution. These nine answers tell us little about other tasks or repeated sessions. We did not measure query speed or prove correctness for every input.</p></details>
+<h2>Replay the comparison</h2>
+<p>The archive contains the prompts, queries, examples, held-out data, Python grader, selected CLI records and hashes for both stages. Read the included instructions before replaying offline.</p>
+<div class="links"><a class="download" href="proof.zip" download>Download proof ZIP</a><a href="results.json">View results JSON</a></div>
+</main><footer><a href="../practices/index.html">← First pilot</a><span>30 December 2026</span></footer></body></html>

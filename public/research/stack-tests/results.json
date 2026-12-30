@@ -1,0 +1,1167 @@
+{
+  "protocol": {
+    "schedule": [
+      [
+        "312018",
+        "astack"
+      ],
+      [
+        "313299",
+        "plain"
+      ],
+      [
+        "569786",
+        "mstack"
+      ],
+      [
+        "497725",
+        "pstack"
+      ],
+      [
+        "950083",
+        "Pocock"
+      ],
+      [
+        "309780",
+        "gstack"
+      ],
+      [
+        "152684",
+        "Superpowers"
+      ],
+      [
+        "583361",
+        "Pocock"
+      ],
+      [
+        "717374",
+        "mstack"
+      ],
+      [
+        "332580",
+        "plain"
+      ],
+      [
+        "186711",
+        "Superpowers"
+      ],
+      [
+        "597402",
+        "pstack"
+      ],
+      [
+        "969637",
+        "gstack"
+      ],
+      [
+        "381923",
+        "astack"
+      ]
+    ],
+    "sources": {
+      "astack": {
+        "repo": "ai-native-engineer/astack",
+        "revision": "c80d071581934c76c403974eeece6f2c565b2530",
+        "path": "skills/goal-plan/SKILL.md",
+        "sha256": "0ab995c63ece4d98746388828a6780c2b02a585be579d4e4f2f276f464bb2281",
+        "lines": [
+          101,
+          102,
+          105
+        ],
+        "excerpt_sha256": "5bcc77429c1cb40b5d18a880a92ce29416c4a6d901ab794071e557e79d1589fe"
+      },
+      "gstack": {
+        "repo": "garrytan/gstack",
+        "revision": "1a7fd64352b70bafc6d294116ea3af7378e3a34f",
+        "path": "test-audit/SKILL.md",
+        "sha256": "c3bb984a6ca933b2b7c60ea7286a4d96d8e7f4ccb8273d00efe415e3cbf4e44f",
+        "lines": [
+          62
+        ],
+        "excerpt_sha256": "ede3c4ca052fee09aa2bf1b7849969cc81547ed635c2274bddd18924bbf176ba"
+      },
+      "mstack": {
+        "repo": "manjunani/mstack",
+        "revision": "f1a6903eb63b893ad739ad0e06b2a267e293368e",
+        "path": "packs/dev/skills/prove-test/SKILL.md",
+        "sha256": "71f9b9f39806bac0548040e32cceb048af406d43b8a444549adccebaa29f9268",
+        "lines": [
+          60
+        ],
+        "excerpt_sha256": "33c3bf4190dabd60fdb736e77debb73f4ae196f02df8e102b5759a7cf36c6f17"
+      },
+      "pstack": {
+        "repo": "cursor/plugins",
+        "revision": "af458a9b16b38f5777f6961c27cd628910380dfa",
+        "path": "pstack/skills/create-verification-skill/SKILL.md",
+        "sha256": "d353973547bf8ad8977eca645f4cd4feaed0d32f4b43d1448f906b0a76c4d694",
+        "lines": [
+          30
+        ],
+        "excerpt_sha256": "fddc32926d73ae82b99de7d6d0848db7fe88a6e4ff49e05f048f4afe9678e1b9"
+      },
+      "Pocock": {
+        "repo": "mattpocock/skills",
+        "revision": "558baad362af1352fb24c7998d758ba15ed8d581",
+        "path": "skills/engineering/tdd/SKILL.md",
+        "sha256": "b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+        "lines": [
+          14
+        ],
+        "excerpt_sha256": "6e89ae10952be58a29c86758b320b7b1dbb63b3308a2646ca6352e00bf04c6e0"
+      },
+      "Superpowers": {
+        "repo": "obra/superpowers",
+        "revision": "522986dabe61efd8bee711a6ffe30df679cf6195",
+        "path": "skills/test-driven-development/SKILL.md",
+        "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
+        "lines": [
+          210,
+          211,
+          212,
+          213,
+          214
+        ],
+        "excerpt_sha256": "14d4931985e41b5e1af43626215116f400aaf77ac8b37b05dcca468282478668"
+      }
+    },
+    "task": "Same three regression suites with four test cases per task. Two blocks of seven independent sessions. All received identical delivery instructions. Only added text is the line selection from pinned markdown. No script or tool execution by candidates.",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "limit_seconds": 300,
+    "decision": "Each four-test suite earns zero if any expected value is wrong or invalid. Otherwise one point per distinct mutant caught. Rank by total score across both blocks, ties share a place. Exclude incomplete conditions from ranking, show receipts. Tokens and seconds shown separately.",
+    "frozen": {
+      "brief.txt": "a9b52bc73be7ab77fc9c54b676421dc378086d5448e1f45922c10757526331c6",
+      "calibrate.py": "b6372b16b71b69ff6a57938d85ce2da9fdc36e81f913206ee07a1ca85a0b0ac4",
+      "check.py": "a333db347f4bac3447b69849c30fd23b00571f6bf54ded6cc5248c4a56a296ef",
+      "run.py": "14113b2df737e90982716c8c74e24f8eeca42c019fd321db60653b79184bb88a"
+    }
+  },
+  "totals": {
+    "astack": {
+      "shipping": 16,
+      "search": 18,
+      "migrate": 18,
+      "score": 52,
+      "valid": 6,
+      "seconds": 22.92,
+      "input_tokens": 26402,
+      "output_tokens": 628,
+      "cached_input_tokens": 14848,
+      "rank": 1
+    },
+    "plain": {
+      "shipping": 16,
+      "search": 18,
+      "migrate": 18,
+      "score": 52,
+      "valid": 6,
+      "seconds": 23.89,
+      "input_tokens": 26236,
+      "output_tokens": 655,
+      "cached_input_tokens": 14848,
+      "rank": 1
+    },
+    "mstack": {
+      "shipping": 16,
+      "search": 18,
+      "migrate": 18,
+      "score": 52,
+      "valid": 6,
+      "seconds": 24.6,
+      "input_tokens": 26304,
+      "output_tokens": 668,
+      "cached_input_tokens": 14848,
+      "rank": 1
+    },
+    "pstack": {
+      "shipping": 16,
+      "search": 18,
+      "migrate": 18,
+      "score": 52,
+      "valid": 6,
+      "seconds": 22.84,
+      "input_tokens": 26482,
+      "output_tokens": 563,
+      "cached_input_tokens": 14848,
+      "rank": 1
+    },
+    "Pocock": {
+      "shipping": 16,
+      "search": 18,
+      "migrate": 18,
+      "score": 52,
+      "valid": 6,
+      "seconds": 20.79,
+      "input_tokens": 26346,
+      "output_tokens": 544,
+      "cached_input_tokens": 14848,
+      "rank": 1
+    },
+    "gstack": {
+      "shipping": 16,
+      "search": 18,
+      "migrate": 18,
+      "score": 52,
+      "valid": 6,
+      "seconds": 23.87,
+      "input_tokens": 26408,
+      "output_tokens": 662,
+      "cached_input_tokens": 19840,
+      "rank": 1
+    },
+    "Superpowers": {
+      "shipping": 16,
+      "search": 18,
+      "migrate": 18,
+      "score": 52,
+      "valid": 6,
+      "seconds": 21.97,
+      "input_tokens": 26398,
+      "output_tokens": 593,
+      "cached_input_tokens": 14848,
+      "rank": 1
+    }
+  },
+  "answers": {
+    "152684": {
+      "receipt": {
+        "id": "152684",
+        "started": "2026-12-30T21:25:18.698646+00:00",
+        "prompt_sha256": "4e0090ff38e62a88a19209c03dbf3ffe724f4f9839233fdb63d1f7679d02a43f",
+        "exit": 0,
+        "seconds": 11.59,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "8f3af672927390017096e7a53543675f787de148ca6d075ba68f0033ceed641b",
+        "usage": {
+          "input_tokens": 13199,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 309,
+          "reasoning_output_tokens": 121
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "Superpowers"
+    },
+    "186711": {
+      "receipt": {
+        "id": "186711",
+        "started": "2026-12-30T21:25:42.424525+00:00",
+        "prompt_sha256": "4e0090ff38e62a88a19209c03dbf3ffe724f4f9839233fdb63d1f7679d02a43f",
+        "exit": 0,
+        "seconds": 10.38,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "f6a28b1e51e47c020ea9ed1f025723b0a7d8678bb7b395ca9cae7e9be538612b",
+        "usage": {
+          "input_tokens": 13199,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 284,
+          "reasoning_output_tokens": 78
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "Superpowers"
+    },
+    "309780": {
+      "receipt": {
+        "id": "309780",
+        "started": "2026-12-30T21:25:06.499585+00:00",
+        "prompt_sha256": "722cfb6d73ce6959e2e226085f6fddc3d105c2a2f70f841c284a453a20b41c52",
+        "exit": 0,
+        "seconds": 12.14,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "ecb750d02a0781103532eb67282e13c172b8c43c9cee1e356a9bee07213be0eb",
+        "usage": {
+          "input_tokens": 13204,
+          "cached_input_tokens": 12416,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 332,
+          "reasoning_output_tokens": 112
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "gstack"
+    },
+    "312018": {
+      "receipt": {
+        "id": "312018",
+        "started": "2026-12-30T21:24:41.584685+00:00",
+        "prompt_sha256": "127ac449858f490b5302398d02ece9d5eaa9e0adb5b0d14f59cc47a1b282b816",
+        "exit": 0,
+        "seconds": 11.28,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "c21e85d77ee983a9dba28c47d6469715b230ed653b2e52e3adb1fc3d02fb0599",
+        "usage": {
+          "input_tokens": 13201,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 290,
+          "reasoning_output_tokens": 85
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "astack"
+    },
+    "313299": {
+      "receipt": {
+        "id": "313299",
+        "started": "2026-12-30T21:24:41.504035+00:00",
+        "prompt_sha256": "c7f51db2596993300b806453c564c35ea5aea3c2ec8e617f80e060c200a83953",
+        "exit": 0,
+        "seconds": 11.86,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "b7d06360571e8a0e431c269d93f0b3954f8b45bf44abcb03acd3471f272af111",
+        "usage": {
+          "input_tokens": 13118,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 314,
+          "reasoning_output_tokens": 95
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "plain"
+    },
+    "332580": {
+      "receipt": {
+        "id": "332580",
+        "started": "2026-12-30T21:25:30.337572+00:00",
+        "prompt_sha256": "c7f51db2596993300b806453c564c35ea5aea3c2ec8e617f80e060c200a83953",
+        "exit": 0,
+        "seconds": 12.03,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "154af35a44ed36c4d79ace27e968add3f6662a0eb15e805a620a15f632ff6dfa",
+        "usage": {
+          "input_tokens": 13118,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 341,
+          "reasoning_output_tokens": 118
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "plain"
+    },
+    "381923": {
+      "receipt": {
+        "id": "381923",
+        "started": "2026-12-30T21:25:52.833450+00:00",
+        "prompt_sha256": "127ac449858f490b5302398d02ece9d5eaa9e0adb5b0d14f59cc47a1b282b816",
+        "exit": 0,
+        "seconds": 11.64,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "2c793c96751d09ebe9693eb6f9da50fe365dcefa2ae0f372d79cedb0396cfcec",
+        "usage": {
+          "input_tokens": 13201,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 338,
+          "reasoning_output_tokens": 117
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "astack"
+    },
+    "497725": {
+      "receipt": {
+        "id": "497725",
+        "started": "2026-12-30T21:24:53.423578+00:00",
+        "prompt_sha256": "33a138ee20b9f9bde3574b7fb1a0975a427d5e6ecb96326fbf73492dcfee0592",
+        "exit": 0,
+        "seconds": 12.64,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "235d171796ea6e824d2fb4baf9298fd0b90640bad3f9ef3c56b305990ac3a0f5",
+        "usage": {
+          "input_tokens": 13241,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 314,
+          "reasoning_output_tokens": 90
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "pstack"
+    },
+    "569786": {
+      "receipt": {
+        "id": "569786",
+        "started": "2026-12-30T21:24:53.436313+00:00",
+        "prompt_sha256": "53467effb4edb49e1c3c6cfb7223e277397104a7719dec7da2383d04155e8dd1",
+        "exit": 0,
+        "seconds": 13.02,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "ca6c9cccabfd8f026a257d88ec10bdc9e3498f114be72469a03921ee14b2711d",
+        "usage": {
+          "input_tokens": 13152,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 348,
+          "reasoning_output_tokens": 134
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "mstack"
+    },
+    "583361": {
+      "receipt": {
+        "id": "583361",
+        "started": "2026-12-30T21:25:18.699659+00:00",
+        "prompt_sha256": "d828267e0d824818027b16fd0e921e9be4677eb52c2f3764e0282e571e6faa39",
+        "exit": 0,
+        "seconds": 10.02,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "a6d283d3816e90caed0ce438097b83b46173d90b5ab79d9a7e51ff659547227d",
+        "usage": {
+          "input_tokens": 13173,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 266,
+          "reasoning_output_tokens": 100
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "Pocock"
+    },
+    "597402": {
+      "receipt": {
+        "id": "597402",
+        "started": "2026-12-30T21:25:42.425526+00:00",
+        "prompt_sha256": "33a138ee20b9f9bde3574b7fb1a0975a427d5e6ecb96326fbf73492dcfee0592",
+        "exit": 0,
+        "seconds": 10.2,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "d473ab86a81c66f2e94b3e0c599d756768a5db6069c230c53c5b2760506e4094",
+        "usage": {
+          "input_tokens": 13241,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 249,
+          "reasoning_output_tokens": 34
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "pstack"
+    },
+    "717374": {
+      "receipt": {
+        "id": "717374",
+        "started": "2026-12-30T21:25:30.338569+00:00",
+        "prompt_sha256": "53467effb4edb49e1c3c6cfb7223e277397104a7719dec7da2383d04155e8dd1",
+        "exit": 0,
+        "seconds": 11.58,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "8de3d0b550b65e70e4c617018c872e76160883dfc4642e883d24202a750fec1c",
+        "usage": {
+          "input_tokens": 13152,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 320,
+          "reasoning_output_tokens": 104
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "mstack"
+    },
+    "950083": {
+      "receipt": {
+        "id": "950083",
+        "started": "2026-12-30T21:25:06.500583+00:00",
+        "prompt_sha256": "d828267e0d824818027b16fd0e921e9be4677eb52c2f3764e0282e571e6faa39",
+        "exit": 0,
+        "seconds": 10.77,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "3966ec4404952a6adfdc65c95a3f8411fad91f9fb50e1c1c9603d3b9265d30b2",
+        "usage": {
+          "input_tokens": 13173,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 278,
+          "reasoning_output_tokens": 60
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "Pocock"
+    },
+    "969637": {
+      "receipt": {
+        "id": "969637",
+        "started": "2026-12-30T21:25:52.832450+00:00",
+        "prompt_sha256": "722cfb6d73ce6959e2e226085f6fddc3d105c2a2f70f841c284a453a20b41c52",
+        "exit": 0,
+        "seconds": 11.73,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "15991afed4c5ba60915772ff03b55079e79c33ea6e73ba747702a4d5c01910a8",
+        "usage": {
+          "input_tokens": 13204,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 330,
+          "reasoning_output_tokens": 105
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "gstack"
+    }
+  }
+}

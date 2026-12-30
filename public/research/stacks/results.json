@@ -1,0 +1,612 @@
+{
+  "study": "Paired Python review with adapted instructions",
+  "protocol": {
+    "created_utc": "2026-12-30T21:25:11.085+00:00",
+    "methods": {
+      "plain": {
+        "prefix": ""
+      },
+      "gstack": {
+        "repo": "garrytan/gstack",
+        "commit": "1a7fd64352b70bafc6d294116ea3af7378e3a34f",
+        "path": "review/SKILL.md",
+        "file_sha256": "7be878545d577039d4eaa532d7041dde7a46f81c94854d02a80581c33dc02671",
+        "source": "https://github.com/garrytan/gstack/blob/1a7fd64352b70bafc6d294116ea3af7378e3a34f/review/SKILL.md#L52-L58",
+        "prefix": "Read the proposed change independently. Look for every defect, starting with the most consequential. Locate the precise statement at fault. Identify the triggering input and describe the resulting behavior to yourself before giving a finding. Do not make repairs.\n"
+      },
+      "mstack": {
+        "repo": "manjunani/mstack",
+        "commit": "f1a6903eb63b893ad739ad0e06b2a267e293368e",
+        "path": "packs/dev/skills/review/SKILL.md",
+        "file_sha256": "c584e5ca31d9d1b52fcb16e4fd2a51ab789c0666031b8799e5a2183c94ce8deb",
+        "source": "https://github.com/manjunani/mstack/blob/f1a6903eb63b893ad739ad0e06b2a267e293368e/packs/dev/skills/review/SKILL.md#L50-L55",
+        "prefix": "Check intent against each named scenario first. Then consider repeated inputs, extremes and partial progress where applicable. Inspect missing guards or discarded error handling, check what callers receive and identify a case that would catch each change in behavior.\n"
+      },
+      "pstack": {
+        "repo": "cursor/plugins",
+        "commit": "af458a9b16b38f5777f6961c27cd628910380dfa",
+        "path": "pstack/skills/interrogate/SKILL.md",
+        "file_sha256": "3f3c2e9b8cf6b180dba9f32a4aff85e5691b09805232468e37a0ba45437a9984",
+        "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/interrogate/SKILL.md#L19-L23",
+        "prefix": "Try to break the candidate. Trace a concrete reproduction by hand, recording what it yields and what the requirement demands. Repeat the trace independently. Keep only confirmed contradictions. Consolidate by cause and accept the possibility of finding no defects.\n"
+      },
+      "astack": {
+        "repo": "ai-native-engineer/astack",
+        "commit": "c80d071581934c76c403974eeece6f2c565b2530",
+        "path": "skills/goal-plan/SKILL.md",
+        "file_sha256": "0ab995c63ece4d98746388828a6780c2b02a585be579d4e4f2f276f464bb2281",
+        "source": "https://github.com/ai-native-engineer/astack/blob/c80d071581934c76c403974eeece6f2c565b2530/skills/goal-plan/SKILL.md#L99-L107",
+        "prefix": "Define an explicit acceptance criterion for each item and a self-contained proof that an independent reviewer could repeat. Verify all criteria. Compare actual behavior directly with the target. Use observable, deterministic results as evidence and avoid relying on confidence alone.\n"
+      }
+    },
+    "schedule": [
+      {
+        "id": "42636",
+        "batch": 1,
+        "method": "gstack",
+        "prompt_sha256": "94c10780bd2460424ec99992faf540c468030f608e1e795364edfeaa20bff645"
+      },
+      {
+        "id": "57775",
+        "batch": 1,
+        "method": "mstack",
+        "prompt_sha256": "e44ceab9504f9bc4d7e4dd4159353f5542980ed9a797830cab28482a0421642d"
+      },
+      {
+        "id": "36040",
+        "batch": 1,
+        "method": "astack",
+        "prompt_sha256": "32f492d51a6f24f77ea05b03bed5f1fc007d77036f83b6426e5433460eb17655"
+      },
+      {
+        "id": "50064",
+        "batch": 1,
+        "method": "plain",
+        "prompt_sha256": "9e9fde8af5d62a8e37d39218caaf3a65cefb5145f83647656623c1f4b4194928"
+      },
+      {
+        "id": "41325",
+        "batch": 1,
+        "method": "pstack",
+        "prompt_sha256": "7863635c6a9f07a787250df7a970f9efb248da2ee82063977ffa463a24f3d4c1"
+      },
+      {
+        "id": "94503",
+        "batch": 2,
+        "method": "plain",
+        "prompt_sha256": "dbf4cf12784c6ebfe0b07cf79ca5948dd319b9622c4066cf1df2e5efa35f83ec"
+      },
+      {
+        "id": "24186",
+        "batch": 2,
+        "method": "mstack",
+        "prompt_sha256": "45f7e7c4fcd0bcdbe2aeb739efa39acfcefc92f5eba8d1cf38b5a34f874c7384"
+      },
+      {
+        "id": "98706",
+        "batch": 2,
+        "method": "gstack",
+        "prompt_sha256": "3b2e05c8d4d13b06c3a2a995330cbfaae9a1af83ea543d686d6fed41a067b297"
+      },
+      {
+        "id": "90946",
+        "batch": 2,
+        "method": "astack",
+        "prompt_sha256": "26496297a8b4041501df36514520fee9bd566c32e15cff3f53428be0a421b66d"
+      },
+      {
+        "id": "61151",
+        "batch": 2,
+        "method": "pstack",
+        "prompt_sha256": "0764223f663a8d79ea571e1d94eed28f3a0c423b9c48ca6301b47e66e63a98c1"
+      }
+    ],
+    "cli": "codex-cli 0.180.0",
+    "python": "3.10.11",
+    "args": [
+      "exec",
+      "--model",
+      "gpt-6.3-astra",
+      "--effort",
+      "medium",
+      "--sandbox",
+      "read-only",
+      "--no-read-memories",
+      "--web-search",
+      "disabled",
+      "--no-subagents",
+      "--ephemeral",
+      "--ignore-user-config",
+      "--skip-git-repo-check",
+      "--json",
+      "-"
+    ],
+    "timeout_seconds": 240,
+    "protocol": "Two disjoint batches of 13 Python replacements, six ordered rows per batch. Each batch is one fresh request per condition. Shuffled condition order per batch, at most two concurrent, no retries, stop after current pair on quota. Exclude transport errors, timeouts, tool use and missing completion or usage. Score one for exact first mismatch triple on each faulty replacement and subtract one for each clean control flagged. Floor zero per batch. Missed or incorrect witnesses earn zero. Malformed JSON, duplicate or unknown keys or invalid value shapes score zero for the batch. Rank by total over two completed requests only. No tie breaker. Exploratory. Instructions are original adaptations of selected passages for one reviewer with no tools. No runtime, plugin or orchestrator tested."
+  },
+  "freeze": {
+    "batch-1.txt": "9e9fde8af5d62a8e37d39218caaf3a65cefb5145f83647656623c1f4b4194928",
+    "batch-2.txt": "dbf4cf12784c6ebfe0b07cf79ca5948dd319b9622c4066cf1df2e5efa35f83ec",
+    "fixture.py": "65b96d5969897f1d57497a28e457f812cb8c3f5998a5c870607a61dafa940e4d",
+    "grade.py": "5560c68fc8d6e577e4786adb4edd0c5c73e193f675eb97388978f36a644302e3",
+    "oracle-1.json": "ebdf184cee0164a96a18c926be7bccd2c93042f0919af2251e9a7e7231feb4d5",
+    "oracle-2.json": "1f75ef5a6d9bb7702e6285045953f8a3a9d748b13b4384dc876e07745eeca2f0",
+    "protocol.json": "a8e7096f58913eeb8f809e769c5b2d60ca3e3c0b66242c471856bb3494b84c9a",
+    "run.py": "fa9026abc06af2063269f168fe20a227c9a663917fd9d50295b2bd99093efef0"
+  },
+  "records": [
+    {
+      "id": "42636",
+      "batch": 1,
+      "method": "gstack",
+      "prompt_sha256": "94c10780bd2460424ec99992faf540c468030f608e1e795364edfeaa20bff645",
+      "started": "2026-12-30T21:25:11.825+00:00",
+      "exit": 0,
+      "seconds": 15.008,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 13826,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 441,
+        "reasoning_output_tokens": 378
+      },
+      "complete": true,
+      "quota": false,
+      "response": "{\"A\":[2,5,4],\"E\":[2,7,13],\"F\":[6,0,1],\"H\":[1,53,44],\"I\":[1,1,0],\"J\":[3,5,9],\"M\":[3,3,2]}",
+      "response_sha256": "3a04713fd774a42def1d9dd13cec78041557d6b07aeeb2a8686ecf84a34fb091",
+      "grade": {
+        "valid": true,
+        "score": 7,
+        "exact": [
+          "A",
+          "E",
+          "F",
+          "H",
+          "I",
+          "J",
+          "M"
+        ],
+        "wrong": [],
+        "false": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "57775",
+      "batch": 1,
+      "method": "mstack",
+      "prompt_sha256": "e44ceab9504f9bc4d7e4dd4159353f5542980ed9a797830cab28482a0421642d",
+      "started": "2026-12-30T21:25:11.827+00:00",
+      "exit": 0,
+      "seconds": 11.626,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 13825,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 349,
+        "reasoning_output_tokens": 286
+      },
+      "complete": true,
+      "quota": false,
+      "response": "{\"E\":[2,7,13],\"I\":[1,1,0],\"F\":[6,0,1],\"M\":[3,3,2],\"A\":[2,5,4],\"H\":[1,53,44],\"J\":[3,5,9]}",
+      "response_sha256": "99cb3522f5d224661e06ca4186cf4839ca22090113e51813b55183f27d8e7567",
+      "grade": {
+        "valid": true,
+        "score": 7,
+        "exact": [
+          "A",
+          "E",
+          "F",
+          "H",
+          "I",
+          "J",
+          "M"
+        ],
+        "wrong": [],
+        "false": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "36040",
+      "batch": 1,
+      "method": "astack",
+      "prompt_sha256": "32f492d51a6f24f77ea05b03bed5f1fc007d77036f83b6426e5433460eb17655",
+      "started": "2026-12-30T21:25:26.841+00:00",
+      "exit": 0,
+      "seconds": 13.544,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 13827,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 433,
+        "reasoning_output_tokens": 370
+      },
+      "complete": true,
+      "quota": false,
+      "response": "{\"A\":[2,5,4],\"E\":[2,7,13],\"F\":[6,0,1],\"H\":[1,53,44],\"I\":[1,1,0],\"J\":[3,5,9],\"M\":[3,3,2]}",
+      "response_sha256": "3a04713fd774a42def1d9dd13cec78041557d6b07aeeb2a8686ecf84a34fb091",
+      "grade": {
+        "valid": true,
+        "score": 7,
+        "exact": [
+          "A",
+          "E",
+          "F",
+          "H",
+          "I",
+          "J",
+          "M"
+        ],
+        "wrong": [],
+        "false": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "50064",
+      "batch": 1,
+      "method": "plain",
+      "prompt_sha256": "9e9fde8af5d62a8e37d39218caaf3a65cefb5145f83647656623c1f4b4194928",
+      "started": "2026-12-30T21:25:26.841+00:00",
+      "exit": 0,
+      "seconds": 13.496,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 13781,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 428,
+        "reasoning_output_tokens": 365
+      },
+      "complete": true,
+      "quota": false,
+      "response": "{\"A\":[2,5,4],\"E\":[2,7,13],\"F\":[6,0,1],\"H\":[1,53,44],\"I\":[1,1,0],\"J\":[3,5,9],\"M\":[3,3,2]}",
+      "response_sha256": "3a04713fd774a42def1d9dd13cec78041557d6b07aeeb2a8686ecf84a34fb091",
+      "grade": {
+        "valid": true,
+        "score": 7,
+        "exact": [
+          "A",
+          "E",
+          "F",
+          "H",
+          "I",
+          "J",
+          "M"
+        ],
+        "wrong": [],
+        "false": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "41325",
+      "batch": 1,
+      "method": "pstack",
+      "prompt_sha256": "7863635c6a9f07a787250df7a970f9efb248da2ee82063977ffa463a24f3d4c1",
+      "started": "2026-12-30T21:25:40.390+00:00",
+      "exit": 0,
+      "seconds": 16.543,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 13827,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 569,
+        "reasoning_output_tokens": 506
+      },
+      "complete": true,
+      "quota": false,
+      "response": "{\"A\":[2,5,4],\"E\":[2,7,13],\"F\":[6,0,1],\"H\":[1,53,44],\"I\":[1,1,0],\"J\":[3,5,9],\"M\":[3,3,2]}",
+      "response_sha256": "3a04713fd774a42def1d9dd13cec78041557d6b07aeeb2a8686ecf84a34fb091",
+      "grade": {
+        "valid": true,
+        "score": 7,
+        "exact": [
+          "A",
+          "E",
+          "F",
+          "H",
+          "I",
+          "J",
+          "M"
+        ],
+        "wrong": [],
+        "false": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "94503",
+      "batch": 2,
+      "method": "plain",
+      "prompt_sha256": "dbf4cf12784c6ebfe0b07cf79ca5948dd319b9622c4066cf1df2e5efa35f83ec",
+      "started": "2026-12-30T21:25:40.390+00:00",
+      "exit": 0,
+      "seconds": 11.164,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 13800,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 303,
+        "reasoning_output_tokens": 240
+      },
+      "complete": true,
+      "quota": false,
+      "response": "{\"N\":[4,-5,-3],\"O\":[5,2,4],\"T\":[1,-7,-5],\"U\":[4,5,3],\"Y\":[6,1,-1],\"Q\":[2,12,11],\"X\":[6,3,2]}",
+      "response_sha256": "0490bed826954965f72ae36462948e0720655ba176f5c73c3eb838c4136d0341",
+      "grade": {
+        "valid": true,
+        "score": 7,
+        "exact": [
+          "N",
+          "O",
+          "Q",
+          "T",
+          "U",
+          "X",
+          "Y"
+        ],
+        "wrong": [],
+        "false": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "24186",
+      "batch": 2,
+      "method": "mstack",
+      "prompt_sha256": "45f7e7c4fcd0bcdbe2aeb739efa39acfcefc92f5eba8d1cf38b5a34f874c7384",
+      "started": "2026-12-30T21:25:56.944+00:00",
+      "exit": 0,
+      "seconds": 12.33,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 13844,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 279,
+        "reasoning_output_tokens": 216
+      },
+      "complete": true,
+      "quota": false,
+      "response": "{\"N\":[4,-5,-3],\"O\":[5,2,4],\"T\":[1,-7,-5],\"U\":[4,5,3],\"Y\":[6,1,-1],\"Q\":[2,12,11],\"X\":[6,3,2]}",
+      "response_sha256": "0490bed826954965f72ae36462948e0720655ba176f5c73c3eb838c4136d0341",
+      "grade": {
+        "valid": true,
+        "score": 7,
+        "exact": [
+          "N",
+          "O",
+          "Q",
+          "T",
+          "U",
+          "X",
+          "Y"
+        ],
+        "wrong": [],
+        "false": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "98706",
+      "batch": 2,
+      "method": "gstack",
+      "prompt_sha256": "3b2e05c8d4d13b06c3a2a995330cbfaae9a1af83ea543d686d6fed41a067b297",
+      "started": "2026-12-30T21:25:56.944+00:00",
+      "exit": 0,
+      "seconds": 11.914,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 13845,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 345,
+        "reasoning_output_tokens": 282
+      },
+      "complete": true,
+      "quota": false,
+      "response": "{\"N\":[4,-5,-3],\"O\":[5,2,4],\"T\":[1,-7,-5],\"U\":[4,5,3],\"Y\":[6,1,-1],\"Q\":[2,12,11],\"X\":[6,3,2]}",
+      "response_sha256": "0490bed826954965f72ae36462948e0720655ba176f5c73c3eb838c4136d0341",
+      "grade": {
+        "valid": true,
+        "score": 7,
+        "exact": [
+          "N",
+          "O",
+          "Q",
+          "T",
+          "U",
+          "X",
+          "Y"
+        ],
+        "wrong": [],
+        "false": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "90946",
+      "batch": 2,
+      "method": "astack",
+      "prompt_sha256": "26496297a8b4041501df36514520fee9bd566c32e15cff3f53428be0a421b66d",
+      "started": "2026-12-30T21:26:09.279+00:00",
+      "exit": 0,
+      "seconds": 11.0,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 13846,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 277,
+        "reasoning_output_tokens": 214
+      },
+      "complete": true,
+      "quota": false,
+      "response": "{\"N\":[4,-5,-3],\"O\":[5,2,4],\"T\":[1,-7,-5],\"U\":[4,5,3],\"Y\":[6,1,-1],\"Q\":[2,12,11],\"X\":[6,3,2]}",
+      "response_sha256": "0490bed826954965f72ae36462948e0720655ba176f5c73c3eb838c4136d0341",
+      "grade": {
+        "valid": true,
+        "score": 7,
+        "exact": [
+          "N",
+          "O",
+          "Q",
+          "T",
+          "U",
+          "X",
+          "Y"
+        ],
+        "wrong": [],
+        "false": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "61151",
+      "batch": 2,
+      "method": "pstack",
+      "prompt_sha256": "0764223f663a8d79ea571e1d94eed28f3a0c423b9c48ca6301b47e66e63a98c1",
+      "started": "2026-12-30T21:26:09.279+00:00",
+      "exit": 0,
+      "seconds": 13.054,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 13846,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 360,
+        "reasoning_output_tokens": 297
+      },
+      "complete": true,
+      "quota": false,
+      "response": "{\"N\":[4,-5,-3],\"O\":[5,2,4],\"T\":[1,-7,-5],\"U\":[4,5,3],\"Y\":[6,1,-1],\"Q\":[2,12,11],\"X\":[6,3,2]}",
+      "response_sha256": "0490bed826954965f72ae36462948e0720655ba176f5c73c3eb838c4136d0341",
+      "grade": {
+        "valid": true,
+        "score": 7,
+        "exact": [
+          "N",
+          "O",
+          "Q",
+          "T",
+          "U",
+          "X",
+          "Y"
+        ],
+        "wrong": [],
+        "false": [],
+        "missed": []
+      }
+    }
+  ],
+  "first_difference": {
+    "1": {
+      "A": [
+        2,
+        5,
+        4
+      ],
+      "E": [
+        2,
+        7,
+        13
+      ],
+      "F": [
+        6,
+        0,
+        1
+      ],
+      "H": [
+        1,
+        53,
+        44
+      ],
+      "I": [
+        1,
+        1,
+        0
+      ],
+      "J": [
+        3,
+        5,
+        9
+      ],
+      "M": [
+        3,
+        3,
+        2
+      ]
+    },
+    "2": {
+      "N": [
+        4,
+        -5,
+        -3
+      ],
+      "O": [
+        5,
+        2,
+        4
+      ],
+      "Q": [
+        2,
+        12,
+        11
+      ],
+      "T": [
+        1,
+        -7,
+        -5
+      ],
+      "U": [
+        4,
+        5,
+        3
+      ],
+      "X": [
+        6,
+        3,
+        2
+      ],
+      "Y": [
+        6,
+        1,
+        -1
+      ]
+    }
+  },
+  "points": {
+    "plain": 14,
+    "gstack": 14,
+    "mstack": 14,
+    "pstack": 14,
+    "astack": 14
+  }
+}

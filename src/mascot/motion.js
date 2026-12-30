@@ -11,6 +11,7 @@
     const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
     const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
     const pad=5, hw=actor.w/2, height=actor.h;
+    const narrow=()=>document.documentElement.clientWidth<=480;
     const visible=el=>el && el.getClientRects().length && !el.hidden;
     const textRects=el=>{
       const range=document.createRange();range.selectNodeContents(el);
@@ -30,7 +31,10 @@
       labels.forEach(el=>textRects(el).forEach(block));
       bar.querySelectorAll('.brand,.repo-star').forEach(el=>{if(visible(el))block(el.getBoundingClientRect())});
       const home=visible(hero)?hero.getBoundingClientRect():null;
-      const heroActive=home && home.bottom>Math.max(head.bottom+height+8,bottom*.29);
+      // Small screens have no walking corridor past the previews. Leave
+      // before the scrolling content covers the actor, with room to reverse.
+      const heroActive=home && home.bottom>Math.max(head.bottom+height+8,bottom*.29)
+        && (!narrow() || scrollY<(mode==='nav'?24:64));
       if(home && home.bottom>head.bottom){
         // Full art, every button and each actual text line remain unobstructed.
         const blockHero=rect=>{
@@ -116,6 +120,18 @@
     let hop=0,hopLength=.4,hopHeight=10,untilHop=random(2,6),cooldown=0,startled=0;
     let idle='idle',pointer=null,wasInside=false,geometryTime=0,lastScroll=-1,lastW=-1,lastH=-1,hash='';
     const setHop=(length,lift)=>{hop=hopLength=length;hopHeight=lift};
+    let flight=null;
+    function jumpToLane(){
+      // Start from the rendered feet, including any interrupted hop or jump.
+      const from={x:actor.x,y:actor.y};
+      const to=g.spots.reduce((a,b)=>distance(a,from)<distance(b,from)?a:b);
+      const length=distance(from,to);
+      const bend=from.x<innerWidth/2?1:-1;
+      flight={from,to,time:0,duration:clamp(.23+length/2400,.24,.53),
+        x:clamp((from.x+to.x)/2+bend*Math.min(110,length*.5),g.bounds.left,g.bounds.right),
+        y:Math.min(from.y,to.y)-Math.min(78,length*.45)};
+      path=[];hop=speed=0;untilHop=8;handoff=true;
+    }
     function nearestRoute(){
       if(!position||!g.clear(position))return null;
       const candidates=[...g.spots].sort((a,b)=>distance(a,position)-distance(b,position));
@@ -162,7 +178,7 @@
     function poke(px,py){
       if(cooldown>0||!position||!g)return;
       cooldown=random(1.3,2.1);startled=.42;untilHop=random(3.5,8);
-      if(!handoff||!hop)setHop(.44,16);
+      if(!flight&&(!handoff||!hop))setHop(.44,16);
       if(!handoff)choose({x:px??position.x,y:py??position.y});
     }
     function hit(px,py){
@@ -227,7 +243,10 @@
           if(hasSpots)mode=g.mode;
           lastScroll=scrollY;lastW=innerWidth;lastH=innerHeight;hash=location.hash;
           if(!position&&g.spots.length){position=pick(g.spots);wait=random(.6,2.3)}
-          else if(position&&(relocate||needsNav||path.length&&!g.segment(position,path[0]))){
+          else if(position && hasSpots && (flight || narrow()) &&
+            (relocate || needsNav || !g.clear(flight?.to ?? position))){
+            jumpToLane();
+          }else if(position&&(relocate||needsNav||path.length&&!g.segment(position,path[0]))){
             path=[];
             if(g.spots.length&&(relocate||needsNav||handoff)){
               relocateToMode(launch||(!relocate&&handoff));
@@ -235,7 +254,7 @@
           }
         }
         if(!position||!g.spots.length){actor.node.style.opacity='0';return}
-        const hiddenRelocation=!g.clear(position)||opacity===0;
+        const hiddenRelocation=!flight&&(!g.clear(position)||opacity===0);
         if(hiddenRelocation){
           // Never flash over content during resize or a fast scroll.
           position=g.spots.reduce((a,b)=>distance(a,position)<distance(b,position)?a:b);
@@ -249,7 +268,17 @@
           if(inside&&!wasInside)poke(pointer.x,pointer.y);
           wasInside=inside;
         }
-        if(path.length){
+        if(flight){
+          const {from,to,x,y,duration}=flight;
+          // A delayed frame must not skip the takeoff or the entire arc.
+          flight.time+=Math.min(dt,1/30);
+          const progress=Math.min(1,flight.time/duration);
+          const t=progress*progress*(3-2*progress),u=1-t;
+          position={x:u*u*from.x+2*u*t*x+t*t*to.x,
+            y:Math.max(g.bounds.top,u*u*from.y+2*u*t*y+t*t*to.y)};
+          face=u*(x-from.x)+t*(to.x-x)>0?1:-1;
+          if(progress===1){flight=null;handoff=false;wait=2.5;idle='idle'}
+        }else if(path.length){
           const next=path[0],d=distance(position,next);
           const acceleration=handoff?2000:280;
           speed=Math.min(maxSpeed,speed+dt*acceleration,Math.max(30,Math.sqrt(d*(handoff?4000:430))));

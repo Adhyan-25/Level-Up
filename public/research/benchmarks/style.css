@@ -1,0 +1,29 @@
+@font-face{font-family:Space;src:url(../../vendor/space-grotesk.woff2)}*{box-sizing:border-box}
+body{margin:0;background:#faf9f0;color:#191c16;font:17px/1.55 Space,system-ui,sans-serif;overflow-wrap:anywhere}
+main,body>header,body>footer{width:min(1020px,90%);margin:auto}
+body>header,body>footer,.links{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid #bebfb3}
+body>footer{margin-top:64px;border-top:1px solid #bebfb3;border-bottom:none;padding:32px 0}
+header img{width:128px;vertical-align:middle}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{background:#dcffa6}a:focus-visible,summary:focus-visible,:focus-visible{outline:3px solid #5450b2;outline-offset:4px}
+h1,h2,h3{line-height:1.05;letter-spacing:-.048em;text-wrap:balance}
+h1{font-size:clamp(2.65rem,7vw,5.8rem);margin:.28em 0;max-width:18ch}
+h2{font-size:clamp(1.65rem,4vw,2.65rem);margin:1.4em 0 .55em}
+p,li{max-width:72ch}li{margin-bottom:10px}
+.lead{font-size:clamp(1.12rem,2.2vw,1.45rem);max-width:60ch}
+.kicker{margin:52px 0 0;text-transform:uppercase;font:bold .82rem/1.6 monospace;letter-spacing:.09em}
+mark{background:#c4fb62;padding:.1em .35em}
+.roll{overflow:auto;border-block:1px solid;margin:24px 0}
+table{border-collapse:collapse;width:100%;font-size:1rem;font-variant-numeric:tabular-nums}
+td,th{text-align:right;white-space:nowrap;padding:13px 10px;border-bottom:1px solid #d6d7cd}th:first-child{text-align:left;position:sticky;left:0;background:#faf9f0}
+thead th{color:#53564c;font-size:.88rem}
+aside,details{background:#eceddf;padding:22px;margin:28px 0;border-radius:12px}
+summary{font-weight:bold;cursor:pointer}aside p:last-child{margin-bottom:0}
+.list{border-top:2px solid;margin-top:36px}
+.row{display:grid;grid-template-columns:2.3rem 1fr auto;align-items:center;gap:16px;border-bottom:1px solid #babcb0;padding:24px 6px;text-decoration:none}
+.row strong{font-size:clamp(1.3rem,3.4vw,2rem);line-height:1.15;letter-spacing:-.04em}
+.row small{display:block;color:#515449;font-size:1rem;max-width:58ch;margin-top:6px}
+.row b{font-size:1.15rem;white-space:nowrap}
+.row i{font:normal .9rem monospace}
+@media(max-width:620px){.row{grid-template-columns:1fr auto;gap:10px}.row span{grid-column:1/-1;grid-row:2}.kicker{margin-top:32px}td,th{padding:11px 6px;font-size:.87rem}header img{width:105px}body{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.row{transition:background-color .15s}.row b{transition:transform .15s}.row:hover b{transform:translateX(3px)}}

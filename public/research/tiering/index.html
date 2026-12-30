@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../icon.svg">
+<title>Planning, logic and syntax · Level Up</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(90%,960px);background:#faf9f0;color:#1e2118;font:17px/1.55 system-ui,sans-serif;padding-bottom:64px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid;padding:18px 0;font:700 14px/1.4 Consolas,monospace}a{color:inherit;text-underline-offset:.2em}a:hover,mark{color:inherit;background:#c3f844}a:focus-visible,summary:focus-visible{outline:3px solid;outline-offset:3px}h1,h2{letter-spacing:-.05em;line-height:1.06;margin:1.25em 0 .4em}h1{font-size:clamp(38px,6.8vw,72px);max-width:20ch;margin-top:.75em}h2{font-size:clamp(27px,4vw,38px)}p{max-width:72ch;margin:.8em 0}.intro{font-size:clamp(18px,2.2vw,22px);max-width:63ch}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums;margin-top:20px}th,td{border-bottom:1px solid #c2c4b4;padding:13px 10px}th:first-child{text-align:left}thead{font-size:.92em;background:#e7e9da}tbody td:last-child{font-weight:740}caption{text-align:left;font:700 14px/1.5 Consolas,monospace;padding-bottom:8px}details{border-top:1px solid #b4b7a6;padding:0 4px}details:last-of-type{border-bottom:1px solid #b4b7a6}summary{cursor:pointer;padding:14px 0;font-weight:670}summary:hover{text-decoration:underline;text-underline-offset:4px}details p{margin-top:0}blockquote{margin:12px 0;padding:8px 14px;border-left:5px solid #98d016;font-size:16px;background:#fffef8}code{font: .93em Consolas,monospace;overflow-wrap:anywhere}.note,footer{font-size:15px;color:#515648}footer{margin-top:36px;border:0;border-top:2px solid #1e2118}.links{display:flex;flex-wrap:wrap;align-items:center;gap:18px;font-weight:670}.download{background:#c3f844;border:1.5px solid #1e2118;padding:10px 17px;box-shadow:3px 3px #1e2118;text-decoration:none}.download:hover{background:#d9fa86}
+@media(max-width:580px){body{font-size:16px}th,td{padding:11px 3px}table{font-size:14px}header{font-size:13px}h1{font-size:clamp(35px,9.5vw,46px)}}
+tbody span{font-weight:400;font-size:.9em;color:#49523f}@media(max-width:400px){th,td{padding:10px 2px}table{font-size:13px}thead{font-size:1em}}a{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<header><a href="../../index.html">← Level Up</a><span>Model tiers / Pilot</span></header>
+<main>
+<h1>Can different models share a coding job?</h1>
+<p class="intro"><mark>The second trial ended in a three-way tie at 180/180.</mark> The tiered handoff matched both single-model lineups. A transport warning interrupted the first comparison.</p>
+<p>We split the same job into three steps. The planner chose algorithms. The manager wrote the logic in pseudocode. The final model translated it into Python. Each call got the original brief and, when available, the previous step’s output.</p>
+<table><caption>Requested model and outcome at each step</caption>
+<thead><tr><th scope="col">Lineup</th><th scope="col">Plan</th><th scope="col">Logic</th><th scope="col">Syntax</th></tr></thead>
+<tbody><tr><th scope="row">6.2 only</th><td>6.2<br><span>Returned</span></td><td>6.2<br><span>Returned</span></td><td>6.2<br><span>Returned</span></td></tr><tr><th scope="row">Tiered</th><td>6.3<br><span>Returned</span></td><td>6.2<br><span>Returned</span></td><td>Luna<br><span>Returned</span></td></tr><tr><th scope="row">6.3 only</th><td>6.3<br><span>Returned</span></td><td>6.3<br><span>Returned</span></td><td>6.3<br><span>Returned</span></td></tr></tbody></table>
+<p class="note">6.3 means <code>gpt-6.3-astra</code> at high effort, 6.2 means <code>gpt-6.2-astra</code> at medium effort and Luna means <code>gpt-6-luna</code> at low effort. We kept these settings fixed by model.</p>
+<h2>What the final code passed</h2>
+<table><caption>60 checks per function · 180 total</caption>
+<thead><tr><th scope="col">Lineup</th><th scope="col">Parser</th><th scope="col">Stock</th><th scope="col">Roster</th><th scope="col">Total</th></tr></thead>
+<tbody><tr><th scope="row">6.2 only</th><td>60</td><td>60</td><td>60</td><td>180</td></tr><tr><th scope="row">Tiered</th><td>60</td><td>60</td><td>60</td><td>180</td></tr><tr><th scope="row">6.3 only</th><td>60</td><td>60</td><td>60</td><td>180</td></tr></tbody></table>
+<p>We ranked lineups by total checks passed, with shared ranks for ties. Each lineup had one planned batch. A single generated module supplied all three functions, so the checks share a common implementation.</p>
+<details><summary>What did the code need to do?</summary><p>Parse a delimited record with quoting and escapes, track expiring stock reservations through replacement and partial purchases, and choose compatible shifts across midnight. We reused the <a href="../practices/index.html">prompt pilot’s</a> original brief and held-out tests.</p></details>
+<details><summary>How did the handoffs work?</summary><p>A script launched fresh Codex CLI calls in sequence for each lineup. Lineups could run concurrently at each step. The models had no shared conversation, project access through tools or test feedback. We tested a fixed handoff. An autonomous agent team would also need to decide who does what and when to revise the work.</p>
+<p>A failed call stopped that lineup. We kept the CLI’s built-in reconnects and made no replacement calls within a trial. The final stage only received the manager’s answer and original brief. We graded the submitted code under numeric IDs with frozen tests. A passing check required the expected value and an unchanged input.</p></details>
+<h2>What each lineup used</h2>
+<table><caption>Completed calls, tokens and elapsed time</caption>
+<thead><tr><th scope="col">Lineup</th><th scope="col">Done</th><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Time</th></tr></thead>
+<tbody><tr><th scope="row">6.2 only</th><td>3/3</td><td>47,507</td><td>1,696</td><td>50.5 s</td></tr><tr><th scope="row">Tiered</th><td>3/3</td><td>43,510</td><td>1,702</td><td>48.5 s</td></tr><tr><th scope="row">6.3 only</th><td>3/3</td><td>41,852</td><td>1,898</td><td>54.9 s</td></tr></tbody></table>
+<p class="note">Token totals cover completed calls and include cached input and CLI context. Time sums the duration of attempted calls, including startup and reconnects. We have no verified prices for these calls. With one batch per lineup we cannot estimate typical speed or savings.</p>
+<h2>What happened in the first trial?</h2>
+<p>We first used <code>gpt-6.2-sol</code> at medium effort wherever the table now shows 6.2. The Sol planner returned text after a capacity warning. Our collection script treated the warning as a failed call and skipped the next two steps in the Sol-only lineup.</p>
+<p>Both the 6.3 → Sol → Luna lineup and the all-6.3 lineup passed 180/180. We reused the exact plan in a separate continuation. The next call exceeded the 165-second limit, so the Sol-only lineup has no score. Missing code earned no rank.</p>
+<p>For the second trial we started all nine calls fresh, switched the middle model to 6.2 Astra and allowed transport warnings on completed calls with no tool use. We kept the same roles, tasks and grading. The two trials share test cases and cannot establish a model ranking.</p>
+<details><summary>First trial and continuation usage</summary>
+<table><caption>Tokens and summed CLI seconds</caption><thead><tr><th scope="col">Lineup</th><th scope="col">Input</th><th scope="col">Output</th><th scope="col">Time</th></tr></thead><tbody><tr><th scope="row">Sol tiered</th><td>43,479</td><td>1,727</td><td>52.5 s</td></tr><tr><th scope="row">6.3 only</th><td>41,798</td><td>1,863</td><td>53.6 s</td></tr><tr><th scope="row">Sol continuation</th><td>15,502</td><td>300</td><td>241.7 s</td></tr></tbody></table>
+<p class="note">We counted the original Sol planner once, in the continuation. Time includes reconnects. The proof includes the unmodified first trial, the separate continuation and all nine calls in the second trial.</p></details>
+<h2>Inspect the handoffs</h2>
+<p>The archive includes the original brief, prompts, returned plans, pseudocode, final code, frozen cases, grade scripts, hashes and selected CLI receipts. Review the included instructions before running generated code in an isolated environment.</p>
+<div class="links"><a class="download" href="proof.zip" download>Download proof ZIP</a><a href="results.json">View results JSON</a></div>
+</main><footer><a href="../practices/index.html">← Prompt pilot</a><span>30 December 2026</span></footer></body></html>

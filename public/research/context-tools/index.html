@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ponytail, compaction, ICM and agent teams · Level Up</title>
+<link rel="stylesheet" href="../benchmarks/style.css">
+<link rel="icon" href="../../icon.svg">
+</head>
+<body>
+<header><a href="../../index.html"><img src="../../wordmark-type.svg" alt="Level Up"></a><a href="../benchmarks/index.html">← Benchmarks</a></header>
+<main>
+<p class="kicker">Field guide / Working context</p>
+<h1>What should the agent keep in view?</h1>
+<p class="lead">Suppose a shopper picks a silver camera, then quickly switches to black. The silver photo arrives last and replaces the black one. Which tool would help you fix it?</p>
+<p>Start with the obstacle. A small bug might need tighter scope. A week of debugging might need a better handoff. These examples illustrate how each approach works. Level Up hasn’t measured their relative speed or quality.</p>
+<nav class="list" aria-label="Choose the problem you have">
+<a class="row" href="#ponytail"><i>01</i><span><strong>The fix keeps growing</strong><small>Limit the patch with Ponytail.</small></span><b aria-hidden="true">↓</b></a>
+<a class="row" href="#compact"><i>02</i><span><strong>The conversation is filling up</strong><small>Keep the evidence that matters during compaction.</small></span><b aria-hidden="true">↓</b></a>
+<a class="row" href="#icm"><i>03</i><span><strong>Every handoff starts from scratch</strong><small>Give each stage its own instructions with ICM.</small></span><b aria-hidden="true">↓</b></a>
+<a class="row" href="#agents"><i>04</i><span><strong>Two explanations fit the bug</strong><small>Choose a subagent or an agent team.</small></span><b aria-hidden="true">↓</b></a>
+</nav>
+
+<section aria-labelledby="ponytail">
+<h2 id="ponytail">Keep the fix small with Ponytail</h2>
+<p><a href="https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md">Dietrich Gebert’s Ponytail skill</a> asks the agent to check affected callers, reuse existing patterns and make the smallest change that finishes the job. A short patch still needs a regression check.</p>
+<aside><strong>Try this request</strong><p>Trace the finish selector through image loading. Reuse the gallery’s existing state if possible. Make the latest selection win even if photos finish loading out of order. Add a test that forces the earlier request to finish last. Keep the current keyboard controls and failure message.</p></aside>
+<p>Review the patch for unnecessary changes. If it replaces the gallery library, ask which required behavior the current library cannot support.</p>
+</section>
+
+<section aria-labelledby="compact">
+<h2 id="compact">Keep critical details through compaction</h2>
+<p><a href="https://code.claude.com/docs/en/how-claude-code-works">Claude Code automatically summarizes a long session</a> as it approaches its compaction limit. Earlier details can disappear. Use <code>/context</code> to inspect what is taking up space. Use <code>/compact</code> with a focus when you want to summarize the session yourself.</p>
+<aside><strong>Before the next debugging step</strong><p><code>/compact Keep the silver-to-black reproduction, the observed completion order, the failing test name and the unresolved keyboard check.</code></p></aside>
+<p>Keep durable project rules in <code>CLAUDE.md</code>. Save a reusable failing test in the repository. After compaction, ask the agent to reproduce the failure again before it edits the code. A summary can omit the one timing detail that matters.</p>
+</section>
+
+<section aria-labelledby="icm">
+<h2 id="icm">Make the handoff inspectable with ICM</h2>
+<p><a href="https://github.com/RinDig/Interpretable-Context-Methodology">Jake Van Clief’s Interpretable Context Methodology</a> organizes repeatable work into folders. A top-level guide points to the current stage. Each stage specifies what to read and what to leave for the next person or agent.</p>
+<ol>
+<li><strong>Reproduce.</strong> In <code>reproduce/CONTEXT.md</code>, ask for the shortest reliable sequence. Save the order of clicks and image completions in <code>case.md</code>.</li>
+<li><strong>Repair.</strong> In <code>repair/CONTEXT.md</code>, point to the case and the gallery code. Record the changed files and the regression test in <code>patch.md</code>.</li>
+<li><strong>Verify.</strong> In <code>verify/CONTEXT.md</code>, ask a fresh reviewer to read both handoffs, repeat the case, then test a failed image and a keyboard selection. Record any remaining failures.</li>
+</ol>
+<p>Use this structure when the process repeats. For a one-off fix, a single issue with reproduction steps may suffice. Check that the handoff still describes the current revision before relying on it.</p>
+<details><summary>Which ICM?</summary><p>This guide uses Van Clief’s folder method. Other projects share the initials, including <a href="https://github.com/wubin28/ICMwRIPER-5">Iterative Context Management with RIPER-5</a> and <a href="https://github.com/rtk-ai/icm">RTK’s cross-session memory tool</a>. The examples above require neither project.</p></details>
+</section>
+
+<section aria-labelledby="agents">
+<h2 id="agents">Who needs to talk to whom?</h2>
+<p>In Claude Code, use a <a href="https://code.claude.com/docs/en/sub-agents">subagent</a> when one person can own the fix and a separate investigation would flood the main conversation with logs. The subagent works in its own context and reports back. Its requests still count toward usage.</p>
+<aside><strong>Give a subagent one question</strong><p>Read the browser trace without editing files. Did the selected finish change back to silver, or did only the image change? Return the three events that distinguish those explanations.</p></aside>
+<p>Use an <a href="https://code.claude.com/docs/en/agent-teams">agent team</a> when investigators need to exchange evidence directly. The lead coordinates separate sessions through a shared task list. Teammates can message each other. Anthropic documents teams as experimental and off by default. They add coordination work and consume more tokens than a single session.</p>
+<aside><strong>Give a team separate responsibilities</strong><p>One teammate traces selection state. Another checks image decoding and cache timing. Exchange timestamps, challenge each explanation and agree on a reproduction. Leave the gallery edit to one owner.</p></aside>
+<p>If the next step depends entirely on the previous one, stay in a single session. For this gallery bug, start with the failing test and a focused patch. Bring in another reviewer only when there is a specific question to resolve.</p>
+</section>
+
+<h2>How to check whether it helped</h2>
+<p>Keep the starting code, model, task and checks fixed. In fresh sessions, vary one practice at a time. Record whether the final photo, label and selected finish agree after a delayed load. Track broken controls, elapsed time and total tokens across all participants. Count incomplete attempts separately.</p>
+</main>
+<footer><a href="../benchmarks/index.html">← All benchmarks</a><a href="../../index.html?lab=tips#research">Try a prompt →</a></footer>
+</body>
+</html>

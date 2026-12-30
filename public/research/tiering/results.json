@@ -1,0 +1,748 @@
+{
+  "original": {
+    "protocol": {
+      "ids": {
+        "529": [
+          [
+            "gpt-6.2-sol",
+            "medium"
+          ],
+          [
+            "gpt-6.2-sol",
+            "medium"
+          ],
+          [
+            "gpt-6.2-sol",
+            "medium"
+          ]
+        ],
+        "781": [
+          [
+            "gpt-6.3-astra",
+            "high"
+          ],
+          [
+            "gpt-6.2-sol",
+            "medium"
+          ],
+          [
+            "gpt-6-luna",
+            "low"
+          ]
+        ],
+        "264": [
+          [
+            "gpt-6.3-astra",
+            "high"
+          ],
+          [
+            "gpt-6.3-astra",
+            "high"
+          ],
+          [
+            "gpt-6.3-astra",
+            "high"
+          ]
+        ]
+      },
+      "roles": [
+        "You are stage 1, planner. Do not use tools. Read the original implementation brief below as the project requirements. For this stage only, return a short algorithm plan with key edge cases for all three functions, at most 220 words, no code. A manager will implement the logic from your plan.",
+        "You are stage 2, implementation manager. Do not use tools. Read the original implementation brief below as the project requirements and consider the planner handoff. For this stage only, implement the complete logic in precise language-neutral pseudocode for all three functions. Include every branch and state update so a syntax specialist can translate it directly. No final Python or commentary. Aim for under 500 words.",
+        "You are stage 3, syntax specialist. Do not use tools. Translate the manager handoff to one working Python 3.10 module under the original brief. Preserve its algorithms and decisions. Resolve minor translation gaps as needed. Return only the complete Python source without fences or commentary."
+      ],
+      "cli": "codex-cli 0.180.0",
+      "python": "3.10.11",
+      "args": [
+        "exec",
+        "--model",
+        "{model}",
+        "--effort",
+        "{effort}",
+        "--sandbox",
+        "read-only",
+        "--no-read-memories",
+        "--web-search",
+        "disabled",
+        "--no-subagents",
+        "--ephemeral",
+        "--ignore-user-config",
+        "--skip-git-repo-check",
+        "--json",
+        "-"
+      ],
+      "timeout_seconds": 165,
+      "protocol": "One chain per lineup. Three stages sequential within each chain, lineups concurrently within a stage. Same original brief every stage, prior stage output only as handoff. Exclude transport errors, timeout, no completion, tool use. No model retries or substitution. Stop interrupted chain. Stop all on quota after current stage. No ranking unless all complete. Primary ranking by total held checks passed on final modules, ties shared. Each of three functions gets 60 cases, one point for Python-equal results with unchanged input. Malformed modules or grading timeout of 10 s score zero for the batch. Review completed source before offline grading. No inference about cost or agent teams.",
+      "created": "2026-12-30T21:39:36.503+00:00"
+    },
+    "rank": null,
+    "receipts": [
+      {
+        "id": "264-1",
+        "model": "gpt-6.3-astra",
+        "effort": "high",
+        "started": "2026-12-30T21:39:36.599+00:00",
+        "prompt_sha256": "f7c6b16d59b5176d14111c8eeaff375068bb629256af1a70dde6e159c89dd0d1",
+        "exit": 0,
+        "seconds": 11.366,
+        "items": [
+          "agent_message"
+        ],
+        "usage": {
+          "input_tokens": 13563,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 309,
+          "reasoning_output_tokens": 7
+        },
+        "complete": true,
+        "quota": false,
+        "response_sha256": "13a621ce2a7fabafd8a8f7a02573772f77affd427642ec8fb86e44de210b3624"
+      },
+      {
+        "id": "264-2",
+        "model": "gpt-6.3-astra",
+        "effort": "high",
+        "started": "2026-12-30T21:40:53.091+00:00",
+        "prompt_sha256": "2f3efc72e58e642513d4aeb115182ea16c08ba7b5acf1a52595e3fe9dcc41427",
+        "exit": 0,
+        "seconds": 21.931,
+        "items": [
+          "agent_message"
+        ],
+        "usage": {
+          "input_tokens": 13881,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 838,
+          "reasoning_output_tokens": 41
+        },
+        "complete": true,
+        "quota": false,
+        "response_sha256": "6d184e1155c484a442d5ca525ddc9070bb95bf7370685845912ac62b26352868"
+      },
+      {
+        "id": "264-3",
+        "model": "gpt-6.3-astra",
+        "effort": "high",
+        "started": "2026-12-30T21:41:16.909+00:00",
+        "prompt_sha256": "b01f3f5e77b363360da734f06416cc334f24731b00c48e1bf28e758d1531d08e",
+        "exit": 0,
+        "seconds": 20.312,
+        "items": [
+          "agent_message"
+        ],
+        "usage": {
+          "input_tokens": 14354,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 716,
+          "reasoning_output_tokens": 0
+        },
+        "complete": true,
+        "quota": false,
+        "response_sha256": "565f8b4c5bfafc7016699a9937ae528a4e94defc8cac468c94c1a272ec80a123"
+      },
+      {
+        "id": "529-1",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "started": "2026-12-30T21:39:36.598+00:00",
+        "prompt_sha256": "f7c6b16d59b5176d14111c8eeaff375068bb629256af1a70dde6e159c89dd0d1",
+        "exit": 0,
+        "seconds": 76.439,
+        "items": [
+          "agent_message",
+          "error"
+        ],
+        "usage": {
+          "input_tokens": 15502,
+          "cached_input_tokens": 15499,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 300,
+          "reasoning_output_tokens": 0
+        },
+        "complete": false,
+        "quota": false
+      },
+      {
+        "id": "781-1",
+        "model": "gpt-6.3-astra",
+        "effort": "high",
+        "started": "2026-12-30T21:39:36.598+00:00",
+        "prompt_sha256": "f7c6b16d59b5176d14111c8eeaff375068bb629256af1a70dde6e159c89dd0d1",
+        "exit": 0,
+        "seconds": 11.572,
+        "items": [
+          "agent_message"
+        ],
+        "usage": {
+          "input_tokens": 13563,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 305,
+          "reasoning_output_tokens": 8
+        },
+        "complete": true,
+        "quota": false,
+        "response_sha256": "0c2f5e9af3a65b643eddf86a175a693719752421993907f7c3245f1bd51cd5c9"
+      },
+      {
+        "id": "781-2",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "started": "2026-12-30T21:40:53.091+00:00",
+        "prompt_sha256": "b46244f56c66322f21531c18ac4d4387d44a21ff9e8585fee307af45f93f3e4b",
+        "exit": 0,
+        "seconds": 23.745,
+        "items": [
+          "agent_message"
+        ],
+        "usage": {
+          "input_tokens": 15815,
+          "cached_input_tokens": 14592,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 752,
+          "reasoning_output_tokens": 47
+        },
+        "complete": true,
+        "quota": false,
+        "response_sha256": "95a6fbdf5c4c1ee66ee73c29256a9ae78bb26aef19914cfbe07e24ca4232529a"
+      },
+      {
+        "id": "781-3",
+        "model": "gpt-6-luna",
+        "effort": "low",
+        "started": "2026-12-30T21:41:16.909+00:00",
+        "prompt_sha256": "6e6d7ec1ed4deb6d829f27470c040afa4d23f45a8ec07ad583563c10cbdb6dd6",
+        "exit": 0,
+        "seconds": 17.149,
+        "items": [
+          "agent_message"
+        ],
+        "usage": {
+          "input_tokens": 14101,
+          "cached_input_tokens": 7296,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 670,
+          "reasoning_output_tokens": 0
+        },
+        "complete": true,
+        "quota": false,
+        "response_sha256": "017d1d417eaf4bff0addd23ffefcb7b97cf72333ed7c64874e50204d6b3f64a8"
+      }
+    ],
+    "failed_checks": {
+      "264": {
+        "fields": {},
+        "stock": {},
+        "roster": {}
+      },
+      "781": {
+        "fields": {},
+        "stock": {},
+        "roster": {}
+      }
+    },
+    "passes": {
+      "264": 180,
+      "781": 180
+    }
+  },
+  "sol_continuation": {
+    "protocol": {
+      "ids": {
+        "529": [
+          [
+            "gpt-6.2-sol",
+            "medium"
+          ],
+          [
+            "gpt-6.2-sol",
+            "medium"
+          ],
+          [
+            "gpt-6.2-sol",
+            "medium"
+          ]
+        ]
+      },
+      "roles": [
+        "You are stage 1, planner. Do not use tools. Read the original implementation brief below as the project requirements. For this stage only, return a short algorithm plan with key edge cases for all three functions, at most 220 words, no code. A manager will implement the logic from your plan.",
+        "You are stage 2, implementation manager. Do not use tools. Read the original implementation brief below as the project requirements and consider the planner handoff. For this stage only, implement the complete logic in precise language-neutral pseudocode for all three functions. Include every branch and state update so a syntax specialist can translate it directly. No final Python or commentary. Aim for under 500 words.",
+        "You are stage 3, syntax specialist. Do not use tools. Translate the manager handoff to one working Python 3.10 module under the original brief. Preserve its algorithms and decisions. Resolve minor translation gaps as needed. Return only the complete Python source without fences or commentary."
+      ],
+      "cli": "codex-cli 0.180.0",
+      "python": "3.10.11",
+      "args": [
+        "exec",
+        "--model",
+        "{model}",
+        "--effort",
+        "{effort}",
+        "--sandbox",
+        "read-only",
+        "--no-read-memories",
+        "--web-search",
+        "disabled",
+        "--no-subagents",
+        "--ephemeral",
+        "--ignore-user-config",
+        "--skip-git-repo-check",
+        "--json",
+        "-"
+      ],
+      "timeout_seconds": 165,
+      "protocol": "Separate unranked supplement. Recover original Sol planner output after transport warning. Run the two previously unattempted stages once each, using unchanged prompts and tests.  Permit transport warning items if exit, answer and usage confirm completion and no tool use. One chain per lineup. Three stages sequential within each chain, lineups concurrently within a stage. Same original brief every stage, prior stage output only as handoff. Exclude transport errors, timeout, no completion, tool use. No model retries or substitution. Stop interrupted chain. Stop all on quota after current stage. No ranking unless all complete. Primary ranking by total held checks passed on final modules, ties shared. Each of three functions gets 60 cases, one point for Python-equal results with unchanged input. Malformed modules or grading timeout of 10 s score zero for the batch. Review completed source before offline grading. No inference about cost or agent teams.",
+      "created": "2026-12-30T21:42:00.303+00:00"
+    },
+    "rank": null,
+    "receipts": [
+      {
+        "id": "529-1",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "started": "2026-12-30T21:39:36.598+00:00",
+        "prompt_sha256": "f7c6b16d59b5176d14111c8eeaff375068bb629256af1a70dde6e159c89dd0d1",
+        "exit": 0,
+        "seconds": 76.439,
+        "items": [
+          "agent_message",
+          "error"
+        ],
+        "usage": {
+          "input_tokens": 15502,
+          "cached_input_tokens": 15499,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 300,
+          "reasoning_output_tokens": 0
+        },
+        "complete": true,
+        "quota": false,
+        "response_sha256": "dd0e6abe76f53045f4d1a433555ecae5862947aeda0887ce014682f866ddf3f1",
+        "amendment": "Readmit the sole returned plan. The only extra item was a transport warning.",
+        "warning": [
+          "Falling back from WebSockets to HTTPS transport. Selected model is at capacity. Please try a different model."
+        ]
+      },
+      {
+        "id": "529-2",
+        "model": "gpt-6.2-sol",
+        "effort": "medium",
+        "started": "2026-12-30T21:42:00.457+00:00",
+        "prompt_sha256": "89568b9244fd9de191c660484d715fc2cd225b15a24d10f012ead22a0699f113",
+        "exit": "timeout",
+        "seconds": 165.211,
+        "items": [],
+        "usage": null,
+        "complete": false,
+        "quota": false
+      }
+    ],
+    "failed_checks": {},
+    "passes": {}
+  },
+  "protocol": {
+    "ids": {
+      "529": [
+        [
+          "gpt-6.2-astra",
+          "medium"
+        ],
+        [
+          "gpt-6.2-astra",
+          "medium"
+        ],
+        [
+          "gpt-6.2-astra",
+          "medium"
+        ]
+      ],
+      "781": [
+        [
+          "gpt-6.3-astra",
+          "high"
+        ],
+        [
+          "gpt-6.2-astra",
+          "medium"
+        ],
+        [
+          "gpt-6-luna",
+          "low"
+        ]
+      ],
+      "264": [
+        [
+          "gpt-6.3-astra",
+          "high"
+        ],
+        [
+          "gpt-6.3-astra",
+          "high"
+        ],
+        [
+          "gpt-6.3-astra",
+          "high"
+        ]
+      ]
+    },
+    "roles": [
+      "You are stage 1, planner. Do not use tools. Read the original implementation brief below as the project requirements. For this stage only, return a short algorithm plan with key edge cases for all three functions, at most 220 words, no code. A manager will implement the logic from your plan.",
+      "You are stage 2, implementation manager. Do not use tools. Read the original implementation brief below as the project requirements and consider the planner handoff. For this stage only, implement the complete logic in precise language-neutral pseudocode for all three functions. Include every branch and state update so a syntax specialist can translate it directly. No final Python or commentary. Aim for under 500 words.",
+      "You are stage 3, syntax specialist. Do not use tools. Translate the manager handoff to one working Python 3.10 module under the original brief. Preserve its algorithms and decisions. Resolve minor translation gaps as needed. Return only the complete Python source without fences or commentary."
+    ],
+    "cli": "codex-cli 0.180.0",
+    "python": "3.10.11",
+    "args": [
+      "exec",
+      "--model",
+      "{model}",
+      "--effort",
+      "{effort}",
+      "--sandbox",
+      "read-only",
+      "--no-read-memories",
+      "--web-search",
+      "disabled",
+      "--no-subagents",
+      "--ephemeral",
+      "--ignore-user-config",
+      "--skip-git-repo-check",
+      "--json",
+      "-"
+    ],
+    "timeout_seconds": 165,
+    "protocol": "Independent second comparison after original collector excluded a planner whose CLI emitted an error item on transport fallback before returning a valid answer. Replace Sol medium with Astra 6.2 medium in both affected chains. Fresh calls for all chains. Permit transport warning items if exit, answer and usage confirm completion and no tool use. One chain per lineup. Three stages sequential within each chain, lineups concurrently within a stage. Same original brief every stage, prior stage output only as handoff. Exclude transport errors, timeout, no completion, tool use. No model retries or substitution. Stop interrupted chain. Stop all on quota after current stage. No ranking unless all complete. Primary ranking by total held checks passed on final modules, ties shared. Each of three functions gets 60 cases, one point for Python-equal results with unchanged input. Malformed modules or grading timeout of 10 s score zero for the batch. Review completed source before offline grading. No inference about cost or agent teams.",
+    "created": "2026-12-30T21:41:23.511+00:00"
+  },
+  "summary": {
+    "529": {
+      "name": "6.2 only",
+      "completed_calls": 3,
+      "slots": [
+        {
+          "model": "gpt-6.2-astra",
+          "effort": "medium",
+          "status": "Returned"
+        },
+        {
+          "model": "gpt-6.2-astra",
+          "effort": "medium",
+          "status": "Returned"
+        },
+        {
+          "model": "gpt-6.2-astra",
+          "effort": "medium",
+          "status": "Returned"
+        }
+      ],
+      "seconds_attempted": 50.544,
+      "input_tokens": 47507,
+      "cached_input_tokens": 38528,
+      "output_tokens": 1696,
+      "passes": {
+        "fields": 60,
+        "stock": 60,
+        "roster": 60
+      },
+      "total_passed": 180,
+      "rank": 1
+    },
+    "781": {
+      "name": "Tiered",
+      "completed_calls": 3,
+      "slots": [
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "status": "Returned"
+        },
+        {
+          "model": "gpt-6.2-astra",
+          "effort": "medium",
+          "status": "Returned"
+        },
+        {
+          "model": "gpt-6-luna",
+          "effort": "low",
+          "status": "Returned"
+        }
+      ],
+      "seconds_attempted": 48.535,
+      "input_tokens": 43510,
+      "cached_input_tokens": 16640,
+      "output_tokens": 1702,
+      "passes": {
+        "fields": 60,
+        "stock": 60,
+        "roster": 60
+      },
+      "total_passed": 180,
+      "rank": 1
+    },
+    "264": {
+      "name": "6.3 only",
+      "completed_calls": 3,
+      "slots": [
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "status": "Returned"
+        },
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "status": "Returned"
+        },
+        {
+          "model": "gpt-6.3-astra",
+          "effort": "high",
+          "status": "Returned"
+        }
+      ],
+      "seconds_attempted": 54.858,
+      "input_tokens": 41852,
+      "cached_input_tokens": 22272,
+      "output_tokens": 1898,
+      "passes": {
+        "fields": 60,
+        "stock": 60,
+        "roster": 60
+      },
+      "total_passed": 180,
+      "rank": 1
+    }
+  },
+  "stopped": {
+    "first-529-1": {
+      "exit": 0,
+      "reported_capacity": true,
+      "observed_item_types": [
+        "agent_message",
+        "error"
+      ]
+    },
+    "continuation-529-2": {
+      "exit": "timeout",
+      "reported_capacity": true,
+      "observed_item_types": []
+    }
+  },
+  "receipts": [
+    {
+      "id": "529-1",
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "started": "2026-12-30T21:41:23.609+00:00",
+      "prompt_sha256": "f7c6b16d59b5176d14111c8eeaff375068bb629256af1a70dde6e159c89dd0d1",
+      "exit": 0,
+      "seconds": 11.394,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 15506,
+        "cached_input_tokens": 9344,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 296,
+        "reasoning_output_tokens": 0
+      },
+      "complete": true,
+      "quota": false,
+      "response_sha256": "53c66b9e43c5150454fefefcba2c78850c4254e3fba90b1aba0dd0db637a53b5"
+    },
+    {
+      "id": "529-2",
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "started": "2026-12-30T21:41:35.412+00:00",
+      "prompt_sha256": "e92123e4589fb19a98147f776920ab12f1f6872edd56d4e625bad1680dd3e1e2",
+      "exit": 0,
+      "seconds": 18.892,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 15820,
+        "cached_input_tokens": 14592,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 679,
+        "reasoning_output_tokens": 0
+      },
+      "complete": true,
+      "quota": false,
+      "response_sha256": "a0b4b3ca462b540ca6642b36a5f0de63f5df7bc12ad09760eb005fd624f60509"
+    },
+    {
+      "id": "529-3",
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "started": "2026-12-30T21:41:58.790+00:00",
+      "prompt_sha256": "6442e40d679d2f9d5e033803d7c64be4a09582e4637000c768c41792f21018ea",
+      "exit": 0,
+      "seconds": 20.258,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 16181,
+        "cached_input_tokens": 14592,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 721,
+        "reasoning_output_tokens": 0
+      },
+      "complete": true,
+      "quota": false,
+      "response_sha256": "8c5505ce429496a9d3325d494e2615bd28b6dc9e66c3ed05a189d606d855b9bb"
+    },
+    {
+      "id": "781-1",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "started": "2026-12-30T21:41:23.609+00:00",
+      "prompt_sha256": "f7c6b16d59b5176d14111c8eeaff375068bb629256af1a70dde6e159c89dd0d1",
+      "exit": 0,
+      "seconds": 11.744,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 13567,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 310,
+        "reasoning_output_tokens": 8
+      },
+      "complete": true,
+      "quota": false,
+      "response_sha256": "01dd9ebb08dd56820ba24090759a6e75f43b65a50353cd43cbd6f2859d02e0cb"
+    },
+    {
+      "id": "781-2",
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "started": "2026-12-30T21:41:35.415+00:00",
+      "prompt_sha256": "31979abed795bab6a01576b567b889d170073baaf694ea3bb4d902bca2eaf249",
+      "exit": 0,
+      "seconds": 19.527,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 15824,
+        "cached_input_tokens": 9344,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 717,
+        "reasoning_output_tokens": 0
+      },
+      "complete": true,
+      "quota": false,
+      "response_sha256": "95331f4e850c8cadf089d6d3410a2a22c7815b8251e8517087c51e3f12b7427e"
+    },
+    {
+      "id": "781-3",
+      "model": "gpt-6-luna",
+      "effort": "low",
+      "started": "2026-12-30T21:41:58.797+00:00",
+      "prompt_sha256": "18e409c25c53a811ff92a45dc90a8522d0ee712b91edf914594f5e19f5fc4217",
+      "exit": 0,
+      "seconds": 17.264,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 14119,
+        "cached_input_tokens": 7296,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 675,
+        "reasoning_output_tokens": 0
+      },
+      "complete": true,
+      "quota": false,
+      "response_sha256": "8e3fb9535eb8f3b61b8e723d0c8cf97bd730a05812a005712e2bbef2d2d199d2"
+    },
+    {
+      "id": "264-1",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "started": "2026-12-30T21:41:23.614+00:00",
+      "prompt_sha256": "f7c6b16d59b5176d14111c8eeaff375068bb629256af1a70dde6e159c89dd0d1",
+      "exit": 0,
+      "seconds": 11.303,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 13567,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 297,
+        "reasoning_output_tokens": 10
+      },
+      "complete": true,
+      "quota": false,
+      "response_sha256": "8fb7774549565f799731f6c3efbd8849e8d8e47879d23854564ebb489119f2ea"
+    },
+    {
+      "id": "264-2",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "started": "2026-12-30T21:41:35.412+00:00",
+      "prompt_sha256": "f784ea4d29c69cf904d9fdf95538f37231963a21cadae887dffdf964a6feffc4",
+      "exit": 0,
+      "seconds": 23.301,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 13870,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 886,
+        "reasoning_output_tokens": 32
+      },
+      "complete": true,
+      "quota": false,
+      "response_sha256": "09b473300fe3f16ecb81be14580c079065fe66d539e315c3509eed4c82c8ce9c"
+    },
+    {
+      "id": "264-3",
+      "model": "gpt-6.3-astra",
+      "effort": "high",
+      "started": "2026-12-30T21:41:58.796+00:00",
+      "prompt_sha256": "6b577bbd57ac5ccbb0624053c256a280a66ef57ad250ef4a437180ab622749de",
+      "exit": 0,
+      "seconds": 20.254,
+      "items": [
+        "agent_message"
+      ],
+      "usage": {
+        "input_tokens": 14415,
+        "cached_input_tokens": 7424,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 715,
+        "reasoning_output_tokens": 0
+      },
+      "complete": true,
+      "quota": false,
+      "response_sha256": "a5faca32a51d629b372a9b3285ef2d67e19ce94bdb9d98459205543a7664d34f"
+    }
+  ],
+  "failed_checks": {
+    "264": {
+      "fields": {},
+      "stock": {},
+      "roster": {}
+    },
+    "529": {
+      "fields": {},
+      "stock": {},
+      "roster": {}
+    },
+    "781": {
+      "fields": {},
+      "stock": {},
+      "roster": {}
+    }
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "commit": "9dccc7e0f435e05c78c1464bce375cd37281b7d1",
+  "node": "v22.23.2",
+  "react": "19.2.8",
+  "reactDom": "19.2.8",
+  "esbuild": "0.27.4",
+  "inputs": {
+    "SpotlightCard.jsx": "e0b91ba07c173c98b87b44ec451d0243fe0a3edc67864e2779ad8507d455af67",
+    "SpotlightCard.css": "b646b7da4bb46f0a4d819d0af275804c49a845a5c2dc848700aaf9282db13a92",
+    "Hand.jsx": "3ec9145f3fa6860ab827026336836a33c09efccfdafd9bd3dac30343f20af6ca",
+    "hand.css": "59c3e4f6b78107b5d41ff1d431a1b8878221461f40206e3b65b4818907c81777"
+  },
+  "bundle": {
+    "Hand": {
+      "js": {
+        "bytes": 193223,
+        "gzip": 60455
+      },
+      "css": {
+        "bytes": 526,
+        "gzip": 339
+      }
+    },
+    "SpotlightCard": {
+      "js": {
+        "bytes": 198908,
+        "gzip": 62776
+      },
+      "css": {
+        "bytes": 836,
+        "gzip": 335
+      }
+    }
+  },
+  "chrome": "159.0.8154.113",
+  "playwright": "1.67.0-alpha-2026-12-17",
+  "trials": [
+    {
+      "width": 320,
+      "reducedMotion": "no-preference",
+      "name": "Hand",
+      "box": {
+        "x": 20,
+        "y": 258,
+        "width": 280,
+        "height": 190
+      },
+      "button": {
+        "x": 52,
+        "y": 374,
+        "width": 89.8125,
+        "height": 42
+      },
+      "errors": [],
+      "noOverflow": true,
+      "idle": 0,
+      "focusEarly": 0.15,
+      "focus": 0.15,
+      "ring": true,
+      "enter": true,
+      "tabOut": true,
+      "tracks": true,
+      "leaveAfterReduce": 0
+    },
+    {
+      "width": 320,
+      "reducedMotion": "no-preference",
+      "name": "SpotlightCard",
+      "box": {
+        "x": 20,
+        "y": 258,
+        "width": 280,
+        "height": 190
+      },
+      "button": {
+        "x": 52,
+        "y": 374,
+        "width": 89.8125,
+        "height": 42
+      },
+      "errors": [],
+      "noOverflow": true,
+      "idle": 0,
+      "focusEarly": 0.103908,
+      "focus": 0.15,
+      "ring": true,
+      "enter": true,
+      "tabOut": true,
+      "tracks": true,
+      "leaveAfterReduce": 0.127901
+    },
+    {
+      "width": 320,
+      "reducedMotion": "reduce",
+      "name": "Hand",
+      "box": {
+        "x": 20,
+        "y": 258,
+        "width": 280,
+        "height": 190
+      },
+      "button": {
+        "x": 52,
+        "y": 374,
+        "width": 89.8125,
+        "height": 42
+      },
+      "errors": [],
+      "noOverflow": true,
+      "idle": 0,
+      "focusEarly": 0.15,
+      "focus": 0.15,
+      "ring": true,
+      "enter": true,
+      "tabOut": true,
+      "tracks": true,
+      "leaveAfterReduce": 0
+    },
+    {
+      "width": 320,
+      "reducedMotion": "reduce",
+      "name": "SpotlightCard",
+      "box": {
+        "x": 20,
+        "y": 258,
+        "width": 280,
+        "height": 190
+      },
+      "button": {
+        "x": 52,
+        "y": 374,
+        "width": 89.8125,
+        "height": 42
+      },
+      "errors": [],
+      "noOverflow": true,
+      "idle": 0,
+      "focusEarly": 0.15,
+      "focus": 0.15,
+      "ring": true,
+      "enter": true,
+      "tabOut": true,
+      "tracks": true,
+      "leaveAfterReduce": 0
+    },
+    {
+      "width": 1280,
+      "reducedMotion": "no-preference",
+      "name": "Hand",
+      "box": {
+        "x": 460,
+        "y": 258,
+        "width": 360,
+        "height": 190
+      },
+      "button": {
+        "x": 492,
+        "y": 374,
+        "width": 89.8125,
+        "height": 42
+      },
+      "errors": [],
+      "noOverflow": true,
+      "idle": 0,
+      "focusEarly": 0.0330653,
+      "focus": 0.15,
+      "ring": true,
+      "enter": true,
+      "tabOut": true,
+      "tracks": true,
+      "leaveAfterReduce": 0
+    },
+    {
+      "width": 1280,
+      "reducedMotion": "no-preference",
+      "name": "SpotlightCard",
+      "box": {
+        "x": 460,
+        "y": 258,
+        "width": 360,
+        "height": 190
+      },
+      "button": {
+        "x": 492,
+        "y": 374,
+        "width": 89.8125,
+        "height": 42
+      },
+      "errors": [],
+      "noOverflow": true,
+      "idle": 0,
+      "focusEarly": 0.0598662,
+      "focus": 0.15,
+      "ring": true,
+      "enter": true,
+      "tabOut": true,
+      "tracks": true,
+      "leaveAfterReduce": 0.121436
+    },
+    {
+      "width": 1280,
+      "reducedMotion": "reduce",
+      "name": "Hand",
+      "box": {
+        "x": 460,
+        "y": 258,
+        "width": 360,
+        "height": 190
+      },
+      "button": {
+        "x": 492,
+        "y": 374,
+        "width": 89.8125,
+        "height": 42
+      },
+      "errors": [],
+      "noOverflow": true,
+      "idle": 0,
+      "focusEarly": 0.15,
+      "focus": 0.15,
+      "ring": true,
+      "enter": true,
+      "tabOut": true,
+      "tracks": true,
+      "leaveAfterReduce": 0
+    },
+    {
+      "width": 1280,
+      "reducedMotion": "reduce",
+      "name": "SpotlightCard",
+      "box": {
+        "x": 460,
+        "y": 258,
+        "width": 360,
+        "height": 190
+      },
+      "button": {
+        "x": 492,
+        "y": 374,
+        "width": 89.8125,
+        "height": 42
+      },
+      "errors": [],
+      "noOverflow": true,
+      "idle": 0,
+      "focusEarly": 0.15,
+      "focus": 0.15,
+      "ring": true,
+      "enter": true,
+      "tabOut": true,
+      "tracks": true,
+      "leaveAfterReduce": 0
+    }
+  ]
+}

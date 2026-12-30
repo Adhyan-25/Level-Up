@@ -1,0 +1,478 @@
+{
+  "protocol": {
+    "schedule": [
+      [
+        "m7",
+        0
+      ],
+      [
+        "e5",
+        1
+      ],
+      [
+        "p8",
+        1
+      ],
+      [
+        "t9",
+        0
+      ],
+      [
+        "s3",
+        0
+      ],
+      [
+        "k2",
+        1
+      ]
+    ],
+    "conditions": [
+      "v2",
+      "v2 plus change.txt"
+    ],
+    "format": "Coach.md, optional change.txt, brief.txt. See run.py for exact assembly.",
+    "task": "three regression suites per fresh session, same tasks repeated three times per condition",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "limit_seconds": 300,
+    "decision": "Promote only if all 3 pairs complete, no increase in invalid suites, improvement in at least two of three task totals with none worse, two or more paired aggregate wins and at least 5 more points out of 81 overall. Each four-test suite earns zero if any oracle is wrong or invalid, else one point per distinct mutant caught.",
+    "frozen": {
+      "brief.txt": "a9b52bc73be7ab77fc9c54b676421dc378086d5448e1f45922c10757526331c6",
+      "calibrate.py": "b6372b16b71b69ff6a57938d85ce2da9fdc36e81f913206ee07a1ca85a0b0ac4",
+      "change.txt": "7dbaa13523789bebdfe006d4ee8db296157b301e29ca83cbfd49b7df42ed8500",
+      "check.py": "a333db347f4bac3447b69849c30fd23b00571f6bf54ded6cc5248c4a56a296ef",
+      "Coach.md": "a7a0fa7c78ee5961691f4e23d1288aec7bc4df37434aa896d5a97df38df9cabb",
+      "run.py": "a31e2d4394e06f54170e7f56a2b4d2c05f0e450f1dba1b4328735045a5b3fe20"
+    }
+  },
+  "totals": {
+    "Coach v2": {
+      "shipping": 24,
+      "search": 27,
+      "migrate": 27,
+      "score": 78,
+      "valid": 9,
+      "seconds": 37.4,
+      "input_tokens": 43436,
+      "output_tokens": 913,
+      "cached_input_tokens": 22272,
+      "rank": 1
+    },
+    "Coach + stretch": {
+      "shipping": 24,
+      "search": 27,
+      "migrate": 27,
+      "score": 78,
+      "valid": 9,
+      "seconds": 44.1,
+      "input_tokens": 43591,
+      "output_tokens": 1132,
+      "cached_input_tokens": 22272,
+      "rank": 1
+    }
+  },
+  "answers": {
+    "e5": {
+      "receipt": {
+        "id": "e5",
+        "started": "2026-12-30T21:20:55.674067+00:00",
+        "prompt_sha256": "7b8f09c73ec33b3ab8f6a9ab548f6ab3f8a65b64613314cd0ef165bd4fbef569",
+        "exit": 0,
+        "seconds": 11.88,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "edc490dc02ccb7b198651985c18909eb4aafd36f8bab7f1901b3f096ce472bf8",
+        "usage": {
+          "input_tokens": 14529,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 300,
+          "reasoning_output_tokens": 129
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "Coach + stretch"
+    },
+    "k2": {
+      "receipt": {
+        "id": "k2",
+        "started": "2026-12-30T21:21:22.248010+00:00",
+        "prompt_sha256": "7b8f09c73ec33b3ab8f6a9ab548f6ab3f8a65b64613314cd0ef165bd4fbef569",
+        "exit": 0,
+        "seconds": 17.77,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "5e24c6ab30fc781a71c2344cf0123991cb17375e57c83f966ed9079afdd1d19e",
+        "usage": {
+          "input_tokens": 14531,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 435,
+          "reasoning_output_tokens": 213
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "Coach + stretch"
+    },
+    "m7": {
+      "receipt": {
+        "id": "m7",
+        "started": "2026-12-30T21:20:55.726897+00:00",
+        "prompt_sha256": "edd3f5b874829c4734e4381b7a948e17ffa205495964520f0da59fb390878599",
+        "exit": 0,
+        "seconds": 11.95,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "113bedbadc5ef4e9abfefa7205c1b7d859656aac47d454fa66e8e1b2053c8f51",
+        "usage": {
+          "input_tokens": 14480,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 282,
+          "reasoning_output_tokens": 117
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "Coach v2"
+    },
+    "p8": {
+      "receipt": {
+        "id": "p8",
+        "started": "2026-12-30T21:21:07.736505+00:00",
+        "prompt_sha256": "7b8f09c73ec33b3ab8f6a9ab548f6ab3f8a65b64613314cd0ef165bd4fbef569",
+        "exit": 0,
+        "seconds": 14.45,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "ea6e909e693cb9b71765f4ee470934f1bf7bc51b1d97245eac8819d53b962071",
+        "usage": {
+          "input_tokens": 14531,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 397,
+          "reasoning_output_tokens": 170
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "Coach + stretch"
+    },
+    "s3": {
+      "receipt": {
+        "id": "s3",
+        "started": "2026-12-30T21:21:22.295059+00:00",
+        "prompt_sha256": "edd3f5b874829c4734e4381b7a948e17ffa205495964520f0da59fb390878599",
+        "exit": 0,
+        "seconds": 13.51,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "cf27fb80434d09d9dc13415696940e8786fb9f47565e71fac380a2280eb3cb52",
+        "usage": {
+          "input_tokens": 14478,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 317,
+          "reasoning_output_tokens": 98
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "Coach v2"
+    },
+    "t9": {
+      "receipt": {
+        "id": "t9",
+        "started": "2026-12-30T21:21:07.759269+00:00",
+        "prompt_sha256": "edd3f5b874829c4734e4381b7a948e17ffa205495964520f0da59fb390878599",
+        "exit": 0,
+        "seconds": 11.94,
+        "items": [
+          "agent_message"
+        ],
+        "answer_sha256": "15e4c57f564ba5b2c3ee5c4f1996953c4c98de05f086cd4d0d22be2a685d5299",
+        "usage": {
+          "input_tokens": 14478,
+          "cached_input_tokens": 7424,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 314,
+          "reasoning_output_tokens": 138
+        }
+      },
+      "results": {
+        "shipping": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9
+          ],
+          "points": 8
+        },
+        "search": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        },
+        "migrate": {
+          "correct": 4,
+          "caught": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "points": 9
+        }
+      },
+      "method": "Coach v2"
+    }
+  }
+}

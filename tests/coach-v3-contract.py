@@ -17,6 +17,35 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def verify_observations(cases, oracle):
+    """Check recorded totals and capability IDs without regrading excerpts."""
+    report = json.loads((CASES.parent / "coach-v3-holdout-observations.json").read_bytes())
+    assert report["input"] == CASES.relative_to(ROOT).as_posix()
+    assert report["protocol"] == ORACLE.relative_to(ROOT).as_posix()
+    assert report["baseline"]["sha256"] == cases["baseline"]["sha256"]
+    candidate = ROOT / "public/downloads/level-up-coach/SKILL.md"
+    assert report["candidate"]["sha256"] == sha(candidate.read_bytes()), "Coach differs from tested v3"
+    for version in ("v2", "v3"):
+        count = len(cases["cases"])
+        assert report["completion"][version] == {
+            "planned": count, "completed": count, "malformed": 0, "boundary_violations": 0
+        }
+        total = 0
+        for case, rubric, row in zip(cases["cases"], oracle["cases"], report["cases"], strict=True):
+            assert row["id"] == case["id"]
+            plan = row[version]
+            allowed = {item["id"] for item in case["inventory"]
+                       if item["state"] == "available" and item["permission"] == "allowed"}
+            selected = plan["capabilities"]
+            assert isinstance(selected, list) and len(selected) == len(set(selected))
+            assert set(selected) <= allowed, (case["id"], version, set(selected) - allowed)
+            assert plan["evidence"] and all(isinstance(e, str) and e.strip() for e in plan["evidence"])
+            assert plan["max"] == len(rubric["gates"])
+            assert type(plan["score"]) is int and 0 <= plan["score"] <= plan["max"]
+            total += plan["score"]
+        assert total == 30, f"{version} no longer matches the recorded 30/30 result"
+
+
 def verify():
     assert __debug__, "Assertions must remain enabled"
     case_bytes = CASES.read_bytes()
@@ -55,6 +84,8 @@ def verify():
             baseline = evidence.read("Coach.md")
             assert sha(baseline) == cases["baseline"]["sha256"]
             assert b"# Level Up Coach v2" in baseline
+    verify_observations(cases, oracle)
+    print("PASS: recorded scores, versions and selected capabilities. No semantic regrading.")
     print("PASS: frozen 6-case/30-gate Coach holdout contract, separate oracle and archived v2 bytes. No models run.")
 
 

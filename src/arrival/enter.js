@@ -31,6 +31,33 @@
   bounce.style.transformBox='fill-box'
   bounce.style.transformOrigin='center'
   let moving=false,timer,flight,reaction,replayTrigger
+  let touch=null,tapReady=false
+  function clearPress(){
+    touch=null
+    play.classList.remove('is-pressed')
+  }
+  play.addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='touch'||!e.isPrimary||moving||loader.hidden)return
+    tapReady=false
+    touch={id:e.pointerId,x:e.clientX,y:e.clientY}
+    if(!reduced.matches)play.classList.add('is-pressed')
+    play.setPointerCapture(e.pointerId)
+  })
+  play.addEventListener('pointermove',e=>{
+    if(touch?.id===e.pointerId&&Math.hypot(e.clientX-touch.x,e.clientY-touch.y)>10){
+      tapReady=false
+      clearPress()
+    }
+  })
+  play.addEventListener('pointerup',e=>{
+    if(touch?.id!==e.pointerId)return
+    const rect=play.getBoundingClientRect()
+    tapReady=Math.hypot(e.clientX-touch.x,e.clientY-touch.y)<=10&&e.clientX>=rect.left&&e.clientX<=rect.right&&e.clientY>=rect.top&&e.clientY<=rect.bottom
+    clearPress()
+  })
+  for(const type of ['pointercancel','lostpointercapture'])play.addEventListener(type,()=>{
+    if(touch){tapReady=false;clearPress()}
+  })
   function splashKey(e){
     if(e.key==='Escape'){
       e.preventDefault()
@@ -45,13 +72,15 @@
   }
   function hop(e){
     e.stopPropagation()
+    const touchTap=tapReady&&e.pointerType==='touch'
+    tapReady=false
     if(moving||loader.hidden)return
     if(reduced.matches){
       play.querySelector('.loader-play-label').textContent='Hello!';
       return
     }
     reaction?.cancel()
-    if(e.pointerType==='touch')navigator.vibrate?.(12)
+    if(touchTap)navigator.vibrate?.(20)
     reaction=bounce.animate([
       {transform:'translateY(0) scale(1)'},
       {transform:'translateY(-7px) scale(1.15)',offset:.2},
@@ -61,6 +90,8 @@
     ],{duration:320,easing:'ease-out'})
   }
   function finish(){
+    tapReady=false
+    clearPress()
     const restoreFocus=loader.contains(document.activeElement) && replayTrigger
     replayTrigger=null
     clearTimeout(timer)
@@ -78,6 +109,8 @@
   function resized(){if(moving)finish()}
   function land(){
     if(moving||loader.hidden)return
+    tapReady=false
+    clearPress()
     if(reduced.matches||!title.animate||!title.firstElementChild.complete)return finish()
     moving=true
     const start=title.getBoundingClientRect(),end=target.getBoundingClientRect()

@@ -33,6 +33,7 @@
   ],
   "pals.js": [
     "mascot/sprite.js",
+    "mascot/playground.js",
     "mascot/motion.js",
     "mascot/preferences.js"
   ],

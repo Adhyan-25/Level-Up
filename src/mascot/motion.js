@@ -5,6 +5,7 @@
     actor.node.classList.add('ghost');
     const nav=track.closest('nav'),bar=nav.closest('header');
     const hero=document.querySelector('#home > .intro');
+    const playground=homePlayground(hero,actor);
     const labels=[...nav.querySelectorAll(':scope > :is(a,button)')];
     const random=(lo,hi)=>lo+Math.random()*(hi-lo);
     const pick=items=>items[Math.floor(Math.random()*items.length)];
@@ -31,17 +32,16 @@
       labels.forEach(el=>textRects(el).forEach(block));
       bar.querySelectorAll('.brand,.repo-star').forEach(el=>{if(visible(el))block(el.getBoundingClientRect())});
       const home=visible(hero)?hero.getBoundingClientRect():null;
-      // Small screens have no walking corridor past the previews. Leave
-      // before the scrolling content covers the actor, with room to reverse.
+      // Launch straight from the current letter or step when Home moves.
       const heroActive=home && home.bottom>Math.max(head.bottom+height+8,bottom*.29)
-        && (!narrow() || scrollY<(mode==='nav'?24:64));
+        && scrollY<2;
       if(home && home.bottom>head.bottom){
         // Full art, every button and each actual text line remain unobstructed.
         const blockHero=rect=>{
           const top=Math.max(head.bottom,rect.top);
           if(rect.bottom>top)block({left:rect.left,right:rect.right,top,bottom:rect.bottom,width:rect.width,height:rect.bottom-top});
         };
-        hero.querySelectorAll('.pitch h1,.pitch p').forEach(el=>textRects(el).forEach(blockHero));
+        hero.querySelectorAll('.pitch h1,.pitch p').forEach(el=>blockHero(el.getBoundingClientRect()));
         hero.querySelectorAll('.pitch a,.pitch button,.lab-art').forEach(el=>{
           if(visible(el))blockHero(el.getBoundingClientRect());
         });
@@ -184,43 +184,104 @@
     function hit(px,py){
       if(!position||opacity<.8||!actor.node.isConnected||getComputedStyle(actor.node).visibility==='hidden')return false;
       const r=actor.cv.getBoundingClientRect();
-      return px>=r.left-2&&px<=r.right+2&&py>=r.top-2&&py<=r.bottom+2;
+      return px>=r.left-6&&px<=r.right+6&&py>=r.top-7&&py<=r.bottom+7;
     }
     function pointerMove(e){
+      if(tap?.pointerId===e.pointerId&&Math.hypot(e.clientX-tap.clientX,e.clientY-tap.clientY)>=12){
+        tap=null;pulseStart=release=-Infinity;
+      }
       if(e.pointerType==='touch'||e.buttons)return;
       pointer={x:e.clientX,y:e.clientY};
       const inside=hit(pointer.x,pointer.y);
-      if(inside&&!wasInside)poke(pointer.x,pointer.y);
+      if(mode!=='hero'&&inside&&!wasInside)poke(pointer.x,pointer.y);
       wasInside=inside;
     }
-    let pulseStart=-Infinity, tap=null;
+    let pulseStart=-Infinity, tap=null, release=-Infinity, ignoreClick=false;
     function pointerDown(e){
+      ignoreClick=false;
       tap=null;
       if(e.button!==0 || !hit(e.clientX,e.clientY))return;
       pulseStart=performance.now();
-      poke(e.clientX,e.clientY);
-      if(e.pointerType==='touch' && e.isPrimary)tap=e;
+      release=-Infinity;
+      tap=e;
+      ignoreClick=true;
     }
     function pointerEnd(e){
       if(!tap || tap.pointerId!==e.pointerId)return;
       const start=tap;
       tap=null;
-      if(e.type==='pointerup' && e.timeStamp-start.timeStamp<500 &&
-         Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)<12){
-        navigator.vibrate?.(12);
-      }
+      if(e.type==='pointerup' && Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)<12){
+        release=performance.now();
+        if(start.pointerType==='touch'&&start.isPrimary)navigator.vibrate?.(20);
+        if(mode!=='hero')poke(e.clientX,e.clientY);
+      }else pulseStart=release=-Infinity;
     }
+    function consumeClick(e){
+      if(ignoreClick&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
+      ignoreClick=false;
+    }
+    document.addEventListener('click',consumeClick,true);
     function pointerLeave(){pointer=null;wasInside=false}
+    function blur(){tap=null;ignoreClick=false;pulseStart=release=-Infinity}
+    window.addEventListener('blur',blur);
     const passive={passive:true,capture:true};
     document.addEventListener('pointermove',pointerMove,passive);
     document.addEventListener('pointerdown',pointerDown,passive);
     document.addEventListener('pointerup',pointerEnd,passive);
     document.addEventListener('pointercancel',pointerEnd,passive);
     document.addEventListener('pointerleave',pointerLeave,{passive:true});
+    function advance(dt,held){
+      const hiddenRelocation=!flight&&(!g.clear(position)||opacity===0);
+      if(hiddenRelocation){
+        // Never flash over content during resize or a fast scroll.
+        position=g.spots.reduce((a,b)=>distance(a,position)<distance(b,position)?a:b);
+        path=[];opacity=.001;wait=.7;speed=0;handoff=false;
+      }
+      if(!hiddenRelocation)opacity=Math.min(1,opacity+dt*5);
+      actor.node.style.opacity=hiddenRelocation?'0':String(opacity);
+      cooldown=Math.max(0,cooldown-dt);startled=Math.max(0,startled-dt);
+      if(pointer){
+        const inside=hit(pointer.x,pointer.y);
+        if(mode!=='hero'&&inside&&!wasInside)poke(pointer.x,pointer.y);
+        wasInside=inside;
+      }
+      if(flight){
+        const {from,to,x,y,duration}=flight;
+        // A delayed frame must not skip the takeoff or the entire arc.
+        flight.time+=Math.min(dt,1/30);
+        const progress=Math.min(1,flight.time/duration);
+        const t=progress*progress*(3-2*progress),u=1-t;
+        position={x:u*u*from.x+2*u*t*x+t*t*to.x,
+          y:Math.max(g.bounds.top,u*u*from.y+2*u*t*y+t*t*to.y)};
+        face=u*(x-from.x)+t*(to.x-x)>0?1:-1;
+        if(progress===1){flight=null;handoff=false;wait=2.5;idle='idle'}
+      }else if(held){
+        speed=0;
+      }else if(path.length){
+        const next=path[0],d=distance(position,next);
+        const acceleration=handoff?2000:280;
+        speed=Math.min(maxSpeed,speed+dt*acceleration,Math.max(30,Math.sqrt(d*(handoff?4000:430))));
+        const step=Math.min(d,speed*dt);
+        if(d){
+          if(Math.abs(next.x-position.x)>2)face=next.x>position.x?1:-1;
+          position={x:position.x+(next.x-position.x)*step/d,y:position.y+(next.y-position.y)*step/d};
+        }
+        if(d<=step+.01){
+          path.shift();
+          if(!path.length){handoff=false;wait=mode==='hero'?random(.9,3.9):random(2.5,6.5);idle=pick(['idle','look','sniff']);speed=0}
+        }
+      }else{
+        wait-=dt;
+        if(wait<=0)choose();
+      }
+    }
     return {
       awake:()=>true,
       poke(e){poke(e?.clientX,e?.clientY)},
       destroy(){
+        playground.destroy();
+        window.removeEventListener('blur',blur);
+        document.removeEventListener('click',consumeClick,true);
         document.removeEventListener('pointermove',pointerMove,passive);
         document.removeEventListener('pointerdown',pointerDown,passive);
         document.removeEventListener('pointerup',pointerEnd,passive);
@@ -243,7 +304,7 @@
           if(hasSpots)mode=g.mode;
           lastScroll=scrollY;lastW=innerWidth;lastH=innerHeight;hash=location.hash;
           if(!position&&g.spots.length){position=pick(g.spots);wait=random(.6,2.3)}
-          else if(position && hasSpots && (flight || narrow()) &&
+          else if(position && hasSpots && (flight || narrow() || launch) &&
             (relocate || needsNav || !g.clear(flight?.to ?? position))){
             jumpToLane();
           }else if(position&&(relocate||needsNav||path.length&&!g.segment(position,path[0]))){
@@ -253,50 +314,19 @@
             }else choose();
           }
         }
-        if(!position||!g.spots.length){actor.node.style.opacity='0';return}
-        const hiddenRelocation=!flight&&(!g.clear(position)||opacity===0);
-        if(hiddenRelocation){
-          // Never flash over content during resize or a fast scroll.
-          position=g.spots.reduce((a,b)=>distance(a,position)<distance(b,position)?a:b);
-          path=[];opacity=.001;wait=.7;speed=0;handoff=false;
-        }
-        if(!hiddenRelocation)opacity=Math.min(1,opacity+dt*5);
-        actor.node.style.opacity=hiddenRelocation?'0':String(opacity);
-        cooldown=Math.max(0,cooldown-dt);startled=Math.max(0,startled-dt);
-        if(pointer){
-          const inside=hit(pointer.x,pointer.y);
-          if(inside&&!wasInside)poke(pointer.x,pointer.y);
-          wasInside=inside;
-        }
-        if(flight){
-          const {from,to,x,y,duration}=flight;
-          // A delayed frame must not skip the takeoff or the entire arc.
-          flight.time+=Math.min(dt,1/30);
-          const progress=Math.min(1,flight.time/duration);
-          const t=progress*progress*(3-2*progress),u=1-t;
-          position={x:u*u*from.x+2*u*t*x+t*t*to.x,
-            y:Math.max(g.bounds.top,u*u*from.y+2*u*t*y+t*t*to.y)};
-          face=u*(x-from.x)+t*(to.x-x)>0?1:-1;
-          if(progress===1){flight=null;handoff=false;wait=2.5;idle='idle'}
-        }else if(path.length){
-          const next=path[0],d=distance(position,next);
-          const acceleration=handoff?2000:280;
-          speed=Math.min(maxSpeed,speed+dt*acceleration,Math.max(30,Math.sqrt(d*(handoff?4000:430))));
-          const step=Math.min(d,speed*dt);
-          if(d){
-            if(Math.abs(next.x-position.x)>2)face=next.x>position.x?1:-1;
-            position={x:position.x+(next.x-position.x)*step/d,y:position.y+(next.y-position.y)*step/d};
-          }
-          if(d<=step+.01){
-            path.shift();
-            if(!path.length){handoff=false;wait=mode==='hero'?random(.9,3.9):random(2.5,6.5);idle=pick(['idle','look','sniff']);speed=0}
-          }
+        if(!position||!g.spots.length){playground.tick(false);actor.node.style.opacity='0';return}
+        const now=performance.now();
+        const held=tap&&now-pulseStart<1800;
+        const play=playground.tick(mode==='hero'&&scrollY<2,held);
+        if(play){
+          position={x:play.x,y:play.y};
+          face=play.face;opacity=1;flight=null;handoff=false;path=[];hop=0;
+          actor.node.style.opacity='1';
         }else{
-          wait-=dt;
-          if(wait<=0)choose();
+          advance(dt,held);
         }
         untilHop-=dt;
-        if(untilHop<=0&&!handoff){
+        if(!play&&untilHop<=0&&!handoff){
           if(Math.random()<.65)setHop(random(.32,.49),random(7,13));
           untilHop=random(3,8);
         }
@@ -305,9 +335,12 @@
         const lifted={x:position.x,y:position.y-lift};
         actor.x=position.x;actor.y=g.clear(lifted)?lifted.y:position.y;actor.face=face;
         // A short press pulse, independent of the longer hop cooldown.
-        const elapsed=performance.now()-pulseStart;
-        const pulse=elapsed<300 ? Math.sin(elapsed*Math.PI/150)*Math.exp(-elapsed/100) : 0;
-        actor.sx=1+.31*pulse;
+        const elapsed=now-pulseStart,back=now-release;
+        const pulse=held?Math.min(1,elapsed/55):
+          back<330?Math.cos(back*.027)*Math.exp(-back/110):
+          elapsed<280?Math.sin(elapsed*Math.PI/280):0;
+        if(play&&back<310)actor.y-=Math.sin(Math.PI*back/310)*10;
+        actor.sx=1+(play ? .28 : .21)*pulse;
         actor.sy=Math.min(actor.sx,(actor.y-.5)/height);
         if(pulse>0){
           const edge=hw*actor.sx+.5;
@@ -315,7 +348,7 @@
           actor.x=clamp(actor.x,lane.left+edge,lane.right-edge);
         }
         actor.rot=0;
-        actor.play(startled>.25?'eep':(handoff||hop)?'hop':path.length?'walk':idle,{fps:path.length?10:5});
+        actor.play(held||startled>.25?'eep':(play?.jumping||back<310||handoff||hop)?'hop':play?'idle':path.length?'walk':idle,{fps:path.length?10:5});
       }
     };
   });

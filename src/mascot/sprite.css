@@ -53,3 +53,30 @@ main .page > .intro h1.pals-heading { margin-top:36px!important; }
 @media print, (prefers-reduced-motion:reduce) {
   [data-piixpal], #pals-toggle { display:none!important; }
 }
+
+/* A three-step pixel staircase sits in the unused end of the first line. */
+#home .pitch{position:relative}
+#home .pitch h1 i{position:relative;left:0;font:inherit;letter-spacing:inherit;cursor:pointer;transition:left .18s ease-out}
+#home .pitch h1.measuring i{transition:none}
+#home .pitch h1 i:hover{color:#517410}
+#home .pitch h1:focus-visible{outline:2px dashed currentColor;outline-offset:4px}
+#home .pixel-stairs{position:absolute;right:0;display:flex;z-index:1}
+#home .pixel-stairs button{
+  position:relative;flex:1;min-width:0;height:40px;padding:0;border:0;
+  color:var(--ink);background:none;box-shadow:none;cursor:pointer;touch-action:manipulation
+}
+#home .pixel-stairs button:nth-child(2){top:calc(-1 * var(--rise))}
+#home .pixel-stairs button:nth-child(3){top:calc(-2 * var(--rise))}
+#home .pixel-stairs button::before{
+  content:"";position:absolute;top:20px;left:8%;width:84%;height:8px;
+  border:2px solid currentColor;background:var(--lime);box-shadow:0 2px currentColor;
+  transition:translate .13s ease-out
+}
+#home .pixel-stairs button::after{
+  content:"";position:absolute;top:33px;left:10%;width:80%;height:2px;
+  background:repeating-linear-gradient(90deg,#828672 0 2px,transparent 2px 6px)
+}
+#home .pixel-stairs button:is(:hover,:focus-visible)::before{background:#ffba52}
+#home .pixel-stairs button:active::before{translate:0 3px}
+#home .pixel-stairs .occupied::before{animation:step-press .29s ease-out}
+@keyframes step-press{40%{translate:0 4px}75%{translate:0 -1px}}

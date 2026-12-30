@@ -1,97 +1,160 @@
   engine.behavior('navbar', (actor, [track]) => {
     actor.node.style.position='fixed';
-    // Piixpal's canvas lives in a shadow root and is interactive by default.
+    actor.pinned=true;
     actor.cv.style.pointerEvents='none';
     actor.node.classList.add('ghost');
     const nav=track.closest('nav'),bar=nav.closest('header');
+    const hero=document.querySelector('#home > .intro');
     const labels=[...nav.querySelectorAll(':scope > :is(a,button)')];
-    const coach=labels.find(el=>el.id==='open-coach' && el.textContent.trim()==='Coach' && !el.childElementCount);
-    const oldName=coach?.getAttribute('aria-label');
-    let c,rest;
-    if(coach){
-      c=document.createElement('span');rest=document.createElement('span');
-      c.className='pal-coach-c';c.textContent='C';
-      rest.className='pal-coach-rest';rest.textContent='oach';
-      coach.replaceChildren(c,rest);coach.setAttribute('aria-label','Coach');
-    }
     const random=(lo,hi)=>lo+Math.random()*(hi-lo);
+    const pick=items=>items[Math.floor(Math.random()*items.length)];
     const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
-    const closeGap=()=>coach?.classList.remove('pal-squeeze');
-    const textRect=el=>{
+    const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+    const pad=5, hw=actor.w/2, height=actor.h;
+    const visible=el=>el && el.getClientRects().length && !el.hidden;
+    const textRects=el=>{
       const range=document.createRange();range.selectNodeContents(el);
-      return range.getBoundingClientRect();
+      return [...range.getClientRects()];
     };
     function geometry(){
       const lane=track.getBoundingClientRect(),head=bar.getBoundingClientRect();
-      const rects=labels.map(textRect);
-      const y=Math.min(lane.top,...rects.map(r=>r.top-3),head.bottom-1);
-      const normal=Math.min(.9,Math.max(.15,(y-head.top-1)/actor.h));
-      const left=lane.left,right=lane.right;
-      const safeX=x=>clamp(x,left+actor.w*normal/2,right-actor.w*normal/2);
-      const spots=[];
-      rects.forEach((r,i)=>{
-        spots.push({key:i+':above',kind:'above',x:safeX((r.left+r.right)/2),y,sx:normal,sy:normal});
-        // The glyph gaps, not button hitboxes, determine side-perches.
-        for(const side of [-1,1]){
-          const edge=side<0?r.left:r.right;
-          const outside=side<0?(rects[i-1]?.right??left):(rects[i+1]?.left??right);
-          const room=side*(outside-edge)-5;
-          const sx=Math.min(.63,room/actor.w),sy=.65;
-          if(sx>=.36){
-            const x=edge+side*(3+actor.w*sx/2);
-            if(x-actor.w*sx/2>=left && x+actor.w*sx/2<=right)
-              spots.push({key:i+':'+side,kind:'side',x,y:Math.min(r.bottom+2,head.bottom-2),sx,sy});
+      const width=document.documentElement.clientWidth, bottom=innerHeight;
+      const bounds={left:hw+2,right:width-hw-2,top:height+2,bottom:bottom-2};
+      const blocked=[];
+      // Work in feet coordinates. A full actor may not touch an expanded content box.
+      function block(rect){
+        if(rect.width>0 && rect.height>0)
+          blocked.push({left:rect.left-hw-pad,right:rect.right+hw+pad,
+            top:rect.top-pad,bottom:rect.bottom+height+pad});
+      }
+      labels.forEach(el=>textRects(el).forEach(block));
+      bar.querySelectorAll('.brand,#quick-tour').forEach(el=>{if(visible(el))block(el.getBoundingClientRect())});
+      const home=visible(hero)?hero.getBoundingClientRect():null;
+      const heroActive=home && home.bottom>Math.max(head.bottom+height+8,bottom*.29);
+      if(home && home.bottom>head.bottom){
+        // Full art, every button and each actual text line remain unobstructed.
+        hero.querySelectorAll('.pitch h1,.pitch p').forEach(el=>textRects(el).forEach(block));
+        hero.querySelectorAll('.pitch a,.pitch button,.lab-art').forEach(el=>{
+          if(visible(el))block(el.getBoundingClientRect());
+        });
+      }
+      function clear(point){
+        return point.x>=bounds.left && point.x<=bounds.right && point.y>=bounds.top && point.y<=bounds.bottom &&
+          !blocked.some(r=>point.x>r.left&&point.x<r.right&&point.y>r.top&&point.y<r.bottom);
+      }
+      // A continuous line-of-sight test (not discrete hit samples) keeps paths off text.
+      function segment(a,b){
+        if(!clear(a)||!clear(b))return false;
+        return !blocked.some(r=>{
+          let enter=0,exit=1;
+          for(const [p,q,lo,hi] of [[a.x,b.x,r.left,r.right],[a.y,b.y,r.top,r.bottom]]){
+            const d=q-p;
+            if(!d){if(p<=lo||p>=hi)return false;continue}
+            const t1=(lo-p)/d,t2=(hi-p)/d;
+            enter=Math.max(enter,Math.min(t1,t2));exit=Math.min(exit,Math.max(t1,t2));
+            if(enter>=exit)return false;
           }
+          return true;
+        });
+      }
+      const corners=blocked.flatMap(r=>[
+        {x:r.left-1,y:r.top-1},{x:r.right+1,y:r.top-1},
+        {x:r.left-1,y:r.bottom+1},{x:r.right+1,y:r.bottom+1}
+      ]).filter(clear);
+      const navSpots=[];
+      const labelTops=labels.flatMap(textRects).map(r=>r.top);
+      const navTop=Math.min(lane.top+3,...labelTops.map(t=>t-pad-1));
+      const y=clamp(navTop,bounds.top,bounds.bottom);
+      for(let i=0;i<7;i++){
+        const point={x:clamp(lane.left+hw+i*Math.max(0,lane.width-2*hw)/6,bounds.left,bounds.right),y};
+        if(clear(point))navSpots.push(point);
+      }
+      if(!navSpots.length){
+        for(const point of [{x:bounds.left,y},{x:bounds.right,y},{x:bounds.right,y:clamp(head.bottom-2,bounds.top,bounds.bottom)}])
+          if(clear(point))navSpots.push(point);
+      }
+      const heroSpots=[];
+      if(heroActive){
+        const top=Math.max(bounds.top,head.bottom+height+4,home.top+height+3);
+        const end=Math.min(bounds.bottom,home.bottom-4);
+        const xs=Array.from({length:10},(_,i)=>bounds.left+(bounds.right-bounds.left)*i/9);
+        const ys=Array.from({length:8},(_,i)=>top+(end-top)*i/7);
+        if(end>=top)
+          for(const x of xs)for(const y of ys){
+            const point={x,y};if(clear(point))heroSpots.push(point);
+          }
+      }
+      return {clear,segment,corners,mode:heroSpots.length?'hero':'nav',spots:heroSpots.length?heroSpots:navSpots,
+        bounds};
+    }
+
+    // The obstacle-corner visibility graph is deliberately small; compute only
+    // when choosing/replanning a destination, never on every animation frame.
+    function routeTo(from,to,g){
+      if(g.segment(from,to))return [to];
+      const nodes=[from,to,...g.corners],cost=nodes.map(()=>Infinity),prev=[],done=new Set;
+      cost[0]=0;
+      for(let i=0;i<nodes.length;i++){
+        let at=-1;
+        for(let j=0;j<nodes.length;j++)if(!done.has(j)&&cost[j]<(at<0?Infinity:cost[at]))at=j;
+        if(at<0)break;
+        if(at===1){const result=[];for(let j=1;j!==0;j=prev[j])result.unshift(nodes[j]);return result}
+        done.add(at);
+        for(let j=1;j<nodes.length;j++)if(!done.has(j)&&g.segment(nodes[at],nodes[j])){
+          const next=cost[at]+distance(nodes[at],nodes[j]);
+          if(next<cost[j]){cost[j]=next;prev[j]=at}
         }
-      });
-      if(coach){
-        const i=labels.indexOf(coach),a=c.getBoundingClientRect(),b=rest.getBoundingClientRect();
-        const center=(a.right+b.left)/2;
-        if((coach.classList.contains('pal-squeeze') || ((rects[i-1]?.right??left)<a.left-8 && b.right+7<head.right)) && center>left+8 && center<right-8)
-          spots.push({key:'coach-gap',kind:'squeeze',x:center,y:Math.min(a.bottom,head.bottom-2),sx:.27,sy:.56});
       }
-      return {lane,head,y,normal,left,right,spots,safeX};
+      return null;
     }
-    let x,y,scaleX=1,scaleY=1,face=1,layout='',target,phase='travel',wait=0;
-    let speed=100,retreat=null,hop=0,untilHop=random(1.3,3.5),startled=0,cooldown=0;
-    let pointer=null,wasInside=false;
-    const move=(v,to,step)=>v+clamp(to-v,-step,step);
-    function choose(g,away){
-      const normalSpots=g.spots.filter(s=>s.kind!=='squeeze');
-      let options=normalSpots.filter(s=>Math.abs(s.x-x)>25);
-      if(away!=null){
-        const fleeing=options.filter(s=>(s.x-away)*(x-away||1)>0 && Math.abs(s.x-away)>Math.abs(x-away)+18);
-        if(fleeing.length) options=fleeing;
-      }else if(Math.random()<.18){
-        const squeeze=g.spots.find(s=>s.kind==='squeeze');
-        if(squeeze && target?.key!==squeeze.key) options=[squeeze];
+
+    let g,mode='',position=null,path=[],wait=0,speed=0,maxSpeed=90,face=1,opacity=1;
+    let hop=0,hopLength=.4,hopHeight=10,untilHop=random(2,6),cooldown=0,startled=0;
+    let idle='idle',pointer=null,wasInside=false,geometryTime=0,lastScroll=-1,lastW=-1,lastH=-1,hash='';
+    const setHop=(length,lift)=>{hop=hopLength=length;hopHeight=lift};
+    function choose(away){
+      if(!g.spots.length){path=[];return}
+      let candidates=g.spots.filter(p=>distance(p,position)>34);
+      if(away){
+        const escapes=candidates.filter(p=>distance(p,away)>distance(position,away)+35);
+        if(escapes.length)candidates=escapes;
       }
-      if(!options.length) options=normalSpots.filter(s=>s.key!==target?.key);
-      target=(options.length?options:normalSpots)[Math.floor(Math.random()*(options.length||normalSpots.length))];
-      speed=away!=null?random(155,210):random(75,125);
-      phase='travel';wait=0;retreat=null;
+      if(!candidates.length){path=[];wait=random(1,3);return}
+      // A varied short-list rather than a repeated end-to-end patrol.
+      if(!away&&mode==='hero'&&Math.random()<.6){
+        const nearby=candidates.filter(p=>distance(p,position)<250);
+        if(nearby.length)candidates=nearby;
+      }
+      for(let i=0;i<Math.min(candidates.length,10);i++){
+        const target=pick(candidates);
+        const route=g.clear(position)?routeTo(position,target,g):null;
+        if(route){path=route;wait=0;maxSpeed=away?random(180,240):mode==='hero'?random(74,125):random(55,92);return}
+        candidates=candidates.filter(p=>p!==target);
+        if(!candidates.length)break;
+      }
+      // On a very tight mobile layout there may be no physical corridor.
+      // Fade between safe perches rather than crossing labels or shrinking.
+      path=[];wait=random(1.5,3);
     }
-    function poke(px){
-      if(cooldown>0) return;
-      startled=.46;hop=.46;cooldown=.85;untilHop=random(2,5);
-      retreat=typeof px==='number'?px:x;
-      if(phase!=='travel') phase='exit';
+    function poke(px,py){
+      if(cooldown>0||!position||!g)return;
+      cooldown=random(1.3,2.1);startled=.42;untilHop=random(3.5,8);
+      setHop(.44,16);
+      choose({x:px??position.x,y:py??position.y});
     }
     function hit(px,py){
-      if(!actor.node.isConnected || getComputedStyle(actor.node).visibility==='hidden') return false;
+      if(!position||opacity<.8||!actor.node.isConnected||getComputedStyle(actor.node).visibility==='hidden')return false;
       const r=actor.cv.getBoundingClientRect();
-      return px>=r.left-2 && px<=r.right+2 && py>=r.top-2 && py<=r.bottom+2;
+      return px>=r.left-2&&px<=r.right+2&&py>=r.top-2&&py<=r.bottom+2;
     }
     function pointerMove(e){
-      if(e.pointerType==='touch') return;
+      if(e.pointerType==='touch'||e.buttons)return;
       pointer={x:e.clientX,y:e.clientY};
       const inside=hit(pointer.x,pointer.y);
-      if(inside&&!wasInside) poke(pointer.x);
+      if(inside&&!wasInside)poke(pointer.x,pointer.y);
       wasInside=inside;
     }
-    function pointerDown(e){
-      if(hit(e.clientX,e.clientY)) poke(e.clientX);
-    }
+    function pointerDown(e){if(hit(e.clientX,e.clientY))poke(e.clientX,e.clientY)}
     function pointerLeave(){pointer=null;wasInside=false}
     const passive={passive:true,capture:true};
     document.addEventListener('pointermove',pointerMove,passive);
@@ -99,67 +162,71 @@
     document.addEventListener('pointerleave',pointerLeave,{passive:true});
     return {
       awake:()=>true,
-      poke(e){poke(e?.clientX)},
+      poke(e){poke(e?.clientX,e?.clientY)},
       destroy(){
         document.removeEventListener('pointermove',pointerMove,passive);
         document.removeEventListener('pointerdown',pointerDown,passive);
         document.removeEventListener('pointerleave',pointerLeave);
-        closeGap();
-        if(coach){
-          coach.textContent='Coach';
-          if(oldName===null)coach.removeAttribute('aria-label');else coach.setAttribute('aria-label',oldName);
-        }
       },
       tick(dt){
-        const g=geometry(),key=[g.left,g.right,g.y,g.head.bottom].map(Math.round).join(',');
-        if(!g.spots.length)return;
-        if(key!==layout){
-          layout=key;closeGap();y=g.y;
-          x=g.safeX(x??random(g.left,g.right));
-          scaleX=scaleY=g.normal;choose(g);
+        geometryTime-=dt;
+        const changed=lastScroll!==scrollY||lastW!==innerWidth||lastH!==innerHeight||hash!==location.hash;
+        if(!g||changed||geometryTime<=0){
+          const next=geometry(),relocate=mode!==next.mode;
+          g=next;geometryTime=.2;mode=g.mode;
+          lastScroll=scrollY;lastW=innerWidth;lastH=innerHeight;hash=location.hash;
+          if(!position&&g.spots.length){position=pick(g.spots);wait=random(.6,2.3)}
+          else if(position&&(relocate||path.length&&!g.segment(position,path[0]))){
+            path=[];
+            if(relocate&&g.spots.length){
+              const target=g.spots.reduce((a,b)=>distance(a,position)<distance(b,position)?a:b);
+              const route=g.clear(position)?routeTo(position,target,g):null;
+              if(route){path=route;maxSpeed=250;wait=0}
+              else opacity=0;
+            }else choose();
+          }
         }
-        const spot=g.spots.find(s=>s.key===target?.key);
-        if(!spot){closeGap();y=g.y;scaleX=scaleY=g.normal;choose(g);return}
-        cooldown=Math.max(0,cooldown-dt);
+        if(!position||!g.spots.length){actor.node.style.opacity='0';return}
+        if(!g.clear(position)||opacity===0){
+          // Never flash over content during resize or a fast scroll.
+          position=g.spots.reduce((a,b)=>distance(a,position)<distance(b,position)?a:b);
+          path=[];opacity=.001;wait=.7;speed=0;
+        }
+        opacity=Math.min(1,opacity+dt*5);
+        actor.node.style.opacity=String(opacity);
+        cooldown=Math.max(0,cooldown-dt);startled=Math.max(0,startled-dt);
         if(pointer){
           const inside=hit(pointer.x,pointer.y);
-          if(inside&&!wasInside)poke(pointer.x);
+          if(inside&&!wasInside)poke(pointer.x,pointer.y);
           wasInside=inside;
         }
-        // Take the clear upper lane between visits; only descend into verified gaps.
-        if(phase==='travel'){
-          if(retreat!=null){choose(g,retreat);return}
-          if(Math.abs(x-spot.x)>1)face=spot.x>x?1:-1;
-          x=move(x,spot.x,speed*dt);y=g.y;
-          scaleX=scaleY=g.normal;
-          if(Math.abs(x-spot.x)<.5){
-            if(spot.kind==='above'){phase='rest';wait=random(.15,.8)}
-            else {
-              if(spot.kind==='squeeze')coach.classList.add('pal-squeeze');
-              phase='enter';
-            }
+        if(path.length){
+          const next=path[0],d=distance(position,next);
+          speed=Math.min(maxSpeed,speed+dt*280,Math.max(30,Math.sqrt(d*430)));
+          const step=Math.min(d,speed*dt);
+          if(d){
+            if(Math.abs(next.x-position.x)>2)face=next.x>position.x?1:-1;
+            position={x:position.x+(next.x-position.x)*step/d,y:position.y+(next.y-position.y)*step/d};
           }
-        }else if(phase==='enter'){
-          scaleX=spot.sx;scaleY=spot.sy;
-          x=spot.x;y=move(y,spot.y,80*dt);
-          if(Math.abs(y-spot.y)<.5){phase='rest';wait=random(.6,1.7)}
-        }else if(phase==='rest'){
+          if(d<=step+.01){
+            path.shift();
+            if(!path.length){wait=mode==='hero'?random(.9,3.9):random(2.5,6.5);idle=pick(['idle','look','sniff']);speed=0}
+          }
+        }else{
           wait-=dt;
-          if(wait<=0)phase='exit';
-        }else if(phase==='exit'){
-          y=move(y,g.y,(startled?150:88)*dt);
-          if(Math.abs(y-g.y)<.5){closeGap();scaleX=scaleY=g.normal;choose(g,retreat)}
+          if(wait<=0)choose();
         }
         untilHop-=dt;
-        if(untilHop<=0){hop=.36;untilHop=random(2,5)}
-        hop=Math.max(0,hop-dt);startled=Math.max(0,startled-dt);
-        const liftPhase=clamp(hop/.46,0,1);
-        const visibleYScale=scaleY*(hop?.8+.2*Math.abs(1-2*liftPhase):1);
-        const lift=Math.min(Math.max(0,y-g.head.top-actor.h*visibleYScale-1),8)*4*liftPhase*(1-liftPhase);
-        x=clamp(x,g.left+actor.w*scaleX/2,g.right-actor.w*scaleX/2);
-        actor.x=x;actor.y=y-lift;actor.face=face;
-        actor.sx=scaleX;actor.sy=visibleYScale;
-        actor.play(startled>.3?'eep':hop?'hop':phase==='rest'?'look':phase==='travel'?'walk':'hop',{fps:phase==='rest'?5:10});
+        if(untilHop<=0){
+          if(Math.random()<.65)setHop(random(.32,.49),random(7,13));
+          untilHop=random(3,8);
+        }
+        hop=Math.max(0,hop-dt);
+        const lift=hop?hopHeight*Math.sin(Math.PI*(1-hop/hopLength)):0;
+        const lifted={x:position.x,y:position.y-lift};
+        actor.x=position.x;actor.y=g.clear(lifted)?lifted.y:position.y;actor.face=face;
+        actor.sx=actor.sy=1;actor.rot=0;
+        actor.play(startled>.25?'eep':hop?'hop':path.length?'walk':idle,{fps:path.length?10:5});
       }
     };
   });

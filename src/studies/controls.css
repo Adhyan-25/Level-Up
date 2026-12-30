@@ -54,7 +54,7 @@
 }
 @media(max-width:560px){#design .art {display:none}#design .intro {padding:15px 0}#design .intro h1 {font-size:clamp(27px,7.2vw,38px)}}
 /* Interaction polish is isolated to actual controls; recorded screenshots remain still. */
-#design .rendered:focus-visible {outline:3px solid #5e46c2;outline-offset:3px}
+#design .rendered:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
 #design .design-head select, #design .reset-pair, #design .find-decisions, .cta, .against, #demo-tour, .group button {transition:transform .16s ease,box-shadow .16s ease,background-color .16s ease}
 @media(hover:hover) and (pointer:fine){
  #design .reset-pair:hover, #design .find-decisions:hover, .cta:hover, #demo-tour:hover, .against:hover, .group button:hover {transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}

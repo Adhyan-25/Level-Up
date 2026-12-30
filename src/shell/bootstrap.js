@@ -82,7 +82,8 @@
     }
     document.title = 'Level Up — ' + (current === one('.brand') ? 'The AI skills lab' : current.textContent);
     window.scrollTo({top:0,behavior:'instant'});
-    if (location.hash === current.hash) current.focus({preventScroll: true});
+    // Do not programmatically focus a navigation control on load or pointer navigation.
+    // Native keyboard activation already leaves focus on its link.
   }
   window.addEventListener('hashchange', navigate);
   navigation.concat(one('.brand')).forEach(a => a.addEventListener('click', () => requestAnimationFrame(navigate)));

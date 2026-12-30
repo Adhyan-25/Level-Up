@@ -18,7 +18,7 @@ button,select {color:inherit;background:transparent;border:0;padding:0;font:inhe
 button,a,select,summary {touch-action:manipulation}
 button,.cta,.brand,.source {transition:transform .14s ease-out,background-color .14s}
 button:active,.cta:active {transform:translateY(1px)}
-button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,.tablebox:focus-visible {position:relative;outline:3px solid #5e46c2;outline-offset:4px;z-index:2}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,.tablebox:focus-visible {position:relative;outline:2px solid var(--ink);outline-offset:3px;z-index:2}
 img {display:block;max-width:100%;height:auto}
 .ic {height:18px;width:18px;flex:none;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:square;stroke-linejoin:miter}
 .sr {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}

@@ -5,15 +5,27 @@
   const target=document.querySelector('header .brand img')
   const brand=target.closest('.brand')
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-  let moving=false,timer,flight
+  const play=loader.querySelector('#loader-hop'),skip=loader.querySelector('#loader-skip')
+  const climber=art.querySelector('#level-up-climber'),sprite=climber.firstElementChild
+  const bounce=document.createElementNS('http://www.w3.org/2000/svg','g')
+  climber.insertBefore(bounce,sprite);bounce.append(sprite)
+  let moving=false,timer,flight,reaction
+  const dismissKey=e=>{if(e.key==='Escape'){e.preventDefault();finish()}}
+  function hop(e){
+    e.stopPropagation()
+    if(moving||loader.hidden||reduced.matches)return
+    reaction?.cancel()
+    reaction=bounce.animate([{transform:'translateY(0)'},{transform:'translateY(-13px)',offset:.4},{transform:'translateY(0)'}],{duration:300,easing:'cubic-bezier(.2,.72,.27,1)'})
+  }
   function finish(){
     clearTimeout(timer)
     flight?.cancel()
     flight=null
+    reaction?.cancel();reaction=null
     moving=false
     loader.hidden=true
     loader.classList.remove('landing')
-    document.removeEventListener('keydown',finish,true)
+    document.removeEventListener('keydown',dismissKey,true)
     window.removeEventListener('resize',resized)
   }
   function resized(){if(moving)finish()}
@@ -37,11 +49,13 @@
     // The hidden state ends prior CSS animations; flush it before replaying.
     if(loader.hidden)void loader.offsetWidth
     loader.hidden=false
-    document.addEventListener('keydown',finish,true)
+    document.addEventListener('keydown',dismissKey,true)
     window.addEventListener('resize',resized)
     timer=setTimeout(land,reduced.matches?300:2170)
   }
-  loader.addEventListener('click',finish)
+  play.addEventListener('click',hop)
+  skip.addEventListener('click',finish)
+  loader.addEventListener('click',e=>{if(e.target===loader)finish()})
   art.addEventListener('animationend',e=>{if(e.animationName==='level-up-hop')land()})
   reduced.addEventListener('change',()=>{if(reduced.matches&&!loader.hidden)finish()})
   brand.addEventListener('click',e=>{

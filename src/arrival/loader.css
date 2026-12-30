@@ -13,3 +13,12 @@ body:has(#initial-loader.landing) .brand img{visibility:hidden}
 }
 
 
+
+#initial-loader .loader-play{display:grid;justify-items:center;gap:3px;background:transparent;border:0;box-shadow:none;padding:0;cursor:pointer;transform:none;touch-action:manipulation}
+#initial-loader .loader-play:hover,#initial-loader .loader-play:active{transform:none}
+#initial-loader .loader-play-label{font:600 12px var(--mono);color:var(--soft);letter-spacing:.01em}
+#initial-loader .loader-play:hover .loader-play-label,#initial-loader .loader-play:focus-visible .loader-play-label{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+#initial-loader .loader-skip{font:600 12px var(--mono);color:var(--soft);padding:6px 12px;text-decoration:underline;text-underline-offset:3px}
+#initial-loader.landing .loader-play,#initial-loader.landing .loader-skip{pointer-events:none}
+@media(max-height:490px){#initial-loader .loader-play-label,#initial-loader .loader-skip{font-size:11px}#initial-loader .loader-skip{padding:2px 8px}}
+@media(prefers-reduced-motion:reduce){#initial-loader .loader-play-label{display:none}}

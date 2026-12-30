@@ -36,10 +36,9 @@
       walk:[...stride,...stride,...stride,draw('left','shut'),...stride.slice(1)],
       idle:[rest,rest,rest,blink,rest,rest], look:[left,left,blink,right,right,rest],
       sniff:[rest,draw('tuck'),blink,rest], alarm:[draw('wide'),draw('tuck')],
-      hop:[draw('tuck')], flip:[draw('wide'),draw('tuck','shut'),draw('left'),draw('right')],
+      hop:[draw('wide')], flip:[draw('wide'),draw('tuck','shut'),draw('left'),draw('right')],
       c:[rest],l:[left],r:[right],u:[rest],ul:[left],ur:[right],d:[draw('tuck')],
       blink:[blink],eep:[draw('wide','shut')]
     },
     fps:{idle:6,look:5,sniff:5,alarm:8,flip:8}
   });
-

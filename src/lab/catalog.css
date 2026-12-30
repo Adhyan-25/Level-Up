@@ -20,7 +20,7 @@
 #research :is(input:not([type=checkbox]),select,textarea){appearance:auto;font:400 16px/1.4 system-ui;letter-spacing:normal;padding:9px 10px;min-height:46px;width:100%;min-width:0;field-sizing:fixed;background:#fffefb;color:var(--ink);border:1px solid #797b6f;border-radius:0}
 #research textarea{resize:vertical}
 #research input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:#426214}
-#research :is(input,textarea,.labTable):focus-visible{outline:3px solid #5e46c2;outline-offset:3px}
+#research :is(input,textarea,.labTable):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .orderForm,.catalogFilters{display:grid;gap:12px;align-items:end;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}
 .catalogFilters{grid-template-columns:1.7fr repeat(4,1fr)}
 .labSpread{justify-content:space-between;gap:12px;padding-block:7px;font-size:15px}

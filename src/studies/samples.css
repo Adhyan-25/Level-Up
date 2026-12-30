@@ -5,7 +5,7 @@
 .sampleInputs label{display:grid;gap:4px;flex:1;font-size:14px;font-weight:600;min-width:0}
 .sampleInputs label:first-child{flex:1.4}
 .sampleInputs select,.sampleInputs input{font:400 16px system-ui;background:white;appearance:auto;field-sizing:fixed;letter-spacing:normal;border:1px solid #797b6f;font-size:16px;color:var(--ink);padding:8px;width:100%;min-width:0;min-height:44px}
-.sampleInputs input:focus-visible{outline:3px solid #5e46c2;outline-offset:2px}
+.sampleInputs input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .sampleBlock button{font-size:14px;min-height:42px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
 .sampleRows>div{border-bottom:1px solid var(--line);display:grid;align-items:center;grid-template-columns:1fr auto;gap:5px 12px;padding:12px 0;font-size:16px}
 .sampleRows span{grid-column:1/-1;color:var(--soft);font-size:14px}

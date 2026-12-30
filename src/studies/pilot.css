@@ -37,7 +37,7 @@ dialog.portrait {width:min(96vw,540px)}
 .large.native {align-items:flex-start;justify-content:flex-start}
 .large.native img {margin:auto;max-height:none;max-width:none;width:1280px;height:auto}
 .portrait .large.native img {width:390px}
-.large:focus-visible {outline:3px solid #5e46c2;outline-offset:-3px}
+.large:focus-visible {outline:2px solid var(--ink);outline-offset:-3px}
 .dialogfoot {gap:18px;justify-content:flex-end;border-top:1px solid var(--ink);padding:5px 17px;min-height:54px}
 .dialogfoot .hint {font:13px var(--mono);color:var(--soft);margin-right:auto}
 .dialogfoot button {padding:7px 13px;min-height:37px}

@@ -18,7 +18,7 @@
 .live-sheet{position:absolute;top:0;height:100%;overflow:clip}
 .live-canvas iframe{display:block;position:absolute;transform-origin:0 0;top:0;left:0;border:0;background:white;max-width:none}
 .picker-wrap::after{transform:translateY(-70%) rotate(45deg)!important}
-.live-canvas:focus-within{outline:3px solid #6147b9;outline-offset:-3px}
+.live-canvas:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
 .live-wait{position:absolute;inset:0;display:grid;place-content:center;background:var(--milk);font:14px var(--mono)}
 .live-wait button{text-decoration:underline;padding:12px}
 .live-dialog{max-height:96dvh;overflow:auto;width:min(96vw,1284px);background:#ececdf}
@@ -34,7 +34,7 @@
 .live-title .live-close{background:var(--ink);color:white;white-space:nowrap}
 .live-dialog.actual .live-canvas{overflow-x:auto;overflow-y:hidden}
 .live-actions button:hover,.live-reset:hover,.live-size:hover{background:#e5f7b3}
-.live-switch button:focus-visible,.live-sync:has(input:focus-visible){outline:3px solid #5e46c2;outline-offset:2px}
+.live-switch button:focus-visible,.live-sync:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
 .panel:has(.live-host:not([hidden])) .expand{display:none}
 .panel:has(.live-host:not([hidden])) .stats{border-top:0}
 #design .design-slot:has(.live-host:not([hidden])) .design-metrics{border-top:0}
@@ -66,7 +66,7 @@
 .live-sharing{padding:10px 12px;background:var(--milk);border:1px solid var(--line);margin-bottom:12px;flex-wrap:wrap}
 .live-url{flex:1;min-width:100px;height:41px;padding:8px 10px;color:var(--ink);font:14px var(--mono);border:1px solid var(--line)}
 .live-notice{font-size:13px;color:var(--soft)}
-.live-follow:has(input:focus-visible),.live-url:focus-visible{outline:3px solid #5e46c2;outline-offset:2px}
+.live-follow:has(input:focus-visible),.live-url:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(max-width:995px){.live-controls{gap:6px 12px}.live-notice{width:100%}}
 @media(max-width:820px){.live-controls .live-switch{width:100%}.live-switch button{flex:1;padding-inline:6px}.live-controls{padding-bottom:8px}}
 @media(max-width:535px){

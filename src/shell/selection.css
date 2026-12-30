@@ -13,3 +13,12 @@
   -webkit-user-select: text;
   user-select: text;
 }
+
+/* Preserve copyable prose, but never paint an accidental blue selection on controls. */
+::selection{background:var(--lime);color:var(--ink)}
+:where(a,button,summary,select,label:has(input[type=checkbox]),.landing-card,.landing-stats>a,.repo-star,.lab-hotspot,.lab-display,.loader-play,.loader-skip){-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+:where(a,button,summary,select):focus:not(:focus-visible){outline:none}
+:where(a,button,summary,select):focus-visible{outline-color:var(--ink);outline-width:2px;outline-offset:3px}
+body>header .brand:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+body>header .brand:focus:not(:focus-visible){outline:none}
+:where(input,textarea,[contenteditable="true"],pre,code,blockquote,.practice){user-select:text;-webkit-user-select:text}

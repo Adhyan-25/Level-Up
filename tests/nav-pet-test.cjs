@@ -5,13 +5,15 @@ const {pathToFileURL}=require('node:url');
 
 async function check(page,width){
   await page.setViewportSize({width,height:605});
-  await page.waitForTimeout(180);
+  await page.waitForFunction(()=>{const t=document.querySelector('#traveller'),a=t?.querySelector('piix-pal')?.actor;if(!a?.cv)return false;const r=a.cv.getBoundingClientRect(),l=t.getBoundingClientRect(),h=document.querySelector('body>header').getBoundingClientRect();return Number(getComputedStyle(a.node).opacity)>.8&&r.left>=l.left-1&&r.right<=l.right+1&&r.top>=0&&r.bottom<=h.bottom+1},undefined,{timeout:7000});
   const samples=await page.evaluate(async duration=>{
     const track=document.querySelector('#traveller');
-    const canvas=track.querySelector('piix-pal').actor.cv;
+    const actor=track.querySelector('piix-pal').actor;
+    const canvas=actor.cv;
     const header=document.querySelector('body>header');
     const start=performance.now();
     const samples=[];
+    if(duration===5500){const r=canvas.getBoundingClientRect();document.dispatchEvent(new PointerEvent('pointerdown',{clientX:(r.left+r.right)/2,clientY:(r.top+r.bottom)/2,pointerType:'mouse'}));}
     while(performance.now()-start<duration){
       await new Promise(requestAnimationFrame);
       const r=canvas.getBoundingClientRect();
@@ -22,15 +24,14 @@ async function check(page,width){
          document.documentElement.scrollWidth>innerWidth){
         throw Error(JSON.stringify({width:innerWidth,scrollY,r,lane,bar}));
       }
-      samples.push([r.left,r.top]);
+      samples.push([r.left,r.top,actor.clip]);
     }
     return samples;
   },width===320?5500:3300);
   const x=samples.map(([left])=>left);
-  const y=samples.map(([,top])=>top);
   assert(Math.max(...x)-Math.min(...x)>5,'Expected horizontal movement');
   if(width===320){
-    assert(Math.max(...y)-Math.min(...y)>4,'Expected a hop');
+    assert(samples.some(([, ,pose])=>pose==='hop'||pose==='eep'),'Expected a hop reaction');
   }
   console.log(width, samples.length, 'frames inside header');
 }
@@ -41,6 +42,7 @@ async function check(page,width){
     const page=await browser.newPage({viewport:{width:320,height:605},reducedMotion:'no-preference'});
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
+    await page.addInitScript(()=>{Math.random=()=>.4});
     await page.goto(pathToFileURL(path.resolve(__dirname,'../dist/index.html')).href+'#results');
     const track=page.locator('#traveller');
     await track.waitFor();

@@ -23,7 +23,11 @@
   }
   function hop(e){
     e.stopPropagation()
-    if(moving||loader.hidden||reduced.matches)return
+    if(moving||loader.hidden)return
+    if(reduced.matches){
+      play.querySelector('.loader-play-label').textContent='Hello!';
+      return
+    }
     reaction?.cancel()
     reaction=bounce.animate([{transform:'translateY(0)'},{transform:'translateY(-13px)',offset:.4},{transform:'translateY(0)'}],{duration:300,easing:'cubic-bezier(.2,.72,.27,1)'})
   }
@@ -62,6 +66,8 @@
     // The hidden state ends prior CSS animations; flush it before replaying.
     if(loader.hidden)void loader.offsetWidth
     loader.hidden=false
+    play.querySelector('.loader-play-label').textContent=reduced.matches?'Tap to say hi':'Tap to hop'
+    play.setAttribute('aria-label',reduced.matches?'Say hello to the mascot':'Make the mascot hop')
     replayTrigger=trigger
     document.addEventListener('keydown',splashKey,true)
     window.addEventListener('resize',resized)

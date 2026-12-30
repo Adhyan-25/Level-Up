@@ -45,7 +45,12 @@
       if(restoreFocus)frame.focus({preventScroll:true});
     });
     const available=Object.hasOwn(pages,key)&&typeof pages[key]==='string'&&pages[key].trim();
-    if(available)frame.srcdoc=pages[key];
+    if(available){
+      const skeleton=el('span','live-skeleton');
+      skeleton.setAttribute('aria-hidden','true');
+      waiting.prepend(skeleton);
+      frame.srcdoc=pages[key];
+    }
     sheet.append(frame);holder.append(sheet,waiting);parent.append(holder);
     entry.observer=new ResizeObserver(()=>fit(entry));
     entry.observer.observe(holder);

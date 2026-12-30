@@ -74,7 +74,18 @@
   };
   const label = key => names[key] + ' · ' + (mobile ? '390 × 844' : '1280 × 720') + ' · ' + (workshops ? 'Workshops' : 'Page top');
   const navigation = all('nav a[href^="#"]');
+  const routeMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  const routePage=()=>{const target=document.getElementById(location.hash.slice(1));return target?.classList.contains('page')?target:one('#home')||one('#design');};
+  let previousPage=routePage(),routeAnimation;
+  routeMotion.addEventListener('change',()=>{if(routeMotion.matches)routeAnimation?.cancel();});
   function navigate() {
+    const page=routePage();
+    if(page!==previousPage){
+      previousPage=page;routeAnimation?.cancel();
+      if(page&&!routeMotion.matches&&!document.body.classList.contains('tour-running')&&page.animate){
+        routeAnimation=page.animate([{opacity:.9},{opacity:1}],{duration:165,easing:'ease-out'});
+      }
+    }
     const current = navigation.find(a => a.hash === location.hash) || one('.brand');
     for (const a of navigation) {
       if (a === current) a.setAttribute('aria-current', 'page');

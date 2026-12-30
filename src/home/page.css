@@ -55,7 +55,7 @@ body .shell{width:min(90%,1190px)}
 .landing-stats span{font:600 12px var(--mono);color:var(--soft)}
 .landing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .landing-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.landing-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px;min-width:0;border:1px solid #b9c3aa;border-top:3px solid #91b746;background:#fffef8;border-radius:6px;text-decoration:none;color:var(--ink);transition:transform .24s ease-out,border-color .24s}
+.landing-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:20px;min-width:0;border:1px solid #b9c3aa;background:#fffef8;border-radius:6px;text-decoration:none;color:var(--ink);transition:transform .24s ease-out,border-color .24s}
 .landing-card:hover{transform:translateY(-3px);border-color:#6a922a}
 .landing-card h3{font:700 23px/1.13 Space,system-ui;margin:0;letter-spacing:-.025em}
 .landing-card p{font-size:15px;line-height:1.52;color:var(--soft);margin:0 0 16px}
@@ -169,3 +169,19 @@ body .shell{width:min(90%,1190px)}
 #home .lab-result{font-weight:700;font-size:clamp(12px,1.2vw,18px)}
 @media(max-width:375px){#home .lab-result span[aria-hidden]{display:none}}
 #home #home-preview-motion[hidden]{display:none}
+
+/* Compact landing links: category, title and one meaningful click target. */
+#home .landing-card{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;align-content:center;gap:6px 12px;min-height:104px;padding:16px 18px;border:1px solid #b9c3aa;transition:border-color .18s ease-out,background-color .18s ease-out}
+#home .landing-card .eyeline{grid-column:1;grid-row:1;color:var(--soft);margin:0}
+#home .landing-card h3{grid-column:1;grid-row:2;min-width:0;font-size:clamp(18px,2.2vw,22px);line-height:1.16;overflow-wrap:anywhere}
+#home .landing-card .landing-arrow{grid-column:2;grid-row:1 / span 2;align-self:center;justify-self:end;margin:0;text-decoration:none}
+#home .landing-card:is(:hover,:focus-visible){background:#f2f7e5;border-color:#6a922a;box-shadow:none;transform:none}
+#home .starts a.repo-star{gap:6px;min-height:44px;font-size:14px;color:var(--soft);padding-inline:8px}
+@media(max-width:760px){#home .landing-card{min-height:90px;padding:13px 15px}}
+@media(prefers-reduced-motion:reduce){#home .landing-card,#home .landing-card .home-arrow{transition:none}#home .landing-card:is(:hover,:focus-visible) .home-arrow{transform:none}}
+
+/* The monitor geometry never changes while its recorded image is pending. */
+#home .lab-screen[aria-busy="true"] .lab-wait{align-content:center;gap:7px}
+#home .lab-screen[aria-busy="true"] .lab-wait::before{content:"";display:block;width:64%;aspect-ratio:4/1;background:linear-gradient(var(--line),var(--line)) left top/42% 18% no-repeat,linear-gradient(var(--line),var(--line)) left center/100% 14% no-repeat,linear-gradient(var(--line),var(--line)) left bottom/48% 22% no-repeat,linear-gradient(var(--line),var(--line)) right bottom/45% 22% no-repeat;animation:home-skeleton-pulse 1s ease-in-out 4 alternate}
+@keyframes home-skeleton-pulse{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#home .lab-screen[aria-busy="true"] .lab-wait::before{animation:none}}

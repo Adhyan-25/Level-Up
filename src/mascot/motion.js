@@ -33,9 +33,13 @@
       const heroActive=home && home.bottom>Math.max(head.bottom+height+8,bottom*.29);
       if(home && home.bottom>head.bottom){
         // Full art, every button and each actual text line remain unobstructed.
-        hero.querySelectorAll('.pitch h1,.pitch p').forEach(el=>textRects(el).forEach(block));
+        const blockHero=rect=>{
+          const top=Math.max(head.bottom,rect.top);
+          if(rect.bottom>top)block({left:rect.left,right:rect.right,top,bottom:rect.bottom,width:rect.width,height:rect.bottom-top});
+        };
+        hero.querySelectorAll('.pitch h1,.pitch p').forEach(el=>textRects(el).forEach(blockHero));
         hero.querySelectorAll('.pitch a,.pitch button,.lab-art').forEach(el=>{
-          if(visible(el))block(el.getBoundingClientRect());
+          if(visible(el))blockHero(el.getBoundingClientRect());
         });
       }
       function clear(point){
@@ -108,10 +112,29 @@
       return null;
     }
 
-    let g,mode='',position=null,path=[],wait=0,speed=0,maxSpeed=90,face=1,opacity=1;
+    let g,mode='',position=null,path=[],wait=0,speed=0,maxSpeed=90,face=1,opacity=1,handoff=false;
     let hop=0,hopLength=.4,hopHeight=10,untilHop=random(2,6),cooldown=0,startled=0;
     let idle='idle',pointer=null,wasInside=false,geometryTime=0,lastScroll=-1,lastW=-1,lastH=-1,hash='';
     const setHop=(length,lift)=>{hop=hopLength=length;hopHeight=lift};
+    function nearestRoute(){
+      if(!position||!g.clear(position))return null;
+      const candidates=[...g.spots].sort((a,b)=>distance(a,position)-distance(b,position));
+      for(const target of candidates.slice(0,mode==='nav'?candidates.length:10)){
+        const route=routeTo(position,target,g);
+        if(route)return route;
+      }
+      return null;
+    }
+    function relocateToMode(jump){
+      const route=nearestRoute();
+      handoff=Boolean(jump&&route);
+      if(!route){opacity=0;return}
+      path=route;maxSpeed=handoff?720:250;wait=0;
+      if(handoff){
+        if(!hop)setHop(.48,16);
+        untilHop=8;
+      }
+    }
     function choose(away){
       if(!g.spots.length){path=[];return}
       let candidates=g.spots.filter(p=>distance(p,position)>34);
@@ -139,8 +162,8 @@
     function poke(px,py){
       if(cooldown>0||!position||!g)return;
       cooldown=random(1.3,2.1);startled=.42;untilHop=random(3.5,8);
-      setHop(.44,16);
-      choose({x:px??position.x,y:py??position.y});
+      if(!handoff||!hop)setHop(.44,16);
+      if(!handoff)choose({x:px??position.x,y:py??position.y});
     }
     function hit(px,py){
       if(!position||opacity<.8||!actor.node.isConnected||getComputedStyle(actor.node).visibility==='hidden')return false;
@@ -172,28 +195,29 @@
         geometryTime-=dt;
         const changed=lastScroll!==scrollY||lastW!==innerWidth||lastH!==innerHeight||hash!==location.hash;
         if(!g||changed||geometryTime<=0){
-          const next=geometry(),relocate=mode!==next.mode;
-          g=next;geometryTime=.2;mode=g.mode;
+          const next=geometry(),hasSpots=next.spots.length>0;
+          const needsNav=position&&hasSpots&&next.mode==='nav'&&position.y>bar.getBoundingClientRect().bottom&&!handoff;
+          const relocate=hasSpots&&mode!==next.mode,launch=(mode==='hero'&&next.mode==='nav')||needsNav;
+          g=next;geometryTime=.2;
+          if(hasSpots)mode=g.mode;
           lastScroll=scrollY;lastW=innerWidth;lastH=innerHeight;hash=location.hash;
           if(!position&&g.spots.length){position=pick(g.spots);wait=random(.6,2.3)}
-          else if(position&&(relocate||path.length&&!g.segment(position,path[0]))){
+          else if(position&&(relocate||needsNav||path.length&&!g.segment(position,path[0]))){
             path=[];
-            if(relocate&&g.spots.length){
-              const target=g.spots.reduce((a,b)=>distance(a,position)<distance(b,position)?a:b);
-              const route=g.clear(position)?routeTo(position,target,g):null;
-              if(route){path=route;maxSpeed=250;wait=0}
-              else opacity=0;
+            if(g.spots.length&&(relocate||needsNav||handoff)){
+              relocateToMode(launch||(!relocate&&handoff));
             }else choose();
           }
         }
         if(!position||!g.spots.length){actor.node.style.opacity='0';return}
-        if(!g.clear(position)||opacity===0){
+        const hiddenRelocation=!g.clear(position)||opacity===0;
+        if(hiddenRelocation){
           // Never flash over content during resize or a fast scroll.
           position=g.spots.reduce((a,b)=>distance(a,position)<distance(b,position)?a:b);
-          path=[];opacity=.001;wait=.7;speed=0;
+          path=[];opacity=.001;wait=.7;speed=0;handoff=false;
         }
-        opacity=Math.min(1,opacity+dt*5);
-        actor.node.style.opacity=String(opacity);
+        if(!hiddenRelocation)opacity=Math.min(1,opacity+dt*5);
+        actor.node.style.opacity=hiddenRelocation?'0':String(opacity);
         cooldown=Math.max(0,cooldown-dt);startled=Math.max(0,startled-dt);
         if(pointer){
           const inside=hit(pointer.x,pointer.y);
@@ -202,7 +226,8 @@
         }
         if(path.length){
           const next=path[0],d=distance(position,next);
-          speed=Math.min(maxSpeed,speed+dt*280,Math.max(30,Math.sqrt(d*430)));
+          const acceleration=handoff?2000:280;
+          speed=Math.min(maxSpeed,speed+dt*acceleration,Math.max(30,Math.sqrt(d*(handoff?4000:430))));
           const step=Math.min(d,speed*dt);
           if(d){
             if(Math.abs(next.x-position.x)>2)face=next.x>position.x?1:-1;
@@ -210,14 +235,14 @@
           }
           if(d<=step+.01){
             path.shift();
-            if(!path.length){wait=mode==='hero'?random(.9,3.9):random(2.5,6.5);idle=pick(['idle','look','sniff']);speed=0}
+            if(!path.length){handoff=false;wait=mode==='hero'?random(.9,3.9):random(2.5,6.5);idle=pick(['idle','look','sniff']);speed=0}
           }
         }else{
           wait-=dt;
           if(wait<=0)choose();
         }
         untilHop-=dt;
-        if(untilHop<=0){
+        if(untilHop<=0&&!handoff){
           if(Math.random()<.65)setHop(random(.32,.49),random(7,13));
           untilHop=random(3,8);
         }
@@ -226,7 +251,7 @@
         const lifted={x:position.x,y:position.y-lift};
         actor.x=position.x;actor.y=g.clear(lifted)?lifted.y:position.y;actor.face=face;
         actor.sx=actor.sy=1;actor.rot=0;
-        actor.play(startled>.25?'eep':hop?'hop':path.length?'walk':idle,{fps:path.length?10:5});
+        actor.play(startled>.25?'eep':(handoff||hop)?'hop':path.length?'walk':idle,{fps:path.length?10:5});
       }
     };
   });

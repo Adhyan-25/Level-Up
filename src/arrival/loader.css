@@ -21,4 +21,4 @@ body:has(#initial-loader.landing) .brand img{visibility:hidden}
 #initial-loader .loader-skip{font:600 12px var(--mono);color:var(--soft);padding:6px 12px;text-decoration:underline;text-underline-offset:3px}
 #initial-loader.landing .loader-play,#initial-loader.landing .loader-skip{pointer-events:none}
 @media(max-height:490px){#initial-loader .loader-play-label,#initial-loader .loader-skip{font-size:11px}#initial-loader .loader-skip{padding:2px 8px}}
-@media(prefers-reduced-motion:reduce){#initial-loader .loader-play-label{display:none}}
+@media(prefers-reduced-motion:reduce){#initial-loader .loader-play-label{display:block}}

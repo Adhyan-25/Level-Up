@@ -2,67 +2,36 @@
   const home = document.getElementById('home');
   if (!home) return;
   const frames = [...home.querySelectorAll('.store-preview')];
-  const motion = home.querySelector('#home-preview-motion');
-  const lab = home.querySelector('.lab-art');
   const loader = document.querySelector('#initial-loader');
-  if (frames.length && motion && lab) {
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let paused = preference.matches, playing = false, inView = false, timer = null;
-    let elapsed = 0, last = 0;
-    const ready = new Set();
-    const updateLabel = () => {
-      motion.textContent = paused ? 'Play previews' : 'Pause previews';
-    };
-    const canPlay = () => !preference.matches && !paused && inView && !document.hidden && (!loader || loader.hidden) && home.offsetWidth > 0 && ready.size > 0;
-    const draw = now => {
-      if (!canPlay()) { playing = false; timer = null; return; }
-      if (last) elapsed += Math.max(0, now - last);
-      last = now;
-      const cycle = elapsed % 20000;
-      const ratio = Math.max(0, Math.min(1, Math.min((cycle - 3200) / 10000, (20000 - cycle) / 4500)));
-      for (const frame of ready) {
-        const max = Math.max(0, frame.offsetHeight - frame.parentElement.clientHeight);
-        frame.style.transform = 'translateY(' + Math.round(-max * ratio) + 'px)';
-      }
-      timer = requestAnimationFrame(draw);
-    };
-    const sync = () => {
-      updateLabel();
-      if (canPlay() && !playing) {
-        playing = true; last = 0; timer = requestAnimationFrame(draw);
-      } else if (!canPlay() && playing) {
-        cancelAnimationFrame(timer); timer = null; playing = false;
-      }
-    };
-    for (const frame of frames) {
-      const mount = () => {
-        if (!frame.naturalWidth) return;
-        frame.parentElement.setAttribute('data-ready', '');
-        ready.add(frame);
-        motion.hidden = preference.matches;
-        sync();
-      };
-      frame.addEventListener('load', mount, {once:true});
-      if (frame.complete) mount();
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const optimized = home.querySelector('.lab-with-guidance .store-preview');
+  let previewMotion, played = false, inView = false;
+  function stopMotion(){ previewMotion?.cancel(); previewMotion=null; }
+  function present(){
+    if(played || preference.matches || !inView || document.hidden || (loader && !loader.hidden) || !optimized?.parentElement.hasAttribute('data-ready')) return;
+    played=true;
+    const travel=Math.min(36,Math.max(0,optimized.offsetHeight-optimized.parentElement.clientHeight));
+    if(travel && optimized.animate) previewMotion=optimized.animate([{transform:'translateY(0)'},{transform:'translateY(-'+travel+'px)',offset:.52},{transform:'translateY(0)'}],{duration:2800,easing:'ease-in-out'});
+  }
+  for(const frame of frames){
+    const screen=frame.parentElement, status=screen.querySelector('.lab-wait');
+    screen.setAttribute('aria-busy','true');
+    status?.setAttribute('role','status');
+    function settled(ok){
+      screen.setAttribute('aria-busy','false');
+      if(ok){ screen.setAttribute('data-ready',''); screen.removeAttribute('data-error'); present(); }
+      else { screen.setAttribute('data-error',''); screen.removeAttribute('data-ready'); if(status) status.textContent='Preview unavailable — open store'; }
     }
-    motion.addEventListener('click', () => { paused = !paused; sync(); });
-    preference.addEventListener('change', event => {
-      motion.hidden = event.matches || !ready.size;
-      if (event.matches) {
-        paused = true;
-        elapsed = 0;
-        for (const frame of ready) frame.style.transform = '';
-      }
-      sync();
-    });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries => { inView = entries.some(entry => entry.isIntersecting); sync(); }, {threshold: .15}).observe(lab);
-    } else inView = true;
-    document.addEventListener('visibilitychange', sync);
-    if (loader) new MutationObserver(sync).observe(loader, { attributes: true, attributeFilter: ['hidden'] });
-    window.addEventListener('resize', () => { sync(); });
-    window.addEventListener('hashchange', sync);
-    updateLabel();
+    frame.addEventListener('load',()=>settled(Boolean(frame.naturalWidth)),{once:true});
+    frame.addEventListener('error',()=>settled(false),{once:true});
+    if(frame.complete) settled(Boolean(frame.naturalWidth));
+  }
+  if(optimized){
+    if('IntersectionObserver' in window) new IntersectionObserver(entries=>{inView=entries.some(e=>e.isIntersecting);if(inView)present();else stopMotion();},{threshold:.15}).observe(optimized.parentElement);
+    else {inView=true;present();}
+    preference.addEventListener('change',()=>{if(preference.matches)stopMotion();});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMotion();else present();});
+    if(loader)new MutationObserver(present).observe(loader,{attributes:true,attributeFilter:['hidden']});
   }
   const tour = home.querySelector('#home-quick-tour');
   const launcher = document.getElementById('quick-tour');

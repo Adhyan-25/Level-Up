@@ -8,6 +8,7 @@ let finish = 0;
 let touchStart;
 
 function selectFinish(index) {
+  const previous=finish;
   finish = (index + finishes.length) % finishes.length;
   const selected = finishes[finish];
   finishes.forEach((button, i) => {
@@ -17,6 +18,7 @@ function selectFinish(index) {
   find('output').textContent = selected.getAttribute('aria-label');
   find('.counter').textContent = '0' + (finish + 1) + ' / 03';
   document.documentElement.style.setProperty('--accent', getComputedStyle(selected).getPropertyValue('--swatch'));
+  if(previous!==finish) find('.dial')?.style.setProperty('--dial-angle',String(finish*24)+'deg');
 }
 finishes.forEach((button, index) => button.onclick = () => selectFinish(index));
 stage.onpointerdown = e => { touchStart = e.clientX; };
@@ -42,19 +44,39 @@ const details = [
   ['shutter', 'The shutter.', 'The raised red button sits just above the top plate. Find it by touch while you compose.', 'Red shutter and knurled dial on the Silver camera'],
   ['grip', 'The grip.', 'A narrow ridge of ribbed rubber gives your fingertips a place to rest.', 'Ribbed front grip on the Ocean camera']
 ];
-let detail = 0;
-function step(direction) {
-  detail = (detail + direction + details.length) % details.length;
-  const [file, title, caption, alt] = details[detail];
-  const picture = find('.detail img');
+let detail = 0, requestedDetail = 0, detailRequest = 0;
+function cancelGalleryMotion(){
+  [find('.detail img'),find('.gallery-copy h2'),find('.gallery-copy p')].forEach(el=>el?.getAnimations().forEach(animation=>animation.cancel()));
+}
+minimal.addEventListener('change',e=>{if(e.matches){cancelGalleryMotion();product.style.transform='';}});
+async function step(direction) {
+  requestedDetail = (requestedDetail + direction + details.length) % details.length;
+  const next=requestedDetail, request=++detailRequest;
+  const [file, title, caption, alt] = details[next];
+  const picture=find('.detail img'), holder=picture.parentElement;
+  const copy=find('.gallery-copy'), heading=copy.querySelector('h2'), description=copy.querySelector('p');
+  let status=copy.querySelector('.gallery-status');
+  if(!status){status=document.createElement('span');status.className='gallery-status';status.setAttribute('role','status');copy.append(status);}
+  status.textContent='';
+  holder.setAttribute('aria-busy','true');
+  const image=new Image();
+  image.src=file+'.webp';
+  try{await image.decode();}catch{
+    if(request===detailRequest){holder.setAttribute('aria-busy','false');requestedDetail=detail;status.textContent='Image unavailable. Try again.';}
+    return;
+  }
+  if(request!==detailRequest)return;
+  detail=next;
+  holder.setAttribute('aria-busy','false');
+  cancelGalleryMotion();
   picture.src = file + '.webp';
   picture.alt = alt;
-  find('.gallery-copy h2').textContent = title;
-  find('.gallery-copy p').textContent = caption;
+  heading.textContent = title;
+  description.textContent = caption;
   find('.arrows span').textContent = '0' + (detail + 1) + ' / 03';
   if (!minimal.matches) {
-    picture.getAnimations().forEach(a => a.cancel());
-    picture.animate([{opacity:.55, transform:'scale(1.06)'},{opacity:1, transform:'scale(1)'}], {duration:380,easing:'ease-out'});
+    picture.animate([{opacity:.65,transform:'scale(1.035)'},{opacity:1,transform:'scale(1)'}],{duration:300,easing:'ease-out'});
+    [heading,description].forEach(el=>el.animate([{opacity:.55,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'ease-out'}));
   }
 }
 find('.arrows button:first-child').onclick = () => step(-1);
@@ -62,25 +84,65 @@ find('.arrows button:last-child').onclick = () => step(1);
 
 const viewer = find('#viewer');
 const wrap = find('#canvas-wrap');
-let model;
+const modelControls = ['#left','#reset','#right'].map(find);
+let model, request = 0;
+function modelState(state, message) {
+  const busy = state === 'loading';
+  wrap.dataset.modelState = state;
+  wrap.setAttribute('aria-busy', String(busy));
+  modelControls.forEach(button => button.disabled = state !== 'ready');
+  if (message) {
+    const status = document.createElement('span');
+    status.className = 'model-status';
+    status.setAttribute('role','status');
+    status.textContent = message;
+    if (busy) {
+      const poster = document.createElement('img');
+      poster.className = 'model-poster';
+      poster.src = images[finish].getAttribute('src');
+      poster.alt = '';
+      poster.width = 1120;
+      poster.height = 870;
+      poster.decoding = 'async';
+      wrap.replaceChildren(poster,status);
+    } else {
+      wrap.replaceChildren(status);
+    }
+  }
+}
+modelControls.forEach(button => button.disabled = true);
 find('#exit3d').onclick = () => viewer.close();
-function loadModel() {
-  return new Promise((resolve, reject) => {
-    const code = document.createElement('script');
-    code.src = 'viewer.js';
-    code.onload = () => resolve(window.loadForma(wrap));
-    code.onerror = reject;
-    document.head.append(code);
-  });
+async function loadModel() {
+  if (typeof window.loadForma !== 'function') {
+    await new Promise((resolve,reject) => {
+      const code = document.createElement('script');
+      code.src = 'viewer.js';
+      code.onload = resolve;
+      code.onerror = () => { code.remove(); reject(new Error('Viewer script unavailable.')); };
+      document.head.append(code);
+    });
+  }
+  return window.loadForma(wrap);
 }
 find('#inspect').onclick = async () => {
+  const id = ++request;
   viewer.showModal();
   try {
-    model ??= loadModel();
+    if (!model) {
+      modelState('loading','Loading the model.');
+      model = loadModel();
+    } else {
+      const poster = wrap.querySelector('.model-poster');
+      if (poster) poster.src = images[finish].getAttribute('src');
+    }
     const show = await model;
-    if (viewer.open) show(finish);
+    if (viewer.open && id === request) {
+      show(finish);
+      modelState('ready');
+    }
   } catch {
+    if (id !== request) return;
     model = undefined;
-    wrap.textContent = 'The 3D view needs WebGL 2. Close this window to explore the product photos.';
+    modelState('error','The 3D view is unavailable. Close and retry, or explore the product photos.');
   }
 };

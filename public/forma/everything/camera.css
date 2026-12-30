@@ -86,3 +86,19 @@ footer{border-top:1px solid #0004;font-size:14px}
 #canvas-wrap canvas{width:100%;height:100%;position:absolute;inset:0;cursor:grab}
 #canvas-wrap canvas:active{cursor:grabbing}
 @media(max-width:450px){#inspect{font-size:13px}.focal,.counter{font-size:10px}}
+
+.dial{transform:rotate(var(--dial-angle,0deg));transition:transform .3s cubic-bezier(.2,.78,.2,1)}
+.options button::before{transition:transform .18s ease-out,box-shadow .18s ease-out}
+.options button:is(:hover,:focus-visible)::before{transform:scale(1.08)}
+.options button:active::before{transform:scale(.94)}
+#add{transition:transform .18s ease-out}
+#add:active{transform:scale(.97)}
+.gallery-status{display:block;font-size:13px;color:var(--accent)}
+#canvas-wrap[data-model-state="loading"]{overflow:hidden;background:radial-gradient(ellipse at center,#fffaf0,transparent 72%)}
+#canvas-wrap .model-poster{position:absolute;inset:0;margin:auto;width:min(86%,600px);height:auto;max-height:calc(100% - 48px);object-fit:contain;opacity:.82;pointer-events:none}
+#canvas-wrap .model-status{position:relative;z-index:1;text-align:center;padding:6px 12px;font-size:14px;line-height:1.4}
+#canvas-wrap[data-model-state="loading"] .model-status{align-self:end;margin:0 8px 12px;background:var(--paper);border:1px solid #19191433;border-radius:20px}
+#canvas-wrap[data-model-state="ready"] canvas{animation:forma-model-in .32s cubic-bezier(.22,.75,.28,1)}
+@keyframes forma-model-in{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+#viewer button:disabled{opacity:.38;cursor:default}
+@media(prefers-reduced-motion:reduce){#canvas-wrap[data-model-state="ready"] canvas{animation:none}.options button::before,#add{transform:none!important}}

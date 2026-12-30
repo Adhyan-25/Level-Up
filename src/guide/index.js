@@ -37,6 +37,7 @@
     by('research').dataset.current=active;
     for(const control of [skills,tips,coach])control.removeAttribute('aria-current');
     if(location.hash==='#research'){
+      q('header nav [href="#results"]').removeAttribute('aria-current');
       const current=active==='coach'?coach:active==='tips'?tips:skills;
       current.setAttribute('aria-current','page');
       document.title='Level Up — '+title;

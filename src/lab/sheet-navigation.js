@@ -16,6 +16,10 @@
   window.openLevelUpSheet=openSheet;
   for(const b of buttons)b.addEventListener('click',()=>openSheet(b.dataset.notebook));
   for(const a of document.querySelectorAll('[data-goto]'))a.addEventListener('click',()=>openSheet(a.dataset.goto));
-  const route=new URLSearchParams(location.search).get('lab');
-  openSheet(buttons.some(b=>b.dataset.notebook===route)?route:'catalog',false);
-
+  function restoreSheet(){
+    const route=new URLSearchParams(location.search).get('lab');
+    const name=buttons.some(b=>b.dataset.notebook===route)?route:'catalog';
+    openSheet(name,false);
+  }
+  window.addEventListener('popstate',()=>{if(location.hash==='#research')restoreSheet()});
+  restoreSheet();

@@ -28,7 +28,7 @@
             top:rect.top-pad,bottom:rect.bottom+height+pad});
       }
       labels.forEach(el=>textRects(el).forEach(block));
-      bar.querySelectorAll('.brand,#quick-tour').forEach(el=>{if(visible(el))block(el.getBoundingClientRect())});
+      bar.querySelectorAll('.brand,.repo-star').forEach(el=>{if(visible(el))block(el.getBoundingClientRect())});
       const home=visible(hero)?hero.getBoundingClientRect():null;
       const heroActive=home && home.bottom>Math.max(head.bottom+height+8,bottom*.29);
       if(home && home.bottom>head.bottom){
@@ -195,6 +195,8 @@
         geometryTime-=dt;
         const changed=lastScroll!==scrollY||lastW!==innerWidth||lastH!==innerHeight||hash!==location.hash;
         if(!g||changed||geometryTime<=0){
+          // A resize can leave an idle mascot stranded at its previous lane position.
+          if(lastW!==innerWidth && position && !path.length)wait=Math.min(wait,.6);
           const next=geometry(),hasSpots=next.spots.length>0;
           const needsNav=position&&hasSpots&&next.mode==='nav'&&position.y>bar.getBoundingClientRect().bottom&&!handoff;
           const relocate=hasSpots&&mode!==next.mode,launch=(mode==='hero'&&next.mode==='nav')||needsNav;

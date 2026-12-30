@@ -85,22 +85,14 @@
   .rendered:hover .open-preview span[aria-hidden],.rendered:focus-visible .open-preview span[aria-hidden] {translate:.16rem 0}
   .design-evidence summary:hover,.coach-validation summary:hover {color:#86651F}
  }
- [data-editorial-reveal]{transition-property:opacity,transform,scale,background-color,box-shadow,background-size;transition-duration:.24s;transition-timing-function:ease-out}
- @keyframes editorial-reveal{
-   0%{opacity:var(--editorial-edge-opacity,.12);translate:0 1.5rem}
-   22%,78%{opacity:1;translate:0 0}
-   to{opacity:var(--editorial-edge-opacity,.12);translate:0 -1.5rem}
- }
- @supports (animation-timeline:view()) and (animation-range:entry 0% exit 100%){
+
+ @keyframes editorial-reveal{from{translate:0 14px}to{translate:0 0}}
+ @supports (animation-timeline:view()) and (animation-range:entry 0% entry 90%){
    [data-editorial-reveal]{
-    animation:editorial-reveal 1s linear both;
-    animation-timeline:view(block calc(var(--editorial-header-h) + 2rem) 2.5rem);
-    animation-range:entry 0% exit 100%;
+     animation:editorial-reveal 1s ease-out both;
+     animation-timeline:view();
+     animation-range:entry 0% entry 90%;
    }
- }
- @supports not ((animation-timeline:view()) and (animation-range:entry 0% exit 100%)){
-   [data-editorial-reveal].editorial-edge-top {opacity:.25;translate:0 -1.1rem}
-   [data-editorial-reveal].editorial-edge-bottom {opacity:.25;translate:0 1.1rem}
  }
  [data-editorial-reveal]:focus-within,[data-editorial-reveal]:focus,
  body:has(#tour-panel:not([hidden])) [data-editorial-reveal] {opacity:1;translate:none;animation:none;transition:none}

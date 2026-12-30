@@ -279,3 +279,24 @@
   paint();
 })();
 
+
+// Keep the optional mascot off the splash and reduced-motion load paths.
+;(() => {
+  const loader = document.querySelector('#initial-loader');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const observer = new MutationObserver(start);
+  function start() {
+    if (!loader.hidden || motion.matches) return;
+    observer.disconnect();
+    motion.removeEventListener('change', start);
+    for (const src of ['vendor/piixpal.min.js', 'pals.js']) {
+      const script = document.createElement('script');
+      script.async = false;
+      script.src = src;
+      document.head.append(script);
+    }
+  }
+  observer.observe(loader, {attributes:true, attributeFilter:['hidden']});
+  motion.addEventListener('change', start);
+  start();
+})();

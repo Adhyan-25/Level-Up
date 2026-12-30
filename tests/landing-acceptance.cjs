@@ -106,16 +106,13 @@ function deferred(){let resolve;const promise=new Promise(r=>resolve=r);return {
       try{
         await ready(p);
         await landing(p,width+' landing');
-        await p.locator('#quick-tour').click();
-        await p.locator('#walk-next').waitFor({state:'visible'});
-        const status=await p.locator('.walk-controls [role=status]').textContent();
-        check(width+' Quick Tour step count',()=>assert.equal(status.trim(),'Step 1 of 4'));
-        await landing(p,width+' Quick Tour step 1');
-        await group(width+' tour ready routes',async()=>{
-          await visibleAfterNav(p,'#walk-next','#catSearch','#research','catalog');
-          await visibleAfterNav(p,'#walk-next','#prompt-task','#research','tips');
-          await visibleAfterNav(p,'#walk-next','#planTask','#research','coach');
-          await visibleAfterNav(p,'#walk-next','#results h1','#results');
+        await group(width+' GitHub replaces Quick tour',async()=>{
+          assert.equal(await p.locator('#quick-tour,#home-quick-tour,.walk-controls').count(),0);
+          const star=p.locator('header').getByRole('link',{name:'Star on GitHub',exact:true});
+          assert(await star.isVisible());
+          assert.equal(await star.getAttribute('href'),'https://github.com/Adhyan-25/Level-Up');
+          assert.equal(await star.getAttribute('target'),'_blank');
+          assert.match(await star.getAttribute('rel'),/\bnoopener\b/);
         });
         await group(width+' ordinary route clicks render without artificial wait',async()=>{
           await visibleAfterNav(p,'header nav [href="#research"]','#catSearch','#research','catalog');

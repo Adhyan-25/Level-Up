@@ -25,7 +25,9 @@ const url=require('node:url').pathToFileURL(path.resolve('dist/index.html')).hre
   }
   await open()
   for(const tab of ['Tab','Shift+Tab']){
+   if(tab==='Tab'){await key(tab);await focused('#loader-title')}
    await key(tab);await focused('#loader-hop')
+   if(tab==='Shift+Tab'){await key(tab);await focused('#loader-title')}
    await key(tab);await focused('#loader-skip')
   }
   await key('Escape');await focused('header .brand')

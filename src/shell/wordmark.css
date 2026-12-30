@@ -1,11 +1,11 @@
 body>header .brand .wordmark-art{position:relative;display:block;flex:none}
 body>header .brand .wordmark-art>img{display:block}
 .wordmark-art>[data-wordmark-brush]{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;visibility:hidden}
-body>header .brand .wordmark-art.is-brushing>img{opacity:0}
+.wordmark-art.is-brushing>img{opacity:0}
 .wordmark-art.is-brushing>[data-wordmark-brush]{visibility:visible}
-body:has(#initial-loader.landing) .wordmark-art>[data-wordmark-brush]{visibility:hidden}
+body:has(#initial-loader.landing) header .wordmark-art>[data-wordmark-brush]{visibility:hidden}
 body>header .brand:hover{transform:none}
 @media(prefers-reduced-motion:reduce){
-  body>header .brand .wordmark-art.is-brushing>img{opacity:1}
+  .wordmark-art.is-brushing>img{opacity:1}
   .wordmark-art.is-brushing>[data-wordmark-brush]{visibility:hidden}
 }

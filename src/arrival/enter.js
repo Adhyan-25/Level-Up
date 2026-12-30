@@ -1,7 +1,7 @@
 (() => {
   const loader=document.getElementById('initial-loader')
   const art=loader.querySelector('.splash-art')
-  const title=loader.querySelector('img')
+  const title=loader.querySelector('#loader-title')
   const target=document.querySelector('header .brand img')
   const brand=target.closest('.brand')
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -16,8 +16,9 @@
       finish()
     }else if(e.key==='Tab'){
       e.preventDefault()
-      const active=document.activeElement
-      const next=active===play?skip:active===skip?play:e.shiftKey?skip:play
+      const controls=[title,play,skip]
+      const index=controls.indexOf(document.activeElement)
+      const next=index<0?(e.shiftKey?skip:title):controls[(index+(e.shiftKey?2:1))%3]
       next.focus({preventScroll:true})
     }
   }
@@ -48,7 +49,7 @@
   function resized(){if(moving)finish()}
   function land(){
     if(moving||loader.hidden)return
-    if(reduced.matches||!title.animate||!title.complete)return finish()
+    if(reduced.matches||!title.animate||!title.firstElementChild.complete)return finish()
     moving=true
     const start=title.getBoundingClientRect(),end=target.getBoundingClientRect()
     if(!start.width||!end.width||end.bottom<0)return finish()
@@ -57,10 +58,10 @@
     flight=title.animate([
       {transform:'translate(0,0) scale(1)'},
       {transform:'translate('+x+'px,'+y+'px) scale('+k+')'}
-    ],{duration:660,easing:'cubic-bezier(.67,0,.16,1)',fill:'both'})
+    ],{duration:450,easing:'cubic-bezier(.67,0,.16,1)',fill:'both'})
     flight.onfinish=finish
     clearTimeout(timer)
-    timer=setTimeout(finish,800)
+    timer=setTimeout(finish,950)
   }
   function start(trigger=null){
     // The hidden state ends prior CSS animations; flush it before replaying.
@@ -71,8 +72,9 @@
     replayTrigger=trigger
     document.addEventListener('keydown',splashKey,true)
     window.addEventListener('resize',resized)
-    timer=setTimeout(land,reduced.matches?300:2170)
+    timer=setTimeout(land,reduced.matches?300:1630)
   }
+  title.addEventListener('click',land)
   play.addEventListener('click',hop)
   skip.addEventListener('click',finish)
   loader.addEventListener('click',e=>{if(e.target===loader)finish()})

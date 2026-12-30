@@ -17,7 +17,6 @@
   "app.js": [
     "shell/bootstrap.js",
     "home/interactions.js",
-    "shell/wordmark.js",
     "studies/design.js",
     "shell/reveal.js",
     "guide/extended-tour.js",
@@ -59,7 +58,8 @@
     "guide/terms.css"
   ],
   "arrival.js": [
-    "arrival/enter.js"
+    "arrival/enter.js",
+    "shell/wordmark.js"
   ],
   "correction.js": [
     "coach/correction.js"

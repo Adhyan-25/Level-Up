@@ -33,12 +33,4 @@
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMotion();else present();});
     if(loader)new MutationObserver(present).observe(loader,{attributes:true,attributeFilter:['hidden']});
   }
-  const tour = home.querySelector('#home-quick-tour');
-  const launcher = document.getElementById('quick-tour');
-  if (tour && launcher) {
-    tour.addEventListener('click', () => launcher.click());
-    const sync = () => { tour.textContent = launcher.textContent.trim(); };
-    sync();
-    new MutationObserver(sync).observe(launcher, { childList: true, characterData: true, subtree: true });
-  }
 })();

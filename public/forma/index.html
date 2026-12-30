@@ -3,32 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="../icon.svg"><title>Prompt alone vs Everything · Level Up</title>
+<link rel="icon" href="../icon.svg"><title>Prompt alone vs Optimized · Level Up</title>
 <link rel="stylesheet" href="compare.css">
 </head>
 <body>
 <header><a href="../index.html#home">← Level Up</a><span>FORMA C1 &nbsp; / &nbsp; CAMERA STORE</span></header>
 <main>
-<h1>One camera. Two builds.</h1>
-<p>Try the same task in both stores. Pick Ocean blue, add two cameras and check the subtotal. Each store has a separate bag.</p>
-<div class="pair">
-  <section>
-    <h2><a href="plain/index.html">Prompt alone ↗</a></h2>
-    <iframe title="Prompt alone camera store" src="plain/index.html" sandbox="allow-scripts"></iframe>
-    <p>One fresh coding session received the brief and a single-file delivery instruction. It drew its own camera in SVG. The submitted page is unchanged.</p>
-  </section>
-  <section>
-    <h2><a href="everything/index.html">Everything ↗</a></h2>
-    <iframe title="Everything camera store" src="everything/index.html" sandbox="allow-scripts"></iframe>
-    <p>The lead agent directed the design, built the camera in Blender and integrated a subagent’s shopping bag. Project rules, design guidance and browser checks shaped the result. The interactive showcase includes later presentation polish; the recorded study evidence remains unchanged.</p>
-  </section>
+<div class="heading">
+  <h1>One camera. Two builds.</h1>
+  <div class="modes" role="group" aria-label="Comparison mode">
+    <button aria-pressed="true" aria-controls="compare">Compare</button>
+    <button aria-pressed="false" aria-controls="live">Try both</button>
+  </div>
 </div>
-<details open><summary>What changed in the prompt?</summary>
+<div id="compare">
+  <div class="labels">
+    <button data-split="100">Prompt alone</button>
+    <button data-split="50" aria-label="Show both builds">50 / 50</button>
+    <button data-split="0">Optimized</button>
+  </div>
+  <div class="stage">
+    <img src="everything.webp" alt="Optimized store with a rendered 3D camera">
+    <img class="plain" src="plain.webp" alt="Prompt-only store with a drawn camera">
+    <div class="divider" aria-hidden="true"><span>↔</span></div>
+    <input type="range" min="0" max="100" value="50" aria-label="Amount of prompt-only design visible">
+  </div>
+  <p>Drag to compare. The optimized build used extra tools, 3D renders and later edits. Time and cost weren’t tracked for it.</p>
+</div>
+<div id="live" hidden>
+  <div class="pair">
+    <section>
+      <h2><a href="plain/index.html">Prompt alone ↗</a></h2>
+      <iframe title="Prompt alone camera store" data-src="plain/index.html" sandbox="allow-scripts"></iframe>
+    </section>
+    <section>
+      <h2><a href="everything/index.html">Optimized ↗</a></h2>
+      <iframe title="Optimized camera store" data-src="everything/index.html" sandbox="allow-scripts"></iframe>
+    </section>
+  </div>
+  <p>Pick Ocean blue in each store. Add two cameras and check the subtotal.</p>
+</div>
+<details><summary>How the builds differ</summary>
   <h3>Shared brief</h3>
   <blockquote>Build a beautiful, front-end-heavy responsive launch site for the fictional FORMA C1, a $349 compact digital camera with a 24 MP sensor, a 28 mm f/2.8 lens and a 3-inch screen. Show the camera prominently. Let me switch between Citrus orange, Silver and Ocean blue, explore an interactive gallery and specifications, and add the chosen finish to a working shopping bag with quantity, removal and subtotal. Make it feel great on desktop and mobile. This is a demo, no payments.</blockquote>
   <h3>Prompt alone · delivery instruction</h3>
   <blockquote>Return a single self-contained offline HTML document with inline CSS and JS. Output only HTML. No tools or external resources.</blockquote>
-  <h3>Everything · design direction</h3>
+  <h3>Optimized · design direction</h3>
   <blockquote>Build a product catalogue cover for a small independent camera maker. Pair oversized black type on warm paper with the physical camera floating across a calibrated frame. Use the camera finish as the only strong color. Give the close-ups a dark, edge-to-edge gallery with short optical captions. Controls should feel as direct as a shutter release. Show the selected finish and price next to purchase controls.</blockquote>
   <h3>What the team used</h3>
   <ul>
@@ -39,4 +59,4 @@
   </ul>
   <p>These examples compare two ways of working. The second had more time, tools, files and contributors. They cannot establish how much any one skill helped. The plain page took about six minutes to generate. Total time and cost for the assisted build were not measured.</p>
 </details>
-</main></body></html>
+</main><script src="compare.js"></script></body></html>

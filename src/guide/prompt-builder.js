@@ -16,7 +16,7 @@
     link.textContent=measured?'See our test results':'Suggested technique · Read the guide';
     link.href=measured?'#prompt-scores':source||modelGuide;
     link.target=measured?'_self':'_blank';
-    link.onclick=measured?e=>{e.preventDefault();by('prompt-scores').scrollIntoView({block:'center'})}:null;
+    link.onclick=measured?e=>{e.preventDefault();by('prompt-scores').closest('details').open=true;by('prompt-scores').scrollIntoView({block:'center'})}:null;
     result.value=[task.value.trim(),extra??measured?.prompt].filter(Boolean).join('\n\n');
     by('send-plan').disabled=by('copy-prompt').disabled=!task.value.trim();
     by('copy-state').textContent='';

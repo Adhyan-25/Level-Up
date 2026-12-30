@@ -19,7 +19,7 @@
   ];
   const pattern=new RegExp(terms.map(([,source])=>'\\b('+source+')\\b').join('|'),'gi');
   const views='main > .page:not(#research), #research [data-sheet]';
-  const prose='h1,h2,h3,h4,p,li,.stack-parts > span';
+  const prose='details[open] p,details[open] li';
   const skip='a,button,label,summary,input,textarea,select,pre,code,kbd,samp,blockquote,table,svg,[role="status"],[aria-live],[aria-hidden="true"],[contenteditable],.sr,.run-log,.run-numbers,.design-metrics,.design-slot,.score-list,.context-term-help,details:not([open])';
   const definitions=new Map();
   let current=null,pinned=false,hideTimer,frame=0;

@@ -32,6 +32,7 @@
       const doc=frame.contentDocument;
       if(!doc||doc.URL!=='about:srcdoc'||doc.querySelector('script')||
          !['category','query','clear','count','empty','workshops'].every(id=>doc.getElementById(id)))return;
+      doc.documentElement.style.userSelect='none';
       entry.update=attachDirectory(doc,data=>receive(entry,data));
       entry.update({state:cache.get(key),position:entry.position});
       if(entry.progress!=null)follow(entry,entry.progress);

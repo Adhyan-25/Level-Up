@@ -1,5 +1,6 @@
 (() => {
   const data = /* INCLUDE data/scores.json */;
+  const usage = /* INCLUDE data/usage.json */;
   const root = document.getElementById('results');
 
   /* INCLUDE results/scoring.js */

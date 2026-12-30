@@ -115,7 +115,12 @@
     bar.hidden = false;
     const active = document.activeElement;
     if (!bar.contains(active) || active.disabled) next.focus({preventScroll:true});
-    if (target) window.scrollBy({top:target.getBoundingClientRect().top-14,behavior:'instant'});
+    if (target) {
+      for (let node=target;node;node=node.parentElement) {
+        if(node.matches('details.more-evidence'))node.open=true;
+      }
+    }
+    if (target) window.scrollBy({top:target.getBoundingClientRect().top - top.getBoundingClientRect().bottom - 14,behavior:'instant'});
   }
   start.addEventListener('click',()=>{
     if (current>=0) return;
@@ -136,4 +141,3 @@
   window.addEventListener('hashchange',()=>{if(!changing)finish(false)});
   top.addEventListener('click',event=>{if(event.target.closest('nav a,.brand'))finish(false)});
 })();
-

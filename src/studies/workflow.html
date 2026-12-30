@@ -1,9 +1,7 @@
 <section class="page lab" id="workflow" aria-label="Workflow">
-    <div class="intro"><div><div class="kicker"><span>Workflow / Study 01</span><span class="tag">Pair verified</span></div><h1>Supplied AGENTS.md vs. default</h1><p>Does a project instruction file change how a model fixes a Taskboard filter?</p><a class="labJump" data-goto="shipping" href="#research">Compare AGENTS.md alone and alongside TDD →</a></div></div>
-    <aside class="lab-context" aria-label="Hard workflow matrix"><strong>Harder task · Six prompt combinations</strong><span>GPT-6.2 Astra · Ultra · 4 min requested budget · Usage/time unavailable</span><a class="labJump" href="research/workflow-matrix-study/index.html">Inspect the 52-check workflow matrix &rarr;</a><a href="research/workflow-matrix-metadata.json">Run settings ↗</a></aside>
-    <div class="lab-context"><strong>One run per version</strong><span>GPT-6.3 Astra · Medium · 6 min limit per run</span></div>
-    <div class="takeaway scoped-no"><strong>Not worth it here <small>Final-output efficiency</small></strong><p>Both fixes passed 16/16. The supplied AGENTS.md run used 5.52 seconds and 5,441 extra tokens. It alone demonstrated a failing test before the edit, which can be valuable for higher-risk work. One pair; price unknown.</p></div>
-    <div class="run-grid"><article class="run-card" data-run="filter-default"><div class="run-heading"><i>A</i><h2>Default prompt</h2><span>Recorded</span></div>
+    <div class="intro"><div><div class="kicker"><span>Workflow / Study 01</span><span class="tag">Pair verified</span></div><h1>Fix a broken filter</h1><p>One run each · Time includes review · Price unknown</p></div></div>
+    <div class="takeaway"><strong>Same score, more time</strong><p>Only the run with rules showed a failing test before the fix. It used 5,441 more tokens.</p></div>
+    <div class="run-grid"><article class="run-card" data-run="filter-default"><div class="run-heading"><i>A</i><h2>Prompt alone</h2><span>Recorded</span></div>
     <div class="run-numbers"><div><b>16<small>/16</small></b><span>Checks passed</span></div><div><b>54.41 s</b><span>Elapsed</span></div><div><b>7,950</b><span>Tokens</span></div></div>
     <div class="run-facts"><div><span>Tested failure before edit</span><strong>No</strong></div><div><span>Model’s own tests</span><code>6/6</code></div></div>
     <p>The run edited filter.js first, added five tests, then ran the full suite once.</p>
@@ -16,7 +14,7 @@
     <div><dt>Final tests on starter</dt><dd>2/6 passed</dd></div>
     <div><dt>Final tests on fix</dt><dd>6/6 passed</dd></div></dl>
     <div class="links"><a href="evidence/study-01/filter-default-receipt.json" target="_blank" rel="noopener">Tool record <span aria-hidden="true">↗</span></a><a href="evidence/study-01/filter-default-checks.json" target="_blank" rel="noopener">Full checks <span aria-hidden="true">↗</span></a></div></details>
-    <div class="links run-links"><a href="evidence/study-01/filter-default-changes.txt" target="_blank" rel="noopener">Code and tests <span aria-hidden="true">↗</span></a><a href="evidence/study-01/filter-default-checks.json" target="_blank" rel="noopener">Verification <span aria-hidden="true">↗</span></a></div></article><article class="run-card" data-run="filter-agents"><div class="run-heading"><i>B</i><h2>With AGENTS.md</h2><span>Recorded</span></div>
+    <div class="links run-links"><a href="evidence/study-01/filter-default-changes.txt" target="_blank" rel="noopener">Code and tests <span aria-hidden="true">↗</span></a><a href="evidence/study-01/filter-default-checks.json" target="_blank" rel="noopener">Verification <span aria-hidden="true">↗</span></a></div></article><article class="run-card" data-run="filter-agents"><div class="run-heading"><i>B</i><h2>Project rules</h2><span>Recorded</span></div>
     <div class="run-numbers"><div><b>16<small>/16</small></b><span>Checks passed</span></div><div><b>59.92 s</b><span>Elapsed</span></div><div><b>13,391</b><span>Tokens</span></div></div>
     <div class="run-facts"><div><span>Tested failure before edit</span><strong>Yes</strong></div><div><span>Model’s own tests</span><code>1/2 → 6/6</code></div></div>
     <p>The first test run caught three incorrect matches. The same case passed after the edit.</p>
@@ -31,6 +29,9 @@
     <div class="links"><a href="evidence/study-01/filter-agents-receipt.json" target="_blank" rel="noopener">Tool record <span aria-hidden="true">↗</span></a><a href="evidence/study-01/filter-agents-checks.json" target="_blank" rel="noopener">Full checks <span aria-hidden="true">↗</span></a></div></details>
     <div class="links run-links"><a href="evidence/study-01/filter-agents-changes.txt" target="_blank" rel="noopener">Code and tests <span aria-hidden="true">↗</span></a><a href="evidence/study-01/filter-agents-checks.json" target="_blank" rel="noopener">Verification <span aria-hidden="true">↗</span></a></div></article></div>
     
+    <details class="more-evidence"><summary>More evidence</summary>
+    <aside class="lab-context" aria-label="Hard workflow matrix"><strong>Harder task · Six prompt combinations</strong><span>GPT-6.2 Astra · Ultra · 4 min requested budget · Usage/time unavailable</span><a class="labJump" href="research/workflow-matrix-study/index.html">Inspect the 52-check workflow matrix &rarr;</a><a href="research/workflow-matrix-metadata.json">Run settings ↗</a></aside>
+    <div class="lab-context"><strong>One run per version</strong><span>GPT-6.3 Astra · Medium · 6 min limit per run</span></div>
     <details class="proof planned"><summary><strong>Prompts and method</strong><span>Study 01</span><b aria-hidden="true">+</b></summary><div class="article">
     <h2>How the pair was run</h2><p>The prompts match exactly. The guided run received the following project file as developer instructions at launch. This tests the effect of supplying the file. Automatic file discovery was outside this experiment. The guided run went first. The default run had no project file.</p>
     <p>Each run started in a fresh session with the same JavaScript and one passing test. Both used the same file and test tools. The clock includes startup and shutdown. Verification time also includes any wait for the other run and the grader. The provider did not report a price.</p>
@@ -1141,4 +1142,5 @@ After the smallest fix, exercise the intersection, an empty result, and Clear. R
     </div></div><div class="lab-links"><span>v22.23.2 · 12:08:59 UTC</span>
     <a target="_blank" rel="noopener" href="evidence/fixtures-01/verify.json">Test receipt <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener" href="evidence/fixtures-01/before.json">Pre-fix run <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener" href="evidence/fixtures-01/cases.txt">Cases <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener" href="evidence/fixtures-01/protocol.json">Frozen hashes <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener" href="evidence/fixtures-01/reviewed.json">Reviewed fixes <span aria-hidden="true">↗</span></a></div>
     
-    </section>
+    </details>
+</section>

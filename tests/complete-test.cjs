@@ -19,8 +19,9 @@ const sum=(rank,fn)=>keys.filter(k=>k.startsWith('run'+rank+'-')&&records[k].rec
  assert.equal(await menus.last().locator('option').count(),20)
  let n=0
  for(const rank of ['12','15','23','47','97','100','127','151']){
+ await p.locator('#to-scores').click()
  const line=p.locator('#score-list>div').nth(++n)
- const expected=sum(rank,total)>sum('default',total)&&sum(rank,passing)>=sum('default',passing)?'Yes':'No'
+ const expected=sum(rank,total)>sum('default',total)&&sum(rank,passing)>=sum('default',passing)?'Yes':sum(rank,total)===sum('default',total)&&sum(rank,passing)>=sum('default',passing)?'Tie':'No'
  assert.equal(await line.locator('strong').innerText(),expected)
  assert.equal(await line.locator('span').evaluate(e=>e.firstChild.textContent),sum(rank,total)+'/60')
  await line.locator('button').click()

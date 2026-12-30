@@ -1,50 +1,110 @@
 <section class="page" aria-label="Welcome" id="home">
-  <div class="intro">
+  <div class="intro home-stop">
     <div class="pitch">
-      <h1>How far can <span>one prompt go?</span></h1>
-      <p>We built the same camera store twice. See what changed with design guidance, AI tools and browser tests.</p>
-      <div class="starts"><a href="downloads/level-up-coach/SKILL.md" download="SKILL.md" class="play"><svg class="download-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M4 16v5h16v-5"/></svg> Download Coach</a><a href="#research" data-goto="coach">Try the planner <svg class="home-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+      <h1>Do AI skills <span>actually help?</span></h1>
+      <p>Compare two builds. See what looks better, passes more tests or takes less time.</p>
+      <div class="starts"><a class="play" href="#results">See results →</a><a href="#studies">All tests →</a></div>
     </div>
     <div class="lab-art" aria-label="FORMA C1 camera store comparison">
-      <div class="lab-kicker"><span>Same prompt, two builds</span><span>FORMA C1</span></div>
+      <div class="lab-kicker"><span>Same brief, two builds</span><span>FORMA C1</span></div>
       <div class="lab-display">
-        <a class="lab-monitor lab-screen-link" href="forma/plain/index.html" aria-label="Open Just Prompt store">
+        <a class="lab-monitor lab-screen-link" href="forma/plain/index.html" aria-label="Open Prompt alone store">
           <div class="lab-bezel">
             <div class="lab-screen">
               <span class="lab-wait">Opening recorded preview</span>
-              <img class="store-preview" src="forma/plain.webp" alt="Just Prompt camera store preview">
+              <img class="store-preview" src="forma/plain.webp" alt="Prompt alone camera store preview">
             </div>
             <div class="lab-monitor-buttons" aria-hidden="true"><i></i><b></b><b></b></div>
           </div>
           <div class="lab-stand" aria-hidden="true"></div>
           <div class="lab-keyboard" aria-hidden="true"></div>
-          <div class="lab-result"><span>Just Prompt</span><span aria-hidden="true">↗</span></div>
+          <div class="lab-result"><span>Prompt alone</span><span aria-hidden="true">↗</span></div>
         </a>
-        <a class="lab-monitor lab-with-guidance lab-screen-link" href="forma/everything/index.html" aria-label="Open Optimized store">
+        <a class="lab-monitor lab-with-guidance lab-screen-link" href="forma/everything/index.html" aria-label="Open Tools + guidance store">
           <div class="lab-bezel">
             <div class="lab-screen">
               <span class="lab-wait">Opening recorded preview</span>
-              <img class="store-preview" src="forma/everything.webp" alt="Optimized camera store preview">
+              <img class="store-preview" src="forma/everything.webp" alt="Tools + guidance camera store preview">
             </div>
             <div class="lab-monitor-buttons" aria-hidden="true"><i></i><b></b><b></b></div>
           </div>
           <div class="lab-stand" aria-hidden="true"></div>
           <div class="lab-keyboard" aria-hidden="true"></div>
-          <div class="lab-result"><span>Optimized</span><span aria-hidden="true">↗</span></div>
+          <div class="lab-result"><span>Tools + guidance</span><span aria-hidden="true">↗</span></div>
         </a>
       </div>
       <div class="lab-caption">
-        <div class="lab-actions"><a href="forma/index.html">Compare both <svg class="home-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+        <div class="lab-actions"><a href="forma/index.html">Slide to compare <svg class="home-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
       </div>
     </div>
+    <button class="next-stop" type="button">Explore skills <span>↓</span></button>
   </div>
-
+  <section class="home-stop story" aria-labelledby="skills-heading">
+    <div class="story-copy">
+      <span class="story-tag">01 / Skills</span>
+      <h2 id="skills-heading">Give your AI a skill.</h2>
+      <p>A skill is a set of instructions your AI can reuse. Five of eight improved the score here.</p>
+      <a href="#research" data-goto="catalog">Browse skills →</a>
+    </div>
+    <div class="story-visual skill-sample">
+      <div class="sample-label">Design checks passed <span>Two runs</span></div>
+      <div class="plain-score">Prompt alone <strong>54/60</strong></div>
+      <button data-trial="127">Impeccable <strong>60/60</strong></button>
+      <button data-trial="100">UI UX Pro Max <strong>58/60</strong></button>
+      <button data-trial="12">Frontend Design <strong>53/60</strong></button>
+      <a href="#scores">All eight scores →</a>
+    </div>
+    <button class="next-stop" type="button">Frontend <span>↓</span></button>
+  </section>
+  <section class="home-stop story" aria-labelledby="front-heading">
+    <div class="story-copy">
+      <span class="story-tag">02 / Frontend</span>
+      <h2 id="front-heading">See the redesign.</h2>
+      <p>In an earlier test, Impeccable passed one more check. It took 8 fewer seconds and 3,332 more tokens.</p>
+      <a href="#design">Try both designs →</a>
+    </div>
+    <div class="story-visual design-sample">
+      <div class="preview-choices" role="group" aria-label="Workshop design">
+        <button aria-pressed="false">Prompt alone</button><button aria-pressed="true">Impeccable</button>
+      </div>
+      <div class="snapshot">
+        <img loading="lazy" src="evidence/design-02/default-desktop.png" alt="Original prompt workshop directory" hidden>
+        <img loading="lazy" src="evidence/design-02/impeccable-desktop.png" alt="Impeccable workshop directory">
+      </div>
+      <div class="sample-label" aria-live="polite"><strong>18/18 checks</strong><span>46.94 s</span><span>10,698 tokens</span></div>
+    </div>
+    <button class="next-stop" type="button">Backend <span>↓</span></button>
+  </section>
+  <section class="home-stop story" aria-labelledby="back-heading">
+    <div class="story-copy">
+      <span class="story-tag">03 / Backend</span>
+      <h2 id="back-heading">Same fix. Less time.</h2>
+      <p>Both booking fixes passed 35/35 checks. Writing tests first used 931 more tokens.</p>
+      <a href="#backend">See the code →</a>
+    </div>
+    <div class="story-visual time-sample">
+      <div class="sample-label">Time without review waits <span>One run</span></div>
+      <div class="time-row">Prompt alone <strong>55.25 s</strong></div>
+      <div class="time-bar"><i></i></div>
+      <div class="time-row">Test-first guidance <strong>29.83 s</strong></div>
+      <div class="time-bar guided"><i></i></div>
+    </div>
+    <button class="next-stop" type="button">Back to top <span>↑</span></button>
+  </section>
+</section>
+<section class="page" id="studies" aria-label="All tests">
   <section class="landing-band" aria-labelledby="studies-title">
     <div class="landing-lead">
-      <h2 id="studies-title">Explore the studies</h2>
+      <h2 id="studies-title">All tests</h2>
       <a href="research/skill-checks.zip" download>Download test results (ZIP)</a>
     </div>
     <div class="landing-grid">
+      <a class="landing-card" href="#backend"><span class="eyeline">CODE</span><h3>Fix a booking bug</h3><span class="landing-arrow">→</span></a>
+      <a class="landing-card" href="#workflow"><span class="eyeline">TIME</span><h3>Fix a broken filter</h3><span class="landing-arrow">→</span></a>
+      <a class="landing-card" href="#design"><span class="eyeline">DESIGN</span><h3>Compare five designs</h3><span class="landing-arrow">→</span></a>
+      <a class="landing-card" href="#frontend"><span class="eyeline">DESIGN</span><h3>Apple Design</h3><span class="landing-arrow">→</span></a>
+      <a class="landing-card" href="#scores"><span class="eyeline">SCORES</span><h3>All eight skills</h3><span class="landing-arrow">→</span></a>
+
       <a class="landing-card" href="#results"><span class="eyeline">FRONTEND</span><h3>8 skills, 2 designs each</h3><span class="landing-arrow" aria-hidden="true"><svg class="home-arrow" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
       <a class="landing-card" href="research/hard-backend-study/index.html"><span class="eyeline">BACKEND</span><h3>Backend reliability</h3><span class="landing-arrow" aria-hidden="true"><svg class="home-arrow" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
       <a class="landing-card" href="research/workflow-matrix-study/index.html"><span class="eyeline">WORKFLOW</span><h3>Compare agent workflows</h3><span class="landing-arrow" aria-hidden="true"><svg class="home-arrow" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
@@ -56,10 +116,5 @@
       <a class="landing-card" href="research/upstream/index.html"><span class="eyeline">CATALOG</span><h3>13 more projects</h3><span class="landing-arrow" aria-hidden="true"><svg class="home-arrow" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
     </div>
   </section>
-  <section class="landing-band" aria-labelledby="tools-title">
-    <div class="landing-lead"><h2 id="tools-title">Tools and guides</h2></div>
-    <div class="landing-grid"><a class="landing-card" href="#research" data-goto="catalog"><span class="eyeline">LIBRARY</span><h3>76 tools and practices</h3><span class="landing-arrow" aria-hidden="true"><svg class="home-arrow" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
-      <a class="landing-card" href="#research" data-goto="tips"><span class="eyeline">PROMPTS &amp; STACKS</span><h3>Build a reusable prompt</h3><span class="landing-arrow" aria-hidden="true"><svg class="home-arrow" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
-      <a class="landing-card" href="research/keywords.html"><span class="eyeline">FIELD GUIDE</span><h3>Prompt vocabulary</h3><span class="landing-arrow" aria-hidden="true"><svg class="home-arrow" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a></div>
-  </section>
+<nav class="more-tests" aria-label="More comparisons"><strong>More tests</strong><a href="research/async-workshops.html">Async workshop study</a><a href="research/keywords.html">Prompt field guide</a><a href="research/context-migration.html">Context migration</a><button type="button" data-open="shipping">Shipping rules</button><button type="button" data-open="pdf">PDF search</button></nav>
 </section>

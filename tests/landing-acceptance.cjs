@@ -82,17 +82,17 @@ async function landing(p,name){
   const labels=await p.locator('#home .lab-result > span:first-child').allTextContents();
   const links=await p.locator('#home .lab-screen-link').evaluateAll(nodes=>nodes.map(n=>[n.getAttribute('href'),n.getAttribute('aria-label')]));
   const kicker=await p.locator('#home .lab-kicker span').first().textContent();
-  check(name+' monitor labels',()=>assert.deepEqual(labels.map(s=>s.trim()),['Just Prompt','Optimized']));
+  check(name+' monitor labels',()=>assert.deepEqual(labels.map(s=>s.trim()),['Prompt alone','Tools + guidance']));
   check(name+' monitor destinations',()=>assert.deepEqual(links.map(x=>x[0]),['forma/plain/index.html','forma/everything/index.html']));
-  check(name+' accessible monitor names',()=>assert.deepEqual(links.map(x=>x[1]),['Open Just Prompt store','Open Optimized store']));
-  check(name+' same-prompt heading',()=>assert.equal(kicker.trim().toLowerCase(),'same prompt, two builds'));
+  check(name+' accessible monitor names',()=>assert.deepEqual(links.map(x=>x[1]),['Open Prompt alone store','Open Tools + guidance store']));
+  check(name+' same-brief heading',()=>assert.equal(kicker.trim().toLowerCase(),'same brief, two builds'));
   const prior=await p.locator('#home-lab-status,#home .method-note,#home-preview-motion').count();
   check(name+' old instructional controls removed',()=>assert.equal(prior,0));
-  const wordCounts=await p.locator('#home .landing-card p').evaluateAll(nodes=>nodes.map(n=>n.textContent.trim().split(/\s+/).length));
+  const wordCounts=await p.locator('#studies .landing-card p').evaluateAll(nodes=>nodes.map(n=>n.textContent.trim().split(/\s+/).length));
   check(name+' card descriptions shortened',()=>assert(wordCounts.reduce((n,x)=>n+x,0)<155,'Old baseline has 155 description words'));
   await group(name+' actual accessible link roles',async()=>{
-    assert.equal(await p.getByRole('link',{name:'Open Just Prompt store',exact:true}).count(),1);
-    assert.equal(await p.getByRole('link',{name:'Open Optimized store',exact:true}).count(),1);
+    assert.equal(await p.getByRole('link',{name:'Open Prompt alone store',exact:true}).count(),1);
+    assert.equal(await p.getByRole('link',{name:'Open Tools + guidance store',exact:true}).count(),1);
   });
   console.log(name+' card-description word counts:',wordCounts);
   await group(name+' loaded preview images remain visibly usable',()=>p.waitForFunction(()=>[...document.querySelectorAll('#home .store-preview')].length===2&&[...document.querySelectorAll('#home .store-preview')].every(img=>img.complete&&img.naturalWidth>0&&getComputedStyle(img).visibility==='visible'&&img.getClientRects().length),{},{timeout:7000}));

@@ -22,8 +22,8 @@ body>header .brand img{width:124px}
 #score-list button{text-align:left;font-weight:670;padding:10px 0}
 #score-list button:hover{text-decoration:underline;text-underline-offset:4px}
 #score-list .yes{color:#3b6810}
-#results .method{margin:24px 0;padding:14px;border:1px solid var(--line);border-radius:7px}
-#results .method p{margin:15px 0;max-width:90ch}
+#scores .method{margin:24px 0;padding:14px;border:1px solid var(--line);border-radius:7px}
+#scores .method p{margin:15px 0;max-width:90ch}
 body button{appearance:none;border-radius:5px;font-family:inherit}
 body button:enabled:hover{background-color:#e8f8c5}
 body .picker-wrap:after{display:none}
@@ -52,5 +52,3 @@ body main select:hover{border-color:#64832e!important}
  body>footer{flex-wrap:wrap;gap:14px}
  #traveller{right:-7px}
 }
-
-

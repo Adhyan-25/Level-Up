@@ -64,7 +64,7 @@
         other.querySelector('select').focus({preventScroll:true});
       });
       foot.append(mark,jump,expand);
-      slot.querySelector(main?'.design-head':'.panelhead').after(host,foot);
+      slot.querySelector(arena?'.reason':main?'.design-head':'.panelhead').after(host,foot);
       return slotState;
     });
     group.first=key=>state[0].item?.key===key;

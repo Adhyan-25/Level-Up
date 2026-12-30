@@ -18,9 +18,9 @@
 /* INCLUDE guide/prompt-builder.js */
 /* INCLUDE guide/study-results.js */
   const sheets={
-    catalog:['Find a skill for your task','A skill gives your AI a reusable set of instructions. Search by what you want to do or sort the list by installs.'],
-    tips:['Try a better prompt','Describe your task, then add one technique. Copy the result into your AI assistant or see our test results below.'],
-    coach:['Get a plan from Coach','Coach suggests tools and checks using local rules. No files leave this tab.'],
+    catalog:['Find a skill for your task','See what each skill does and whether we tested it.'],
+    tips:['Compare prompts','Add one change and compare the results.'],
+    coach:['Get a plan from Coach','Describe your task to get a plan.'],
     shipping:['Does test-first guidance help?','We tested four approaches to the same shipping bug. Try the rules yourself.'],
     pdf:['Search a PDF','We compared two ways to find the answers to 12 questions in the same document.'],
     reading:['Check the sources','Read the published evidence and see where the guidance came from.']

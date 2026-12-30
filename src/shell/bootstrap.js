@@ -86,7 +86,9 @@
         routeAnimation=page.animate([{opacity:.9},{opacity:1}],{duration:165,easing:'ease-out'});
       }
     }
-    const current = navigation.find(a => a.hash === location.hash) || one('.brand');
+    const study = ['#backend','#workflow','#design','#frontend','#scores','#studies'].includes(location.hash);
+    const current = study ? one('header [href="#results"]') :
+      navigation.find(a => a.hash === location.hash) || one('.brand');
     for (const a of navigation) {
       if (a === current) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');

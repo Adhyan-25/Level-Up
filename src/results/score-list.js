@@ -26,11 +26,4 @@ function renderScoreList(container, choose) {
     }
     container.append(line);
   }
-
-  document.getElementById('to-scores').onclick = event => {
-    event.preventDefault();
-    const heading = document.getElementById('scores');
-    heading.focus();
-    heading.scrollIntoView();
-  };
 }

@@ -37,8 +37,6 @@
     <div class="labLinks"><a href="#backend">Compare booking fixes →</a><a href="#workflow">Compare project guidance →</a></div>
   </div>
   <div data-sheet="catalog" hidden>
-    <h2>Find the right tools</h2>
-    <p>Grouped by task area and capability type. Installs show popularity. “Measured” means we tested the entry. “One run” means we only finished one attempt.</p>
     <div class="catalogFilters">
       <label>Search<input id="catSearch" type="search" placeholder="Name, role or repository" maxlength="120"></label>
       <label>Category<select id="catCategory"><option value="">All areas</option></select></label>
@@ -67,7 +65,10 @@
         <div class="output-actions"><button id="copy-prompt" class="labPrimary">Copy prompt</button><button id="send-plan">Plan with Coach</button><span id="copy-state" role="status"></span></div>
       </div>
     </div>
-    <section class="stack-builder" aria-label="Suggested stacks"><div class="eyeline">COMBINE TECHNIQUES</div><h2>Build a stack</h2><p>Combine complementary guidance for your task. These bundles are proposed, not measured as a combined experiment.</p><div id="stack-list"></div></section>
+    <details class="more-evidence"><summary>Combine techniques</summary>
+      <section class="stack-builder" aria-label="Suggested stacks"><div id="stack-list"></div></section>
+    </details>
+    <details class="more-evidence"><summary>Test results</summary>
     <section class="result-block" aria-label="Shipping experiments">
       <h2>Did the extra instructions help?</h2>
       <p id="method-answer"></p>
@@ -81,12 +82,12 @@
         <a href="research/runs.zip" download>Download both studies and the offline checker</a>
       </details>
     </section>
+    </details>
   </div>
 
   <div data-sheet="coach" hidden>
     <div class="labSplit">
-      <div><div class="eyeline">Coach / Local planner</div><h2>What do you want to change?</h2>
-      <p>Write a request in plain English. Coach matches it to relevant checks using local rules. The browser keeps your text in this tab and runs no commands.</p>
+      <div><h2>What do you want to change?</h2>
       <form id="planForm" autocomplete="off">
         <label>Task<textarea id="planTask" required maxlength="4096" rows="4">Redesign my workshop page so the filters work well on mobile.</textarea></label>
         <div class="exampleLine"><span>Try</span><button type="button" data-example="Fix a booking API that charges twice when a request is retried.">Booking bug</button><button type="button" data-example="Fix a typo in the title.">Typo</button><button type="button" data-example="Extract a table from my PDF and include citations.">PDF table</button></div>
@@ -106,6 +107,7 @@
       </div>
       <div class="labCard"><div id="planStatus" role="status" class="eyeline"></div><div id="planResult"></div></div>
     </div>
+    <details class="more-evidence"><summary>Coach results and downloads</summary>
     <div class="coach-kit-grid"><div class="kit">
       <div class="eyeline">Coach 3.1 / Routing study</div>
       <h3>Is Coach worth using for planning?</h3>
@@ -118,7 +120,7 @@
       <div class="labLinks"><a class="labPrimary" href="downloads/coach-kit.zip" download>Download local kit ↓</a><a href="#playbook">Read the Coach skill →</a></div>
       <p class="fine">Extract the ZIP and read README.md. To preview a correction in a neighboring project folder, run <code>node coach.cjs apply ../my-project "Fix the typo 'Recieve' to 'Receive' in README.md"</code>. Keep the hidden <code>.level-up</code> folder private. Its undo record contains the file path and word pair.</p>
     </div>
-  </div></div>
+  </div></details></div>
   <div data-sheet="pdf" hidden>
     <div class="eyeline">Context 01 / 10 rounds</div>
     <h2>Is an index worth building for a short PDF?</h2>
@@ -134,4 +136,3 @@
     <div id="readingList"></div>
   </div>
 </section>
-

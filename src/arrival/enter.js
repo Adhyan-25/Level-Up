@@ -74,6 +74,9 @@
     window.addEventListener('resize',resized)
     timer=setTimeout(land,reduced.matches?300:1630)
   }
+  // Keep mouse presses from selecting or focusing the logo during its flight.
+  title.addEventListener('mousedown',event=>event.preventDefault())
+  title.addEventListener('dragstart',event=>event.preventDefault())
   title.addEventListener('click',land)
   play.addEventListener('click',hop)
   skip.addEventListener('click',finish)

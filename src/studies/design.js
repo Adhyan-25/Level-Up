@@ -86,6 +86,7 @@
   });
   root.querySelector('.find-decisions').addEventListener('click',()=>{
     const heading=root.querySelector('.decisions h2');
+    heading.closest('.more-evidence').open=true;
     heading.focus({preventScroll:true});
     heading.scrollIntoView({block:'start'});
   });
@@ -95,4 +96,3 @@
   document.getElementById('startup-fallback').hidden=true;
 
 })();
-

@@ -12,6 +12,12 @@ PART = re.compile(r'/\* INCLUDE ([\w./-]+) \*/')
 
 
 def render(name, stack=()):
+    if name == 'data/usage.json':
+        runs = json.loads((ROOT / 'public/research/skill-checks.json').read_bytes())['runs']
+        return json.dumps({
+            key: {'ms': run['receipt']['durationMs'], 'tokens': run['receipt']['usage']['totalTokens']}
+            for key, run in runs.items()
+        })
     path = (SOURCE / name).resolve()
     if not path.is_relative_to(SOURCE) or path in stack:
         raise ValueError(f'Invalid or circular include: {name}')
@@ -41,6 +47,16 @@ def build():
 
     OUTPUT.mkdir(exist_ok=True)
     shutil.copytree(public, OUTPUT, dirs_exist_ok=True)
+    # Offline file frames cannot access their parent document. Make links
+    # back to the app leave the report frame even without same-origin JS.
+    for folder in ('forma', 'research', 'coach-study', 'coach-holdout'):
+        for page in (OUTPUT / folder).rglob('*.html'):
+            prefix = b'../' * (len(page.relative_to(OUTPUT).parts) - 1)
+            original = page.read_bytes()
+            link = b'href="' + prefix + b'index.html'
+            updated = original.replace(link, b'target="_top" ' + link)
+            if updated != original:
+                page.write_bytes(updated)
     for name, content in bundles.items():
         (OUTPUT / name).write_bytes(content)
     actual = {p.relative_to(OUTPUT).as_posix() for p in OUTPUT.rglob('*') if p.is_file()}

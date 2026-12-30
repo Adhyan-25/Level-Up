@@ -1,6 +1,16 @@
 #initial-loader #loader-title>img{display:block;width:100%;height:auto}
-#initial-loader #loader-title{transform:none;transition:none;touch-action:pinch-zoom}
-#initial-loader #loader-title:focus-visible{outline-offset:5px}
+/* Keep pointer feedback on the pixels, never on the button rectangle. */
+#initial-loader #loader-title{
+  transform:none;transition:none;touch-action:pinch-zoom;
+  background:transparent;border:0;box-shadow:none;outline:none;
+  -webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;
+  -webkit-user-select:none;user-select:none;
+}
+#initial-loader #loader-title>*{pointer-events:none;-webkit-user-drag:none}
+#initial-loader #loader-title:focus-visible{filter:drop-shadow(0 3px 0 #78a522)}
+@media(forced-colors:active){
+  #initial-loader #loader-title:focus-visible{outline:2px solid Highlight;outline-offset:5px}
+}
 #initial-loader.landing #loader-title{pointer-events:none;outline:none}
 #initial-loader #level-up-climber,#initial-loader .loader-mark::before{animation-duration:1.5s}
 #initial-loader #loader-title{width:min(444px,78vw,72vh);height:auto;aspect-ratio:44/7;transform-origin:top left;will-change:transform;position:relative;z-index:2}
@@ -26,4 +36,4 @@ body:has(#initial-loader.landing) .brand img{visibility:hidden}
 #initial-loader .loader-skip{font:600 12px var(--mono);color:var(--soft);min-height:44px;padding:6px 12px;text-decoration:underline;text-underline-offset:3px}
 #initial-loader.landing .loader-play,#initial-loader.landing .loader-skip{pointer-events:none}
 @media(max-height:490px){#initial-loader .loader-play-label,#initial-loader .loader-skip{font-size:11px}#initial-loader .loader-skip{min-height:30px;padding:2px 8px}}
-@media(prefers-reduced-motion:reduce){#initial-loader .loader-play-label{display:block}#initial-loader #loader-title:is(:hover,:focus-visible){background:var(--lime)}}
+@media(prefers-reduced-motion:reduce){#initial-loader .loader-play-label{display:block}}

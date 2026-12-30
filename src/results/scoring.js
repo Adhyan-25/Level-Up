@@ -31,7 +31,7 @@ function verdict(rank) {
   const good = delta > 0 && !lostFunctionality;
   return {
     good,
-    answer: rank === 'default' ? 'Baseline' : good ? 'Yes' : 'No',
+    answer: rank === 'default' ? 'Baseline' : good ? 'Yes' : delta === 0 && !lostFunctionality ? 'Tie' : 'No',
     points: result.score + '/60',
     scores: rows.map(formatScore).join(' + '),
     reason: result.score + ' vs ' + plain.score + ' across both runs. ' +

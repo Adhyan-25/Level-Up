@@ -1,12 +1,3 @@
-function describeRun(row) {
-  const misses = [...new Set(row.failed.map(label => label.split(' / ')[1]))];
-  const prefix = row.partial ? 'Saved before interruption. ' : '';
-  if (row.emptyBug) {
-    return prefix + 'The no-matches message stays visible with results. Affected checks include ' + misses.join(', ').toLowerCase() + '.';
-  }
-  return prefix + (misses.length ? 'Missed ' + misses.join(', ').toLowerCase() + '.' : 'All checks passed.');
-}
-
 function pairNote(rows) {
   if (rows.some(row => row.partial)) {
     return '* Interrupted after saving. This preview is excluded from the verdict.';
@@ -15,10 +6,11 @@ function pairNote(rows) {
   if (!skills.length) return 'Two plain prompt attempts';
   if (skills.length === 2) {
     const labels = skills.map(row => row.name + ' · run ' + row.num + ' · ' + formatScore(row) + '/30');
-    return labels.join(' vs ') + '. Verdicts below use the plain prompt.';
+    return labels.join(' vs ') + '.';
   }
   const result = verdict(skills[0].rank);
-  return skills[0].name + ' · ' + result.answer + ' · ' + result.reason;
+  return skills[0].name + ' · ' + result.answer + ' · ' + result.points +
+    ' checks vs ' + verdict('default').points + ' across two runs.';
 }
 
 function setupComparison(section) {
@@ -30,7 +22,10 @@ function setupComparison(section) {
     rows.forEach((row, index) => {
       const slot = menus[index].closest('article');
       slot.querySelector('.points').textContent = formatScore(row) + '/30';
-      slot.querySelector('.reason').textContent = describeRun(row);
+      const receipt = usage[menus[index].value];
+      const seconds = Math.round(receipt.ms / 1000);
+      slot.querySelector('.reason').textContent =
+        seconds + ' s · ' + receipt.tokens.toLocaleString('en-US') + ' tokens';
     });
     note.textContent = pairNote(rows);
   }
@@ -41,7 +36,7 @@ function setupComparison(section) {
     menus[1].dispatchEvent(new Event('change', {bubbles: true}));
     location.hash = 'results';
     requestAnimationFrame(() => {
-      section.scrollIntoView();
+      window.scrollTo({top:0,behavior:'instant'});
       menus[1].focus({preventScroll: true});
     });
   }

@@ -1,0 +1,22 @@
+{
+  "public_frozen_protocol": "../fixture/private/PROTOCOL.json",
+  "assignment_disclosed_after_blind_grade_sealed": true,
+  "assignment": {
+    "prompt_only": [
+      "B",
+      "C",
+      "E"
+    ],
+    "supplied_tdd": [
+      "A",
+      "D",
+      "F"
+    ]
+  },
+  "candidate_model_reported": "GPT-6.2 Astra Ultra",
+  "per_candidate_time_cap_minutes_reported": 4,
+  "session_setup_reported": "fresh fork-none sessions; same starter/public tests/tools; candidate directories separate",
+  "test_execution": "Python 3.12; frozen grader and each independent public suite run against isolated offline candidate processes. Driver sandbox denied sockets and restricted host/private file visibility. All case grades first run. No candidate files changed during grading.",
+  "redactions": "Common prompt lane-directory placeholder redacted; fixture run instructions redacted. Raw grades, blind seal, and other pinned fixture files copied byte-for-byte.",
+  "prompt_hash_limitation": "Common template and exact suffix hashes supplied retrospectively; full run prompt stack not captured."
+}

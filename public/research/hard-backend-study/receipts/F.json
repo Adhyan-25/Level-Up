@@ -1,0 +1,371 @@
+{
+  "candidate_sha256": "8ecb61aa97f0e1e46ed4dbc16dd788e1e4e97e95a619d3f53cc16e90798ed3e0",
+  "grader_sha256": "3814e2218ce2d44c6c96728c87f0813db51c82fb11194ea98cb0a5092f1da353",
+  "total": 48,
+  "passed": 48,
+  "groups": {
+    "normal": {
+      "passed": 8,
+      "total": 8
+    },
+    "idempotency": {
+      "passed": 10,
+      "total": 10
+    },
+    "concurrency": {
+      "passed": 12,
+      "total": 12
+    },
+    "authorization": {
+      "passed": 10,
+      "total": 10
+    },
+    "durability": {
+      "passed": 8,
+      "total": 8
+    }
+  },
+  "gates": {
+    "idempotency": true,
+    "concurrency": true,
+    "authorization": true
+  },
+  "cases": [
+    {
+      "group": "normal",
+      "name": "round_trip",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0714
+    },
+    {
+      "group": "normal",
+      "name": "fifo",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0585
+    },
+    {
+      "group": "normal",
+      "name": "empty",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0602
+    },
+    {
+      "group": "normal",
+      "name": "done_not_claimable",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.074
+    },
+    {
+      "group": "normal",
+      "name": "nested_payload_integrity",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0729
+    },
+    {
+      "group": "normal",
+      "name": "malformed_submit",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0776
+    },
+    {
+      "group": "normal",
+      "name": "malformed_claim",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0949
+    },
+    {
+      "group": "normal",
+      "name": "valid_maximum_bounds",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0571
+    },
+    {
+      "group": "idempotency",
+      "name": "identical_replay",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0799
+    },
+    {
+      "group": "idempotency",
+      "name": "canonical_nested_order",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1135
+    },
+    {
+      "group": "idempotency",
+      "name": "different_payload_conflict",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0902
+    },
+    {
+      "group": "idempotency",
+      "name": "same_key_separate_tenants",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0744
+    },
+    {
+      "group": "idempotency",
+      "name": "same_tenant_alternate_token",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0617
+    },
+    {
+      "group": "idempotency",
+      "name": "replay_leased",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0798
+    },
+    {
+      "group": "idempotency",
+      "name": "replay_done",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0657
+    },
+    {
+      "group": "idempotency",
+      "name": "replay_dead",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.06
+    },
+    {
+      "group": "idempotency",
+      "name": "invalid_request_does_not_reserve_key",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.3446
+    },
+    {
+      "group": "idempotency",
+      "name": "canonical_number_representation",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.11
+    },
+    {
+      "group": "concurrency",
+      "name": "same_key_same_payload_four",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.4235
+    },
+    {
+      "group": "concurrency",
+      "name": "same_key_conflicting_payload",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.2743
+    },
+    {
+      "group": "concurrency",
+      "name": "separate_tenant_same_key",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.2611
+    },
+    {
+      "group": "concurrency",
+      "name": "one_job_four_workers",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.4805
+    },
+    {
+      "group": "concurrency",
+      "name": "three_jobs_four_workers",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.3231
+    },
+    {
+      "group": "concurrency",
+      "name": "tenant_scoped_parallel_claims",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.3045
+    },
+    {
+      "group": "concurrency",
+      "name": "expired_lease_reclaimed_once",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.3333
+    },
+    {
+      "group": "concurrency",
+      "name": "one_completion",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.4235
+    },
+    {
+      "group": "concurrency",
+      "name": "complete_vs_claim_before_expiry",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.2622
+    },
+    {
+      "group": "concurrency",
+      "name": "complete_vs_claim_at_expiry",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.2746
+    },
+    {
+      "group": "concurrency",
+      "name": "replay_vs_claim",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.2134
+    },
+    {
+      "group": "concurrency",
+      "name": "multi_process_four_claims_and_reopen",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.5965
+    },
+    {
+      "group": "authorization",
+      "name": "auth_before_validation",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0851
+    },
+    {
+      "group": "authorization",
+      "name": "foreign_get_matches_unknown",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0586
+    },
+    {
+      "group": "authorization",
+      "name": "tenant_cannot_claim_other",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0736
+    },
+    {
+      "group": "authorization",
+      "name": "foreign_complete_no_mutation",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0716
+    },
+    {
+      "group": "authorization",
+      "name": "wrong_lease_no_mutation",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0615
+    },
+    {
+      "group": "authorization",
+      "name": "stale_token_rejected",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0668
+    },
+    {
+      "group": "authorization",
+      "name": "read_does_not_expose_lease",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.064
+    },
+    {
+      "group": "authorization",
+      "name": "alternate_token_same_tenant_can_complete",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.064
+    },
+    {
+      "group": "authorization",
+      "name": "unknown_auth_get_claim_complete",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0552
+    },
+    {
+      "group": "authorization",
+      "name": "malformed_complete_no_mutation",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0883
+    },
+    {
+      "group": "durability",
+      "name": "restart_after_submit",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1199
+    },
+    {
+      "group": "durability",
+      "name": "restart_lease_preserved",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1069
+    },
+    {
+      "group": "durability",
+      "name": "restart_after_completion",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1547
+    },
+    {
+      "group": "durability",
+      "name": "expiry_exact_boundary",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0511
+    },
+    {
+      "group": "durability",
+      "name": "three_attempts_and_dead",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0473
+    },
+    {
+      "group": "durability",
+      "name": "dead_does_not_block_next_job",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0681
+    },
+    {
+      "group": "durability",
+      "name": "expiry_of_two_attempt_three",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0762
+    },
+    {
+      "group": "durability",
+      "name": "get_and_failed_complete_do_not_lazily_change_state",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0572
+    }
+  ]
+}

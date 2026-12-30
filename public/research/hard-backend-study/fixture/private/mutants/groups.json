@@ -1,0 +1,7 @@
+{
+  "foreign_read": "authorization",
+  "conflict_accepted": "idempotency",
+  "active_lease_reissued": "concurrency",
+  "expired_completion_allowed": "durability",
+  "dead_transition_missing": "durability"
+}

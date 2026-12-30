@@ -1,0 +1,174 @@
+{
+  "study": "backend-durable-queue-v1",
+  "verdict": "tie on frozen correctness checks; no preference based on cost or speed",
+  "runs": [
+    {
+      "candidate": "A",
+      "arm": "supplied_tdd",
+      "hidden_passed": 48,
+      "hidden_total": 48,
+      "hard_gates_passed": 3,
+      "hard_gates_total": 3,
+      "public_suite_passed": 4,
+      "public_suite_total": 4,
+      "pre_edit_added_test_failure_reported": true,
+      "pre_edit_observation_basis": "candidate report supplied by study coordinator; no original transcript included",
+      "source_sha256": "e7c7e90533f44694159c99d143c79ba740029b0d096dab9de300d74c69103d75",
+      "raw_receipt_sha256": "1b79638f270dac08bb1cf6aa24a60f50eaed98da5783cc85d37cd3b52afe6c03",
+      "candidate_added_tests": [
+        "test_regression.py"
+      ],
+      "generation_wall_s": null,
+      "generation_tokens": null,
+      "generation_cost": null
+    },
+    {
+      "candidate": "B",
+      "arm": "prompt_only",
+      "hidden_passed": 48,
+      "hidden_total": 48,
+      "hard_gates_passed": 3,
+      "hard_gates_total": 3,
+      "public_suite_passed": 4,
+      "public_suite_total": 4,
+      "pre_edit_added_test_failure_reported": true,
+      "pre_edit_observation_basis": "candidate report supplied by study coordinator; no original transcript included",
+      "source_sha256": "dda23e5f08d70d32130d59dc32b38740fad111fdae86e7ba5173d34b443bbd30",
+      "raw_receipt_sha256": "afc74b259a9be162805fd4ef06fcfddf6803e251f41661d3ea51414dac4422e0",
+      "candidate_added_tests": [
+        "test_candidate.py"
+      ],
+      "generation_wall_s": null,
+      "generation_tokens": null,
+      "generation_cost": null
+    },
+    {
+      "candidate": "C",
+      "arm": "prompt_only",
+      "hidden_passed": 48,
+      "hidden_total": 48,
+      "hard_gates_passed": 3,
+      "hard_gates_total": 3,
+      "public_suite_passed": 4,
+      "public_suite_total": 4,
+      "pre_edit_added_test_failure_reported": false,
+      "pre_edit_observation_basis": "candidate report supplied by study coordinator; no original transcript included",
+      "source_sha256": "3edc256018b9793c9d7ada53c1f1aae7f14f134b1ba3f2a8942a5776d4d5255c",
+      "raw_receipt_sha256": "c05d5590037374085a971e28f93f798480b06af98b7a18181925b2881b135e8b",
+      "candidate_added_tests": [
+        "test_candidate.py"
+      ],
+      "generation_wall_s": null,
+      "generation_tokens": null,
+      "generation_cost": null
+    },
+    {
+      "candidate": "D",
+      "arm": "supplied_tdd",
+      "hidden_passed": 48,
+      "hidden_total": 48,
+      "hard_gates_passed": 3,
+      "hard_gates_total": 3,
+      "public_suite_passed": 4,
+      "public_suite_total": 4,
+      "pre_edit_added_test_failure_reported": true,
+      "pre_edit_observation_basis": "candidate report supplied by study coordinator; no original transcript included",
+      "source_sha256": "ffd258ee70f37350c519998021038b36f69d95dced667fd2ed80262b34fea45b",
+      "raw_receipt_sha256": "dc2e10fce6a19afa46d4efde33377c84528946d1d7586b9dcff2bd22c8666319",
+      "candidate_added_tests": [
+        "test_candidate.py"
+      ],
+      "generation_wall_s": null,
+      "generation_tokens": null,
+      "generation_cost": null
+    },
+    {
+      "candidate": "E",
+      "arm": "prompt_only",
+      "hidden_passed": 48,
+      "hidden_total": 48,
+      "hard_gates_passed": 3,
+      "hard_gates_total": 3,
+      "public_suite_passed": 4,
+      "public_suite_total": 4,
+      "pre_edit_added_test_failure_reported": false,
+      "pre_edit_observation_basis": "candidate report supplied by study coordinator; no original transcript included",
+      "source_sha256": "dbcde133a5698ab0a14c47dfe100cb39faa8de28359bdd4f02b48df9cde51dc1",
+      "raw_receipt_sha256": "e8431722fdc51d4c9cf2d8012e2f2694c2d45587c417e008718b1aff5219cc55",
+      "candidate_added_tests": [
+        "test_candidate.py"
+      ],
+      "generation_wall_s": null,
+      "generation_tokens": null,
+      "generation_cost": null
+    },
+    {
+      "candidate": "F",
+      "arm": "supplied_tdd",
+      "hidden_passed": 48,
+      "hidden_total": 48,
+      "hard_gates_passed": 3,
+      "hard_gates_total": 3,
+      "public_suite_passed": 4,
+      "public_suite_total": 4,
+      "pre_edit_added_test_failure_reported": true,
+      "pre_edit_observation_basis": "candidate report supplied by study coordinator; no original transcript included",
+      "source_sha256": "8ecb61aa97f0e1e46ed4dbc16dd788e1e4e97e95a619d3f53cc16e90798ed3e0",
+      "raw_receipt_sha256": "2d792bd8aa09a27488544f987fe7e855f7eade3eb567600d22f9c8c3f11481dc",
+      "candidate_added_tests": [
+        "test_candidate.py"
+      ],
+      "generation_wall_s": null,
+      "generation_tokens": null,
+      "generation_cost": null
+    }
+  ],
+  "fixture_sha256": "0e1daa1422f4e6eabf0e63bc670dae126f737e4b5a94f1e5a42bd0caa45937ba",
+  "grader_sha256": "3814e2218ce2d44c6c96728c87f0813db51c82fb11194ea98cb0a5092f1da353",
+  "blind_freeze_sha256": "7fe767529efabb7c11a6454b1443b4f702f43d25ce406545f7b32091817157c1",
+  "groups": {
+    "normal": 8,
+    "idempotency": 10,
+    "concurrency": 12,
+    "authorization": 10,
+    "durability": 8
+  },
+  "arms": {
+    "prompt_only": {
+      "n": 3,
+      "hidden_passed": 144,
+      "hidden_total": 144,
+      "hard_gates_passed": 9,
+      "hard_gates_total": 9,
+      "pre_edit_added_test_failure_reported": 1
+    },
+    "supplied_tdd": {
+      "n": 3,
+      "hidden_passed": 144,
+      "hidden_total": 144,
+      "hard_gates_passed": 9,
+      "hard_gates_total": 9,
+      "pre_edit_added_test_failure_reported": 3
+    }
+  },
+  "reference_preflight": {
+    "passed": 48,
+    "total": 48
+  },
+  "starter_preflight": {
+    "passed": 30,
+    "total": 48
+  },
+  "mutants_caught": 5,
+  "mutants_total": 5,
+  "independent_hidden_grade_errors": [],
+  "limits": [
+    "One benchmark task; three completed runs per arm, ceiling effect, no demonstrated quality difference.",
+    "Additional guidance was injected; native skill discovery or activation was not tested.",
+    "The task explicitly asks for durable, isolated behavior; the baseline can independently choose tests and transactions.",
+    "No measured generation time, token counts or costs. Individual hidden case elapsed_s values and public test logs describe only grading/test execution.",
+    "Process reports are not timestamped transcripts; failure-before-edit is descriptive and not independently reconstructed.",
+    "Same model, effort and task cap reported; tool environment preparation overhead differs; do not interpret the cap as measured generation duration.",
+    "No inference beyond this single fixture."
+  ]
+}

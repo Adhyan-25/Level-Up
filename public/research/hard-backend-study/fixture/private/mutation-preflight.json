@@ -1,0 +1,56 @@
+[
+  {
+    "mutant": "foreign_read",
+    "group": "authorization",
+    "passed": 9,
+    "total": 10,
+    "caught_by": [
+      "foreign_get_matches_unknown"
+    ]
+  },
+  {
+    "mutant": "conflict_accepted",
+    "group": "idempotency",
+    "passed": 8,
+    "total": 10,
+    "caught_by": [
+      "different_payload_conflict",
+      "canonical_number_representation"
+    ]
+  },
+  {
+    "mutant": "active_lease_reissued",
+    "group": "concurrency",
+    "passed": 5,
+    "total": 12,
+    "caught_by": [
+      "same_key_same_payload_four",
+      "same_key_conflicting_payload",
+      "one_job_four_workers",
+      "three_jobs_four_workers",
+      "expired_lease_reclaimed_once",
+      "complete_vs_claim_before_expiry",
+      "multi_process_four_claims_and_reopen"
+    ]
+  },
+  {
+    "mutant": "expired_completion_allowed",
+    "group": "durability",
+    "passed": 7,
+    "total": 8,
+    "caught_by": [
+      "get_and_failed_complete_do_not_lazily_change_state"
+    ]
+  },
+  {
+    "mutant": "dead_transition_missing",
+    "group": "durability",
+    "passed": 5,
+    "total": 8,
+    "caught_by": [
+      "three_attempts_and_dead",
+      "dead_does_not_block_next_job",
+      "expiry_of_two_attempt_three"
+    ]
+  }
+]

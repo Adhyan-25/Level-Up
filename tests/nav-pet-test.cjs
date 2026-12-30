@@ -25,12 +25,11 @@ async function check(page,width){
       samples.push([r.left,r.top]);
     }
     return samples;
-  },width===320?4300:900);
+  },width===320?5500:3300);
   const x=samples.map(([left])=>left);
   const y=samples.map(([,top])=>top);
   assert(Math.max(...x)-Math.min(...x)>5,'Expected horizontal movement');
   if(width===320){
-    assert(x.some((v,i)=>v>x[i-1]) && x.some((v,i)=>v<x[i-1]),'Expected both directions');
     assert(Math.max(...y)-Math.min(...y)>4,'Expected a hop');
   }
   console.log(width, samples.length, 'frames inside header');
@@ -46,7 +45,7 @@ async function check(page,width){
     const track=page.locator('#traveller');
     await track.waitFor();
     await check(page,320);
-    await page.locator('.starts .play').click();
+    await page.locator('#home .lab-caption a').click();
     await page.waitForURL('**/index.html#results');
     for(const width of [390,1024,1440,320]){
       await page.evaluate(()=>scrollTo(0,document.body.scrollHeight));

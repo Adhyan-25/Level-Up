@@ -2,11 +2,13 @@
   <div class="intro">
     <div class="pitch">
       <h1>Are AI coding skills <span>worth it?</span></h1>
-      <p>We give AI the same prompt with and without a skill. Try both websites and see which works better.</p>
-      <div class="starts"><a href="#results" class="play">Try a comparison <span aria-hidden="true">→</span></a><a class="repo-star" href="https://github.com/Adhyan-25/Level-Up" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6-4.4-4.3 6.1-.9z"/></svg> Star on GitHub</a></div>
+      <p>We give AI the same task with and without added skill guidance. Explore the working results, or download Coach to plan your own build.</p>
+      <div class="starts"><a href="downloads/level-up-coach/SKILL.md" download="SKILL.md" class="play"><svg class="download-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M4 16v5h16v-5"/></svg> Download Coach</a><a href="#research" data-goto="coach">Try the planner &rarr;</a><button type="button" class="home-tour" id="home-quick-tour">Quick tour</button></div>
+      <div class="hero-meta"><a class="repo-star" href="https://github.com/Adhyan-25/Level-Up" target="_blank" rel="noopener noreferrer"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6-4.4-4.3 6.1-.9z"/></svg> Star on GitHub</a></div>
     </div>
-    <div class="lab-art" aria-hidden="true">
-      <svg viewBox="0 0 176 120" fill="none" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+    <div class="lab-art">
+      <div class="lab-display">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 176 120" fill="none" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="pixels" width="4" height="4" patternUnits="userSpaceOnUse"><rect width=".55" height=".55" fill="#c7cfb3"/></pattern>
           <g id="glint"><path d="M0 -3h1v2h2v1H1v2H0V0h-2v-1h2Z" fill="#1e231a"/></g>
@@ -53,6 +55,10 @@
         <g class="sparkles"><use href="#glint" x="25" y="19"/><use href="#glint" x="87" y="85"/><use href="#glint" x="163" y="30"/><use href="#glint" x="9" y="66"/></g>
         <g fill="#ffc854" stroke="#1e231a" stroke-width="1.3"><path d="M142 10v4h-2v2h-3v1h3v2h2v4h1v-4h2v-2h3v-1h-3v-2h-2v-4z"/><path d="M91 39v3h-2v2h-2v1h2v2h2v3h1v-3h2v-2h2v-1h-2v-2h-2v-3z"/></g>
       </svg>
+        <button type="button" class="lab-hotspot lab-plain" data-home-result="plain" aria-label="Inspect plain prompt, 54 out of 60 checks across two runs" aria-pressed="false" aria-controls="home-lab-status"><span>Plain prompt <strong>54/60</strong></span></button>
+        <button type="button" class="lab-hotspot lab-impeccable" data-home-result="impeccable" aria-label="Inspect Impeccable guidance, 60 out of 60 checks across two runs" aria-pressed="false" aria-controls="home-lab-status"><span>Impeccable <strong>60/60</strong></span></button>
+      </div>
+      <div class="lab-caption"><p id="home-lab-status" role="status" aria-live="polite" aria-atomic="true">Select either computer for its two-run score.</p><a href="#results">Full results &rarr;</a></div>
     </div>
   </div>
   <details class="method-note"><summary>How do we keep the comparison fair?</summary>
@@ -62,23 +68,23 @@
   <section class="landing-band" aria-label="What Level Up does">
     <div class="eyeline">01 / THE EVIDENCE</div>
     <div class="landing-lead"><h2>Find out what actually improves your code.</h2><p>Same task. Same model. Same rules. Different instructions. Compare the working outputs and follow the receipts instead of trusting a popularity ranking.</p></div>
-    <div class="landing-stats"><div><strong>8</strong><span>skills compared</span></div><div><strong>2</strong><span>completed runs per skill</span></div><div><strong>76</strong><span>catalogued tools &amp; practices</span></div><div><strong>13</strong><span>prompt and skill proof files</span></div></div>
+    <div class="landing-stats"><a href="#results"><strong>8</strong><span>skills compared</span></a><a href="#results"><strong>2</strong><span>completed runs per skill</span></a><a href="#research" data-goto="catalog"><strong>76</strong><span>catalogued tools &amp; practices</span></a><a href="research/skill-checks.zip"><strong>13</strong><span>prompt and skill proof files</span></a></div>
   </section>
   <section class="landing-band" aria-label="Explore the comparisons">
     <div class="eyeline">02 / THE LAB</div>
     <div class="landing-lead"><h2>Different tasks need different evidence.</h2><p>Visual output alone cannot prove backend correctness; passing a test does not guarantee a beautiful interface. Inspect each study on its own terms.</p></div>
     <div class="landing-grid">
       <a class="landing-card" href="#results"><span class="eyeline">FRONTEND</span><h3>See the difference.</h3><p>Try the actual live previews, compare desktop and mobile, see each score and open the exact run proofs.</p><span class="landing-arrow">Explore results ↗</span></a>
-      <a class="landing-card" href="#backend"><span class="eyeline">BACKEND</span><h3>Test the behavior.</h3><p>Compare corrected booking logic, verified checks, time and token usage. No guesswork about security or performance.</p><span class="landing-arrow">Backend study ↗</span></a>
-      <a class="landing-card" href="#workflow"><span class="eyeline">WORKFLOW</span><h3>Make the agent work better.</h3><p>Look at project instructions, testing practices and actual trace evidence. Distinguish a completed fix from a useful convention.</p><span class="landing-arrow">Workflow study ↗</span></a>
+      <a class="landing-card" href="research/hard-backend-study/index.html"><span class="eyeline">BACKEND</span><h3>Test the behavior.</h3><p>Compare six durable queue implementations against 48 frozen checks each. Inspect the tie and the complete grading receipts.</p><span class="landing-arrow">Hard backend study &rarr;</span></a>
+      <a class="landing-card" href="research/workflow-matrix-study/index.html"><span class="eyeline">WORKFLOW</span><h3>Make the agent work better.</h3><p>Compare six prompting and project-guidance combinations against the same 52 hidden checks.</p><span class="landing-arrow">Workflow study ↗</span></a>
     </div>
   </section>
   <section class="landing-band">
     <div class="eyeline">03 / THE TOOLBOX</div><div class="landing-lead"><h2>Build a stack, not a collection.</h2><p>Explore skills, native tools, MCPs, libraries, plugins and conventions by task area. Combine a small number of relevant practices instead of installing everything.</p></div>
-    <div class="landing-grid two"><a class="landing-card" href="#research" data-goto="catalog"><span class="eyeline">LIBRARY</span><h3>Find the right tool.</h3><p>Search by area and evidence. Measured examples are kept distinct from untested candidates.</p><span class="landing-arrow">Browse the library ↗</span></a><a class="landing-card" href="#research" data-goto="tips"><span class="eyeline">PROMPTS &amp; STACKS</span><h3>Make your instructions reusable.</h3><p>Try prompt techniques, inspect each recorded run and build a proposed stack for your own project.</p><span class="landing-arrow">Explore prompting ↗</span></a></div>
+    <div class="landing-grid"><a class="landing-card" href="#research" data-goto="catalog"><span class="eyeline">LIBRARY</span><h3>Find the right tool.</h3><p>Search by area and evidence. Measured examples are kept distinct from untested candidates.</p><span class="landing-arrow">Browse the library ↗</span></a><a class="landing-card" href="#research" data-goto="tips"><span class="eyeline">PROMPTS &amp; STACKS</span><h3>Make your instructions reusable.</h3><p>Try prompt techniques, inspect each recorded run and build a proposed stack for your own project.</p><span class="landing-arrow">Explore prompting ↗</span></a><a class="landing-card" href="research/keywords.html"><span class="eyeline">FIELD GUIDE</span><h3>Learn what to ask for.</h3><p>Practical prompt vocabulary and research candidates. Untested advice is labelled.</p><span class="landing-arrow">Explore field guide &rarr;</span></a></div>
   </section>
   <section class="landing-band landing-coach">
     <div class="eyeline">04 / LEVEL UP COACH</div><div class="landing-lead"><h2>One starting point.</h2><p>Use Coach to choose a sensible workflow and relevant tools, then verify your result. It is a portable skill with an accompanying local kit, not a promise of automatic success.</p></div>
-    <div class="starts"><a class="play" href="#playbook">Download Coach <span aria-hidden="true">↓</span></a><a href="#research" data-goto="coach">Try the planner ↗</a></div>
+    <div class="starts"><a class="play" href="downloads/level-up-coach/SKILL.md" download="SKILL.md"><svg class="download-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M4 16v5h16v-5"/></svg> Download Coach</a><a href="#research" data-goto="coach">Try the planner &rarr;</a></div>
   </section>
 </section>

@@ -1,0 +1,9 @@
+test_empty (test_public.PublicTests.test_empty) ... ok
+test_round_trip (test_public.PublicTests.test_round_trip) ... ok
+test_sequential_replay (test_public.PublicTests.test_sequential_replay) ... ok
+test_unknown_token (test_public.PublicTests.test_unknown_token) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK

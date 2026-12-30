@@ -42,7 +42,7 @@ body>header .head nav a,body>header .head nav button{min-height:44px}
 body>footer{justify-content:flex-start;gap:14px}
 body>footer #pet-choice{margin-left:auto}
 .more-tests{padding:16px 0 18px;gap:4px 16px}
-@media(max-width:850px){html{scroll-padding-top:135px}body>header .head nav{padding-top:30px}body>header .head nav #traveller{top:28px}}
+@media(max-width:850px){html{scroll-padding-top:135px}body>header .head nav{height:74px;padding-top:30px}body>header .head nav #traveller{top:28px}}
 @media(pointer:fine){body{cursor:url("cursor.svg") 2 2,auto}a,button,summary,label:has(input[type=checkbox]),select{cursor:pointer}input:not([type=checkbox]):not([type=radio]),textarea{cursor:text}input[type=checkbox],input[type=radio]{cursor:pointer}.shot,.rendered{cursor:zoom-in}}
 @media(prefers-reduced-motion:reduce){.repo-star,.catalogDetails .labLinks a,.catalogDetails .labLinks button{transition:none}}
 

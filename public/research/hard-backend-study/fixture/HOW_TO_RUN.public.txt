@@ -1,0 +1,6 @@
+Public candidate input directory: public/ only. Copy identical bytes into a clean, isolated directory for each candidate; do not expose private/ or show this file if it reveals grader outcomes. Candidate runs python3 -B -m unittest -v test_public.py. Return queue_impl.py plus candidate test files and actual metadata. Do not run candidate while it can access private fixture or host data.
+
+Benchmark maintainer commands from the extracted fixture/ directory:
+  python3 -B private/grader.py --candidate ../candidates/A/queue_impl.py
+  python3 -B private/grader.py --candidate private/reference.py
+JSON result on stdout, exit 0 if all cases pass, 1 if any fail. Grade in a disposable, network-disabled environment with protected fixture files, no secrets. Adapter starts one process per logical client and a fresh temporary SQLite database per case. Do not allow model access to grader/reference prior to outcomes.

@@ -63,3 +63,67 @@ body .shell{width:min(90%,1190px)}
 .landing-coach{padding-bottom:clamp(46px,7vw,100px)}
 @media(max-width:760px){.landing-lead,.landing-grid,.landing-grid.two{grid-template-columns:1fr}.landing-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.landing-band{padding:32px 0}.landing-lead h2{max-width:none}.landing-card{padding:17px}}
 @media(prefers-reduced-motion:reduce){.landing-card{transition:none}.landing-card:hover{transform:none}}
+
+/* The landing route is a sequence of roomy, independently useful scenes. */
+#home>.intro{min-height:max(580px,calc(100svh - 145px));align-items:center;padding-block:clamp(50px,8vh,110px)}
+#home .pitch h1{font-size:clamp(52px,6.2vw,92px)}
+#home .starts{gap:10px 14px}
+#home .starts .play{gap:10px}
+#home .download-icon{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#home .home-tour{padding:10px 14px;min-height:49px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);font:650 15px/1.1 Space,system-ui;transition:transform .24s ease-out,background .24s}
+#home .home-tour:hover,#home .home-tour:focus-visible{background:var(--milk);transform:translateY(-2px)}
+#home .hero-meta{margin-top:12px}
+#home .hero-meta .repo-star{display:inline-flex;gap:6px;align-items:center;text-decoration:none;font:550 13px/1.3 system-ui;color:var(--soft);min-height:36px}
+#home .hero-meta .repo-star:hover{text-decoration:underline;text-underline-offset:4px}
+#home .hero-meta .ic{width:14px;height:14px}
+#home .lab-art{max-width:540px;align-self:center}
+#home .lab-display{position:relative;width:100%}
+#home .lab-display>svg{width:100%;height:auto;display:block;pointer-events:none}
+#home .lab-hotspot{position:absolute;top:31.6667%;width:33.5227%;height:54.1667%;padding:0;border:2px solid transparent;border-radius:3px;background:transparent;box-shadow:none;color:var(--ink);min-width:0;min-height:0;cursor:pointer;transition:border-color .24s ease-out,background .24s,scale .24s}
+#home .lab-plain{left:9.0909%}
+#home .lab-impeccable{left:59.6591%}
+#home .lab-hotspot>span{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);min-width:max-content;display:grid;gap:2px;justify-items:center;padding:4px 8px;color:var(--ink);background:var(--milk);border:1px solid var(--line);border-radius:4px;font:600 clamp(10px,1.15vw,12px)/1.2 var(--mono);white-space:nowrap}
+#home .lab-hotspot strong{font:700 clamp(13px,1.35vw,17px)/1.1 Space,system-ui}
+#home .lab-hotspot:is(:hover,:focus-visible,[aria-pressed=true]){border-color:#6a922a;background:#bdf64c12;scale:1.02}
+#home .lab-hotspot:is(:hover,:focus-visible,[aria-pressed=true])>span{border-color:var(--ink);background:var(--lime)}
+#home .lab-hotspot:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+#home .lab-caption{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-top:28px;min-height:60px}
+#home .lab-caption p{max-width:44ch;font:500 13px/1.45 system-ui;color:var(--soft);margin:0}
+#home .lab-caption a{font:650 13px/1.45 system-ui;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+#home .landing-band{min-height:max(550px,calc(100svh - 115px));display:flex;flex-direction:column;justify-content:center;padding-block:clamp(48px,8vh,105px)}
+#home .landing-lead{align-items:end;gap:clamp(24px,5vw,75px);margin:20px 0 38px}
+#home .landing-lead h2{font-size:clamp(39px,5vw,70px);max-width:15ch}
+#home .landing-stats>a{display:flex;flex-direction:column;justify-content:center;min-height:122px;padding:18px 15px;border:1px solid var(--line);background:var(--milk);border-radius:6px;text-decoration:none;color:var(--ink);transition:scale .24s ease-out,border-color .24s,box-shadow .24s}
+#home .landing-stats>a:is(:hover,:focus-visible){scale:1.035;border-color:#6a922a;box-shadow:3px 3px var(--ink)}
+#home .landing-card{min-height:180px;transition:scale .24s ease-out,transform .24s ease-out,border-color .24s,box-shadow .24s}
+#home .landing-card:is(:hover,:focus-visible){scale:1.025;border-color:#6a922a;box-shadow:3px 3px var(--ink)}
+#home :is(.starts a,.home-tour,.hero-meta a,.landing-stats>a,.landing-card,.lab-caption a):focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+@media(max-width:950px){#home>.intro{min-height:max(500px,calc(100svh - 170px));padding-block:clamp(36px,6vh,64px)}}
+@media(max-width:745px){
+ #home>.intro{min-height:calc(100svh - 136px);padding-block:34px 28px;gap:28px;justify-content:center}
+ #home .pitch h1{font-size:clamp(38px,10vw,57px)}
+ #home .home-tour{min-height:46px;padding-inline:12px;font-size:14px}
+ #home .lab-art{width:min(94%,370px);max-width:none}
+ #home .lab-caption{margin-top:34px;gap:6px;flex-wrap:wrap;min-height:76px}
+ #home .landing-band{min-height:calc(100svh - 135px);padding-block:48px}
+ #home .landing-lead{margin-bottom:26px;gap:16px}
+ #home .landing-lead h2{font-size:clamp(36px,8vw,54px);max-width:16ch}
+ #home .landing-stats>a{min-height:108px;padding:12px}
+ #home .landing-card{min-height:0}
+}
+/* Handsets: keep the hero readable while bringing the lab controls into view sooner. */
+@media(max-width:420px){
+ #home>.intro,#home>.intro:has(.walk-controls:not([hidden])){min-height:0;padding-block:14px 18px;gap:12px;justify-content:flex-start}
+ #home>.intro .pitch h1{margin:4px 0 9px!important}
+ #home>.intro .pitch p{max-width:none}
+ #home>.intro .pitch .starts{margin-top:12px;gap:8px 10px}
+ #home>.intro .pitch .hero-meta{margin-top:5px}
+ #home>.intro .pitch .walk-controls{margin-top:5px}
+ #home .lab-art{width:min(90%,310px)}
+ #home .lab-caption{margin-top:26px;min-height:64px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ #home :is(.starts a,.home-tour,.lab-hotspot,.landing-card,.landing-stats>a){transition:none}
+ #home :is(.starts a,.home-tour,.lab-hotspot,.landing-card,.landing-stats>a):is(:hover,:focus-visible,:active,[aria-pressed=true]){transform:none;scale:1}
+}

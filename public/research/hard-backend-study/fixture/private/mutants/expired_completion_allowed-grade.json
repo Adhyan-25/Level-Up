@@ -1,0 +1,71 @@
+{
+  "candidate_sha256": "0ad3325ae06dc6326482c187dc48d1f9c18b4d2f530068ef965c60e54f031f1c",
+  "grader_sha256": "3814e2218ce2d44c6c96728c87f0813db51c82fb11194ea98cb0a5092f1da353",
+  "total": 8,
+  "passed": 7,
+  "groups": {
+    "durability": {
+      "passed": 7,
+      "total": 8
+    }
+  },
+  "gates": {},
+  "cases": [
+    {
+      "group": "durability",
+      "name": "restart_after_submit",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1402
+    },
+    {
+      "group": "durability",
+      "name": "restart_lease_preserved",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1371
+    },
+    {
+      "group": "durability",
+      "name": "restart_after_completion",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.2757
+    },
+    {
+      "group": "durability",
+      "name": "expiry_exact_boundary",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0562
+    },
+    {
+      "group": "durability",
+      "name": "three_attempts_and_dead",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0924
+    },
+    {
+      "group": "durability",
+      "name": "dead_does_not_block_next_job",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0956
+    },
+    {
+      "group": "durability",
+      "name": "expiry_of_two_attempt_three",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.111
+    },
+    {
+      "group": "durability",
+      "name": "get_and_failed_complete_do_not_lazily_change_state",
+      "pass": false,
+      "error": "AssertionError: expected (409, {}), got (200, {'state': 'done'})",
+      "elapsed_s": 0.0628
+    }
+  ]
+}

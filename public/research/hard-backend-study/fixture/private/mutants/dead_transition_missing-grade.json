@@ -1,0 +1,71 @@
+{
+  "candidate_sha256": "9fd639c6c39c22e3f81787b3f3c45c9fd41263b5b6b153deafbd2313345ffeee",
+  "grader_sha256": "3814e2218ce2d44c6c96728c87f0813db51c82fb11194ea98cb0a5092f1da353",
+  "total": 8,
+  "passed": 5,
+  "groups": {
+    "durability": {
+      "passed": 5,
+      "total": 8
+    }
+  },
+  "gates": {},
+  "cases": [
+    {
+      "group": "durability",
+      "name": "restart_after_submit",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0982
+    },
+    {
+      "group": "durability",
+      "name": "restart_lease_preserved",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1629
+    },
+    {
+      "group": "durability",
+      "name": "restart_after_completion",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.145
+    },
+    {
+      "group": "durability",
+      "name": "expiry_exact_boundary",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0836
+    },
+    {
+      "group": "durability",
+      "name": "three_attempts_and_dead",
+      "pass": false,
+      "error": "AssertionError: expected 'dead', got 'leased'",
+      "elapsed_s": 0.0613
+    },
+    {
+      "group": "durability",
+      "name": "dead_does_not_block_next_job",
+      "pass": false,
+      "error": "AssertionError: expected 'dead', got 'leased'",
+      "elapsed_s": 0.0467
+    },
+    {
+      "group": "durability",
+      "name": "expiry_of_two_attempt_three",
+      "pass": false,
+      "error": "AssertionError: expected ('dead', 'dead'), got ('leased', 'leased')",
+      "elapsed_s": 0.0523
+    },
+    {
+      "group": "durability",
+      "name": "get_and_failed_complete_do_not_lazily_change_state",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0607
+    }
+  ]
+}

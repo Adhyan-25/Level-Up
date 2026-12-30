@@ -1,0 +1,50 @@
+[
+  {
+    "id": "c01",
+    "expert_prompt": false,
+    "agents_md": false,
+    "tdd_guidance": false,
+    "start_with_guidance_sha256": "d2914f26983a7e800ad6d0669ababc20fd899c7bf7be269070a91c3c078a6947",
+    "prompt_sha256": "b4bb8310eaf02d96c7986e5febf2d90c417cce7244cc1e4f055ab3789aec09f2"
+  },
+  {
+    "id": "c02",
+    "expert_prompt": true,
+    "agents_md": false,
+    "tdd_guidance": false,
+    "start_with_guidance_sha256": "d2914f26983a7e800ad6d0669ababc20fd899c7bf7be269070a91c3c078a6947",
+    "prompt_sha256": "360da0285ea915d1ddd36cdcd721e44a09c53bf068f80fe13c95c02163fc96fa"
+  },
+  {
+    "id": "c03",
+    "expert_prompt": false,
+    "agents_md": true,
+    "tdd_guidance": false,
+    "start_with_guidance_sha256": "05fa0fd2c9ae5712b6a4d0272164d51a9264b61725cc9e0a13c9a93b6fcabc88",
+    "prompt_sha256": "b4bb8310eaf02d96c7986e5febf2d90c417cce7244cc1e4f055ab3789aec09f2"
+  },
+  {
+    "id": "c04",
+    "expert_prompt": false,
+    "agents_md": false,
+    "tdd_guidance": true,
+    "start_with_guidance_sha256": "0f6636d0d1a2cdf22e3b6cec58fbc7f3bb9a47232f824dc8df9e4420bb11333e",
+    "prompt_sha256": "b4bb8310eaf02d96c7986e5febf2d90c417cce7244cc1e4f055ab3789aec09f2"
+  },
+  {
+    "id": "c05",
+    "expert_prompt": true,
+    "agents_md": false,
+    "tdd_guidance": true,
+    "start_with_guidance_sha256": "0f6636d0d1a2cdf22e3b6cec58fbc7f3bb9a47232f824dc8df9e4420bb11333e",
+    "prompt_sha256": "360da0285ea915d1ddd36cdcd721e44a09c53bf068f80fe13c95c02163fc96fa"
+  },
+  {
+    "id": "c06",
+    "expert_prompt": true,
+    "agents_md": true,
+    "tdd_guidance": true,
+    "start_with_guidance_sha256": "3246e41763423e1af64108813874f9737e16450410115f9171e17b01393bfa7b",
+    "prompt_sha256": "360da0285ea915d1ddd36cdcd721e44a09c53bf068f80fe13c95c02163fc96fa"
+  }
+]

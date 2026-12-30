@@ -1,0 +1,6 @@
+{
+  "original_common_template_sha256": "b0e52faaa76f6c63f29c5770256751bb947346fc1096bc105b65f15873e17d75",
+  "redacted_common_prompt_sha256": "a957ff268d3f9d4e2ffb185bf0e54cedf4e27a8780aa2e6b5dc4b5fce16fa7b1",
+  "exact_guidance_text_sha256": "c582dbbf64c3747d6a05645bf85f7b935c6cd192f361deaad862bee8a896776e",
+  "scope": "UTF-8 text without trailing newline; common template contains lane placeholder and original directory, now redacted. These are the parent-provided instruction texts; no complete per-run prompt hashes or runtime instruction stack captured."
+}

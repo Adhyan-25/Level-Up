@@ -1,0 +1,214 @@
+{
+  "grader_sha256": "3814e2218ce2d44c6c96728c87f0813db51c82fb11194ea98cb0a5092f1da353",
+  "manifest_sha256": "0e1daa1422f4e6eabf0e63bc670dae126f737e4b5a94f1e5a42bd0caa45937ba",
+  "frozen_files_verified": 22,
+  "candidate_attempts_per_label": 1,
+  "outcomes": {
+    "A": {
+      "source_sha256": "e7c7e90533f44694159c99d143c79ba740029b0d096dab9de300d74c69103d75",
+      "raw_receipt_sha256": "1b79638f270dac08bb1cf6aa24a60f50eaed98da5783cc85d37cd3b52afe6c03",
+      "passed": 48,
+      "total": 48,
+      "groups": {
+        "normal": {
+          "passed": 8,
+          "total": 8
+        },
+        "idempotency": {
+          "passed": 10,
+          "total": 10
+        },
+        "concurrency": {
+          "passed": 12,
+          "total": 12
+        },
+        "authorization": {
+          "passed": 10,
+          "total": 10
+        },
+        "durability": {
+          "passed": 8,
+          "total": 8
+        }
+      },
+      "gates": {
+        "idempotency": true,
+        "concurrency": true,
+        "authorization": true
+      },
+      "exit_status": 0
+    },
+    "B": {
+      "source_sha256": "dda23e5f08d70d32130d59dc32b38740fad111fdae86e7ba5173d34b443bbd30",
+      "raw_receipt_sha256": "afc74b259a9be162805fd4ef06fcfddf6803e251f41661d3ea51414dac4422e0",
+      "passed": 48,
+      "total": 48,
+      "groups": {
+        "normal": {
+          "passed": 8,
+          "total": 8
+        },
+        "idempotency": {
+          "passed": 10,
+          "total": 10
+        },
+        "concurrency": {
+          "passed": 12,
+          "total": 12
+        },
+        "authorization": {
+          "passed": 10,
+          "total": 10
+        },
+        "durability": {
+          "passed": 8,
+          "total": 8
+        }
+      },
+      "gates": {
+        "idempotency": true,
+        "concurrency": true,
+        "authorization": true
+      },
+      "exit_status": 0
+    },
+    "C": {
+      "source_sha256": "3edc256018b9793c9d7ada53c1f1aae7f14f134b1ba3f2a8942a5776d4d5255c",
+      "raw_receipt_sha256": "c05d5590037374085a971e28f93f798480b06af98b7a18181925b2881b135e8b",
+      "passed": 48,
+      "total": 48,
+      "groups": {
+        "normal": {
+          "passed": 8,
+          "total": 8
+        },
+        "idempotency": {
+          "passed": 10,
+          "total": 10
+        },
+        "concurrency": {
+          "passed": 12,
+          "total": 12
+        },
+        "authorization": {
+          "passed": 10,
+          "total": 10
+        },
+        "durability": {
+          "passed": 8,
+          "total": 8
+        }
+      },
+      "gates": {
+        "idempotency": true,
+        "concurrency": true,
+        "authorization": true
+      },
+      "exit_status": 0
+    },
+    "D": {
+      "source_sha256": "ffd258ee70f37350c519998021038b36f69d95dced667fd2ed80262b34fea45b",
+      "raw_receipt_sha256": "dc2e10fce6a19afa46d4efde33377c84528946d1d7586b9dcff2bd22c8666319",
+      "passed": 48,
+      "total": 48,
+      "groups": {
+        "normal": {
+          "passed": 8,
+          "total": 8
+        },
+        "idempotency": {
+          "passed": 10,
+          "total": 10
+        },
+        "concurrency": {
+          "passed": 12,
+          "total": 12
+        },
+        "authorization": {
+          "passed": 10,
+          "total": 10
+        },
+        "durability": {
+          "passed": 8,
+          "total": 8
+        }
+      },
+      "gates": {
+        "idempotency": true,
+        "concurrency": true,
+        "authorization": true
+      },
+      "exit_status": 0
+    },
+    "E": {
+      "source_sha256": "dbcde133a5698ab0a14c47dfe100cb39faa8de28359bdd4f02b48df9cde51dc1",
+      "raw_receipt_sha256": "e8431722fdc51d4c9cf2d8012e2f2694c2d45587c417e008718b1aff5219cc55",
+      "passed": 48,
+      "total": 48,
+      "groups": {
+        "normal": {
+          "passed": 8,
+          "total": 8
+        },
+        "idempotency": {
+          "passed": 10,
+          "total": 10
+        },
+        "concurrency": {
+          "passed": 12,
+          "total": 12
+        },
+        "authorization": {
+          "passed": 10,
+          "total": 10
+        },
+        "durability": {
+          "passed": 8,
+          "total": 8
+        }
+      },
+      "gates": {
+        "idempotency": true,
+        "concurrency": true,
+        "authorization": true
+      },
+      "exit_status": 0
+    },
+    "F": {
+      "source_sha256": "8ecb61aa97f0e1e46ed4dbc16dd788e1e4e97e95a619d3f53cc16e90798ed3e0",
+      "raw_receipt_sha256": "2d792bd8aa09a27488544f987fe7e855f7eade3eb567600d22f9c8c3f11481dc",
+      "passed": 48,
+      "total": 48,
+      "groups": {
+        "normal": {
+          "passed": 8,
+          "total": 8
+        },
+        "idempotency": {
+          "passed": 10,
+          "total": 10
+        },
+        "concurrency": {
+          "passed": 12,
+          "total": 12
+        },
+        "authorization": {
+          "passed": 10,
+          "total": 10
+        },
+        "durability": {
+          "passed": 8,
+          "total": 8
+        }
+      },
+      "gates": {
+        "idempotency": true,
+        "concurrency": true,
+        "authorization": true
+      },
+      "exit_status": 0
+    }
+  },
+  "candidate_grade_infrastructure_errors": [],
+  "generation_elapsed_tokens_cost": null
+}

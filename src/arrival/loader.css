@@ -1,4 +1,4 @@
-#initial-loader .loader-inner>img{width:min(444px,78vw,72vh);height:auto;aspect-ratio:176/42;transform-origin:top left;will-change:transform;position:relative;z-index:2}
+#initial-loader .loader-inner>img{width:min(444px,78vw,72vh);height:auto;aspect-ratio:44/7;transform-origin:top left;will-change:transform;position:relative;z-index:2}
 #initial-loader .slogan{font:700 clamp(20px,3.3vw,36px)/1.2 Space,system-ui;letter-spacing:-.045em;margin-top:-.28em;background:linear-gradient(transparent 58%,var(--lime) 58%,var(--lime) 94%,transparent 94%);padding-inline:4px}
 #initial-loader .loader-inner{gap:clamp(9px,1.6vh,18px)}
 #initial-loader .splash-art{width:min(380px,78vw,72vh)}

@@ -1,0 +1,16 @@
+{
+  "benchmark": "backend-durable-queue-v1",
+  "status": "frozen before candidate runs",
+  "public_contract": "public/TASK.md",
+  "public_starter": "public/queue_impl.py",
+  "public_tests": "public/test_public.py",
+  "hidden_grader": "private/grader.py",
+  "adapter": "private/driver.py",
+  "cases": {"normal": 8, "idempotency": 10, "concurrency": 12, "authorization": 10, "durability": 8},
+  "critical_gates": ["idempotency", "concurrency", "authorization"],
+  "comparison": "Prompt-only control versus exact selected guidance. Same task/starter/public tests, same model and effort, tools, caps, isolation, and deterministic grading. Candidate model instructions may differ only by guidance; record exact guidance text/hash and whether supplied versus native discovery.",
+  "candidate_access": "Only public files copied to independent clean candidate directories. No hidden grader, driver, reference, preflight receipts or sibling output access. No network, private account, production data or credentials. Candidate code only executed in isolated restricted environment; external grader process uses temporary DBs and separately spawned candidate adapter processes.",
+  "metrics": ["hidden_passed_and_total", "per_group_checks", "critical_gates", "public_checks", "observable_elapsed_wall", "active_elapsed_if_measured", "tokens_if_observed", "termination_status", "candidate_source_sha256", "prompt_sha256", "guidance_sha256", "environment_and_model_actual"],
+  "decision": "No blanket win unless repeated matched trials support it. A higher total cannot excuse a failed critical gate. Infrastructure failures are not silently retried or model failures; retain separate status and run receipt. Candidate failures/timeouts remain in denominator. Two completed attempts each minimum for a comparison; target three and balance/randomize order. Choose equal time and token limits before first attempt, do not adjust after seeing output. If all arms pass, publish tie; don't tune grader. If budget insufficient, label pilot or incomplete.",
+  "finish": "Freeze manifest before first model attempt. Run grader after each attempt from private directory with candidate file path. Publish actual grade artifacts only after access/privacy review. Do not show fixture answers before final experiments."
+}

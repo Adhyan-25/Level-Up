@@ -3,11 +3,14 @@
   const art=loader.querySelector('.splash-art')
   const title=loader.querySelector('img')
   const target=document.querySelector('header .brand img')
+  const brand=target.closest('.brand')
   const reduced=matchMedia('(prefers-reduced-motion: reduce)')
   let moving=false,timer,flight
   function finish(){
     clearTimeout(timer)
     flight?.cancel()
+    flight=null
+    moving=false
     loader.hidden=true
     loader.classList.remove('landing')
     document.removeEventListener('keydown',finish,true)
@@ -30,9 +33,20 @@
     clearTimeout(timer)
     timer=setTimeout(finish,800)
   }
-  document.addEventListener('keydown',finish,true)
-  window.addEventListener('resize',resized)
-  loader.addEventListener('click',finish,{once:true})
+  function start(){
+    // The hidden state ends prior CSS animations; flush it before replaying.
+    if(loader.hidden)void loader.offsetWidth
+    loader.hidden=false
+    document.addEventListener('keydown',finish,true)
+    window.addEventListener('resize',resized)
+    timer=setTimeout(land,reduced.matches?300:2170)
+  }
+  loader.addEventListener('click',finish)
   art.addEventListener('animationend',e=>{if(e.animationName==='level-up-hop')land()})
-  timer=setTimeout(land,reduced.matches?300:2170)
+  reduced.addEventListener('change',()=>{if(reduced.matches&&!loader.hidden)finish()})
+  brand.addEventListener('click',e=>{
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||!loader.hidden)return
+    start()
+  })
+  start()
 })()

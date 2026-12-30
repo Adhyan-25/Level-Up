@@ -1,0 +1,126 @@
+{
+  "starter": {
+    "hidden": [
+      4,
+      52
+    ],
+    "public": [
+      2,
+      4
+    ]
+  },
+  "reference": {
+    "hidden": [
+      52,
+      52
+    ],
+    "public": [
+      4,
+      4
+    ]
+  },
+  "mutants": [
+    {
+      "mutation": "alias_persisted_rows",
+      "expected_check": "failed_v2_update_untouched",
+      "failed_checks": [
+        "failed_v2_update_untouched",
+        "offline_reopen_roundtrip"
+      ],
+      "passed": 50,
+      "total": 52
+    },
+    {
+      "mutation": "ignore_legacy_done",
+      "expected_check": "legacy_live_only_sorted",
+      "failed_checks": [
+        "legacy_live_only_sorted",
+        "replays_commit_migration",
+        "cross_board_untouched"
+      ],
+      "passed": 49,
+      "total": 52
+    },
+    {
+      "mutation": "lenient_stale",
+      "expected_check": "stale_after_existing",
+      "failed_checks": [
+        "stale_after_existing",
+        "equal_different_title",
+        "equal_delete_live",
+        "equal_put_tombstone",
+        "offline_reopen_roundtrip"
+      ],
+      "passed": 47,
+      "total": 52
+    },
+    {
+      "mutation": "reject_repeat_delete",
+      "expected_check": "tombstone_fence_advance",
+      "failed_checks": [
+        "tombstone_fence_advance"
+      ],
+      "passed": 51,
+      "total": 52
+    },
+    {
+      "mutation": "forbid_limit_20",
+      "expected_check": "limit_20_count_events",
+      "failed_checks": [
+        "limit_20_count_events"
+      ],
+      "passed": 51,
+      "total": 52
+    },
+    {
+      "mutation": "bool_revision",
+      "expected_check": "rev_bool",
+      "failed_checks": [
+        "rev_bool",
+        "invalid_before_conflict"
+      ],
+      "passed": 50,
+      "total": 52
+    },
+    {
+      "mutation": "skip_replay_migration",
+      "expected_check": "replays_commit_migration",
+      "failed_checks": [
+        "replays_commit_migration"
+      ],
+      "passed": 51,
+      "total": 52
+    },
+    {
+      "mutation": "loose_path",
+      "expected_check": "exact_routes",
+      "failed_checks": [
+        "exact_routes"
+      ],
+      "passed": 51,
+      "total": 52
+    },
+    {
+      "mutation": "omit_sort",
+      "expected_check": "v2_sorted_live_only",
+      "failed_checks": [
+        "legacy_live_only_sorted",
+        "v2_sorted_live_only"
+      ],
+      "passed": 50,
+      "total": 52
+    },
+    {
+      "mutation": "drop_tombstone_title",
+      "expected_check": "tombstone_preserves_title",
+      "failed_checks": [
+        "replays_commit_migration",
+        "tombstone_preserves_title",
+        "tombstone_fence_advance"
+      ],
+      "passed": 49,
+      "total": 52
+    }
+  ],
+  "replay": "All hidden per-check results, visible totals and intended mutation failures matched. Only the captured visible unittest output strings differed; timing and sandbox paths are not treated as metrics."
+}

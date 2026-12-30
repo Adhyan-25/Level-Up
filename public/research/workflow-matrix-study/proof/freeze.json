@@ -1,0 +1,34 @@
+{
+  "public_manifest": {
+    "TASK.md": "b842d0345bb6d37033f57a40e87e9b15dde74bb974f8fa7bfc526de79d300b56",
+    "board/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "board/api.py": "8c5ea7502429fcb4310dc09fed3aad2e84c953514077c0d452d9130953f1f5ce",
+    "board/store.py": "812a8ca2eb81a30ab18e6617a7e5f1e36f0a21da8320ae5aa591448005956976",
+    "board/sync.py": "ed8a5e982981c25c7d311e57b9d5b2cf039561d5399a4a9dd8ddc2e19d15cf77",
+    "docs/release.md": "93402c1aed3a476050e083cb38d4ea502be26ad97eecacbad3d6ab6b8aad6b61",
+    "docs/storage.md": "ba729352aec8021d14bf436dbd7c4f4ecb18d594eb606acfefb577fb9ea96489",
+    "docs/sync.md": "db03cb70db60541cc085cb4c1607f47d67ce67e50a6794181c5ebbb438419147",
+    "test_public.py": "1acc35f39a4e9e1e2613f2ecf5d0d8a147004d31b733fd35847b7a4a48be91d1"
+  },
+  "public_tree_sha256": "d2914f26983a7e800ad6d0669ababc20fd899c7bf7be269070a91c3c078a6947",
+  "common_starter_by_candidate": {
+    "c01": "d2914f26983a7e800ad6d0669ababc20fd899c7bf7be269070a91c3c078a6947",
+    "c02": "d2914f26983a7e800ad6d0669ababc20fd899c7bf7be269070a91c3c078a6947",
+    "c03": "d2914f26983a7e800ad6d0669ababc20fd899c7bf7be269070a91c3c078a6947",
+    "c04": "d2914f26983a7e800ad6d0669ababc20fd899c7bf7be269070a91c3c078a6947",
+    "c05": "d2914f26983a7e800ad6d0669ababc20fd899c7bf7be269070a91c3c078a6947",
+    "c06": "d2914f26983a7e800ad6d0669ababc20fd899c7bf7be269070a91c3c078a6947"
+  },
+  "grader_sha256": "8999f62371b9c204ea3d9b63aae9095c9b5d29e1c9b12fde234e0d13bb0b2c6d",
+  "reference_source_manifest": {
+    "board/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "board/api.py": "6d7ae56ec6f36406decf803ddeb13d05996b89d13e08c73ad1cb3a4838c71679",
+    "board/store.py": "4717d828a133b880bce0193f137cbd5aa887e33ebdc9fa7dfdcde14f28c22aac",
+    "board/sync.py": "cd8554c5722bf178d538875fe56e9272c2040c7162615b165e1e88848458f485"
+  },
+  "calibrator_sha256": "0d8f647c4652a097b574241561a5137e9837dcffb2dddadba88d879e45921b47",
+  "freeze_file_sha256": "44dc548c925b792b15d32466e570ea8c5ea2b1d789626e899b93d709ca5214c6",
+  "initial_calibration_file_sha256": "3aa6b6210f6629bc59f46192e1575aa17bc07f1b3147157e9b1246cf68ba3913",
+  "blinded_seal_sha256": "5f4bdcf3b76a67618707c4d97b94bfe3362cb37c1520fed5949c5547c0a95f07",
+  "assignment_matrix_file_sha256": "d0020a89405cd2045ea9c895d17a07925ceeafb792983d3932a4ce591f396c8c"
+}

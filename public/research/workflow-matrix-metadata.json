@@ -1,0 +1,17 @@
+{
+  "study": "DispatchDesk workflow six-arm matrix",
+  "model_requested": "gpt-6.2-astra",
+  "reasoning_effort_requested": "ultra",
+  "model_setting_status": "Explicitly assigned to all six independent candidate agents via the runtime",
+  "generation_budget_requested_minutes": 4,
+  "hard_enforced_cap_verified": false,
+  "provider_generation_elapsed_seconds": null,
+  "provider_input_tokens": null,
+  "provider_output_tokens": null,
+  "cost": null,
+  "limitation": "The agent runtime did not expose independently verifiable per-run generation wall time, tokens or cost. Grader wall time is not model generation time.",
+  "report": "workflow-matrix-study/index.html",
+  "sample_count_per_arm": 1,
+  "independent_hidden_checks_per_arm": 52,
+  "repeat_grading_runs_per_candidate": 2
+}

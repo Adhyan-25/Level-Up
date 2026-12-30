@@ -16,6 +16,8 @@
   ],
   "app.js": [
     "shell/bootstrap.js",
+    "home/interactions.js",
+    "shell/wordmark.js",
     "studies/design.js",
     "shell/reveal.js",
     "guide/extended-tour.js",
@@ -52,7 +54,9 @@
     "results/page.css",
     "arrival/loader.css",
     "shell/navbar.css",
-    "shell/selection.css"
+    "shell/wordmark.css",
+    "shell/selection.css",
+    "guide/terms.css"
   ],
   "arrival.js": [
     "arrival/enter.js"
@@ -77,5 +81,8 @@
   ],
   "arena.js": [
     "results/index.js"
+  ],
+  "terms.js": [
+    "guide/terms.js"
   ]
 }

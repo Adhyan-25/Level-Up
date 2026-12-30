@@ -1,0 +1,1 @@
+Additional test-driven development guidance: before editing, write focused failing regression tests for important cases, run them and observe failure. Implement the smallest correct changes, rerun the same tests and public suite, repair verified failures; do not weaken tests or overengineer. Stop after acceptance or time cap.

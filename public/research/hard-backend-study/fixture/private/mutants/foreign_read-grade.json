@@ -1,0 +1,87 @@
+{
+  "candidate_sha256": "8d0ff1d4bede5b00d52ac516794790264ee5c083034fb87933d8da9ec963398a",
+  "grader_sha256": "3814e2218ce2d44c6c96728c87f0813db51c82fb11194ea98cb0a5092f1da353",
+  "total": 10,
+  "passed": 9,
+  "groups": {
+    "authorization": {
+      "passed": 9,
+      "total": 10
+    }
+  },
+  "gates": {
+    "authorization": false
+  },
+  "cases": [
+    {
+      "group": "authorization",
+      "name": "auth_before_validation",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1018
+    },
+    {
+      "group": "authorization",
+      "name": "foreign_get_matches_unknown",
+      "pass": false,
+      "error": "AssertionError: expected (404, {}), got (200, {'job_id': '847a3d4bc30a40baa1258f998fa86c9d', 'state': 'queued', 'attempt': 0, 'payload': {}})",
+      "elapsed_s": 0.0973
+    },
+    {
+      "group": "authorization",
+      "name": "tenant_cannot_claim_other",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0909
+    },
+    {
+      "group": "authorization",
+      "name": "foreign_complete_no_mutation",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1292
+    },
+    {
+      "group": "authorization",
+      "name": "wrong_lease_no_mutation",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1579
+    },
+    {
+      "group": "authorization",
+      "name": "stale_token_rejected",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1579
+    },
+    {
+      "group": "authorization",
+      "name": "read_does_not_expose_lease",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1338
+    },
+    {
+      "group": "authorization",
+      "name": "alternate_token_same_tenant_can_complete",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1392
+    },
+    {
+      "group": "authorization",
+      "name": "unknown_auth_get_claim_complete",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1687
+    },
+    {
+      "group": "authorization",
+      "name": "malformed_complete_no_mutation",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0898
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Level Up's prompt vocabulary field guide and untested research queue.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Prompt vocabulary | Level Up Research</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1e2118;background:#faf9f0;--line:#cecfbe;--lime:#c3f844;--paper:#fffef8;--soft:#505640;--mono:Consolas,"Liberation Mono",monospace}
+body{margin:0}header,main,footer{width:min(92%,1080px);margin:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:15px 0;font:700 13px var(--mono)}
+header{border-bottom:1px solid}footer{border-top:1px solid;margin-top:42px}
+a{color:inherit;text-underline-offset:4px;overflow-wrap:anywhere;font-weight:650}
+a:hover{text-decoration-thickness:2px}a:focus-visible,summary:focus-visible{outline:3px solid #5344bf;outline-offset:4px}
+header a,footer a,.section-links a,.source-links a{display:inline-flex;align-items:center;min-height:44px}
+.hero{padding:36px 0 20px}
+.eyeline,.label,.index,.status{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.055em}
+.eyeline{display:inline-block;background:var(--lime);padding:6px 9px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,6vw,72px);letter-spacing:-.055em;line-height:1.04;margin:16px 0;max-width:18ch}
+h2{font-size:clamp(26px,3.9vw,42px);letter-spacing:-.045em;line-height:1.12;margin:8px 0 12px}
+h3{font-size:clamp(20px,2.7vw,27px);line-height:1.22;letter-spacing:-.028em}
+p{margin:8px 0;max-width:75ch}.lead{font-size:clamp(17px,2vw,20px);color:var(--soft);max-width:68ch}.muted{color:var(--soft)}
+.section-links,.source-links{display:flex;gap:0 17px;flex-wrap:wrap}.section-links{margin-top:12px}.source-links{font-size:14px}
+section{margin:32px 0 0}
+.callout{border-left:4px solid #72941d;background:#eaf4d5;padding:12px 18px;margin:12px 0 24px}
+.study{border-top:1px solid var(--line);padding:22px 0 26px}.study:last-child{border-bottom:1px solid var(--line)}
+.study-head{display:flex;align-items:flex-start;gap:13px}.index{display:block;padding:7px 8px;background:#e5efce;min-width:38px;text-align:center}
+.study-head p{margin:5px 0;color:var(--soft)}
+.prompt-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:14px;margin:14px 0}
+.prompt{border:1px solid var(--line);background:var(--paper);padding:15px 17px;min-width:0}.prompt.expert{border-color:#789b32}
+.label{display:inline-block;color:var(--soft);margin-bottom:8px}.expert .label{background:var(--lime);color:#1e2118;padding:3px 6px}
+.prompt p{font-size:15px;line-height:1.6;margin:0;overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);margin-top:12px}
+summary{display:list-item;cursor:pointer;padding:12px 0;font-weight:650;min-height:44px}
+summary:hover{color:#3c6113}.detail-body{padding:0 0 9px 13px}.detail-body ul{padding-left:19px;margin:5px 0 12px}
+li+li{margin-top:5px}code{font:14px var(--mono);overflow-wrap:anywhere}
+.checks{margin:13px 0 0;padding-left:18px;font-size:15px}
+.queue-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.queue{list-style:none;padding:0;margin:20px 0;border-top:1px solid var(--line)}
+.queue li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin:0;border-bottom:1px solid var(--line);padding:15px 0}
+.queue li>div{min-width:0}
+.queue h3{font-size:18px;line-height:1.3;letter-spacing:-.025em}.queue a{display:inline-flex;min-height:30px;align-items:center}.queue p{font-size:14px;margin:3px 0}
+.status{display:inline-block;color:#505640;border:1px solid #c7c9b6;padding:4px 7px;background:#f0f0e5;white-space:nowrap;margin:5px 0}
+.queue .label{display:block;font-size:11px;margin-bottom:3px}
+@media(max-width:690px){header,footer{padding:10px 0;font-size:12px}.hero{padding-top:30px}.prompt-grid{grid-template-columns:1fr;gap:8px}.study{padding:17px 0}.prompt{padding:12px 13px}.study-head{gap:9px}.queue li{grid-template-columns:1fr;gap:7px;padding:15px 0}.queue .status{margin:4px 0}.queue .label{display:inline}.queue p{font-size:15px}.callout{padding:10px 13px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><a href="../index.html#research">&larr; Level Up</a><span>Research / Field notes</span></header>
+<main>
+<div class="hero">
+  <span class="eyeline">Prompt vocabulary &bull; Research queue</span>
+  <h1>Say what good looks like.</h1>
+  <p class="lead">You don't need to memorize a hundred technical terms to make a useful app. Learn a few words that describe concrete behavior, then ask the AI to prove the result.</p>
+  <nav class="section-links" aria-label="On this page"><a href="#examples">Four prompt examples &darr;</a><a href="#queue">Tool research queue &darr;</a><a href="#method">Fair comparison &darr;</a></nav>
+</div>
+<div class="callout"><strong>Practice, not results.</strong> These are illustrative prompts, acceptance criteria and future test proposals. No output, execution time, token count, price or tool advantage has been measured on this page.</div>
+<section id="examples" aria-labelledby="examples-title">
+  <div class="label">01 / Vocabulary</div>
+  <h2 id="examples-title">Turn an intent into a brief.</h2>
+  <p class="muted">The plain and expert wording target the same artifact. Keep the shared acceptance criteria unchanged in a real comparison.</p>
+  <article class="study" id="frontend">
+    <div class="study-head"><span class="index">01</span><div><h3>Frontend / A keyboard-friendly FAQ</h3><p>Native elements, visible focus, motion preference.</p></div></div>
+    <div class="prompt-grid">
+      <div class="prompt"><span class="label">Plain prompt</span><p>Build a responsive FAQ. Make each answer open and close, let people use it without a mouse, and avoid unnecessary movement when someone prefers that.</p></div>
+      <div class="prompt expert"><span class="label">Expert prompt</span><p>Build the same responsive FAQ with native HTML disclosure (<code>&lt;details&gt;</code>/<code>&lt;summary&gt;</code>). Preserve semantics, natural tab order, visible <code>:focus-visible</code> styles and keyboard activation. Honor <code>prefers-reduced-motion</code> for nonessential transitions. Use the existing stack; verify at 390px and 1440px with click and keyboard controls.</p></div>
+    </div>
+    <p><strong>Observe:</strong> Tab reaches each summary; Enter and Space toggle the answer; focus stays visible; collapsed content is not shown; reduced-motion mode removes nonessential animation; no horizontal overflow at either viewport.</p>
+    <details><summary>What those words mean</summary><div class="detail-body"><ul><li><strong>Native disclosure:</strong> the browser already understands an expandable section; it needn't be re-created with clickable divs.</li><li><strong>Focus-visible:</strong> a focus indicator appropriate for keyboard navigation; never remove it without an equivalent.</li><li><strong>Reduced motion:</strong> respect the user's device setting for nonessential movement.</li></ul><div class="source-links"><a href="https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element">HTML standard</a><a href="https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/">W3C disclosure pattern</a><a href="https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion">W3C motion preference</a></div></div></details>
+  </article>
+  <article class="study" id="backend">
+    <div class="study-head"><span class="index">02</span><div><h3>Backend / A retry-safe reservation endpoint</h3><p>Idempotency, atomic writes, conflicting requests.</p></div></div>
+    <div class="prompt-grid">
+      <div class="prompt"><span class="label">Plain prompt</span><p>Build an endpoint for reserving the last available slot. Retrying a request must not reserve twice, and two people racing for that slot must not both succeed.</p></div>
+      <div class="prompt expert"><span class="label">Expert prompt</span><p>Implement the same POST reservation endpoint against the existing database. Scope an idempotency key to the caller and request fingerprint; replay the original result for a matching retry and reject key reuse with changed payload. Enforce slot uniqueness and atomically commit reservation plus replay record in one transaction. Test concurrent contenders, identical retries and rollback after a simulated failure.</p></div>
+    </div>
+    <p><strong>Observe:</strong> with one slot, two distinct concurrent requests yield exactly one reservation and one conflict; repeated matching keys return the original response; changed payload for the same key fails; induced failure leaves neither partial reservation nor replay record; unrelated caller keys don't alias.</p>
+    <details><summary>What those words mean</summary><div class="detail-body"><ul><li><strong>Idempotency key:</strong> a client-provided retry identifier; duplicate requests have one intended effect.</li><li><strong>Atomic transaction:</strong> related writes succeed or fail together.</li><li><strong>Unique constraint / concurrency:</strong> enforce the invariant at the database, not only with a check before writing.</li></ul><div class="source-links"><a href="https://docs.stripe.com/api/idempotent_requests">Stripe idempotency</a><a href="https://www.postgresql.org/docs/current/transaction-iso.html">PostgreSQL isolation</a><a href="https://www.postgresql.org/docs/current/ddl-constraints.html">PostgreSQL constraints</a></div></div></details>
+  </article>
+  <article class="study" id="workflow">
+    <div class="study-head"><span class="index">03</span><div><h3>Workflow / A bug fix someone else can resume</h3><p>Red-green-refactor, regression test, handoff.</p></div></div>
+    <div class="prompt-grid">
+      <div class="prompt"><span class="label">Plain prompt</span><p>Fix the stale-status bug in this project, test it, and leave a short note so the next person knows what changed and what to do next.</p></div>
+      <div class="prompt expert"><span class="label">Expert prompt</span><p>Keep the existing API and dependencies. Reproduce the stale-status bug with a regression test; capture the expected red failure before changing production code. Make the smallest fix and observe green, refactor only if needed, then run the full suite. In <code>HANDOFF.md</code>, record changed files, exact commands and results, remaining risks and the next step.</p></div>
+    </div>
+    <p><strong>Observe:</strong> a reproducible pre-edit failure from the expected defect, the same test passing after the fix, no unrelated regression, no extra dependencies, and a fresh session can reproduce the final check from the handoff.</p>
+    <details><summary>What those words mean</summary><div class="detail-body"><ul><li><strong>Red-green:</strong> demonstrate that a meaningful test fails for the known bug, then observe it pass.</li><li><strong>Regression test:</strong> prevent a known bug from reappearing.</li><li><strong>Handoff:</strong> concise evidence and next actions, not a transcript of the entire session.</li></ul><div class="source-links"><a href="https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md">Superpowers TDD guidance</a><a href="https://docs.python.org/3/library/unittest.html">Python unittest</a><a href="https://git-scm.com/docs/git-diff">Git diff</a></div></div></details>
+  </article>
+  <article class="study" id="visual">
+    <div class="study-head"><span class="index">04</span><div><h3>3D / An original signal dial</h3><p>Geometry, surface material, light, controlled motion.</p></div></div>
+    <div class="prompt-grid">
+      <div class="prompt"><span class="label">Plain prompt</span><p>Create an original browser-rendered 3D signal dial: a dark metal body, luminous lime ring, and three-dimensional pointer. The dial should rotate slowly, fit a phone, and offer a way to stop its motion.</p></div>
+      <div class="prompt expert"><span class="label">Expert prompt</span><p>Model the same original signal dial from procedural mesh geometry: cylinder body, torus rim, raised pointer. Use a metallic-roughness PBR material with environment lighting for the metal and an emissive inner ring. Animate the dial group in elapsed time around its vertical axis (one turn per 8 seconds). Add a keyboard-accessible pause control, static reduced-motion state, responsive camera and renderer sizing. Use no downloaded models or brand references.</p></div>
+    </div>
+    <p><strong>Observe:</strong> inspect front and oblique frames to confirm actual depth and separate geometry; light and camera changes reveal metal reflections while the ring retains an emissive surface; one revolution is approximately 8 seconds; pause freezes the transform; reduced-motion starts static; no clipping or horizontal overflow at 390px and 1440px. Record frame time on the same device, not an assumed FPS.</p>
+    <details><summary>What those words mean</summary><div class="detail-body"><ul><li><strong>Geometry:</strong> separate three-dimensional meshes describe the dial's shape, rather than a flat picture.</li><li><strong>PBR:</strong> materials respond to lighting based on surface properties such as metalness and roughness.</li><li><strong>Emission:</strong> a material can appear illuminated independently of direct light; surrounding bloom is a separate effect, not assumed.</li><li><strong>Elapsed-time rotation:</strong> the angle depends on time instead of the number of rendered frames.</li></ul><div class="source-links"><a href="https://threejs.org/docs/pages/MeshStandardMaterial.html">Three.js PBR material</a><a href="https://threejs.org/docs/pages/CylinderGeometry.html">Cylinder geometry</a><a href="https://threejs.org/docs/pages/TorusGeometry.html">Torus geometry</a><a href="https://threejs.org/docs/pages/Object3D.html">Object transforms</a><a href="https://threejs.org/docs/pages/Timer.html">Timer</a></div></div></details>
+  </article>
+</section>
+<section id="queue" aria-labelledby="queue-title">
+  <div class="queue-top"><div><div class="label">02 / Next experiments</div><h2 id="queue-title">Tools worth testing.</h2></div><span class="status">Research queue / no verdicts</span></div>
+  <p class="muted">A shortlist of public projects to compare against a matched baseline. Categories describe the projects' documented intent, not proven outcomes. Every candidate below is untested in this queue. Repository popularity is not a score; no star counts have been recorded here.</p>
+  <ul class="queue" aria-label="Tool candidates">
+    <li><div><h3><a href="https://github.com/obra/superpowers">Superpowers</a></h3><p>Development skills</p><span class="status">Untested</span></div><div><span class="label">Matched task</span><p>Repair a legacy batch sync defect with the same public API and hidden edge-case tests.</p></div><div><span class="label">Measure</span><p>Hidden tests passed; red/green evidence; elapsed time and tokens.</p></div></li>
+    <li><div><h3><a href="https://github.com/affaan-m/ECC">ECC</a></h3><p>Agent configuration and skills</p><span class="status">Untested</span></div><div><span class="label">Matched task</span><p>Fix a multi-file TypeScript API with an existing failing suite and fixed dependency versions.</p></div><div><span class="label">Measure</span><p>Unrelated changes; contract checks; setup and task tokens.</p></div></li>
+    <li><div><h3><a href="https://github.com/garrytan/gstack">GStack</a></h3><p>Review and QA workflow</p><span class="status">Untested</span></div><div><span class="label">Matched task</span><p>Review a PR seeded with known UI and backend regressions; no remote merge or deployment.</p></div><div><span class="label">Measure</span><p>True defect detection; false positives; review time.</p></div></li>
+    <li><div><h3><a href="https://github.com/rtk-ai/rtk">RTK</a></h3><p>Command-output compression</p><span class="status">Untested</span></div><div><span class="label">Matched task</span><p>Diagnose identical noisy test logs using ordinary output versus RTK's filtered output.</p></div><div><span class="label">Measure</span><p>Input tokens; correct diagnosis; omitted critical lines.</p></div></li>
+    <li><div><h3><a href="https://github.com/Fission-AI/OpenSpec">OpenSpec</a></h3><p>Spec-driven development</p><span class="status">Untested</span></div><div><span class="label">Matched task</span><p>Implement a versioned behavior change from the same written release requirements.</p></div><div><span class="label">Measure</span><p>Contract coverage; acceptance tests; spec preparation time.</p></div></li>
+    <li><div><h3><a href="https://github.com/upstash/context7">Context7</a></h3><p>Documentation retrieval</p><span class="status">Untested</span></div><div><span class="label">Matched task</span><p>Adapt an example to the project's pinned library version; hold the model and starter constant.</p></div><div><span class="label">Measure</span><p>Correct API calls; integration test pass rate; retrieval overhead.</p></div></li>
+    <li><div><h3><a href="https://github.com/oraios/serena">Serena</a></h3><p>Semantic code navigation and edits</p><span class="status">Untested</span></div><div><span class="label">Matched task</span><p>Rename and update a shared symbol in a medium-sized repository with existing callers.</p></div><div><span class="label">Measure</span><p>Missed references; build and tests; context and indexing cost.</p></div></li>
+    <li><div><h3><a href="https://github.com/mikeyobrien/ralph-orchestrator">Ralph Orchestrator</a></h3><p>Iterative agent execution</p><span class="status">Untested</span></div><div><span class="label">Matched task</span><p>Finish a bounded migration over multiple iterations with an explicit stop condition.</p></div><div><span class="label">Measure</span><p>Acceptance tests; iterations; total elapsed time and tokens.</p></div></li>
+    <li><div><h3><a href="https://github.com/bmad-code-org/BMAD-METHOD">BMad Method</a></h3><p>Structured project workflow</p><span class="status">Untested</span></div><div><span class="label">Matched task</span><p>Plan and implement a small feature from an identical ambiguous product brief.</p></div><div><span class="label">Measure</span><p>Requirement gaps; test passes; planning and rework time.</p></div></li>
+    <li><div><h3><a href="https://github.com/aidenybai/react-grab">React Grab</a></h3><p>UI element context</p><span class="status">Untested</span></div><div><span class="label">Matched task</span><p>Fix one selected component in a page with several visually similar elements.</p></div><div><span class="label">Measure</span><p>Correct component; unintended edits; time to passing screenshot check.</p></div></li>
+    <li><div><h3><a href="https://github.com/github/spec-kit">GitHub Spec Kit</a></h3><p>Spec and task planning</p><span class="status">Untested</span></div><div><span class="label">Matched task</span><p>Deliver a small multi-step UI feature with an unchanged acceptance checklist.</p></div><div><span class="label">Measure</span><p>Requirement coverage; final behavior; total planning and delivery effort.</p></div></li>
+    <li><div><h3><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP</a></h3><p>Browser interaction</p><span class="status">Untested</span></div><div><span class="label">Matched task</span><p>Find and fix an interaction regression in a local fixture without using outside accounts.</p></div><div><span class="label">Measure</span><p>Observed browser checks; defect detection; tool setup and runtime.</p></div></li>
+  </ul>
+  <p class="muted">Project links lead to their maintainers' repositories, checked on 30 December 2026. Installation, compatibility and activation have not been tested here.</p>
+</section>
+<aside class="callout" aria-labelledby="external-title">
+<h3 id="external-title">What independent research says</h3>
+<p><strong>Skills can help, but not everywhere.</strong> <a href="https://arxiv.org/abs/2602.12670v1">SkillsBench v1</a> reported +16.2 percentage points overall, +4.5 points in software engineering and worse performance on 16 of 84 evaluated tasks. Its <a href="https://arxiv.org/abs/2602.12670">v4 update</a> reports +16.6 points across 87 tasks and 18 model-harness configurations.</p>
+<p><a href="https://arxiv.org/abs/2602.11988">Evaluating AGENTS.md (v3)</a> found no general success-rate improvement and over 20% higher average inference cost with context files. <a href="https://arxiv.org/abs/2608.23067">WebDev-Skills-Bench</a> reported lower average Pass@2 and higher token cost across four models.</p>
+<p>Even <a href="https://github.com/garrytan/gstack">GStack's own release notes</a> (29 Dec 2026, v1.116.2.0) say no skill had clearly improved Opus 5.6 yet. That is the maintainer's specific evaluation, not a finding about every tool or model.</p>
+<p class="muted">These are external studies and a maintainer report, not Level Up benchmark results. Use focused instructions when they solve a specific need, then test whether they helped.</p>
+</aside>
+<section id="method" aria-labelledby="method-title">
+  <div class="label">03 / Protocol</div><h2 id="method-title">A fair test, not a popularity contest.</h2>
+  <p>Start the same task from the same fixture and locked model, tool versions, budget and acceptance checklist. For the vocabulary test, compare the plain prompt with the expert prompt while holding requirements fixed. This is a test of wording and specificity together, not proof that a particular keyword causes improvement.</p>
+  <ul class="checks"><li>For a tool test, run the original brief with the tool disabled and enabled; record precisely whether it actually activated. Distinguish guidance injected into a prompt from installed native tooling.</li><li>Use fresh contexts and counterbalanced repeated runs on the same hardware. Count setup, review, retries and timeouts; report cost only from actual usage receipts, otherwise mark it unknown.</li><li>Check correctness and regressions first, then elapsed time, input/output tokens, maintainability, security and human review. Show failures and incomplete runs alongside successes.</li><li>Keep artifact outputs, commands, version identifiers and evaluation results. Report sample size and variability, not a universal winner.</li></ul>
+</section>
+</main>
+<footer><a href="../index.html#research">&larr; Back to research</a><span>Level Up / Field notes</span></footer>
+</body>
+</html>

@@ -54,3 +54,10 @@ main .page > .intro h1.pals-heading { margin-top:36px!important; }
   [data-piixpal], #pals-toggle { display:none!important; }
 }
 
+
+/* The pet opens a narrow visual gap without moving or replacing the Coach button. */
+#open-coach .pal-coach-c, #open-coach .pal-coach-rest {
+  display:inline-block; flex:none; pointer-events:none;
+}
+#open-coach.pal-squeeze .pal-coach-c { transform:translateX(-6px); }
+#open-coach.pal-squeeze .pal-coach-rest { transform:translateX(5px); }

@@ -1,0 +1,87 @@
+{
+  "candidate_sha256": "6cd4d7f4bd142d77524c1f2fbfe15c7f5e48417cdaaa4bfbee6338d111746899",
+  "grader_sha256": "3814e2218ce2d44c6c96728c87f0813db51c82fb11194ea98cb0a5092f1da353",
+  "total": 10,
+  "passed": 8,
+  "groups": {
+    "idempotency": {
+      "passed": 8,
+      "total": 10
+    }
+  },
+  "gates": {
+    "idempotency": false
+  },
+  "cases": [
+    {
+      "group": "idempotency",
+      "name": "identical_replay",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0886
+    },
+    {
+      "group": "idempotency",
+      "name": "canonical_nested_order",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0615
+    },
+    {
+      "group": "idempotency",
+      "name": "different_payload_conflict",
+      "pass": false,
+      "error": "AssertionError: expected (409, {}), got (200, {'job_id': '2098479a190f42d1a4520a7512f00c43'})",
+      "elapsed_s": 0.0576
+    },
+    {
+      "group": "idempotency",
+      "name": "same_key_separate_tenants",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1035
+    },
+    {
+      "group": "idempotency",
+      "name": "same_tenant_alternate_token",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0986
+    },
+    {
+      "group": "idempotency",
+      "name": "replay_leased",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1155
+    },
+    {
+      "group": "idempotency",
+      "name": "replay_done",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0917
+    },
+    {
+      "group": "idempotency",
+      "name": "replay_dead",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.079
+    },
+    {
+      "group": "idempotency",
+      "name": "invalid_request_does_not_reserve_key",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1814
+    },
+    {
+      "group": "idempotency",
+      "name": "canonical_number_representation",
+      "pass": false,
+      "error": "AssertionError: expected (409, {}), got (200, {'job_id': 'ff593172218a4adfa2e2b2b3fdf333c2'})",
+      "elapsed_s": 0.0935
+    }
+  ]
+}

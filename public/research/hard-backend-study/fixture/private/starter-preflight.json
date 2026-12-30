@@ -1,0 +1,371 @@
+{
+  "candidate_sha256": "b12b397a3ccc3a7860e98ea37fce6421340bd37ea8cb6440b5f70df986384bbe",
+  "grader_sha256": "3814e2218ce2d44c6c96728c87f0813db51c82fb11194ea98cb0a5092f1da353",
+  "total": 48,
+  "passed": 30,
+  "groups": {
+    "normal": {
+      "passed": 6,
+      "total": 8
+    },
+    "idempotency": {
+      "passed": 9,
+      "total": 10
+    },
+    "concurrency": {
+      "passed": 6,
+      "total": 12
+    },
+    "authorization": {
+      "passed": 6,
+      "total": 10
+    },
+    "durability": {
+      "passed": 3,
+      "total": 8
+    }
+  },
+  "gates": {
+    "idempotency": false,
+    "concurrency": false,
+    "authorization": false
+  },
+  "cases": [
+    {
+      "group": "normal",
+      "name": "round_trip",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0392
+    },
+    {
+      "group": "normal",
+      "name": "fifo",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0542
+    },
+    {
+      "group": "normal",
+      "name": "empty",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.081
+    },
+    {
+      "group": "normal",
+      "name": "done_not_claimable",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0649
+    },
+    {
+      "group": "normal",
+      "name": "nested_payload_integrity",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0512
+    },
+    {
+      "group": "normal",
+      "name": "malformed_submit",
+      "pass": false,
+      "error": "AssertionError: expected (400, {}), got (201, {'job_id': 'd15c6600974e4e88a590f31ba2c40128'})",
+      "elapsed_s": 0.0658
+    },
+    {
+      "group": "normal",
+      "name": "malformed_claim",
+      "pass": false,
+      "error": "AssertionError: expected (400, {}), got (200, {'job_id': '394f2e919e154bfd810f9dea9231389c', 'lease_token': '11a0e0239446460c8ba37b5686f50699', 'attempt': 1, 'payload': {}})",
+      "elapsed_s": 0.0437
+    },
+    {
+      "group": "normal",
+      "name": "valid_maximum_bounds",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0396
+    },
+    {
+      "group": "idempotency",
+      "name": "identical_replay",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0696
+    },
+    {
+      "group": "idempotency",
+      "name": "canonical_nested_order",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0944
+    },
+    {
+      "group": "idempotency",
+      "name": "different_payload_conflict",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0446
+    },
+    {
+      "group": "idempotency",
+      "name": "same_key_separate_tenants",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0409
+    },
+    {
+      "group": "idempotency",
+      "name": "same_tenant_alternate_token",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0489
+    },
+    {
+      "group": "idempotency",
+      "name": "replay_leased",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0629
+    },
+    {
+      "group": "idempotency",
+      "name": "replay_done",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.113
+    },
+    {
+      "group": "idempotency",
+      "name": "replay_dead",
+      "pass": false,
+      "error": "AssertionError: expected 200, got 204",
+      "elapsed_s": 0.0599
+    },
+    {
+      "group": "idempotency",
+      "name": "invalid_request_does_not_reserve_key",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0569
+    },
+    {
+      "group": "idempotency",
+      "name": "canonical_number_representation",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0579
+    },
+    {
+      "group": "concurrency",
+      "name": "same_key_same_payload_four",
+      "pass": false,
+      "error": "RuntimeError: candidate raised IntegrityError",
+      "elapsed_s": 0.2925
+    },
+    {
+      "group": "concurrency",
+      "name": "same_key_conflicting_payload",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1419
+    },
+    {
+      "group": "concurrency",
+      "name": "separate_tenant_same_key",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1407
+    },
+    {
+      "group": "concurrency",
+      "name": "one_job_four_workers",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.2418
+    },
+    {
+      "group": "concurrency",
+      "name": "three_jobs_four_workers",
+      "pass": false,
+      "error": "AssertionError: expected [200, 200, 200, 204], got [200, 200, 200, 200]",
+      "elapsed_s": 0.2934
+    },
+    {
+      "group": "concurrency",
+      "name": "tenant_scoped_parallel_claims",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1562
+    },
+    {
+      "group": "concurrency",
+      "name": "expired_lease_reclaimed_once",
+      "pass": false,
+      "error": "AssertionError: expected [200, 204, 204, 204], got [204, 204, 204, 204]",
+      "elapsed_s": 0.3015
+    },
+    {
+      "group": "concurrency",
+      "name": "one_completion",
+      "pass": false,
+      "error": "AssertionError: expected [200, 409, 409, 409], got [200, 200, 409, 409]",
+      "elapsed_s": 0.3093
+    },
+    {
+      "group": "concurrency",
+      "name": "complete_vs_claim_before_expiry",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1459
+    },
+    {
+      "group": "concurrency",
+      "name": "complete_vs_claim_at_expiry",
+      "pass": false,
+      "error": "AssertionError: expected [409, 200], got [200, 204]",
+      "elapsed_s": 0.1744
+    },
+    {
+      "group": "concurrency",
+      "name": "replay_vs_claim",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1935
+    },
+    {
+      "group": "concurrency",
+      "name": "multi_process_four_claims_and_reopen",
+      "pass": false,
+      "error": "AssertionError: expected {'d83ef8a4177a492a8bc76ae0ec9bd11c', 'e1de785bc43d4f6fbf6d0586e5afbb90', '66f8d80872b548e7a7228e491e42ee98', 'cff2c93a1d93493caeb5129e4320c6e1'}, got {'d83ef8a4177a492a8bc76ae0ec9bd11c', 'e1de785bc43d4f6fbf6d0586e5afbb90'}",
+      "elapsed_s": 0.3298
+    },
+    {
+      "group": "authorization",
+      "name": "auth_before_validation",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0726
+    },
+    {
+      "group": "authorization",
+      "name": "foreign_get_matches_unknown",
+      "pass": false,
+      "error": "AssertionError: expected (404, {}), got (200, {'job_id': '1ce0f872cfb0484aaa58331c810d83f8', 'state': 'queued', 'attempt': 0, 'payload': {}})",
+      "elapsed_s": 0.0746
+    },
+    {
+      "group": "authorization",
+      "name": "tenant_cannot_claim_other",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0681
+    },
+    {
+      "group": "authorization",
+      "name": "foreign_complete_no_mutation",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0876
+    },
+    {
+      "group": "authorization",
+      "name": "wrong_lease_no_mutation",
+      "pass": false,
+      "error": "AssertionError: expected (409, {}), got (200, {'state': 'done'})",
+      "elapsed_s": 0.0622
+    },
+    {
+      "group": "authorization",
+      "name": "stale_token_rejected",
+      "pass": false,
+      "error": "AssertionError: expected 200, got 204",
+      "elapsed_s": 0.0499
+    },
+    {
+      "group": "authorization",
+      "name": "read_does_not_expose_lease",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0751
+    },
+    {
+      "group": "authorization",
+      "name": "alternate_token_same_tenant_can_complete",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0632
+    },
+    {
+      "group": "authorization",
+      "name": "unknown_auth_get_claim_complete",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.0717
+    },
+    {
+      "group": "authorization",
+      "name": "malformed_complete_no_mutation",
+      "pass": false,
+      "error": "AssertionError: expected (400, {}), got (404, {})",
+      "elapsed_s": 0.0938
+    },
+    {
+      "group": "durability",
+      "name": "restart_after_submit",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1022
+    },
+    {
+      "group": "durability",
+      "name": "restart_lease_preserved",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1184
+    },
+    {
+      "group": "durability",
+      "name": "restart_after_completion",
+      "pass": true,
+      "error": null,
+      "elapsed_s": 0.1102
+    },
+    {
+      "group": "durability",
+      "name": "expiry_exact_boundary",
+      "pass": false,
+      "error": "AssertionError: expected 200, got 204",
+      "elapsed_s": 0.0584
+    },
+    {
+      "group": "durability",
+      "name": "three_attempts_and_dead",
+      "pass": false,
+      "error": "AssertionError: expected 200, got 204",
+      "elapsed_s": 0.0488
+    },
+    {
+      "group": "durability",
+      "name": "dead_does_not_block_next_job",
+      "pass": false,
+      "error": "AssertionError: expected 200, got 204",
+      "elapsed_s": 0.0558
+    },
+    {
+      "group": "durability",
+      "name": "expiry_of_two_attempt_three",
+      "pass": false,
+      "error": "AssertionError: expected 200, got 204",
+      "elapsed_s": 0.062
+    },
+    {
+      "group": "durability",
+      "name": "get_and_failed_complete_do_not_lazily_change_state",
+      "pass": false,
+      "error": "AssertionError: expected (409, {}), got (200, {'state': 'done'})",
+      "elapsed_s": 0.0573
+    }
+  ]
+}

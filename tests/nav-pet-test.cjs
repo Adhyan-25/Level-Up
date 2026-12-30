@@ -19,6 +19,7 @@ async function check(page,width){
       const r=canvas.getBoundingClientRect();
       const lane=track.getBoundingClientRect();
       const bar=header.getBoundingClientRect();
+      if(duration===5500&&samples.length===8)document.dispatchEvent(new PointerEvent('pointerup',{clientX:(r.left+r.right)/2,clientY:(r.top+r.bottom)/2,pointerType:'mouse'}));
       if(!r.width || !r.height || r.left<lane.left-1 || r.right>lane.right+1 ||
          r.top<0 || r.bottom>bar.bottom+1 || bar.top!==0 ||
          document.documentElement.scrollWidth>innerWidth){

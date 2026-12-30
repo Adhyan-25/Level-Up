@@ -28,18 +28,19 @@
     if(trial){const view=el('button','Try the new comparison','start-trial');view.dataset.trial=trial;details.prepend(view)}
     if(popular){
       const demo=el('blockquote',popular.example,'practice');
-      const tryIt=el('button','Use this example');
+      const tryIt=el('button','Plan this example');
       tryIt.type='button';
       tryIt.addEventListener('click',()=>{
-        pick('prompt-task').value=popular.example;
-        pick('technique').value='plain';pick('technique').dispatchEvent(new Event('change'));
-        pick('prompt-task').dispatchEvent(new Event('input'));
-        pick('open-tips').click();
+        pick('open-coach').click();
+        pick('planTask').value=popular.example;
+        pick('planTask').dispatchEvent(new Event('input'));
+        pick('planForm').requestSubmit();
+        pick('planForm').scrollIntoView({block:'center'});
       });
       const links=el('div',null,'labLinks');
       links.append(tryIt,link('Skill instructions ↗',popular.source),link('Install counts ↗',popular.board));
       const note=popular.rank?'Rank '+popular.rank+' on '+popular.asOf+'. ':'';
-      if(item.evidence==='One run'){const compare=el('button','See the shipping trial');compare.addEventListener('click',()=>{pick('open-tips').click();pick('prompt-scores').scrollIntoView({block:'center'})});links.prepend(compare)}
+      if(item.evidence==='One run'){const compare=el('button','See the shipping trial');compare.addEventListener('click',()=>{pick('open-tips').click();pick('prompt-scores').closest('details').open=true;pick('prompt-scores').scrollIntoView({block:'center'})});links.prepend(compare)}
       details.append(el('h4','Example request'),demo,links,el('small',note+'By '+popular.author+'. Review the instructions and access before installing.'));
       d.append(details);
       return d;

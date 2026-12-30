@@ -14,14 +14,14 @@ const path=require('node:path');
       window.pulses=[];
       navigator.vibrate=ms=>window.pulses.push(ms);
     });
-    await page.goto(pathToFileURL(path.resolve(__dirname,'../dist/index.html')).href);
+    await page.goto(process.argv[2]||pathToFileURL(path.resolve(__dirname,'../dist/index.html')).href);
     await page.waitForSelector('#initial-loader',{state:'hidden'});
     await page.locator('header .brand').click();
     await page.locator('#loader-hop').tap();
     await page.waitForSelector('#initial-loader',{state:'hidden'});
-    await page.waitForSelector('.pitch h1 i');
+    await page.waitForSelector('#mascot-grip');
     assert.equal(await page.locator('.pixel-stairs').count(),0);
-    assert.deepEqual(await page.evaluate(()=>window.pulses),[20]);
+    assert.deepEqual(await page.evaluate(()=>window.pulses),[45]);
     const size=()=>page.evaluate(()=>{
       const a=document.querySelector('#traveller piix-pal').actor;
       const r=a.cv.getBoundingClientRect(),h=document.querySelector('.pitch h1');
@@ -49,40 +49,56 @@ const path=require('node:path');
         }
         throw Error('No stable touch target after resize');
       });
-      const {x,y,width:rest,font,height:heading}=await size();
+      const {x,y,width:rest}=await size();
+      const title=page.locator('.pitch h1');
+      const h=await title.boundingBox();
+      assert.equal(await title.locator('i').count(),0);
+      const lines=await title.evaluate(el=>Math.round(el.offsetHeight/parseFloat(getComputedStyle(el).lineHeight)));
+      assert.equal(lines,2);
       await dispatch('touchStart',{x,y});
-      await page.waitForFunction(w=>document.querySelector('#traveller piix-pal').actor.cv
-        .getBoundingClientRect().width>w*1.16,rest,{timeout:1000});
-      assert((await size()).width>rest*1.16,'touch should enlarge the actor');
+      await page.waitForTimeout(140);
+      const big=await size();
+      assert(big.width>rest*1.4,JSON.stringify({width,rest,big}));
+      const destination={x:width*.5,y:h.y+h.height/2};
+      await dispatch('touchMove',destination);
+      await page.waitForTimeout(100);
+      const over=await size();
+      const word=await title.evaluate(el=>{
+        const r=document.createRange();r.selectNodeContents(el.firstChild);return r.getBoundingClientRect().toJSON();
+      });
+      assert(over.x+over.width/2<=word.left||over.x-over.width/2>=word.right||
+        over.y+over.width*7/16<=h.y||over.y-over.width*7/16>=h.y+h.height,
+        JSON.stringify({width,h,over}));
+      const edge={x:x>width/2?28:width-28,y:y>height*.55?h.y+30:height-26};
+      await dispatch('touchMove',edge);
+      await page.waitForTimeout(100);
+      const moved=await size();
+      assert(Math.hypot(moved.x-x,moved.y-y)>50,JSON.stringify({width,moved,x,y}));
+      assert(moved.x>=moved.width/2&&moved.x+moved.width/2<=width);
       await dispatch('touchEnd');
-      await page.waitForTimeout(400);
+      await page.waitForTimeout(440);
       assert.equal((await size()).width,rest);
-      assert.deepEqual(await page.evaluate(()=>window.pulses.splice(1)),[20]);
-      const point=await size();
-      await dispatch('touchStart',{x:point.x,y:point.y});
-      await dispatch('touchMove',{x:point.x+22,y:point.y});
-      await dispatch('touchEnd');
-      assert.deepEqual(await page.evaluate(()=>window.pulses.slice(1)),[]);
-      for(const n of [4,12]){
-        const letters=page.locator('.pitch h1 i');
-        await letters.nth(n).tap();
-        await page.waitForTimeout(500);
-        const a=await letters.nth(n).boundingBox(),b=await letters.nth(n+1).boundingBox();
-        const s=await size();
-        assert.equal(s.font,font);assert.equal(s.height,heading);assert.equal(s.width,rest);
-        assert(s.x-rest/2>=a.x+a.width-1&&s.x+rest/2<=b.x+1,JSON.stringify({width,n,a,b,s}));
-      }
+      assert.deepEqual(await page.evaluate(()=>window.pulses.splice(1)),[45]);
+      assert.equal(await page.evaluate(()=>scrollY),0);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
-      console.log('Touch, free movement and full-size letter gaps passed',width);
+      console.log('Drag, text exclusion and vibration passed',width);
     }
-    await page.waitForFunction(()=>![...document.querySelectorAll('.pitch h1 i')].some(el=>el.style.left));
     const origin=await size();
+    await page.mouse.move(origin.x,origin.y);
+    await page.mouse.down();
+    await page.mouse.move(240,165,{steps:8});
+    await page.waitForTimeout(120);
+    const moved=await size();
+    assert(Math.abs(moved.x-240)<4&&Math.abs(moved.y-165)<15,JSON.stringify(moved));
+    await page.mouse.up();
+    await page.waitForTimeout(500);
+    const dropped=await size();
     await page.waitForFunction(({x,y})=>{
       const a=document.querySelector('#traveller piix-pal').actor;
       return Math.hypot(a.x-x,a.y-a.h/2-y)>35;
-    },origin,{timeout:8000});
+    },dropped,{timeout:8000});
     await page.emulateMedia({reducedMotion:'reduce'});
-    await page.locator('.pitch h1 i').first().waitFor({state:'detached',timeout:2000});
+    await page.locator('#mascot-grip').waitFor({state:'detached',timeout:2000});
     assert.equal(await page.locator('.pitch h1').textContent(),'Vibecode better');
     assert.deepEqual(errors,[]);
   }finally{await browser.close()}

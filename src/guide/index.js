@@ -14,13 +14,15 @@
   if(!studies||!open)return;
   const study='methods-trial', skillStudy='skill-trial';
   const intro=q('#research .intro');
-/* INCLUDE guide/prompt-templates.js */
-/* INCLUDE guide/prompt-builder.js */
+  const displayNames={
+    plain:'Plain request',keywords:'Emphasis words',plan:'Plan first',loop:'Review loop',second:'Fresh reviewer',
+    verify:'Verify before finishing',debug:'Systematic debugging',tdd:'Test-driven development'
+  };
 /* INCLUDE guide/study-results.js */
 /* INCLUDE guide/proof.js */
   const sheets={
     catalog:['Find a skill for your task','Browse 76 skills, tools and guides by evidence.'],
-    tips:['Compare prompts','All five scored 120/120. The review loop used 13% fewer tokens than the plain request.'],
+    tips:['Compare prompts','Both stopped double clicks. Only one let you retry.'],
     coach:['Get a plan from Coach','The updated planner matched three more requests. It still missed six.'],
     shipping:['Does test-first guidance help?','Four approaches fixed the same bug in both rounds.'],
     pdf:['Search a PDF','Both methods answered 12/12 questions correctly.'],
@@ -53,20 +55,7 @@
     title.tabIndex=-1;
     title.focus({preventScroll:true});
   }
-  by('send-plan').addEventListener('click',()=>{
-    by('planTask').value=result.value;
-    by('planTask').dispatchEvent(new Event('input'));
-    by('planForm').requestSubmit();go('coach');showTool('coach');
-  });
   document.addEventListener('sheet-change',paint);
-  q('#research .labTabs').addEventListener('click',e=>{
-    if(e.target.closest('[data-notebook]')){
-      window.scrollTo({top:0,behavior:'instant'});
-      const heading=q('h1',intro);
-      heading.tabIndex=-1;
-      heading.focus({preventScroll:true});
-    }
-  });
   window.addEventListener('hashchange',paint);
   coach.addEventListener('click',()=>go('coach'));
   tips.addEventListener('click',()=>go('tips'));

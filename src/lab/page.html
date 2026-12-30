@@ -2,14 +2,6 @@
   <div class="intro"><div><div class="kicker"><span>Level Up / Lab</span><span class="tag">30 Dec 2026</span></div>
   <h1>Which tools help?</h1><p>Try a shipping rule, look up a skill or see how Coach would handle your own request.</p></div>
   </div>
-  <div class="labTabs" role="group" aria-label="Lab sections">
-    <button data-notebook="shipping" aria-pressed="true">Shipping study</button>
-    <button data-notebook="catalog" aria-pressed="false">Library (76)</button>
-    <button data-notebook="tips" aria-pressed="false">Prompt tips</button>
-    <button data-notebook="coach" aria-pressed="false">Try Coach</button>
-    <button data-notebook="pdf" aria-pressed="false">PDF study</button>
-    <button data-notebook="reading" aria-pressed="false">Sources</button>
-  </div>
   <div data-sheet="shipping">
     <div class="labSplit">
     <div>
@@ -50,26 +42,39 @@
     <a href="research/catalog.json" download>Download catalog and source notes</a>
   </div>
     <div data-sheet="tips" hidden>
-    <div class="builder">
-      <div>
-        <label for="prompt-task">What are you building?</label>
-        <textarea id="prompt-task" rows="3" maxlength="2600">Fix the booking form so a double click can’t create a second reservation.</textarea>
-        <label for="technique">Choose one technique</label>
-        <select id="technique"></select>
-        <p id="tip-note"></p>
-        <a id="tip-reference" target="_blank" rel="noopener noreferrer"></a>
+    <section id="prompt-comparison" aria-label="Booking form comparison">
+      <div class="request-pair">
+        <article><h2>Just Prompt <strong>5/10</strong></h2>
+          <blockquote>Fix the booking form so a double click can’t create a second reservation.</blockquote>
+        </article>
+        <article><h2>With Coach <strong>10/10</strong></h2>
+          <blockquote>Fix the booking form so a double click can’t create a second reservation. Keep the existing form and keyboard controls. Guard the submission itself while it’s pending. If it fails, let me retry. After success, stop repeats until I choose a different session. Check fast clicks, Enter, a failed request and a session change during a slow reply. Review the fix for one missed case.</blockquote>
+        </article>
       </div>
-      <div class="output-panel">
-        <label for="prompt-output">Your prompt</label>
-        <textarea id="prompt-output" readonly rows="6"></textarea>
-        <div class="output-actions"><button id="copy-prompt" class="labPrimary">Copy prompt</button><button id="send-plan">Plan with Coach</button><span id="copy-state" role="status"></span></div>
-      </div>
-    </div>
+      <p class="trial-finding">The plain fix left the form locked after the first request. The guided fix unlocked it after a failure.</p>
+      <p class="trial-limit">One attempt each. The second got Coach v3 and more specific instructions, so the difference can’t be attributed to Coach alone.</p>
+      <details class="more-evidence"><summary>See all 10 checks</summary>
+        <table class="booking-checks"><thead><tr><th>Booking form</th><th>Just Prompt</th><th>With Coach</th></tr></thead><tbody>
+        <tr><th scope="row">Submit once</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Double click</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Three rapid submissions</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Finish booking</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Unlock after failure</th><td>Miss</td><td>Pass</td></tr>
+<tr><th scope="row">Retry after failure</th><td>Miss</td><td>Pass</td></tr>
+<tr><th scope="row">Repeat after success</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Book another session</th><td>Miss</td><td>Pass</td></tr>
+<tr><th scope="row">Ignore an old reply</th><td>Miss</td><td>Pass</td></tr>
+<tr><th scope="row">Switch while pending</th><td>Miss</td><td>Pass</td></tr>
+</tbody></table>
+        <p>Two fresh GPT-6 Luna sessions used the same starter code. We tested the submit function with simulated requests. The short prompt never asked about retries or switching sessions.</p>
+        <p>The guided fix tracked requests by session. A reply from the old session could no longer overwrite the status of the new one. Returning to a previously booked session and server-side duplicate prevention were outside these checks.</p>
+        <a href="research/booking-prompts.zip" download>Download both prompts, solutions and checks</a>
+      </details>
+      <div class="labLinks"><a href="#playbook">Get Coach →</a><a href="forma/index.html">Compare the two stores →</a></div>
+    </section>
+    <details class="more-evidence"><summary>Other prompt experiments</summary>
+    <p>On a shipping task, adding emphasis words used 22,818 tokens across two attempts. The plain request used 14,109. Both scored 120/120.</p>
     <div class="labLinks"><a href="research/benchmarks/index.html">Compare prompts and coding stacks →</a></div>
-    <details class="more-evidence"><summary>Combine techniques</summary>
-      <section class="stack-builder" aria-label="Suggested stacks"><div id="stack-list"></div></section>
-    </details>
-    <details class="more-evidence"><summary>Test results</summary>
     <section class="result-block" aria-label="Shipping experiments">
       <h2>Did the extra instructions help?</h2>
       <p id="method-answer"></p>
@@ -87,8 +92,8 @@
   </div>
 
   <div data-sheet="coach" hidden>
-    <div class="labLinks"><a class="labPrimary" href="downloads/level-up-coach/SKILL.md" download="SKILL.md">Download Coach skill ↓</a><a href="#playbook">Read instructions and setup →</a></div>
-    <p class="fine">One self-contained SKILL.md. No extra skill or tool is required. Native v3 activation and outcomes are untested.</p>
+    <div class="labLinks"><a class="labPrimary" href="downloads/level-up-coach/SKILL.md" download="SKILL.md"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Download Coach skill</a><a href="#playbook">Read instructions and setup →</a></div>
+    <p class="fine">One self-contained SKILL.md. No extra skill or tool is required. Automatic skill activation is untested.</p>
     <div class="labSplit">
       <div><h2>What do you want to change?</h2>
       <form id="planForm" autocomplete="off">

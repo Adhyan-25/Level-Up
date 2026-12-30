@@ -28,14 +28,38 @@ stage.onpointerup = e => {
   if (Math.abs(dx) > 35) selectFinish(finish - Math.sign(dx));
   touchStart = undefined;
 };
+find('.options').onkeydown = event => {
+  const index = finishes.indexOf(event.target);
+  if (index < 0 || event.altKey || event.metaKey || event.ctrlKey) return;
+  const next = {ArrowLeft:index-1, ArrowRight:index+1, Home:0, End:finishes.length-1}[event.key];
+  if (next === undefined) return;
+  event.preventDefault();
+  selectFinish(next);
+  finishes[finish].focus();
+};
+
+// Sample only the latest mouse position once per paint.
+let frame = 0, pointerX, pointerY;
+function tilt() {
+  frame = 0;
+  const bounds = stage.getBoundingClientRect();
+  if (!bounds.width || !bounds.height) return;
+  const x = (pointerX - bounds.left) / bounds.width - .5;
+  const y = (pointerY - bounds.top) / bounds.height - .5;
+  product.style.transform = 'translate(' + x * 3 + '%, ' + y * 3 + '%) rotate(' + x * 5 + 'deg)';
+}
+function resetTilt() {
+  cancelAnimationFrame(frame);
+  frame = 0;
+  product.style.transform = '';
+}
 stage.onpointermove = e => {
   if (minimal.matches || e.pointerType !== 'mouse') return;
-  const bounds = stage.getBoundingClientRect();
-  const x = (e.clientX - bounds.left) / bounds.width - .5;
-  const y = (e.clientY - bounds.top) / bounds.height - .5;
-  product.style.transform = 'translate(' + x * 3 + '%, ' + y * 3 + '%) rotate(' + x * 5 + 'deg)';
+  pointerX = e.clientX;
+  pointerY = e.clientY;
+  if (!frame) frame = requestAnimationFrame(tilt);
 };
-stage.onpointerleave = () => { product.style.transform = ''; };
+stage.onpointerleave = resetTilt;
 find('#bag').onclick = () => window.formaBag.open();
 find('#add').onclick = () => window.formaBag.add(['Citrus','Silver','Ocean'][finish]);
 
@@ -48,7 +72,7 @@ let detail = 0, requestedDetail = 0, detailRequest = 0;
 function cancelGalleryMotion(){
   [find('.detail img'),find('.gallery-copy h2'),find('.gallery-copy p')].forEach(el=>el?.getAnimations().forEach(animation=>animation.cancel()));
 }
-minimal.addEventListener('change',e=>{if(e.matches){cancelGalleryMotion();product.style.transform='';}});
+minimal.addEventListener('change',e=>{if(e.matches){cancelGalleryMotion();resetTilt();}});
 async function step(direction) {
   requestedDetail = (requestedDetail + direction + details.length) % details.length;
   const next=requestedDetail, request=++detailRequest;
@@ -79,6 +103,12 @@ async function step(direction) {
     [heading,description].forEach(el=>el.animate([{opacity:.55,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'ease-out'}));
   }
 }
+find('.arrows').onkeydown = event => {
+  if (event.altKey || event.metaKey || event.ctrlKey) return;
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  step(event.key === 'ArrowLeft' ? -1 : 1);
+};
 find('.arrows button:first-child').onclick = () => step(-1);
 find('.arrows button:last-child').onclick = () => step(1);
 
@@ -127,6 +157,7 @@ async function loadModel() {
 find('#inspect').onclick = async () => {
   const id = ++request;
   viewer.showModal();
+  resetTilt();
   try {
     if (!model) {
       modelState('loading','Loading the model.');

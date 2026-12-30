@@ -28,22 +28,20 @@ const base=process.argv[2]||require('url').pathToFileURL(path.resolve(__dirname,
       assert(await p.locator('#catalogList summary .status').first().isVisible(),'Catalog status must be visible');
       await p.selectOption('#catSort','installs');await p.locator('#catalogList summary').first().click();
       assert(await p.locator('#catalogList details[open] .practice').count());
-      await p.click('#open-tips');await p.waitForSelector('#prompt-task:visible');await shot('tips');
-      await p.fill('#prompt-task','My local test. <script>');await p.selectOption('#technique','loop');
-      assert.match(await p.inputValue('#prompt-output'),/My local test.*<script>/s);
-      assert.match(await p.inputValue('#prompt-output'),/two review/);
+      await p.click('#open-tips');await p.waitForSelector('#prompt-comparison:visible');await shot('tips');
+      assert.equal(await p.locator('.request-pair blockquote').count(),2);
+      assert.equal(await p.locator('[data-sheet=tips] textarea,.labTabs').count(),0);
       assert.equal(await p.locator('#prompt-scores tbody tr').count()>=5,true);
       await p.click('#open-coach');await p.waitForSelector('#planTask:visible');await shot('coach');
       await p.click('header nav [href="#results"]');
       await p.waitForSelector('#results iframe');await p.goto(base);await p.waitForSelector('#initial-loader',{state:'hidden'});
       assert.equal(await p.locator('.walk-controls').count(),0);
       await shot('return');
-      await p.click('#open-tips');await p.waitForSelector('#prompt-output:visible');
-      await p.fill('#prompt-task','My local test.');await p.click('#send-plan');await p.waitForSelector('#planTask:visible');
-      assert.match(await p.inputValue('#planTask'),/My local test/);
-      await p.goto(base+'?lab=tips#research');await p.waitForSelector('#technique:visible');
+      await p.click('#open-tips');await p.click('#prompt-comparison a[href="#playbook"]');
+      await p.waitForSelector('#playbook h1:visible');
+      await p.goto(base+'?lab=tips#research');await p.waitForSelector('#prompt-comparison:visible');
       assert.deepEqual(errors,[]);
-      console.log('Navigation, catalog and prompt builder passed',width,entries);await p.close();
+      console.log('Navigation, catalog and prompt comparison passed',width,entries);await p.close();
     }
   }finally{await browser.close()}
 })().catch(e=>{console.error(e.stack.slice(0,600));process.exitCode=1});

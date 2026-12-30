@@ -49,12 +49,21 @@ async function exercise(browser, base, canonical, digest, width) {
   const page = await browser.newPage({viewport:{width,height:800}, reducedMotion:'reduce', acceptDownloads:true});
   page.setDefaultTimeout(10000);
   const ready = () => page.locator('#initial-loader').waitFor({state:'hidden'});
+  let downloadCount = 0;
+  page.on('download', () => downloadCount++);
   const download = async selector => {
+    const before = downloadCount;
     const link = page.locator(selector);
     assert.equal(await link.getAttribute('href'), skill);
-    const [file] = await Promise.all([page.waitForEvent('download'), link.click()]);
+    const icon = link.locator('svg');
+    assert.equal(await icon.count(), 1);
+    assert.equal(await icon.getAttribute('aria-hidden'), 'true');
+    assert.ok(await icon.isVisible());
+    assert.doesNotMatch(await link.innerText(), /[↓↧⤓⬇→↗]/);
+    const [file] = await Promise.all([page.waitForEvent('download'), icon.click()]);
     assert.equal(file.suggestedFilename(), 'SKILL.md');
     assert.deepEqual(await fs.readFile(await file.path()), canonical);
+    assert.equal(downloadCount, before + 1, 'one click should download exactly one file');
   };
   try {
     await page.goto(base + coachRoute);
@@ -93,6 +102,7 @@ async function exercise(browser, base, canonical, digest, width) {
 
     if (!await embedded.isVisible()) await page.locator('#playbook details.proof summary').click();
     await embedded.waitFor({state:'visible'});
+    assert.equal(downloadCount, 2, 'one download from each Coach link');
     console.log('Coach v3 bytes, checksum, preview and history passed:', new URL(base).protocol, width);
   } finally {
     await page.close();

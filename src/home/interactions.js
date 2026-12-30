@@ -186,7 +186,7 @@
   },{passive:false});
 
   document.addEventListener('touchstart',event => {
-    touchStart = event.touches.length === 1 && canPage() ? event.touches[0] : null;
+    touchStart = event.target.id !== 'mascot-grip' && event.touches.length === 1 && canPage() ? event.touches[0] : null;
   },{passive:true});
   document.addEventListener('touchcancel',()=>{touchStart=null});
   document.addEventListener('touchend',event => {

@@ -1,4 +1,4 @@
-@font-face{font-family:Space;src:url(../../vendor/space-grotesk.woff2)}
+@font-face{font-family:Space;font-display:swap;src:url(../../vendor/space-grotesk.woff2)}
 *{box-sizing:border-box}
 :root{--paper:#f6f5ee;--ink:#191914;--accent:#fa5616;--gutter:5vw;font:16px Space,Arial,sans-serif;color:var(--ink);background:var(--paper);scroll-behavior:smooth}
 body,h1,h2,p,dl,dd{margin:0}
@@ -22,7 +22,7 @@ a:hover{text-decoration:underline;text-underline-offset:5px}
 h1{font-size:19vw;letter-spacing:-.025em;font-weight:700;line-height:.93;margin:.045em 0 .1em -.055em}
 h1 span{color:var(--accent);margin-left:.025em}
 .title p{font-size:clamp(32px,4.5vw,118px);line-height:.98;letter-spacing:-.07em;font-weight:600}
-.stage{position:relative;grid-area:1/2/3/3;align-self:center;display:grid;place-items:center;height:47vw;touch-action:pan-y}
+.stage{position:relative;grid-area:1/2/3/3;align-self:center;display:grid;place-items:center;height:47vw;touch-action:pan-y pinch-zoom}
 .product{position:relative;width:96%;aspect-ratio:1120/870;filter:drop-shadow(0 3.8vw 1.7vw #25170a3a);transition:transform .42s cubic-bezier(.18,.9,.25,1.27)}
 .product img{position:absolute;width:100%;height:100%;transition:opacity .27s,transform .42s}
 .product img[aria-hidden=true]{opacity:0;transform:translateY(-2%) rotate(3deg)}
@@ -93,7 +93,7 @@ footer{border-top:1px solid #0004;font-size:14px}
 .options button:active::before{transform:scale(.94)}
 #add{transition:transform .18s ease-out}
 #add:active{transform:scale(.97)}
-.gallery-status{display:block;font-size:13px;color:var(--accent)}
+.gallery-status{display:block;font-size:14px;color:#ffb38f}
 #canvas-wrap[data-model-state="loading"]{overflow:hidden;background:radial-gradient(ellipse at center,#fffaf0,transparent 72%)}
 #canvas-wrap .model-poster{position:absolute;inset:0;margin:auto;width:min(86%,600px);height:auto;max-height:calc(100% - 48px);object-fit:contain;opacity:.82;pointer-events:none}
 #canvas-wrap .model-status{position:relative;z-index:1;text-align:center;padding:6px 12px;font-size:14px;line-height:1.4}
@@ -102,3 +102,19 @@ footer{border-top:1px solid #0004;font-size:14px}
 @keyframes forma-model-in{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
 #viewer button:disabled{opacity:.38;cursor:default}
 @media(prefers-reduced-motion:reduce){#canvas-wrap[data-model-state="ready"] canvas{animation:none}.options button::before,#add{transform:none!important}}
+
+html:has(#viewer[open]){overflow:hidden}
+#viewer{overscroll-behavior:contain}
+#gallery :focus-visible{outline-color:var(--paper)}
+.product img{pointer-events:none}
+@media(max-height:480px){
+  #viewer{padding:4px 16px}
+  #canvas-wrap{height:max(100px,calc(96dvh - 138px))}
+}
+@media(max-width:350px){
+  header{font-size:13px}
+  .mark{font-size:18px}
+  .bag{margin-left:3vw}
+  footer{gap:10px;font-size:11px}
+  .focal{letter-spacing:0}
+}

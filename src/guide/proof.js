@@ -1,15 +1,4 @@
-  // Use the same run records as the detailed tables below the fold.
-  const promptRows=studies.rows.filter(row=>row.group===study).map(row=>({
-    key:row.key,name:displayNames[row.key],
-    tokens:row.runs.reduce((sum,r)=>sum+r.tokens,0)
-  }));
-  const minimum=Math.min(...promptRows.map(row=>row.tokens));
   const panels={
-    tips:{
-      caption:['Shipping bug · two rounds','Total tokens'],
-      rows:promptRows.map(r=>[r.name,r.tokens.toLocaleString('en-US'),r.tokens===minimum,r.key]),
-      action:'Build a prompt',focus:'prompt-task'
-    },
     coach:{
       caption:['Browser planner','Correct categories'],
       rows:[['Previous rules','19/28'],['Updated rules','22/28',true]],
@@ -38,10 +27,6 @@
   function showTool(active,key){
     const panel=panels[active];
     const sheet=q('[data-sheet="'+active+'"]');
-    if(active==='tips'&&key){
-      chooser.value=key;
-      chooser.dispatchEvent(new Event('change'));
-    }
     if(active==='catalog'&&key){
       by('catReset').click();
       by('catEvidence').closest('details').open=true;

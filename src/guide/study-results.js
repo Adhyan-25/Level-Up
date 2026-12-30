@@ -2,7 +2,7 @@
     const a=node('a',caption);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;
   }
   by('method-task').textContent=studies.groups[study].prompt;
-  by('method-answer').textContent='Both passed 60/60. Asking for a review used 13% fewer tokens over two rounds.';
+  by('method-answer').textContent='All five prompts passed 120/120 checks over two rounds. The review loop used 13% fewer tokens than the plain request.';
   for(const group of [study,skillStudy]){
     const data=studies.groups[group],target=by('prompt-scores'), log=by('method-log');
     const caption=group===study?'Prompt techniques · Two rounds':'Superpowers skills · One round';

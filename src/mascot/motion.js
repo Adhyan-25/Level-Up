@@ -5,7 +5,11 @@
     actor.node.classList.add('ghost');
     const nav=track.closest('nav'),bar=nav.closest('header');
     const hero=document.querySelector('#home > .intro');
-    const playground=homePlayground(hero,actor);
+    const grip=document.createElement('div');
+    grip.id='mascot-grip';
+    grip.hidden=true;
+    grip.setAttribute('aria-hidden','true');
+    document.body.append(grip);
     const labels=[...nav.querySelectorAll(':scope > :is(a,button)')];
     const random=(lo,hi)=>lo+Math.random()*(hi-lo);
     const pick=items=>items[Math.floor(Math.random()*items.length)];
@@ -32,7 +36,7 @@
       labels.forEach(el=>textRects(el).forEach(block));
       bar.querySelectorAll('.brand,.repo-star').forEach(el=>{if(visible(el))block(el.getBoundingClientRect())});
       const home=visible(hero)?hero.getBoundingClientRect():null;
-      // Launch straight from the current letter or step when Home moves.
+      // Return to the header as soon as Home moves.
       const heroActive=home && home.bottom>Math.max(head.bottom+height+8,bottom*.29)
         && scrollY<2;
       if(home && home.bottom>head.bottom){
@@ -41,19 +45,12 @@
           const top=Math.max(head.bottom,rect.top);
           if(rect.bottom>top)block({left:rect.left,right:rect.right,top,bottom:rect.bottom,width:rect.width,height:rect.bottom-top});
         };
-        // Collapse glyph rectangles into one obstacle per rendered line.
-        for(const el of hero.querySelectorAll('.pitch h1,.pitch p')){
-          const lines=new Map();
-          for(const r of textRects(el)){
-            const key=Math.round(r.top),line=lines.get(key);
-            if(line){
-              line.left=Math.min(line.left,r.left);line.right=Math.max(line.right,r.right);
-              line.width=line.right-line.left;
-            }else lines.set(key,r.toJSON());
-          }
-          lines.forEach(blockHero);
-        }
-        hero.querySelectorAll('.pitch a,.pitch button,.lab-art,.next-stop').forEach(el=>{
+        // Reserve the full headline, including the space between its lines.
+        const title=hero.querySelector('.pitch h1'),range=document.createRange();
+        range.selectNodeContents(title.firstChild);
+        const word=range.getBoundingClientRect(),box=title.getBoundingClientRect();
+        blockHero({left:word.left,right:word.right,width:word.width,top:box.top,bottom:box.bottom});
+        hero.querySelectorAll('.pitch p,.pitch a,.lab-screen-link,.lab-kicker span,.lab-caption a,.next-stop').forEach(el=>{
           if(visible(el))blockHero(el.getBoundingClientRect());
         });
       }
@@ -103,7 +100,32 @@
             const point={x,y};if(clear(point))heroSpots.push(point);
           }
       }
-      return {clear,segment,corners,mode:heroSpots.length?'hero':'nav',spots:heroSpots.length?heroSpots:navSpots,
+      // Project a dragged or enlarged sprite to the closest open spot.
+      // The sprite is anchored at the feet, so extra height extends upwards.
+      function fit(point,scale,heroMode){
+        const dx=hw*(scale-1),dy=height*(scale-1);
+        const left=heroMode?bounds.left+dx:lane.left+hw+dx+1;
+        const right=heroMode?bounds.right-dx:lane.right-hw-dx-1;
+        const top=(heroMode?head.bottom:0)+height+dy+1;
+        const bottom=heroMode?bounds.bottom:head.bottom-1;
+        if(right<left||bottom<top)return null;
+        const x=clamp(point.x,left,right),y=clamp(point.y,top,bottom);
+        const free=(u,v)=>!blocked.some(r=>u>r.left-dx&&u<r.right+dx&&v>r.top&&v<r.bottom+dy);
+        if(free(x,y))return {x,y};
+        const xs=[x,left,right],ys=[y,top,bottom];
+        for(const r of blocked){
+          xs.push(r.left-dx,r.right+dx);
+          ys.push(r.top,r.bottom+dy);
+        }
+        let best=null,cost=Infinity;
+        for(const u of xs)for(const v of ys){
+          if(u<left||u>right||v<top||v>bottom)continue;
+          const d=(u-x)**2+(v-y)**2;
+          if(d<cost&&free(u,v)){best={x:u,y:v};cost=d}
+        }
+        return best;
+      }
+      return {clear,segment,fit,corners,mode:heroSpots.length?'hero':'nav',spots:heroSpots.length?heroSpots:navSpots,
         bounds,lane};
     }
 
@@ -129,7 +151,7 @@
 
     let g,mode='',position=null,path=[],wait=0,speed=0,maxSpeed=90,face=1,opacity=1,handoff=false;
     let hop=0,hopLength=.4,hopHeight=10,untilHop=random(2,6),cooldown=0,startled=0;
-    let idle='idle',pointer=null,wasInside=false,geometryTime=0,lastScroll=-1,lastW=-1,lastH=-1,hash='';
+    let idle='idle',geometryTime=0,lastScroll=-1,lastW=-1,lastH=-1,hash='';
     const setHop=(length,lift)=>{hop=hopLength=length;hopHeight=lift};
     let flight=null;
     function jumpToLane(destination){
@@ -193,56 +215,46 @@
       if(!flight&&(!handoff||!hop))setHop(.44,16);
       if(!handoff)choose({x:px??position.x,y:py??position.y});
     }
-    function hit(px,py){
-      if(!position||opacity<.8||!actor.node.isConnected||getComputedStyle(actor.node).visibility==='hidden')return false;
-      const r=actor.cv.getBoundingClientRect();
-      return px>=r.left-6&&px<=r.right+6&&py>=r.top-7&&py<=r.bottom+7;
+    let tap=null,drag=null,pulseStart=-Infinity,release=-Infinity;
+    function pointerDown(e){
+      if(tap||e.button!==0||!position||grip.hidden)return;
+      const r=grip.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
+      if(e.target!==grip&&e.isTrusted)return;
+      if(e.isTrusted)grip.setPointerCapture(e.pointerId);
+      tap={id:e.pointerId,x:e.clientX,y:e.clientY,dx:actor.x-e.clientX,dy:actor.y-e.clientY};
+      drag={x:actor.x,y:actor.y};
+      path=[];flight=null;handoff=false;hop=speed=0;
+      pulseStart=performance.now();release=-Infinity;
+      if(e.pointerType==='touch'&&e.isPrimary)tap.retryHaptic=navigator.vibrate?.(45)===false;
     }
     function pointerMove(e){
-      if(tap?.pointerId===e.pointerId&&Math.hypot(e.clientX-tap.clientX,e.clientY-tap.clientY)>=12){
-        tap=null;pulseStart=release=-Infinity;
-      }
-      if(e.pointerType==='touch'||e.buttons)return;
-      pointer={x:e.clientX,y:e.clientY};
-      const inside=hit(pointer.x,pointer.y);
-      if(mode!=='hero'&&inside&&!wasInside)poke(pointer.x,pointer.y);
-      wasInside=inside;
-    }
-    let pulseStart=-Infinity, tap=null, release=-Infinity, ignoreClick=false;
-    function pointerDown(e){
-      ignoreClick=false;
-      tap=null;
-      if(e.button!==0 || !hit(e.clientX,e.clientY))return;
-      pulseStart=performance.now();
-      release=-Infinity;
-      tap=e;
-      ignoreClick=true;
+      if(!tap||tap.id!==e.pointerId)return;
+      const x=e.clientX+tap.dx;
+      if(Math.abs(x-drag.x)>1)face=x>drag.x?1:-1;
+      drag={x,y:e.clientY+tap.dy};
     }
     function pointerEnd(e){
-      if(!tap || tap.pointerId!==e.pointerId)return;
-      const start=tap;
-      tap=null;
-      if(e.type==='pointerup' && Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)<12){
-        release=performance.now();
-        if(start.pointerType==='touch'&&start.isPrimary)navigator.vibrate?.(20);
-        if(!playground.visiting)poke(e.clientX,e.clientY);
-      }else pulseStart=release=-Infinity;
+      if(!tap||tap.id!==e.pointerId)return;
+      if(tap.retryHaptic&&e.type==='pointerup')navigator.vibrate?.(45);
+      const moved=Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>6;
+      tap=drag=null;
+      release=performance.now();
+      wait=1.1;untilHop=4;idle='look';
+      if(!moved&&e.type==='pointerup')poke(e.clientX,e.clientY);
     }
-    function consumeClick(e){
-      if(ignoreClick&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
-      ignoreClick=false;
+    function blur(){
+      if(tap&&grip.hasPointerCapture(tap.id))grip.releasePointerCapture(tap.id);
+      tap=drag=null;pulseStart=release=-Infinity;
     }
-    document.addEventListener('click',consumeClick,true);
-    function pointerLeave(){pointer=null;wasInside=false}
-    function blur(){tap=null;ignoreClick=false;pulseStart=release=-Infinity}
     window.addEventListener('blur',blur);
+    grip.addEventListener('lostpointercapture',pointerEnd);
     const passive={passive:true,capture:true};
     document.addEventListener('pointermove',pointerMove,passive);
     document.addEventListener('pointerdown',pointerDown,passive);
     document.addEventListener('pointerup',pointerEnd,passive);
     document.addEventListener('pointercancel',pointerEnd,passive);
-    document.addEventListener('pointerleave',pointerLeave,{passive:true});
-    function advance(dt,held){
+    function advance(dt){
       const hiddenRelocation=!flight&&(!g.clear(position)||opacity===0);
       if(hiddenRelocation){
         // Never flash over content during resize or a fast scroll.
@@ -252,11 +264,6 @@
       if(!hiddenRelocation)opacity=Math.min(1,opacity+dt*5);
       actor.node.style.opacity=hiddenRelocation?'0':String(opacity);
       cooldown=Math.max(0,cooldown-dt);startled=Math.max(0,startled-dt);
-      if(pointer){
-        const inside=hit(pointer.x,pointer.y);
-        if(mode!=='hero'&&inside&&!wasInside)poke(pointer.x,pointer.y);
-        wasInside=inside;
-      }
       if(flight){
         const {from,to,x,y,duration}=flight;
         // A delayed frame must not skip the takeoff or the entire arc.
@@ -267,8 +274,6 @@
           y:Math.max(g.bounds.top,u*u*from.y+2*u*t*y+t*t*to.y)};
         face=u*(x-from.x)+t*(to.x-x)>0?1:-1;
         if(progress===1){flight=null;handoff=false;wait=mode==='hero'?random(.5,1.6):2.5;idle='idle'}
-      }else if(held){
-        speed=0;
       }else if(path.length){
         const next=path[0],d=distance(position,next);
         const acceleration=handoff?2000:280;
@@ -291,32 +296,34 @@
       awake:()=>true,
       poke(e){poke(e?.clientX,e?.clientY)},
       destroy(){
-        playground.destroy();
+        blur();grip.remove();
         window.removeEventListener('blur',blur);
-        document.removeEventListener('click',consumeClick,true);
         document.removeEventListener('pointermove',pointerMove,passive);
         document.removeEventListener('pointerdown',pointerDown,passive);
         document.removeEventListener('pointerup',pointerEnd,passive);
         document.removeEventListener('pointercancel',pointerEnd,passive);
-        document.removeEventListener('pointerleave',pointerLeave);
       },
       tick(dt){
         geometryTime-=dt;
         const changed=lastScroll!==scrollY||lastW!==innerWidth||lastH!==innerHeight||hash!==location.hash;
+        if(changed&&tap)blur();
         if(!g||changed||geometryTime<=0){
           // A nearly finished route can leave the actor idle at the old lane's
           // endpoint. Pick a destination in the resized lane even mid-stride.
-          if(lastW!==innerWidth && position && mode==='nav' && !handoff){
-            path=[];speed=0;wait=.3;
+          if(lastW!==innerWidth && position && mode==='nav'){
+            flight=null;handoff=false;path=[];speed=0;wait=.3;
           }
           const next=geometry(),hasSpots=next.spots.length>0;
           const needsNav=position&&hasSpots&&next.mode==='nav'&&position.y>bar.getBoundingClientRect().bottom&&!handoff;
           const relocate=hasSpots&&mode!==next.mode,launch=(mode==='hero'&&next.mode==='nav')||needsNav;
           g=next;geometryTime=.2;
           if(hasSpots)mode=g.mode;
+          if(position&&lastW!==innerWidth&&mode==='nav'&&hasSpots&&!relocate){
+            position=g.spots.reduce((a,b)=>distance(a,position)<distance(b,position)?a:b);
+          }
           lastScroll=scrollY;lastW=innerWidth;lastH=innerHeight;hash=location.hash;
           if(!position&&g.spots.length){position=pick(g.spots);wait=random(.6,2.3)}
-          else if(position && hasSpots && (flight || (narrow()&&!playground.visiting) || launch) &&
+          else if(!tap && position && hasSpots && (flight || narrow() || launch) &&
             (relocate || needsNav || !g.clear(flight?.to ?? position))){
             jumpToLane();
           }else if(position&&(relocate||needsNav||path.length&&!g.segment(position,path[0]))){
@@ -326,43 +333,35 @@
             }else choose();
           }
         }
-        if(!position||!g.spots.length){playground.tick(false);actor.node.style.opacity='0';return}
-        const now=performance.now();
-        const held=tap&&now-pulseStart<1800;
-        const visiting=playground.visiting;
-        const play=playground.tick(mode==='hero'&&scrollY<2,held);
-        if(visiting&&!play&&mode==='hero')jumpToLane(pick(g.spots));
-        if(play){
-          position={x:play.x,y:play.y};
-          face=play.face;opacity=1;flight=null;handoff=false;path=[];hop=0;
-          actor.node.style.opacity='1';
-        }else{
-          advance(dt,held);
-        }
+        if(!position||!g.spots.length){grip.hidden=true;actor.node.style.opacity='0';return}
+        const now=performance.now(),back=now-release;
+        const held=!!tap;
+        if(!held)advance(dt);
         untilHop-=dt;
-        if(!play&&untilHop<=0&&!handoff){
+        if(!held&&untilHop<=0&&!handoff){
           if(Math.random()<.65)setHop(random(.32,.49),random(7,13));
           untilHop=random(3,8);
         }
         hop=Math.max(0,hop-dt);
         const lift=hop?hopHeight*Math.sin(Math.PI*(1-hop/hopLength)):0;
-        const lifted={x:position.x,y:position.y-lift};
-        actor.x=position.x;actor.y=g.clear(lifted)?lifted.y:position.y;actor.face=face;
-        // A short press pulse, independent of the longer hop cooldown.
-        const elapsed=now-pulseStart,back=now-release;
-        const pulse=held?Math.min(1,elapsed/55):
-          back<330?Math.cos(back*.027)*Math.exp(-back/110):
-          elapsed<280?Math.sin(elapsed*Math.PI/280):0;
-        if(play&&back<310)actor.y-=Math.sin(Math.PI*back/310)*10;
-        actor.sx=1+(play ? .28 : .21)*pulse;
-        actor.sy=Math.min(actor.sx,(actor.y-.5)/height);
-        if(pulse>0){
-          const edge=hw*actor.sx+.5;
-          const lane=mode==='nav'&&!handoff ? g.lane : {left:0,right:innerWidth};
-          actor.x=clamp(actor.x,lane.left+edge,lane.right-edge);
-        }
+        const pulse=held?Math.min(1,(now-pulseStart)/65):
+          back<350?Math.cos(back*.027)*Math.exp(-back/115):0;
+        let scale=1+(mode==='hero' ? .55 : .38)*pulse;
+        const wanted=drag||{x:position.x,y:position.y-lift};
+        const inHero=mode==='hero';
+        let point=flight&&g.clear(wanted)&&wanted.y>bar.getBoundingClientRect().bottom
+          ?wanted:g.fit(wanted,Math.max(1,scale),inHero);
+        // Very tight corridors can fit only the normal-sized sprite.
+        if(!point&&scale>1.2){scale=1.2;point=g.fit(wanted,scale,inHero)}
+        if(!point){scale=1;point=g.fit(wanted,1,inHero)}
+        if(!point){grip.hidden=true;actor.node.style.opacity='0';return}
+        if(held)position=point;
+        actor.x=point.x;actor.y=point.y;actor.face=face;
+        actor.sx=actor.sy=scale;
+        grip.hidden=opacity<.8||!!flight;
+        grip.style.transform='translate3d('+(actor.x-22)+'px,'+(actor.y-height*scale/2-22)+'px,0)';
         actor.rot=0;
-        actor.play(held||startled>.25?'eep':(play?.jumping||back<310||handoff||hop)?'hop':play?'idle':path.length?'walk':idle,{fps:path.length?10:5});
+        actor.play(held||startled>.25?'eep':(back<310||handoff||hop)?'hop':path.length?'walk':idle,{fps:path.length?10:5});
       }
     };
   });

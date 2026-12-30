@@ -32,7 +32,6 @@ main.shell > #research.page[data-current] > .intro p{
   padding:10px 0;min-height:44px;margin-top:clamp(10px,2vh,26px);font:700 clamp(16px,1.6vw,20px)/1.3 Space,system-ui
 }
 #research .proof-board .proof-action:hover{color:#426300;text-decoration:underline}
-#research .labTabs{justify-content:center}
 #research [data-sheet]{scroll-margin-top:calc(var(--nav-height) + 18px);margin:24px auto 60px;max-width:1050px}
 #research [data-sheet=reading],#research [data-sheet=pdf]{max-width:760px}
 #research #readingList article{padding:22px 0;border-bottom:1px solid var(--line)}
@@ -54,3 +53,43 @@ main.shell > #playbook.page > .intro p{margin:16px auto;font:500 clamp(17px,1.6v
 #playbook .downloadline{justify-content:center}
 #playbook .coach-start li{padding-block:14px;border-bottom:1px solid var(--line)}
 #playbook .coach-start li strong{font:700 clamp(21px,2vw,29px)/1.2 Space,system-ui;display:block;margin-bottom:6px}
+
+/* The prompts are the experiment. Preserve their exact wording. */
+main.shell > #research.page[data-current=tips] > .intro{
+  min-height:auto;padding:clamp(26px,6dvh,70px) 0 clamp(20px,4dvh,46px)
+}
+#research [data-sheet=tips]{margin:0 auto 48px;max-width:870px}
+#research .request-pair article{
+  display:grid;grid-template-columns:minmax(175px,30%) minmax(0,1fr);align-items:start;
+  gap:clamp(16px,4vw,54px);border-top:1px solid #bfc6b5;padding:clamp(18px,3.5dvh,36px) 0
+}
+#research .request-pair h2{
+  margin:0;display:grid;justify-items:start;gap:10px;
+  font:700 clamp(21px,2vw,30px)/1.1 Space,system-ui;letter-spacing:-.03em
+}
+#research .request-pair strong{
+  font:700 clamp(30px,3.7vw,50px)/1.05 Space,system-ui;letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;color:var(--soft)
+}
+#research .request-pair article+article strong{color:var(--ink);background:var(--lime);padding:2px 8px;border-radius:6px}
+#research .request-pair blockquote{
+  background:none;border:0;margin:0;padding:0;max-width:none;color:var(--ink);
+  font:500 clamp(17px,1.6vw,22px)/1.43 Space,system-ui;letter-spacing:-.012em;
+  user-select:text;-webkit-user-select:text
+}
+#research .trial-finding{border-top:1px solid #bfc6b5;padding-top:20px;margin:0;font:700 clamp(18px,1.8vw,23px)/1.35 Space,system-ui}
+#research .trial-limit{font:400 15px/1.5 system-ui;color:var(--soft);margin:9px 0 20px;max-width:76ch}
+#research .more-evidence>summary,#playbook .article details>summary{
+  display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;box-sizing:border-box
+}
+#research .booking-checks{width:100%;table-layout:fixed;border-collapse:collapse}
+#research .booking-checks :is(th,td){padding:10px 4px;font:500 15px/1.3 Space,system-ui;text-align:right;white-space:normal;border-bottom:1px solid var(--line)}
+#research .booking-checks th:first-child{text-align:left;width:50%}
+#research .booking-checks thead th{font-weight:700}
+#research .booking-checks td:last-child{color:#34580a}
+#research [data-sheet=tips] .labLinks a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:660px){
+  #research .request-pair article{grid-template-columns:1fr;gap:12px}
+  #research .request-pair h2{display:flex;align-items:center;justify-content:space-between}
+  #research .request-pair blockquote{font-size:16px}
+}

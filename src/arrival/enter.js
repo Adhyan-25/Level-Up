@@ -80,10 +80,10 @@
       return
     }
     reaction?.cancel()
-    if(touchTap)navigator.vibrate?.(20)
+    if(touchTap)navigator.vibrate?.(45)
     reaction=bounce.animate([
       {transform:'translateY(0) scale(1)'},
-      {transform:'translateY(-7px) scale(1.15)',offset:.2},
+      {transform:'translateY(-7px) scale(1.38)',offset:.2},
       {transform:'translateY(-13px) scale(1.04)',offset:.42},
       {transform:'translateY(0) scale(.96)',offset:.78},
       {transform:'translateY(0) scale(1)'}

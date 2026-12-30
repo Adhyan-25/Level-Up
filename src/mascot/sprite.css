@@ -53,8 +53,9 @@ main .page > .intro h1.pals-heading { margin-top:36px!important; }
 @media print, (prefers-reduced-motion:reduce) {
   [data-piixpal], #pals-toggle { display:none!important; }
 }
-
-#home .pitch h1 i{position:relative;left:0;font:inherit;letter-spacing:inherit;cursor:pointer;transition:left .18s ease-out}
-#home .pitch h1.measuring i{transition:none}
-#home .pitch h1 i:hover{color:#517410}
-#home .pitch h1:focus-visible{outline:2px dashed currentColor;outline-offset:4px}
+#mascot-grip{
+  position:fixed;left:0;top:0;width:44px;height:44px;z-index:31;
+  touch-action:none;cursor:grab;user-select:none
+}
+#mascot-grip:active{cursor:grabbing}
+body.tour-running #mascot-grip,body:has(dialog[open]) #mascot-grip{display:none}

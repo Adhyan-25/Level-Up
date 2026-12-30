@@ -116,7 +116,7 @@ function deferred(){let resolve;const promise=new Promise(r=>resolve=r);return {
         });
         await group(width+' ordinary route clicks render without artificial wait',async()=>{
           await visibleAfterNav(p,'header nav [href="#research"]','#catSearch','#research','catalog');
-          await visibleAfterNav(p,'#open-tips','#prompt-task','#research','tips');
+          await visibleAfterNav(p,'#open-tips','#prompt-comparison','#research','tips');
           await visibleAfterNav(p,'#open-coach','#planTask','#research','coach');
           await visibleAfterNav(p,'header nav [href="#results"]','#results h1','#results');
         });

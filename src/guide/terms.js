@@ -20,7 +20,7 @@
   const pattern=new RegExp(terms.map(([,source])=>'\\b('+source+')\\b').join('|'),'gi');
   const views='main > .page:not(#research), #research [data-sheet]';
   const prose='details[open] p,details[open] li';
-  const skip='a,button,label,summary,input,textarea,select,pre,code,kbd,samp,blockquote,table,svg,[role="status"],[aria-live],[aria-hidden="true"],[contenteditable],.sr,.run-log,.run-numbers,.design-metrics,.design-slot,.score-list,.context-term-help,details:not([open])';
+  const skip='#prompt-comparison,a,button,label,summary,input,textarea,select,pre,code,kbd,samp,blockquote,table,svg,[role="status"],[aria-live],[aria-hidden="true"],[contenteditable],.sr,.run-log,.run-numbers,.design-metrics,.design-slot,.score-list,.context-term-help,details:not([open])';
   const definitions=new Map();
   let current=null,pinned=false,hideTimer,frame=0;
   function tooltip(term){
@@ -123,7 +123,7 @@
   }
   // Only user-facing dynamic text is rescanned; exact evidence, prompts and tables stay intact.
   const observer=new MutationObserver(rescan);
-  document.querySelectorAll('#tip-note,#stack-list,#planResult,#catalogList,#method-answer').forEach(el=>observer.observe(el,{childList:true,subtree:true,characterData:true}));
+  document.querySelectorAll('#planResult,#catalogList,#method-answer').forEach(el=>observer.observe(el,{childList:true,subtree:true,characterData:true}));
   document.addEventListener('toggle',e=>{
     if(e.target.matches?.('details[open]'))rescan();
     else if(current&&e.target.contains?.(current.button))hide();

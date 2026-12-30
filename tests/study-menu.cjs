@@ -27,9 +27,12 @@ const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path
   assert(await menu.isHidden());
   await p.click('#open-tips');
   await p.waitForSelector('#research[data-current=tips]');
-  assert.equal(await p.locator('.proof-row .highlight').innerText(),'12,280');
-  await p.locator('.proof-row').filter({hasText:'Plan first'}).click();
-  assert.equal(await p.locator('#technique').inputValue(),'plan');
+  assert.equal(await p.locator('.labTabs,#prompt-task,#send-plan,#stack-list').count(),0);
+  assert.deepEqual(await p.locator('#prompt-comparison h2 strong').allTextContents(),['5/10','10/10']);
+  await p.click('#prompt-comparison summary');
+  assert.equal(await p.locator('.booking-checks tbody tr').count(),10);
+  assert.equal(await p.locator('.booking-checks td').filter({hasText:'Miss'}).count(),5);
+  assert(await p.locator('#prompt-comparison summary').evaluate(el=>el.offsetWidth>=el.parentElement.clientWidth-2));
   await p.click('header [data-goto=catalog]');
   await p.locator('.proof-row').filter({hasText:'Measured'}).click();
   assert.equal(await p.locator('#catalogList details').count(),8);

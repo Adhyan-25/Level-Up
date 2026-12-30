@@ -20,7 +20,7 @@ const url=require('node:url').pathToFileURL(path.resolve('dist/index.html')).hre
    await brand.focus()
    await key('Enter')
    await splash.waitFor({state:'visible'})
-   await p.waitForTimeout(60)
+   await p.locator('#loader-skip:focus').waitFor({timeout:1800})
    await focused('#loader-skip')
   }
   await open()
@@ -35,7 +35,14 @@ const url=require('node:url').pathToFileURL(path.resolve('dist/index.html')).hre
   await open();await key('Enter');await focused('header .brand')
   await open();await p.locator('header nav a').first().focus();await key('Escape')
   await focused('header nav a')
+  // Finish the media change before replaying. A change during replay closes it.
+  await p.evaluate(()=>{
+   window.motionChanged=new Promise(resolve=>{
+    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>resolve(true),{once:true})
+   })
+  })
   await p.emulateMedia({reducedMotion:'reduce'})
+  await p.evaluate(()=>window.motionChanged)
   await open()
   await splash.waitFor({state:'hidden'});await focused('header .brand')
   assert.deepEqual(errors,[])

@@ -1,0 +1,32 @@
+name: Level Up checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate build and evidence
+        run: python tests/build-preflight.py && python tests/release.py
+      - name: Install browser test dependency
+        run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.66.0
+      - name: Check layout, navigation, keyboard and motion in Chrome
+        shell: bash
+        run: |
+          set -e
+          for test in landing-spacing landing-acceptance sheet-history arrival-focus pixel-interaction nav-pet-test; do
+            node "tests/$test.cjs"
+          done

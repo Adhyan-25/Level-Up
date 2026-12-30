@@ -21,6 +21,22 @@ Open http://127.0.0.1:4173/ in Chrome. Run `python build.py` to build without se
 
 The file order in `entries.json` defines each browser bundle. A source file can include a local fragment with `/* INCLUDE folder/name.js */`. The output uses classic scripts for compatibility with the offline viewer. Build from this directory after each edit.
 
+## Production checks
+
+Vercel builds pushes to main with `python3 tests/release.py`. The build stops if a generated JavaScript bundle fails to parse or the booking, workshop or design evidence checks fail. GitHub Actions separately runs browser checks on pull requests and pushes to main. The browser job does not delay Vercel production deployments.
+
+To reproduce locally, install Python 3.10+, Node 22 and Google Chrome, then run these commands from the repository root.
+
+    python tests/build-preflight.py
+    python tests/release.py
+    npm install --no-save --no-package-lock --ignore-scripts playwright@1.66.0
+    node tests/landing-spacing.cjs
+    node tests/landing-acceptance.cjs
+    node tests/sheet-history.cjs
+    node tests/arrival-focus.cjs
+    node tests/pixel-interaction.cjs
+    node tests/nav-pet-test.cjs
+
 ## Verify
 
     python tests/verify-arena.py dist/research --require-complete

@@ -151,3 +151,5 @@
 .prompt-proof a{display:inline-flex;font-size:13px;margin:2px 8px 2px 0}
 @media(max-width:850px){#stack-list,.coach-kit-grid{grid-template-columns:1fr}.coach-kit-grid .kit{padding:15px}.catalogDetails .labLinks{gap:8px}}
 @media(max-width:570px){#research .catalog-facts{grid-template-columns:1fr}.catalog-area-title small{white-space:nowrap}#catalogList .catalogDetails{padding:12px}}
+
+#catalogList summary:focus-visible{outline-offset:-3px}

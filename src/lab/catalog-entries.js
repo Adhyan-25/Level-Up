@@ -29,7 +29,7 @@
       tryIt.type='button';
       tryIt.addEventListener('click',()=>{
         pick('prompt-task').value=popular.example;
-        pick('technique').value='plain';
+        pick('technique').value='plain';pick('technique').dispatchEvent(new Event('change'));
         pick('prompt-task').dispatchEvent(new Event('input'));
         pick('open-tips').click();
       });

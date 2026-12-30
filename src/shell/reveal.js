@@ -2,7 +2,7 @@
   // Portfolio-inspired exact scroll timeline, restricted to explanatory copy.
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   if(reduced.matches)return;
-  const nodes=document.querySelectorAll('main .decisions > h2, main .decisions > p, main .decision p, main .coach-start li, main .article > h2, main .inside > p');
+  const nodes=document.querySelectorAll('main .decisions > h2, main .decisions > p, main .decision p, main .coach-start li, main .article > h2, main .inside > p, #home .landing-lead, #home .landing-stats, #home .landing-card');
   nodes.forEach(node=>{
     node.dataset.editorialReveal='';
     node.addEventListener('focusin',()=>{node.classList.remove('editorial-edge-top','editorial-edge-bottom');});

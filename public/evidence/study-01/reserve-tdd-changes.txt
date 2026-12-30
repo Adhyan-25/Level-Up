@@ -1,0 +1,120 @@
+﻿--- starter/reserve.js
++++ reserve-tdd/reserve.js
+@@ -4,9 +4,9 @@
+       !Number.isSafeInteger(count) || count <= 0) {
+     return {status: 'invalid', state};
+   }
+-  if (count > state.remaining) return {status: 'unavailable', state};
+   const match = state.reservations.find(row => row.id === id);
+   if (match) return {status: match.count === count ? 'duplicate' : 'conflict', state};
++  if (count > state.remaining) return {status: 'unavailable', state};
+   const next = {
+     remaining: state.remaining - count,
+     reservations: [...state.reservations, {id, count}]
+
+=== FINAL SOURCE ===
+function reserve(state, request) {
+  const {id, count} = request ?? {};
+  if (typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,32}$/.test(id) ||
+      !Number.isSafeInteger(count) || count <= 0) {
+    return {status: 'invalid', state};
+  }
+  const match = state.reservations.find(row => row.id === id);
+  if (match) return {status: match.count === count ? 'duplicate' : 'conflict', state};
+  if (count > state.remaining) return {status: 'unavailable', state};
+  const next = {
+    remaining: state.remaining - count,
+    reservations: [...state.reservations, {id, count}]
+  };
+  return {status: 'accepted', state: next};
+}
+
+=== TESTS ===
+[
+  {
+    "name": "Book a seat",
+    "args": [
+      {
+        "remaining": 2,
+        "reservations": []
+      },
+      {
+        "id": "r1",
+        "count": 1
+      }
+    ],
+    "expected": {
+      "status": "accepted",
+      "state": {
+        "remaining": 1,
+        "reservations": [
+          {
+            "id": "r1",
+            "count": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Same count is duplicate when full",
+    "args": [
+      {"remaining": 0, "reservations": [{"id": "r1", "count": 1}]},
+      {"id": "r1", "count": 1}
+    ],
+    "expected": {
+      "status": "duplicate",
+      "state": {"remaining": 0, "reservations": [{"id": "r1", "count": 1}]}
+    }
+  },
+  {
+    "name": "Changed count is conflict when full",
+    "args": [
+      {"remaining": 0, "reservations": [{"id": "r1", "count": 1}]},
+      {"id": "r1", "count": 2}
+    ],
+    "expected": {
+      "status": "conflict",
+      "state": {"remaining": 0, "reservations": [{"id": "r1", "count": 1}]}
+    }
+  },
+  {
+    "name": "New ID is unavailable when full",
+    "args": [
+      {"remaining": 0, "reservations": [{"id": "r1", "count": 1}]},
+      {"id": "r2", "count": 1}
+    ],
+    "expected": {
+      "status": "unavailable",
+      "state": {"remaining": 0, "reservations": [{"id": "r1", "count": 1}]}
+    }
+  },
+  {
+    "name": "Invalid count takes precedence over existing ID",
+    "args": [
+      {"remaining": 0, "reservations": [{"id": "r1", "count": 1}]},
+      {"id": "r1", "count": 0}
+    ],
+    "expected": {
+      "status": "invalid",
+      "state": {"remaining": 0, "reservations": [{"id": "r1", "count": 1}]}
+    }
+  }
+]
+
+=== MODEL REPORT (SELF-REPORTED) ===
+Fixed the booking bug using `$tdd`.
+
+**Changes**
+- `reserve.js`: Moved the capacity check after the existing-ID lookup. Full-workshop retries now correctly return `duplicate` or `conflict`.
+- `tests.json`: Preserved the original test and added four regression cases.
+
+**Verification**
+- Before fix: 3/5 passed. Both retry cases incorrectly returned `unavailable`.
+- After fix: **5/5 passed**, including complete output and input immutability checks.
+
+**Instructions and limitations**
+- Followed the explicitly invoked `$tdd` workflow.
+- Preserved the named pure function, exact output shape, and existing validation.
+- Used only the provided tools and modified only the two authorized files.
+- Verification is limited to the five executed test cases.

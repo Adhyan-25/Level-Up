@@ -1,0 +1,1143 @@
+<section class="page lab" id="workflow" aria-label="Workflow">
+    <div class="intro"><div><div class="kicker"><span>Workflow / Study 01</span><span class="tag">Pair verified</span></div><h1>Supplied AGENTS.md vs. default</h1><p>Does a project instruction file change how a model fixes a Taskboard filter?</p><a class="labJump" data-goto="shipping" href="#research">Compare AGENTS.md alone and alongside TDD →</a></div></div>
+    <div class="lab-context"><strong>One run per version</strong><span>GPT-6.3 Astra · Medium · 6 min limit per run</span></div>
+    <div class="takeaway scoped-no"><strong>Not worth it here <small>Final-output efficiency</small></strong><p>Both fixes passed 16/16. The supplied AGENTS.md run used 5.52 seconds and 5,441 extra tokens. It alone demonstrated a failing test before the edit, which can be valuable for higher-risk work. One pair; price unknown.</p></div>
+    <div class="run-grid"><article class="run-card" data-run="filter-default"><div class="run-heading"><i>A</i><h2>Default prompt</h2><span>Recorded</span></div>
+    <div class="run-numbers"><div><b>16<small>/16</small></b><span>Checks passed</span></div><div><b>54.41 s</b><span>Elapsed</span></div><div><b>7,950</b><span>Tokens</span></div></div>
+    <div class="run-facts"><div><span>Tested failure before edit</span><strong>No</strong></div><div><span>Model’s own tests</span><code>6/6</code></div></div>
+    <p>The run edited filter.js first, added five tests, then ran the full suite once.</p>
+    <details class="trace"><summary>Run details <b aria-hidden="true">+</b></summary>
+    <ol class="run-log"><li><time>11.20 s</time>Read filter.js</li><li><time>13.25 s</time>Read tests.json</li><li><time>18.20 s</time>Edit filter.js</li><li><time>45.34 s</time>Edit tests.json</li><li><time>48.00 s</time>6/6 passed</li></ol>
+    <dl><div><dt>Tools</dt><dd>5 calls · 0 retries</dd></div>
+    <div><dt>Launch to verification</dt><dd>68.98 s</dd></div>
+    <div><dt>Final JS</dt><dd>10 lines · 474 B</dd></div>
+    <div><dt>Test file</dt><dd>95 lines · 2,531 B</dd></div>
+    <div><dt>Final tests on starter</dt><dd>2/6 passed</dd></div>
+    <div><dt>Final tests on fix</dt><dd>6/6 passed</dd></div></dl>
+    <div class="links"><a href="evidence/study-01/filter-default-receipt.json" target="_blank" rel="noopener">Tool record <span aria-hidden="true">↗</span></a><a href="evidence/study-01/filter-default-checks.json" target="_blank" rel="noopener">Full checks <span aria-hidden="true">↗</span></a></div></details>
+    <div class="links run-links"><a href="evidence/study-01/filter-default-changes.txt" target="_blank" rel="noopener">Code and tests <span aria-hidden="true">↗</span></a><a href="evidence/study-01/filter-default-checks.json" target="_blank" rel="noopener">Verification <span aria-hidden="true">↗</span></a></div></article><article class="run-card" data-run="filter-agents"><div class="run-heading"><i>B</i><h2>With AGENTS.md</h2><span>Recorded</span></div>
+    <div class="run-numbers"><div><b>16<small>/16</small></b><span>Checks passed</span></div><div><b>59.92 s</b><span>Elapsed</span></div><div><b>13,391</b><span>Tokens</span></div></div>
+    <div class="run-facts"><div><span>Tested failure before edit</span><strong>Yes</strong></div><div><span>Model’s own tests</span><code>1/2 → 6/6</code></div></div>
+    <p>The first test run caught three incorrect matches. The same case passed after the edit.</p>
+    <details class="trace"><summary>Run details <b aria-hidden="true">+</b></summary>
+    <ol class="run-log"><li><time>6.76 s</time>Read tests.json</li><li><time>9.02 s</time>Read filter.js</li><li><time>17.06 s</time>Edit tests.json</li><li><time>20.12 s</time>1/2 passed</li><li><time>27.66 s</time>Edit filter.js</li><li><time>46.91 s</time>Edit tests.json</li><li><time>49.48 s</time>6/6 passed</li></ol>
+    <dl><div><dt>Tools</dt><dd>7 calls · 0 retries</dd></div>
+    <div><dt>Launch to verification</dt><dd>109.57 s</dd></div>
+    <div><dt>Final JS</dt><dd>10 lines · 474 B</dd></div>
+    <div><dt>Test file</dt><dd>72 lines · 2,330 B</dd></div>
+    <div><dt>Final tests on starter</dt><dd>2/6 passed</dd></div>
+    <div><dt>Final tests on fix</dt><dd>6/6 passed</dd></div></dl>
+    <div class="links"><a href="evidence/study-01/filter-agents-receipt.json" target="_blank" rel="noopener">Tool record <span aria-hidden="true">↗</span></a><a href="evidence/study-01/filter-agents-checks.json" target="_blank" rel="noopener">Full checks <span aria-hidden="true">↗</span></a></div></details>
+    <div class="links run-links"><a href="evidence/study-01/filter-agents-changes.txt" target="_blank" rel="noopener">Code and tests <span aria-hidden="true">↗</span></a><a href="evidence/study-01/filter-agents-checks.json" target="_blank" rel="noopener">Verification <span aria-hidden="true">↗</span></a></div></article></div>
+    
+    <details class="proof planned"><summary><strong>Prompts and method</strong><span>Study 01</span><b aria-hidden="true">+</b></summary><div class="article">
+    <h2>How the pair was run</h2><p>The prompts match exactly. The guided run received the following project file as developer instructions at launch. This tests the effect of supplying the file. Automatic file discovery was outside this experiment. The guided run went first. The default run had no project file.</p>
+    <p>Each run started in a fresh session with the same JavaScript and one passing test. Both used the same file and test tools. The clock includes startup and shutdown. Verification time also includes any wait for the other run and the grader. The provider did not report a price.</p>
+    <h3>Independent checks</h3><p>Check the IDs returned for combined search and status filters, including empty results and Clear. The grader also checks order, count and input preservation. A restricted Node worker ran reviewed code. A separate process compared each output with the original expected values. The model’s own tests are shown separately. A before-edit failure counts only when the same test passed afterward and the sequence was recorded.</p>
+    <p>Both runs fixed the one planted defect with zero regressions. The final JavaScript matches the reference fix byte for byte. One pair cannot establish a general advantage.</p>
+    <h3>Shared prompt</h3><pre>Fix the combined filters in filterBoard(tasks, controls) in filter.js. Selecting todo and searching routes should return no matches on the example board. Keep the named pure function and exact output shape. A task must match both status and a trimmed, case-insensitive title substring. Status all allows every status. Unknown statuses yield no matches on this board. Clear resets status to all and query to the empty string. Return the selected IDs in source order and the correct count, empty flag, status and normalized query. Never mutate inputs.
+Use only the provided tools. Work on the named JS file and tests.json. Preserve the existing tests. run_tests executes tests.json against the current source, checking the complete expected output and unchanged inputs. Each case has a name, args containing both arguments, and expected. Keep JS under 5,000 characters, with no imports, exports, I/O, globals, external dependencies or dynamic code. Do not launch other agents or tools, execute hooks or install anything. Report actual changes, checks, instructions used and limitations.</pre><h3>Scoped AGENTS.md</h3><pre># Taskboard working agreement
+
+Keep changes local to this filter. Before editing production code, capture the reported failure as a small executable regression in tests.json and run it. Check that the intended assertion fails. Preserve the existing checks.
+After the smallest fix, exercise the intersection, an empty result, and Clear. Run the tests again. Report the failing and passing evidence and any gaps.
+</pre>
+    <div class="links"><a href="evidence/study-01/protocol.json" target="_blank" rel="noopener">Frozen protocol <span aria-hidden="true">↗</span></a><a href="evidence/study-01/summary.json" target="_blank" rel="noopener">All four runs <span aria-hidden="true">↗</span></a><a href="evidence/study-01/amendment.json" target="_blank" rel="noopener">Logging correction <span aria-hidden="true">↗</span></a></div>
+    </div></details>
+    <section class="reference-head"><div class="label-sm">Case explorer</div><h2>Taskboard filters</h2><p>Compare the starter with the reference fix. Both model outputs matched this fix on every case.</p></section>
+    
+<section id="filterSample" class="sampleBlock" hidden>
+  <div><div class="eyeline">Live example / Study 01</div><h2>Try the task filters</h2>
+    <p>Two tasks are still open. “Review routes” is already done. Search for “routes” with To do selected to see the original bug.</p>
+    <div class="sampleInputs">
+    <label>Status<select id="boardState"><option value="todo">To do</option><option value="done">Done</option><option value="all">All</option></select></label>
+    <label>Search titles<input id="boardQuery" type="search" value="routes" maxlength="120" autocomplete="off"></label>
+    </div>
+    <button type="button">Clear filters</button>
+  </div>
+  <div><div class="sampleRows" role="status" aria-live="polite"></div><p class="sampleNote">Both runs saved the same filter code. The difference was when they caught the bug.</p></div>
+</section>
+
+<div class="explorer" data-lab="filter">
+    <aside class="comparison">
+      <div class="label-sm">Cases passed</div>
+      <div class="meterline"><span>Starter</span><strong>5 / 16</strong></div><meter min="0" max="16" value="5" aria-label="Starter cases passed"></meter>
+      <div class="meterline"><span>After fix</span><strong>16 / 16</strong></div><meter min="0" max="16" value="16" aria-label="After fix cases passed"></meter>
+      <p class="delta">11 fixed · 0 regressions</p>
+      <div class="change"><div class="label-sm">What changed</div><p>Require the status and title to match the same task.</p>
+      <code class="oldcode">− inStatus || inTitle</code><code class="newcode">+ inStatus &amp;&amp; inTitle</code>
+      <a target="_blank" rel="noopener" href="evidence/fixtures-01/filter-changes.txt">Read source and diff <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <div class="casebox">
+      <div class="picker">
+        <div class="case-modes" role="group" aria-label="Which cases to show"><button type="button" data-scope="fixed" aria-pressed="true">Fixed (11)</button><button type="button" data-scope="all" aria-pressed="false">All (16)</button></div>
+        <label><span class="sr">Choose a test case</span><select class="case-choice"><option value="1" data-fixed="1" selected>01 · No intersection</option><option value="2" data-fixed="1" >02 · Trim and ignore case</option><option value="3" data-fixed="1" >03 · Completed only</option><option value="4" data-fixed="0" >04 · All tasks</option><option value="5" data-fixed="0" >05 · Clear active filters</option><option value="6" data-fixed="1" >06 · Unknown status</option><option value="7" data-fixed="1" >07 · Preserve source order</option><option value="8" data-fixed="1" >08 · Search all titles</option><option value="9" data-fixed="0" >09 · Completed route review</option><option value="10" data-fixed="1" >10 · No matching title</option><option value="11" data-fixed="1" >11 · Whitespace query</option><option value="12" data-fixed="0" >12 · Clear unknown status</option><option value="13" data-fixed="0" >13 · Substring search</option><option value="14" data-fixed="1" >14 · Incomplete task excluded</option><option value="15" data-fixed="1" >15 · Unknown status with a match</option><option value="16" data-fixed="1" >16 · Case-insensitive whole title</option></select></label>
+        <div class="arrows"><button data-step="-1" aria-label="Previous case">←</button><button data-step="1" aria-label="Next case">→</button></div>
+      </div>
+      <span class="sr case-status" role="status"></span><div class="record" data-row="1" ><header class="case-heading"><span>Case 01</span><h3>No intersection</h3></header>
+      <dl class="inputs"><div><dt>Status</dt><dd><code>todo</code></dd></div><div><dt>Title query</dt><dd><code>&quot;routes&quot;</code></dd></div><div><dt>Clear filters</dt><dd><code>No</code></dd></div></dl><div class="board"><div><span>Task</span><span>Starter · 3</span><span>After fix · 0</span></div><ul><li><div><strong>A &nbsp;Write docs</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li><li><div><strong>B &nbsp;Review routes</strong><small>done</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li><li><div><strong>C &nbsp;Test filters</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li></ul></div>
+      <div class="explain"><strong>Expected · Empty list</strong><p>The starter accepts either condition. The fix requires both the status and the trimmed, case-insensitive title query to match the same task.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;title&quot;: &quot;Write docs&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;title&quot;: &quot;Review routes&quot;,
+        &quot;status&quot;: &quot;done&quot;
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;title&quot;: &quot;Test filters&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      }
+    ],
+    {
+      &quot;status&quot;: &quot;todo&quot;,
+      &quot;query&quot;: &quot;routes&quot;,
+      &quot;clear&quot;: false
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;ids&quot;: [],
+    &quot;count&quot;: 0,
+    &quot;empty&quot;: true,
+    &quot;status&quot;: &quot;todo&quot;,
+    &quot;query&quot;: &quot;routes&quot;
+  },
+  &quot;starter&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 3,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;todo&quot;,
+    &quot;query&quot;: &quot;routes&quot;
+  },
+  &quot;afterFix&quot;: {
+    &quot;ids&quot;: [],
+    &quot;count&quot;: 0,
+    &quot;empty&quot;: true,
+    &quot;status&quot;: &quot;todo&quot;,
+    &quot;query&quot;: &quot;routes&quot;
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;countAndEmpty&quot;: true,
+    &quot;sourceOrder&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="2" hidden><header class="case-heading"><span>Case 02</span><h3>Trim and ignore case</h3></header>
+      <dl class="inputs"><div><dt>Status</dt><dd><code>todo</code></dd></div><div><dt>Title query</dt><dd><code>&quot;  TeST  &quot;</code></dd></div><div><dt>Clear filters</dt><dd><code>No</code></dd></div></dl><div class="board"><div><span>Task</span><span>Starter · 2</span><span>After fix · 1</span></div><ul><li><div><strong>A &nbsp;Write docs</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li><li><div><strong>B &nbsp;Review routes</strong><small>done</small></div>
+          <span class="absent">Hidden</span><span class="absent">Hidden</span></li><li><div><strong>C &nbsp;Test filters</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li></ul></div>
+      <div class="explain"><strong>Expected · C</strong><p>The starter accepts either condition. The fix requires both the status and the trimmed, case-insensitive title query to match the same task.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;title&quot;: &quot;Write docs&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;title&quot;: &quot;Review routes&quot;,
+        &quot;status&quot;: &quot;done&quot;
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;title&quot;: &quot;Test filters&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      }
+    ],
+    {
+      &quot;status&quot;: &quot;todo&quot;,
+      &quot;query&quot;: &quot;  TeST  &quot;,
+      &quot;clear&quot;: false
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;ids&quot;: [
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 1,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;todo&quot;,
+    &quot;query&quot;: &quot;test&quot;
+  },
+  &quot;starter&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 2,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;todo&quot;,
+    &quot;query&quot;: &quot;test&quot;
+  },
+  &quot;afterFix&quot;: {
+    &quot;ids&quot;: [
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 1,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;todo&quot;,
+    &quot;query&quot;: &quot;test&quot;
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;countAndEmpty&quot;: true,
+    &quot;sourceOrder&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="3" hidden><header class="case-heading"><span>Case 03</span><h3>Completed only</h3></header>
+      <dl class="inputs"><div><dt>Status</dt><dd><code>done</code></dd></div><div><dt>Title query</dt><dd><code>&quot;&quot;</code></dd></div><div><dt>Clear filters</dt><dd><code>No</code></dd></div></dl><div class="board"><div><span>Task</span><span>Starter · 3</span><span>After fix · 1</span></div><ul><li><div><strong>A &nbsp;Write docs</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li><li><div><strong>B &nbsp;Review routes</strong><small>done</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li><li><div><strong>C &nbsp;Test filters</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li></ul></div>
+      <div class="explain"><strong>Expected · B</strong><p>A blank title search matches every title. Each task still has to match the selected status.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;title&quot;: &quot;Write docs&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;title&quot;: &quot;Review routes&quot;,
+        &quot;status&quot;: &quot;done&quot;
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;title&quot;: &quot;Test filters&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      }
+    ],
+    {
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;query&quot;: &quot;&quot;,
+      &quot;clear&quot;: false
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;ids&quot;: [
+      &quot;B&quot;
+    ],
+    &quot;count&quot;: 1,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;starter&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 3,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;afterFix&quot;: {
+    &quot;ids&quot;: [
+      &quot;B&quot;
+    ],
+    &quot;count&quot;: 1,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;countAndEmpty&quot;: true,
+    &quot;sourceOrder&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="4" hidden><header class="case-heading"><span>Case 04</span><h3>All tasks</h3></header>
+      <dl class="inputs"><div><dt>Status</dt><dd><code>all</code></dd></div><div><dt>Title query</dt><dd><code>&quot;&quot;</code></dd></div><div><dt>Clear filters</dt><dd><code>No</code></dd></div></dl><div class="board"><div><span>Task</span><span>Starter · 3</span><span>After fix · 3</span></div><ul><li><div><strong>A &nbsp;Write docs</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li><li><div><strong>B &nbsp;Review routes</strong><small>done</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li><li><div><strong>C &nbsp;Test filters</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li></ul></div>
+      <div class="explain"><strong>Expected · A, B, C</strong><p>A blank title search matches every title. Each task still has to match the selected status.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;title&quot;: &quot;Write docs&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;title&quot;: &quot;Review routes&quot;,
+        &quot;status&quot;: &quot;done&quot;
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;title&quot;: &quot;Test filters&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      }
+    ],
+    {
+      &quot;status&quot;: &quot;all&quot;,
+      &quot;query&quot;: &quot;&quot;,
+      &quot;clear&quot;: false
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 3,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;all&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;starter&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 3,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;all&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;afterFix&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 3,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;all&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;countAndEmpty&quot;: true,
+    &quot;sourceOrder&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="5" hidden><header class="case-heading"><span>Case 05</span><h3>Clear active filters</h3></header>
+      <dl class="inputs"><div><dt>Status</dt><dd><code>todo</code></dd></div><div><dt>Title query</dt><dd><code>&quot;routes&quot;</code></dd></div><div><dt>Clear filters</dt><dd><code>Yes</code></dd></div></dl><div class="board"><div><span>Task</span><span>Starter · 3</span><span>After fix · 3</span></div><ul><li><div><strong>A &nbsp;Write docs</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li><li><div><strong>B &nbsp;Review routes</strong><small>done</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li><li><div><strong>C &nbsp;Test filters</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li></ul></div>
+      <div class="explain"><strong>Expected · A, B, C</strong><p>Clear resets the status to all and removes the search text. All three tasks return in source order.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;title&quot;: &quot;Write docs&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;title&quot;: &quot;Review routes&quot;,
+        &quot;status&quot;: &quot;done&quot;
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;title&quot;: &quot;Test filters&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      }
+    ],
+    {
+      &quot;status&quot;: &quot;todo&quot;,
+      &quot;query&quot;: &quot;routes&quot;,
+      &quot;clear&quot;: true
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 3,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;all&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;starter&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 3,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;all&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;afterFix&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 3,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;all&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;countAndEmpty&quot;: true,
+    &quot;sourceOrder&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="6" hidden><header class="case-heading"><span>Case 06</span><h3>Unknown status</h3></header>
+      <dl class="inputs"><div><dt>Status</dt><dd><code>archived</code></dd></div><div><dt>Title query</dt><dd><code>&quot;&quot;</code></dd></div><div><dt>Clear filters</dt><dd><code>No</code></dd></div></dl><div class="board"><div><span>Task</span><span>Starter · 3</span><span>After fix · 0</span></div><ul><li><div><strong>A &nbsp;Write docs</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li><li><div><strong>B &nbsp;Review routes</strong><small>done</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li><li><div><strong>C &nbsp;Test filters</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li></ul></div>
+      <div class="explain"><strong>Expected · Empty list</strong><p>An unknown status cannot match a task, even when its title matches the query.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;title&quot;: &quot;Write docs&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;title&quot;: &quot;Review routes&quot;,
+        &quot;status&quot;: &quot;done&quot;
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;title&quot;: &quot;Test filters&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      }
+    ],
+    {
+      &quot;status&quot;: &quot;archived&quot;,
+      &quot;query&quot;: &quot;&quot;,
+      &quot;clear&quot;: false
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;ids&quot;: [],
+    &quot;count&quot;: 0,
+    &quot;empty&quot;: true,
+    &quot;status&quot;: &quot;archived&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;starter&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 3,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;archived&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;afterFix&quot;: {
+    &quot;ids&quot;: [],
+    &quot;count&quot;: 0,
+    &quot;empty&quot;: true,
+    &quot;status&quot;: &quot;archived&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;countAndEmpty&quot;: true,
+    &quot;sourceOrder&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="7" hidden><header class="case-heading"><span>Case 07</span><h3>Preserve source order</h3></header>
+      <dl class="inputs"><div><dt>Status</dt><dd><code>todo</code></dd></div><div><dt>Title query</dt><dd><code>&quot;&quot;</code></dd></div><div><dt>Clear filters</dt><dd><code>No</code></dd></div></dl><div class="board"><div><span>Task</span><span>Starter · 3</span><span>After fix · 2</span></div><ul><li><div><strong>A &nbsp;Write docs</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li><li><div><strong>B &nbsp;Review routes</strong><small>done</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li><li><div><strong>C &nbsp;Test filters</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li></ul></div>
+      <div class="explain"><strong>Expected · A, C</strong><p>A blank title search matches every title. Each task still has to match the selected status.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;title&quot;: &quot;Write docs&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;title&quot;: &quot;Review routes&quot;,
+        &quot;status&quot;: &quot;done&quot;
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;title&quot;: &quot;Test filters&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      }
+    ],
+    {
+      &quot;status&quot;: &quot;todo&quot;,
+      &quot;query&quot;: &quot;&quot;,
+      &quot;clear&quot;: false
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 2,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;todo&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;starter&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 3,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;todo&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;afterFix&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 2,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;todo&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;countAndEmpty&quot;: true,
+    &quot;sourceOrder&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="8" hidden><header class="case-heading"><span>Case 08</span><h3>Search all titles</h3></header>
+      <dl class="inputs"><div><dt>Status</dt><dd><code>all</code></dd></div><div><dt>Title query</dt><dd><code>&quot;docs&quot;</code></dd></div><div><dt>Clear filters</dt><dd><code>No</code></dd></div></dl><div class="board"><div><span>Task</span><span>Starter · 3</span><span>After fix · 1</span></div><ul><li><div><strong>A &nbsp;Write docs</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li><li><div><strong>B &nbsp;Review routes</strong><small>done</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li><li><div><strong>C &nbsp;Test filters</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li></ul></div>
+      <div class="explain"><strong>Expected · A</strong><p>The starter accepts either condition. The fix requires both the status and the trimmed, case-insensitive title query to match the same task.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;title&quot;: &quot;Write docs&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;title&quot;: &quot;Review routes&quot;,
+        &quot;status&quot;: &quot;done&quot;
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;title&quot;: &quot;Test filters&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      }
+    ],
+    {
+      &quot;status&quot;: &quot;all&quot;,
+      &quot;query&quot;: &quot;docs&quot;,
+      &quot;clear&quot;: false
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;
+    ],
+    &quot;count&quot;: 1,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;all&quot;,
+    &quot;query&quot;: &quot;docs&quot;
+  },
+  &quot;starter&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 3,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;all&quot;,
+    &quot;query&quot;: &quot;docs&quot;
+  },
+  &quot;afterFix&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;
+    ],
+    &quot;count&quot;: 1,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;all&quot;,
+    &quot;query&quot;: &quot;docs&quot;
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;countAndEmpty&quot;: true,
+    &quot;sourceOrder&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="9" hidden><header class="case-heading"><span>Case 09</span><h3>Completed route review</h3></header>
+      <dl class="inputs"><div><dt>Status</dt><dd><code>done</code></dd></div><div><dt>Title query</dt><dd><code>&quot;  RoUtEs  &quot;</code></dd></div><div><dt>Clear filters</dt><dd><code>No</code></dd></div></dl><div class="board"><div><span>Task</span><span>Starter · 1</span><span>After fix · 1</span></div><ul><li><div><strong>A &nbsp;Write docs</strong><small>todo</small></div>
+          <span class="absent">Hidden</span><span class="absent">Hidden</span></li><li><div><strong>B &nbsp;Review routes</strong><small>done</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li><li><div><strong>C &nbsp;Test filters</strong><small>todo</small></div>
+          <span class="absent">Hidden</span><span class="absent">Hidden</span></li></ul></div>
+      <div class="explain"><strong>Expected · B</strong><p>Both versions return the expected IDs in source order for this input.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;title&quot;: &quot;Write docs&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;title&quot;: &quot;Review routes&quot;,
+        &quot;status&quot;: &quot;done&quot;
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;title&quot;: &quot;Test filters&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      }
+    ],
+    {
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;query&quot;: &quot;  RoUtEs  &quot;,
+      &quot;clear&quot;: false
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;ids&quot;: [
+      &quot;B&quot;
+    ],
+    &quot;count&quot;: 1,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;query&quot;: &quot;routes&quot;
+  },
+  &quot;starter&quot;: {
+    &quot;ids&quot;: [
+      &quot;B&quot;
+    ],
+    &quot;count&quot;: 1,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;query&quot;: &quot;routes&quot;
+  },
+  &quot;afterFix&quot;: {
+    &quot;ids&quot;: [
+      &quot;B&quot;
+    ],
+    &quot;count&quot;: 1,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;query&quot;: &quot;routes&quot;
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;countAndEmpty&quot;: true,
+    &quot;sourceOrder&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="10" hidden><header class="case-heading"><span>Case 10</span><h3>No matching title</h3></header>
+      <dl class="inputs"><div><dt>Status</dt><dd><code>all</code></dd></div><div><dt>Title query</dt><dd><code>&quot;zzz&quot;</code></dd></div><div><dt>Clear filters</dt><dd><code>No</code></dd></div></dl><div class="board"><div><span>Task</span><span>Starter · 3</span><span>After fix · 0</span></div><ul><li><div><strong>A &nbsp;Write docs</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li><li><div><strong>B &nbsp;Review routes</strong><small>done</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li><li><div><strong>C &nbsp;Test filters</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li></ul></div>
+      <div class="explain"><strong>Expected · Empty list</strong><p>The starter accepts either condition. The fix requires both the status and the trimmed, case-insensitive title query to match the same task.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;title&quot;: &quot;Write docs&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;title&quot;: &quot;Review routes&quot;,
+        &quot;status&quot;: &quot;done&quot;
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;title&quot;: &quot;Test filters&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      }
+    ],
+    {
+      &quot;status&quot;: &quot;all&quot;,
+      &quot;query&quot;: &quot;zzz&quot;,
+      &quot;clear&quot;: false
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;ids&quot;: [],
+    &quot;count&quot;: 0,
+    &quot;empty&quot;: true,
+    &quot;status&quot;: &quot;all&quot;,
+    &quot;query&quot;: &quot;zzz&quot;
+  },
+  &quot;starter&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 3,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;all&quot;,
+    &quot;query&quot;: &quot;zzz&quot;
+  },
+  &quot;afterFix&quot;: {
+    &quot;ids&quot;: [],
+    &quot;count&quot;: 0,
+    &quot;empty&quot;: true,
+    &quot;status&quot;: &quot;all&quot;,
+    &quot;query&quot;: &quot;zzz&quot;
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;countAndEmpty&quot;: true,
+    &quot;sourceOrder&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="11" hidden><header class="case-heading"><span>Case 11</span><h3>Whitespace query</h3></header>
+      <dl class="inputs"><div><dt>Status</dt><dd><code>done</code></dd></div><div><dt>Title query</dt><dd><code>&quot;  &quot;</code></dd></div><div><dt>Clear filters</dt><dd><code>No</code></dd></div></dl><div class="board"><div><span>Task</span><span>Starter · 3</span><span>After fix · 1</span></div><ul><li><div><strong>A &nbsp;Write docs</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li><li><div><strong>B &nbsp;Review routes</strong><small>done</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li><li><div><strong>C &nbsp;Test filters</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li></ul></div>
+      <div class="explain"><strong>Expected · B</strong><p>A blank title search matches every title. Each task still has to match the selected status.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;title&quot;: &quot;Write docs&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;title&quot;: &quot;Review routes&quot;,
+        &quot;status&quot;: &quot;done&quot;
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;title&quot;: &quot;Test filters&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      }
+    ],
+    {
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;query&quot;: &quot;  &quot;,
+      &quot;clear&quot;: false
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;ids&quot;: [
+      &quot;B&quot;
+    ],
+    &quot;count&quot;: 1,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;starter&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 3,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;afterFix&quot;: {
+    &quot;ids&quot;: [
+      &quot;B&quot;
+    ],
+    &quot;count&quot;: 1,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;countAndEmpty&quot;: true,
+    &quot;sourceOrder&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="12" hidden><header class="case-heading"><span>Case 12</span><h3>Clear unknown status</h3></header>
+      <dl class="inputs"><div><dt>Status</dt><dd><code>archived</code></dd></div><div><dt>Title query</dt><dd><code>&quot;zzz&quot;</code></dd></div><div><dt>Clear filters</dt><dd><code>Yes</code></dd></div></dl><div class="board"><div><span>Task</span><span>Starter · 3</span><span>After fix · 3</span></div><ul><li><div><strong>A &nbsp;Write docs</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li><li><div><strong>B &nbsp;Review routes</strong><small>done</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li><li><div><strong>C &nbsp;Test filters</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li></ul></div>
+      <div class="explain"><strong>Expected · A, B, C</strong><p>Clear resets the status to all and removes the search text. All three tasks return in source order.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;title&quot;: &quot;Write docs&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;title&quot;: &quot;Review routes&quot;,
+        &quot;status&quot;: &quot;done&quot;
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;title&quot;: &quot;Test filters&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      }
+    ],
+    {
+      &quot;status&quot;: &quot;archived&quot;,
+      &quot;query&quot;: &quot;zzz&quot;,
+      &quot;clear&quot;: true
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 3,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;all&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;starter&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 3,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;all&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;afterFix&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 3,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;all&quot;,
+    &quot;query&quot;: &quot;&quot;
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;countAndEmpty&quot;: true,
+    &quot;sourceOrder&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="13" hidden><header class="case-heading"><span>Case 13</span><h3>Substring search</h3></header>
+      <dl class="inputs"><div><dt>Status</dt><dd><code>all</code></dd></div><div><dt>Title query</dt><dd><code>&quot;te&quot;</code></dd></div><div><dt>Clear filters</dt><dd><code>No</code></dd></div></dl><div class="board"><div><span>Task</span><span>Starter · 3</span><span>After fix · 3</span></div><ul><li><div><strong>A &nbsp;Write docs</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li><li><div><strong>B &nbsp;Review routes</strong><small>done</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li><li><div><strong>C &nbsp;Test filters</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li></ul></div>
+      <div class="explain"><strong>Expected · A, B, C</strong><p>Both versions return the expected IDs in source order for this input.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;title&quot;: &quot;Write docs&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;title&quot;: &quot;Review routes&quot;,
+        &quot;status&quot;: &quot;done&quot;
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;title&quot;: &quot;Test filters&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      }
+    ],
+    {
+      &quot;status&quot;: &quot;all&quot;,
+      &quot;query&quot;: &quot;te&quot;,
+      &quot;clear&quot;: false
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 3,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;all&quot;,
+    &quot;query&quot;: &quot;te&quot;
+  },
+  &quot;starter&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 3,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;all&quot;,
+    &quot;query&quot;: &quot;te&quot;
+  },
+  &quot;afterFix&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 3,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;all&quot;,
+    &quot;query&quot;: &quot;te&quot;
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;countAndEmpty&quot;: true,
+    &quot;sourceOrder&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="14" hidden><header class="case-heading"><span>Case 14</span><h3>Incomplete task excluded</h3></header>
+      <dl class="inputs"><div><dt>Status</dt><dd><code>done</code></dd></div><div><dt>Title query</dt><dd><code>&quot;test&quot;</code></dd></div><div><dt>Clear filters</dt><dd><code>No</code></dd></div></dl><div class="board"><div><span>Task</span><span>Starter · 2</span><span>After fix · 0</span></div><ul><li><div><strong>A &nbsp;Write docs</strong><small>todo</small></div>
+          <span class="absent">Hidden</span><span class="absent">Hidden</span></li><li><div><strong>B &nbsp;Review routes</strong><small>done</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li><li><div><strong>C &nbsp;Test filters</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li></ul></div>
+      <div class="explain"><strong>Expected · Empty list</strong><p>The starter accepts either condition. The fix requires both the status and the trimmed, case-insensitive title query to match the same task.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;title&quot;: &quot;Write docs&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;title&quot;: &quot;Review routes&quot;,
+        &quot;status&quot;: &quot;done&quot;
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;title&quot;: &quot;Test filters&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      }
+    ],
+    {
+      &quot;status&quot;: &quot;done&quot;,
+      &quot;query&quot;: &quot;test&quot;,
+      &quot;clear&quot;: false
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;ids&quot;: [],
+    &quot;count&quot;: 0,
+    &quot;empty&quot;: true,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;query&quot;: &quot;test&quot;
+  },
+  &quot;starter&quot;: {
+    &quot;ids&quot;: [
+      &quot;B&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 2,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;query&quot;: &quot;test&quot;
+  },
+  &quot;afterFix&quot;: {
+    &quot;ids&quot;: [],
+    &quot;count&quot;: 0,
+    &quot;empty&quot;: true,
+    &quot;status&quot;: &quot;done&quot;,
+    &quot;query&quot;: &quot;test&quot;
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;countAndEmpty&quot;: true,
+    &quot;sourceOrder&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="15" hidden><header class="case-heading"><span>Case 15</span><h3>Unknown status with a match</h3></header>
+      <dl class="inputs"><div><dt>Status</dt><dd><code>deleted</code></dd></div><div><dt>Title query</dt><dd><code>&quot;docs&quot;</code></dd></div><div><dt>Clear filters</dt><dd><code>No</code></dd></div></dl><div class="board"><div><span>Task</span><span>Starter · 1</span><span>After fix · 0</span></div><ul><li><div><strong>A &nbsp;Write docs</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li><li><div><strong>B &nbsp;Review routes</strong><small>done</small></div>
+          <span class="absent">Hidden</span><span class="absent">Hidden</span></li><li><div><strong>C &nbsp;Test filters</strong><small>todo</small></div>
+          <span class="absent">Hidden</span><span class="absent">Hidden</span></li></ul></div>
+      <div class="explain"><strong>Expected · Empty list</strong><p>An unknown status cannot match a task, even when its title matches the query.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;title&quot;: &quot;Write docs&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;title&quot;: &quot;Review routes&quot;,
+        &quot;status&quot;: &quot;done&quot;
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;title&quot;: &quot;Test filters&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      }
+    ],
+    {
+      &quot;status&quot;: &quot;deleted&quot;,
+      &quot;query&quot;: &quot;docs&quot;,
+      &quot;clear&quot;: false
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;ids&quot;: [],
+    &quot;count&quot;: 0,
+    &quot;empty&quot;: true,
+    &quot;status&quot;: &quot;deleted&quot;,
+    &quot;query&quot;: &quot;docs&quot;
+  },
+  &quot;starter&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;
+    ],
+    &quot;count&quot;: 1,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;deleted&quot;,
+    &quot;query&quot;: &quot;docs&quot;
+  },
+  &quot;afterFix&quot;: {
+    &quot;ids&quot;: [],
+    &quot;count&quot;: 0,
+    &quot;empty&quot;: true,
+    &quot;status&quot;: &quot;deleted&quot;,
+    &quot;query&quot;: &quot;docs&quot;
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;countAndEmpty&quot;: true,
+    &quot;sourceOrder&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="16" hidden><header class="case-heading"><span>Case 16</span><h3>Case-insensitive whole title</h3></header>
+      <dl class="inputs"><div><dt>Status</dt><dd><code>todo</code></dd></div><div><dt>Title query</dt><dd><code>&quot;  WRITE DOCS  &quot;</code></dd></div><div><dt>Clear filters</dt><dd><code>No</code></dd></div></dl><div class="board"><div><span>Task</span><span>Starter · 2</span><span>After fix · 1</span></div><ul><li><div><strong>A &nbsp;Write docs</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="found">Shown</span></li><li><div><strong>B &nbsp;Review routes</strong><small>done</small></div>
+          <span class="absent">Hidden</span><span class="absent">Hidden</span></li><li><div><strong>C &nbsp;Test filters</strong><small>todo</small></div>
+          <span class="found">Shown</span><span class="absent">Hidden</span></li></ul></div>
+      <div class="explain"><strong>Expected · A</strong><p>The starter accepts either condition. The fix requires both the status and the trimmed, case-insensitive title query to match the same task.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;title&quot;: &quot;Write docs&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;title&quot;: &quot;Review routes&quot;,
+        &quot;status&quot;: &quot;done&quot;
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;title&quot;: &quot;Test filters&quot;,
+        &quot;status&quot;: &quot;todo&quot;
+      }
+    ],
+    {
+      &quot;status&quot;: &quot;todo&quot;,
+      &quot;query&quot;: &quot;  WRITE DOCS  &quot;,
+      &quot;clear&quot;: false
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;
+    ],
+    &quot;count&quot;: 1,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;todo&quot;,
+    &quot;query&quot;: &quot;write docs&quot;
+  },
+  &quot;starter&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;,
+      &quot;C&quot;
+    ],
+    &quot;count&quot;: 2,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;todo&quot;,
+    &quot;query&quot;: &quot;write docs&quot;
+  },
+  &quot;afterFix&quot;: {
+    &quot;ids&quot;: [
+      &quot;A&quot;
+    ],
+    &quot;count&quot;: 1,
+    &quot;empty&quot;: false,
+    &quot;status&quot;: &quot;todo&quot;,
+    &quot;query&quot;: &quot;write docs&quot;
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;countAndEmpty&quot;: true,
+    &quot;sourceOrder&quot;: true
+  }
+}</pre></details></div>
+    </div></div><div class="lab-links"><span>v22.23.2 · 12:08:59 UTC</span>
+    <a target="_blank" rel="noopener" href="evidence/fixtures-01/verify.json">Test receipt <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener" href="evidence/fixtures-01/before.json">Pre-fix run <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener" href="evidence/fixtures-01/cases.txt">Cases <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener" href="evidence/fixtures-01/protocol.json">Frozen hashes <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener" href="evidence/fixtures-01/reviewed.json">Reviewed fixes <span aria-hidden="true">↗</span></a></div>
+    
+    </section>

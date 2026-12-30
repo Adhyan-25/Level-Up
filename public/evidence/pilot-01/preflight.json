@@ -1,0 +1,16 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "sandbox": "readOnly",
+  "active": 3,
+  "stopTest": {
+    "launch": "2026-12-29T10:50:05.184Z",
+    "exit": "2026-12-29T10:50:07.435Z",
+    "elapsedMs": 2250,
+    "exitCode": 124,
+    "timeout": true,
+    "forcedStop": false,
+    "activeAfter": 0
+  },
+  "publicCopy": "Account usage fields omitted from the public report."
+}

@@ -1,0 +1,32 @@
+﻿=== aggregate-scans.js ===
+function aggregate(rows) {
+  if (!Array.isArray(rows) || rows.length > 10000) throw new TypeError('Expected at most 10000 rows');
+  const sums = [0, 0, 0, 0, 0];
+  for (const row of rows) {
+    if (!row || !Number.isInteger(row.group) || row.group < 0 || row.group > 4 ||
+        !Number.isInteger(row.amount) || Math.abs(row.amount) > 1000000) {
+      throw new TypeError('Invalid group or amount');
+    }
+  }
+  for (let key = 0; key < 5; key++) {
+    for (const row of rows) {
+      if (row.group === key) sums[key] += row.amount;
+    }
+  }
+  return sums;
+}
+
+
+=== aggregate-single.js ===
+function aggregate(rows) {
+  if (!Array.isArray(rows) || rows.length > 10000) throw new TypeError('Expected at most 10000 rows');
+  const sums = [0, 0, 0, 0, 0];
+  for (const row of rows) {
+    if (!row || !Number.isInteger(row.group) || row.group < 0 || row.group > 4 ||
+        !Number.isInteger(row.amount) || Math.abs(row.amount) > 1000000) {
+      throw new TypeError('Invalid group or amount');
+    }
+    sums[row.group] += row.amount;
+  }
+  return sums;
+}

@@ -1,0 +1,37 @@
+# Level Up
+
+Level Up compares AI coding skills on the same task. This folder contains the editable website and the published evidence. It runs without model access.
+
+## Run locally
+
+From this directory, use Python 3.10 or later.
+
+    python build.py --serve
+
+Open http://127.0.0.1:4173/ in Chrome. Run `python build.py` to build without serving. Only the generated `dist` directory goes to production.
+
+## Edit the site
+
+- Edit the introduction in `src/home/page.html`. The landing, navigation and splash styles live in `src/home`, `src/shell` and `src/arrival`.
+- The Piixpal sprite, movement and preferences live in `src/mascot`.
+- The skill comparison uses `src/results` for the verdicts and `src/preview` for the paired frames.
+- The library, coach and walkthrough each have a folder under `src`. Earlier studies live under `src/studies`.
+- Keep the benchmark inputs in `src/data` and `public/research` synchronized. The evidence ZIP contains the original graders, CSS and workshop starter. A rerun is required to publish a new score.
+- Static downloads and third-party assets live in `public`. The build copies them unchanged.
+
+The file order in `entries.json` defines each browser bundle. A source file can include a local fragment with `/* INCLUDE folder/name.js */`. The output uses classic scripts for compatibility with the offline viewer. Build from this directory after each edit.
+
+## Verify
+
+    python tests/verify-arena.py dist/research --require-complete
+
+For browser checks, use Node with Playwright and Google Chrome installed. Build first.
+
+    node tests/complete-test.cjs
+    node tests/nav-pet-test.cjs
+    node tests/arrival-test.cjs
+    node tests/begin-test.cjs
+    node tests/result-test.cjs
+    node tests/lab-test.cjs
+
+The tests use local snapshots of the published results. They never send prompts to a model. The two interrupted sessions are available for inspection and excluded from all verdicts.

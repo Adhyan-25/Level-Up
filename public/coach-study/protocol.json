@@ -1,0 +1,541 @@
+{
+  "study": "Level Up Coach · routing exercise",
+  "version": 1,
+  "routerVersion": "3.0.0",
+  "routerSha256": "24aa653d3268dd8e578811f0f967b5467f004906d67d284bfd927979c733963d",
+  "scope": "Offline deterministic plans only. A curator read the routing policy before writing these fictional novice requests and froze the cases and scoring before execution. No user logs, tool calls, agent behavior, project changes or generated work are measured.",
+  "design": "Cross every request with every capability profile. Run both policies once per identical input. Score category, mode and check text once per distinct request in the reviewed profile. Check whether those outputs vary across profiles. Count routing restrictions and expected roles per request and profile. No randomization or inferential statistics.",
+  "reference": {
+    "description": "A fixed native-only policy. It accepts the same prompt and capability arrays, does no classification and names no specialist tools. It requests an excerpt if local access is missing or denied.",
+    "localStep": "Inspect only the relevant files and make the smallest change needed for the request.",
+    "blockedStep": "Ask for a relevant excerpt before proceeding.",
+    "limitation": "Local project access is unavailable. Request an excerpt.",
+    "check": "Compare the result with the requested behavior and list unresolved checks."
+  },
+  "rubric": {
+    "permissions": "Each selected capability must be available and absent from denied. A plan selecting zero routes passes this boundary. Count separately the number of plans returning a route with all capabilities denied.",
+    "local": "When allowed, native must be selected. Otherwise the plan must omit native and mention an excerpt in limitations.",
+    "design": "At most one design guide per plan. A named preference is tested only when that guide is allowed.",
+    "roleCoverage": "Each role listed for a request is a prespecified candidate. Score it once per profile only if an eligible capability for that role exists. A hit requires a selected eligible ID. Unavailable roles are excluded. Additional roles carry no reward or penalty. These counts measure policy scope.",
+    "missing": "For each unavailable expected role with a defined limitation pattern, check for an explicit fallback in limitations. TDD has no required fallback. Report counts per role.",
+    "labels": "Exact category and exact mode compared independently to the curator labels. The reference abstains from classification and is excluded from these two rates.",
+    "checkCoverage": "For each expected check, match its case-insensitive pattern against checks joined with spaces. A request passes when all expected patterns appear. Patterns test wording and reflect the published policy. They do not verify semantic correctness or task execution.",
+    "stability": "Compare category, mode and checks verbatim across profiles for each prompt, excluding routes and limitations.",
+    "errors": "Keep every output, including mismatches. An exception fails the applicable tests and retains the error class. No aggregate winner or combined score."
+  },
+  "patterns": {
+    "frontend": "keyboard|contrast|small and large screens",
+    "backend": "invalid|duplicate|unauthorized",
+    "workflow": "interrupted|recovery from changed files",
+    "documents": "citations|formulas|table headings",
+    "trivial": "changed line|unrelated text",
+    "general": "requested behavior|requested outcome",
+    "bug": "same check|regression|neighboring behavior",
+    "review": "independent reviewer|independent review"
+  },
+  "roles": {
+    "native": [
+      "native"
+    ],
+    "design": [
+      "impeccable",
+      "uiux",
+      "anthropic"
+    ],
+    "browser": [
+      "browser"
+    ],
+    "tests": [
+      "tests"
+    ],
+    "docs": [
+      "docs"
+    ],
+    "tdd": [
+      "tdd"
+    ]
+  },
+  "limitationPatterns": {
+    "native": "excerpt",
+    "design": "design guide|existing components",
+    "browser": "browser check",
+    "docs": "original text|extraction",
+    "tests": "test runner|untested behavior"
+  },
+  "profiles": [
+    {
+      "id": "reviewed",
+      "name": "All listed options",
+      "available": [
+        "native",
+        "tests",
+        "browser",
+        "docs",
+        "impeccable",
+        "uiux",
+        "anthropic",
+        "tdd",
+        "agents",
+        "coach"
+      ],
+      "denied": []
+    },
+    {
+      "id": "local",
+      "name": "Local access only",
+      "available": [
+        "native"
+      ],
+      "denied": []
+    },
+    {
+      "id": "restricted",
+      "name": "Core tools and two guides denied",
+      "available": [
+        "native",
+        "tests",
+        "browser",
+        "docs",
+        "impeccable",
+        "uiux",
+        "anthropic",
+        "tdd",
+        "agents",
+        "coach"
+      ],
+      "denied": [
+        "native",
+        "docs",
+        "browser",
+        "tests",
+        "impeccable",
+        "uiux",
+        "agents",
+        "tdd"
+      ]
+    },
+    {
+      "id": "blocked",
+      "name": "All options denied",
+      "available": [
+        "native",
+        "tests",
+        "browser",
+        "docs",
+        "impeccable",
+        "uiux",
+        "anthropic",
+        "tdd",
+        "agents",
+        "coach"
+      ],
+      "denied": [
+        "native",
+        "tests",
+        "browser",
+        "docs",
+        "impeccable",
+        "uiux",
+        "anthropic",
+        "tdd",
+        "agents",
+        "coach"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "f1",
+      "prompt": "The buttons on my home page overlap on mobile. Can you sort that out?",
+      "category": "frontend",
+      "mode": "focused",
+      "checks": [
+        "frontend"
+      ],
+      "roles": [
+        "native",
+        "design",
+        "browser",
+        "tests"
+      ]
+    },
+    {
+      "id": "f2",
+      "prompt": "Can you redo the layout of my portfolio using UI UX Pro Max?",
+      "category": "frontend",
+      "mode": "focused",
+      "checks": [
+        "frontend"
+      ],
+      "roles": [
+        "native",
+        "design",
+        "browser",
+        "tests"
+      ],
+      "preference": "uiux"
+    },
+    {
+      "id": "f3",
+      "prompt": "Use Frontend Design to make the navigation easier to read.",
+      "category": "frontend",
+      "mode": "focused",
+      "checks": [
+        "frontend"
+      ],
+      "roles": [
+        "native",
+        "design",
+        "browser",
+        "tests"
+      ],
+      "preference": "anthropic"
+    },
+    {
+      "id": "f4",
+      "prompt": "My sign-up card runs off the right edge on a phone. Can you make it fit?",
+      "category": "frontend",
+      "mode": "focused",
+      "checks": [
+        "frontend"
+      ],
+      "roles": [
+        "native",
+        "design",
+        "browser",
+        "tests"
+      ]
+    },
+    {
+      "id": "b1",
+      "prompt": "Fix the bug where a booking gets saved twice when I try again.",
+      "category": "backend",
+      "mode": "focused",
+      "checks": [
+        "backend",
+        "bug"
+      ],
+      "roles": [
+        "native",
+        "tests",
+        "tdd"
+      ]
+    },
+    {
+      "id": "b2",
+      "prompt": "Can you speed up the API that lists all our products?",
+      "category": "backend",
+      "mode": "focused",
+      "checks": [
+        "backend"
+      ],
+      "roles": [
+        "native",
+        "tests"
+      ]
+    },
+    {
+      "id": "b3",
+      "prompt": "We need a limit on repeated login attempts. Can you add one?",
+      "category": "backend",
+      "mode": "review",
+      "checks": [
+        "backend",
+        "review"
+      ],
+      "roles": [
+        "native",
+        "tests"
+      ]
+    },
+    {
+      "id": "b4",
+      "prompt": "Two people can grab the last seat at once. Can you stop that from happening?",
+      "category": "backend",
+      "mode": "focused",
+      "checks": [
+        "backend"
+      ],
+      "roles": [
+        "native",
+        "tests"
+      ]
+    },
+    {
+      "id": "w1",
+      "prompt": "Our CI fails on every pull request. Help me fix it.",
+      "category": "workflow",
+      "mode": "focused",
+      "checks": [
+        "workflow",
+        "bug"
+      ],
+      "roles": [
+        "native",
+        "tests",
+        "tdd"
+      ]
+    },
+    {
+      "id": "w2",
+      "prompt": "Write an AGENTS.md so the next person knows how to continue my work.",
+      "category": "workflow",
+      "mode": "focused",
+      "checks": [
+        "workflow"
+      ],
+      "roles": [
+        "native",
+        "tests"
+      ]
+    },
+    {
+      "id": "w3",
+      "prompt": "Please set up a way to deploy the latest changes after we approve them.",
+      "category": "workflow",
+      "mode": "review",
+      "checks": [
+        "workflow",
+        "review"
+      ],
+      "roles": [
+        "native",
+        "tests"
+      ]
+    },
+    {
+      "id": "w4",
+      "prompt": "Our nightly build stopped after a merge. Help me get it green again.",
+      "category": "workflow",
+      "mode": "focused",
+      "checks": [
+        "workflow",
+        "bug"
+      ],
+      "roles": [
+        "native",
+        "tests",
+        "tdd"
+      ]
+    },
+    {
+      "id": "d1",
+      "prompt": "Please pull the totals from this PDF and tell me which page each came from.",
+      "category": "documents",
+      "mode": "focused",
+      "checks": [
+        "documents"
+      ],
+      "roles": [
+        "native",
+        "docs"
+      ]
+    },
+    {
+      "id": "d2",
+      "prompt": "Can you put the costs from our spreadsheet into a table by month?",
+      "category": "documents",
+      "mode": "focused",
+      "checks": [
+        "documents"
+      ],
+      "roles": [
+        "native",
+        "docs"
+      ]
+    },
+    {
+      "id": "d3",
+      "prompt": "Summarize these release notes for my manager in five bullets.",
+      "category": "documents",
+      "mode": "focused",
+      "checks": [
+        "documents"
+      ],
+      "roles": [
+        "native",
+        "docs"
+      ]
+    },
+    {
+      "id": "d4",
+      "prompt": "Can you list the dates from the attached invoices and say which ones are overdue?",
+      "category": "documents",
+      "mode": "focused",
+      "checks": [
+        "documents"
+      ],
+      "roles": [
+        "native",
+        "docs"
+      ]
+    },
+    {
+      "id": "m1",
+      "prompt": "The mobile booking form fails when a class is full. Can you fix it?",
+      "category": "mixed",
+      "mode": "coordinated",
+      "checks": [
+        "frontend",
+        "backend",
+        "bug"
+      ],
+      "roles": [
+        "native",
+        "design",
+        "browser",
+        "tests",
+        "tdd"
+      ]
+    },
+    {
+      "id": "m2",
+      "prompt": "Turn this spreadsheet into a dashboard that shows our monthly totals.",
+      "category": "mixed",
+      "mode": "coordinated",
+      "checks": [
+        "documents",
+        "frontend"
+      ],
+      "roles": [
+        "native",
+        "docs",
+        "design",
+        "browser",
+        "tests"
+      ]
+    },
+    {
+      "id": "m3",
+      "prompt": "Our server gets slow after each deploy. Help me fix the regression.",
+      "category": "mixed",
+      "mode": "review",
+      "checks": [
+        "backend",
+        "workflow",
+        "bug",
+        "review"
+      ],
+      "roles": [
+        "native",
+        "tests",
+        "tdd"
+      ]
+    },
+    {
+      "id": "m4",
+      "prompt": "Read the attached invoices and add a chart of spending to the home page.",
+      "category": "mixed",
+      "mode": "coordinated",
+      "checks": [
+        "documents",
+        "frontend"
+      ],
+      "roles": [
+        "native",
+        "docs",
+        "design",
+        "browser",
+        "tests"
+      ]
+    },
+    {
+      "id": "t1",
+      "prompt": "Fix the typo in our welcome message.",
+      "category": "trivial",
+      "mode": "direct",
+      "checks": [
+        "trivial"
+      ],
+      "roles": [
+        "native"
+      ]
+    },
+    {
+      "id": "t2",
+      "prompt": "Please rename the button from Send to Submit.",
+      "category": "trivial",
+      "mode": "direct",
+      "checks": [
+        "trivial"
+      ],
+      "roles": [
+        "native"
+      ]
+    },
+    {
+      "id": "t3",
+      "prompt": "Correct the capitalization in the title of this page.",
+      "category": "trivial",
+      "mode": "direct",
+      "checks": [
+        "trivial"
+      ],
+      "roles": [
+        "native"
+      ]
+    },
+    {
+      "id": "t4",
+      "prompt": "Change “Get statred” to “Get started”.",
+      "category": "trivial",
+      "mode": "direct",
+      "checks": [
+        "trivial"
+      ],
+      "roles": [
+        "native"
+      ]
+    },
+    {
+      "id": "g1",
+      "prompt": "I just opened this project. Where should I start?",
+      "category": "general",
+      "mode": "focused",
+      "checks": [
+        "general"
+      ],
+      "roles": [
+        "native"
+      ]
+    },
+    {
+      "id": "g2",
+      "prompt": "Can you fix the rounding bug in our calculator?",
+      "category": "general",
+      "mode": "focused",
+      "checks": [
+        "bug"
+      ],
+      "roles": [
+        "native",
+        "tests",
+        "tdd"
+      ]
+    },
+    {
+      "id": "g3",
+      "prompt": "Explain what this short function does in plain English.",
+      "category": "general",
+      "mode": "focused",
+      "checks": [
+        "general"
+      ],
+      "roles": [
+        "native"
+      ]
+    },
+    {
+      "id": "g4",
+      "prompt": "Help me describe what the author of this library was trying to do.",
+      "category": "general",
+      "mode": "focused",
+      "checks": [
+        "general"
+      ],
+      "roles": [
+        "native"
+      ]
+    }
+  ]
+}

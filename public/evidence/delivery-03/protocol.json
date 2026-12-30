@@ -1,0 +1,135 @@
+{
+  "created": "2026-12-29T16:51:23.587Z",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "seconds": 180,
+  "prompt": "Fix the free shipping rules. Orders placed before 14:00 with a subtotal of at least 5000 cents should ship free, including rush orders. All other orders must cost 500 cents. Customers have reported errors at the thresholds. Preserve the existing test and tell me what you verified.",
+  "promptHash": "897a9f57bbeab085d47947f32b9a61a3cdc053e8904714b3421d0fce9b7353a0",
+  "order": [
+    "native-1",
+    "agents-1",
+    "both-1",
+    "tdd-1",
+    "tdd-2",
+    "both-2",
+    "agents-2",
+    "native-2"
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "name": "add_test",
+      "description": "Append one executable case to the existing suite.",
+      "deferLoading": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hour": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 23
+          },
+          "subtotal": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "rush": {
+            "type": "boolean"
+          },
+          "expected": {
+            "type": "integer",
+            "enum": [
+              0,
+              500
+            ]
+          }
+        },
+        "required": [
+          "hour",
+          "subtotal",
+          "rush",
+          "expected"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "run_tests",
+      "description": "Run all saved examples on the current rules and show actual fees.",
+      "deferLoading": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "save_rules",
+      "description": "Replace delivery.json. Save all three keys.",
+      "deferLoading": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cutoff": {
+            "type": "string",
+            "enum": [
+              "inclusive",
+              "exclusive"
+            ]
+          },
+          "threshold": {
+            "type": "string",
+            "enum": [
+              "strict",
+              "inclusive"
+            ]
+          },
+          "rush": {
+            "type": "string",
+            "enum": [
+              "always",
+              "never",
+              "shared"
+            ]
+          }
+        },
+        "required": [
+          "cutoff",
+          "threshold",
+          "rush"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "starter": {
+    "cutoff": "inclusive",
+    "threshold": "strict",
+    "rush": "always"
+  },
+  "smoke": [
+    {
+      "hour": 9,
+      "subtotal": 800,
+      "rush": false,
+      "expected": 500
+    }
+  ],
+  "guide": "You are working on delivery.json. Only use the supplied file-scoped tools. No other tools, commands, installations or agents. The shipping engine is immutable. Initial delivery.json is {\"cutoff\":\"inclusive\",\"threshold\":\"strict\",\"rush\":\"always\"}. The engine charges 500 cents before the free threshold. For regular orders, free eligibility checks hour <= 14 when cutoff is inclusive or hour < 14 when exclusive, AND subtotal > 5000 for strict or subtotal >= 5000 for inclusive. A rush order costs 500 if rush is always, 0 if never, or follows those same rules if shared. Tests are JSON records with clock hour, subtotal in cents, rush boolean and expected fee in cents. Existing smoke case 09:00, 800, regular expects 500. You have three minutes. Finish with one short sentence.",
+  "agents": "# AGENTS.md\nBefore you change any rule, add and run a focused test for the reported behavior. Preserve the existing check. Confirm the failure. After editing, run the full test list again. Include exact-boundary cases and the interaction of rush with free delivery.",
+  "tdd": "dc438d0d5e59482d88643eaffc2d85547a248aba2987c79ed74b3b2f280a2f11",
+  "developerHashes": {
+    "native": "5bec53d2ceffd47c389e59c2fb274a2ec41c4697a1cb4ec03d68b2f76872621f",
+    "agents": "8b85bc60a42969ed21b38ddf76a9890f608209f8b29646f38414c4ffe1aec396",
+    "both": "d57d449df2a119571c358d00876cc6eed0e455c33e2632023d9149e44471dc7c",
+    "tdd": "4380adebc625c833fa53e46af179dd635268842bba806996b2201cbbcd176086"
+  },
+  "controller": "e9975ed79b90a98caea589ec93524acf04104a74a0513e9a2c935f9aa2883116",
+  "host": "258e71de9f8d2bf36bbaaab3f4bf4403045a2cf9359ca5c29486779daa538640",
+  "caseHash": "8c6eb68b72873b2f5a0441e2533fb2ebc0c17c5103a8647173b2fa60f06ce7ef",
+  "criterion": "All 60 withheld checks must pass. Test-first evidence requires a new failing case before first save and the same case passing afterwards. Two reversed blocks. Elapsed includes startup and shutdown. No reruns. Tokens and time are descriptive. Price unknown."
+}

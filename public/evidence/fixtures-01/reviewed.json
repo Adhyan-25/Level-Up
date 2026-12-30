@@ -1,0 +1,10 @@
+{
+  "frozen": "2026-12-29T12:08:58Z",
+  "sha256": {
+    "reserve-after.js": "826f01a26b9fbeded51293ffae858af03db708580a4a0a9f6a29458fecd3b5dc",
+    "filter-after.js": "b152625a58b234ba520d012efa4b5f94b2c234560f557ea62dd65cb40ba4727b",
+    "aggregate-scans.js": "795f2fce56028397b470677ea5f579f6d911ea699c2cdf62612a54b728e40f5d",
+    "aggregate-single.js": "61dca2cdf7c5e5bebcfc7fe06b6c3b98bf7339419b36d3cf8b169c33b3868108"
+  },
+  "scope": "Reviewed pure JavaScript reference functions. No I/O, imports, external calls or worker access."
+}

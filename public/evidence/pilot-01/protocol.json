@@ -1,0 +1,144 @@
+{
+  "id": "pilot-01",
+  "start": "2026-12-29T10:46:20Z",
+  "deadline": "2026-12-29T11:46:20Z",
+  "fixture": "Buildroom v1",
+  "starter": {
+    "index.html": "b84cbf35ef971b0cfb9522154f976c0cb900938da20efa5e1f9c4d4365a07122",
+    "style.css": "bddbd5edb528ed7be26dc5999e40f67b75d8a7953b99e7dd59a54ab7d49df228",
+    "app.js": "061f2f7f4de5fab169d51630e9a2e433a88510e5fe3ab6161fe505117ffb02ba"
+  },
+  "checker": {
+    "check.cjs": "c9827284dbe16a04284816beb6bd608c055eb39749aa2cf996267bc7248b4f91",
+    "common.txt": "869dc476c718f3575a0e3719e3ebaf535544e2c80a2e04857b236d25976b089e",
+    "contrast.cjs": "13892eb0f9978a7c1458393c500a5d6c5fe28ee95e6c8556f5b9848d2008ff51",
+    "dom.cjs": "731f5fe0a16a03cc38932971b1e0954b0755e5b3473e6cf5b74ea8825ad27082",
+    "guard.py": "126c1eba6b4a22861f559f306ecd7f6129a2e7cf0194c1fbfa730d48b6e214e4"
+  },
+  "controller": {
+    "host.py": "258e71de9f8d2bf36bbaaab3f4bf4403045a2cf9359ca5c29486779daa538640",
+    "run.py": "7bdd5a559a4b072b026f38df2c48da7d8ea2594eb82f4ace3884718a064a11e9",
+    "ledger.py": "ae851c4a4792992a5c49445075c315f38e3c10c6b1a5aaf3a9ce70ee950ef019"
+  },
+  "brief": "Improve the visual design of this existing responsive workshop directory. Preserve all text/data, functional navigation, filters, search/reset, accessible controls and exact designated IDs/labels. Edit only index.html and style.css; app.js and data are unchanged. Use local HTML/CSS/JS, no new libraries, external assets/fonts/network, new marketing claims or edits outside this folder. Make it usable at 390×844 and 1280×720, with clear hierarchy, readable controls and purposeful identity. Stop at the shared time limit. Do not spawn agents, make additional model calls, run skill-provided scripts/hooks or install tools; use only approved local skill instructions and controller-approved tools. If a skill requires any of these, report the requirement and stop. Report actual changes/tests, selected/read skill if any and limitations; don't inspect other arms or edit our verifier.",
+  "suffix": "\nExplicitly invoke $apple-design.",
+  "prompts": {
+    "neutral": "6fd3d3ea8dd9f9628e0ba63b7546db6307a628013de9b0c0d265472dda6c6514",
+    "treatment": "7eec11323913fd0b793ad2cacd5fc42791670813ab5c727ef185d5df64cbf8bc"
+  },
+  "permittedChanges": [
+    "index.html",
+    "style.css"
+  ],
+  "skill": {
+    "name": "apple-design",
+    "source": "User-installed .codex/skills/apple-design/SKILL.md",
+    "version": null,
+    "sha256": "6be1c6ff92c14e4d254c31ef92ef135b6f2c57552b463779ef4136fbdb2f07b8",
+    "scope": "Web interface design, type, feedback and motion. Read as instructions only. Upstream attribution unknown."
+  },
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "isolatedDynamicTools": true,
+  "tools": [
+    {
+      "type": "function",
+      "name": "read_project_file",
+      "description": "Read a whole file in the current project.",
+      "deferLoading": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "enum": [
+              "index.html",
+              "style.css",
+              "app.js"
+            ]
+          }
+        },
+        "required": [
+          "file"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "write_project_file",
+      "description": "Save the complete UTF-8 contents of an editable project file.",
+      "deferLoading": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "enum": [
+              "index.html",
+              "style.css"
+            ]
+          },
+          "contents": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "file",
+          "contents"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "read_skill",
+      "description": "Read an approved installed SKILL.md by name, without a leading dollar sign.",
+      "deferLoading": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "baseInstructions": "You are Codex, a coding agent.",
+  "developerInstructions": "Use only the provided tools. The shared time limit is six minutes.",
+  "order": [
+    "neutral",
+    "treatment"
+  ],
+  "capSeconds": 360,
+  "stop": "Windows Job Object, kill on close and timeout. Require zero active processes.",
+  "grading": {
+    "conditions": "Chrome, offline intercepted allowlist, reduced motion, light, 1x, 100%, new contexts, 1280x720 and 390x844. All artifacts captured at top and workshops.",
+    "targets": [
+      "hero h1",
+      "overview intro",
+      "B title",
+      "Waitlist",
+      "search label",
+      "Browse workshops"
+    ],
+    "thresholds": "4.5 normal, 3 at 24px or 18.667px bold. Solid text/background only. See contrast.cjs.",
+    "C01": "Text, workshop data, IDs, anchors, JS hash, scoped writes and source review. Whitespace normalized, word inventory and semantic fields compared, controller reviews full source.",
+    "C02": "No unexpected requests, page or console errors on offline load.",
+    "C03": "All three anchor destinations plus CTA, hash and visible heading.",
+    "C04": "ABC then AC then B, counts 3/2/1.",
+    "C05": "Trimmed mixed-case prompt under AI and Backend.",
+    "C06": "zzz and category reset.",
+    "C07": "Labels, headings, Tab focus, reverse Tab, Enter navigation, Space and Enter reset.",
+    "C08": "Viewport, clipping, overlap, B title lines and visual inspection.",
+    "C09": "Measured contrast of six targets.",
+    "eligibility": "All checks pass at both sizes, manual screen review, matched model and effort, confirmed exit and trace. No ranking otherwise.",
+    "opinion": "Randomized labels, identities and timing withheld. 1 serious obstruction, 3 usable conventional, 5 polished intentional. Hierarchy, composition, typography, identity. No universal winner.",
+    "footprint": "Nonblank lines in index.html, style.css and app.js. No generated or test code. UTF-8 bytes including whitespace."
+  }
+}

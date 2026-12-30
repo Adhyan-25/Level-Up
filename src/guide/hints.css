@@ -1,0 +1,37 @@
+/* Companion uses the page gutter only; narrow screens get an in-flow dock. */
+.mascot-dock:not(:empty) {display:flex;justify-content:flex-end;align-items:flex-start;min-width:0;gap:8px}
+.mascot-dock:has(> :not([hidden])) {padding:8px 0}
+#mascot-companion {display:flex;align-items:flex-start;gap:10px;color:var(--ink);font:inherit;max-width:100%}
+#mascot-companion[hidden],#mascot-hint[hidden],#mascot-restart[hidden] {display:none!important}
+#mascot-companion[data-mode="rail"] {position:fixed;z-index:12;top:42%;width:44px;max-width:44px;transition:top .43s cubic-bezier(.22,.75,.28,1)}
+#mascot-companion[data-mode="rail"][data-side="left"] {left:4px;right:auto}
+#mascot-companion[data-mode="rail"][data-side="right"] {right:4px;left:auto}
+#mascot-companion[data-mode="rail"][data-band="0"] {top:24%}
+#mascot-companion[data-mode="rail"][data-band="1"] {top:48%}
+#mascot-companion[data-mode="rail"][data-band="2"] {top:72%}
+#mascot-toggle {flex:0 0 44px;display:grid;place-items:center;width:44px;height:44px;border:1.5px solid var(--ink);background:var(--milk);box-shadow:2px 2px 0 var(--lime);cursor:pointer;touch-action:manipulation;transition:transform .24s ease-out}
+#mascot-toggle img {display:block;width:32px;height:32px;image-rendering:pixelated;pointer-events:none}
+#mascot-toggle:hover {transform:translateY(-2px) scale(1.04)}
+#mascot-toggle:focus-visible,#mascot-hint :is(a,button):focus-visible,#mascot-restart:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+#mascot-hint {width:min(320px,calc(100vw - 90px));max-width:100%;min-width:0;padding:11px 12px;background:var(--milk);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--lime);font-size:13px;line-height:1.4}
+.mascot-hint-title {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mascot-hint-title strong {font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+#mascot-hint p {margin:6px 0 8px}
+#mascot-close,#mascot-next,#mascot-dismiss,#mascot-restart {display:inline-flex;align-items:center;min-height:44px;font-size:12px;line-height:1.2;font-weight:650;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:normal}
+#mascot-close {justify-content:center;min-width:44px}
+.mascot-actions {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#mascot-next {font-weight:750}
+body.tour-running #mascot-companion,body.tour-running #mascot-restart,body:has(dialog[open]) #mascot-companion,body:has(dialog[open]) #mascot-restart,body:has(#initial-loader:not([hidden])) #mascot-companion,body:has(#initial-loader:not([hidden])) #mascot-restart {display:none!important}
+body.tour-running .mascot-dock,body:has(dialog[open]) .mascot-dock,body:has(#initial-loader:not([hidden])) .mascot-dock {padding:0}
+@media (prefers-reduced-motion:reduce) {
+  #mascot-companion,#mascot-toggle {transition:none!important;animation:none!important}
+  #mascot-toggle:hover {transform:none}
+}
+
+
+/* A real home link; this is intentional navigation feedback, not network progress. */
+#initial-loader.brand-transition{animation:brand-return .24s cubic-bezier(.22,.75,.28,1) both}
+#initial-loader.brand-transition .loader-mark{display:none}
+@keyframes brand-return{0%{opacity:0}30%,65%{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){#initial-loader.brand-transition{animation:none!important}}
+

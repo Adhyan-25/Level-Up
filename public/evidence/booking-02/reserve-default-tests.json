@@ -1,0 +1,67 @@
+[
+  {
+    "name": "Book a seat",
+    "args": [
+      {
+        "remaining": 2,
+        "reservations": []
+      },
+      {
+        "id": "r1",
+        "count": 1
+      }
+    ],
+    "expected": {
+      "status": "accepted",
+      "state": {
+        "remaining": 1,
+        "reservations": [
+          {
+            "id": "r1",
+            "count": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Changed count conflicts even with room",
+    "args": [{"remaining": 3, "reservations": [{"id": "r1", "count": 2}]}, {"id": "r1", "count": 1}],
+    "expected": {"status": "conflict", "state": {"remaining": 3, "reservations": [{"id": "r1", "count": 2}]}}
+  },
+  {
+    "name": "Changed count conflicts at capacity",
+    "args": [{"remaining": 0, "reservations": [{"id": "r1", "count": 1}]}, {"id": "r1", "count": 2}],
+    "expected": {"status": "conflict", "state": {"remaining": 0, "reservations": [{"id": "r1", "count": 1}]}}
+  },
+  {
+    "name": "Same count is duplicate at capacity",
+    "args": [{"remaining": 0, "reservations": [{"id": "r1", "count": 1}]}, {"id": "r1", "count": 1}],
+    "expected": {"status": "duplicate", "state": {"remaining": 0, "reservations": [{"id": "r1", "count": 1}]}}
+  },
+  {
+    "name": "Invalid count takes precedence over retry",
+    "args": [{"remaining": 0, "reservations": [{"id": "r1", "count": 1}]}, {"id": "r1", "count": 0}],
+    "expected": {"status": "invalid", "state": {"remaining": 0, "reservations": [{"id": "r1", "count": 1}]}}
+  },
+  {
+    "name": "Reject non-ASCII ID",
+    "args": [{"remaining": 2, "reservations": []}, {"id": "ré", "count": 1}],
+    "expected": {"status": "invalid", "state": {"remaining": 2, "reservations": []}}
+  },
+  {
+    "name": "Reject unsafe count",
+    "args": [{"remaining": 2, "reservations": []}, {"id": "r1", "count": 9007199254740992}],
+    "expected": {"status": "invalid", "state": {"remaining": 2, "reservations": []}}
+  },
+  {
+    "name": "New request exceeds remaining capacity",
+    "args": [{"remaining": 1, "reservations": []}, {"id": "r2", "count": 2}],
+    "expected": {"status": "unavailable", "state": {"remaining": 1, "reservations": []}}
+  },
+  {
+    "name": "Append new record using exact remaining capacity",
+    "args": [{"remaining": 2, "reservations": [{"id": "r1", "count": 1}]}, {"id": "R_2-a", "count": 2}],
+    "expected": {"status": "accepted", "state": {"remaining": 0, "reservations": [{"id": "r1", "count": 1}, {"id": "R_2-a", "count": 2}]}}
+  }
+]

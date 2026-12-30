@@ -1,0 +1,17 @@
+{
+  "frozen": "2026-12-29T12:08:38Z",
+  "sha256": {
+    "cases.cjs": "0feeccdeff0662f5fe976081f4fe9b0969ce42bdf5dec986b773129b92383041",
+    "check.cjs": "a79f16d85d82161f7c74264e5381fdbbc6538f2164ae21ac369b24870c24464f",
+    "worker.cjs": "1f6a458ccd7070250b4c357e358841b32fc4c93da98ddf60ad1aeaa4b8c1c1f8",
+    "reserve-before.js": "83f9c58d92ef6e46bc2430a0e51def4e0374d09de8c28e1e807e3544b6524a34",
+    "filter-before.js": "b59e5e0f8c7dd06f96f8f52c936ed124bf2345592bb1c18a65c4d36388476a52"
+  },
+  "scope": "Local reference validation. No AI generation, workflow, skill or model comparison.",
+  "known": [
+    "Reservation availability checked before existing IDs",
+    "Filter combines status and title matches with OR"
+  ],
+  "checks": "Whole return value, independent expected snapshots, input preservation, conservation, order, count and empty state. Fixed inputs for every case.",
+  "timing": "Two discarded warm-ups. Seven alternating measured batches per version, 24 fresh copies per batch, 10,000 records per call. Constants frozen in cases.cjs. Report median and range only after verifying every output."
+}

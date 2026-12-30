@@ -1,0 +1,93 @@
+[
+  {
+    "stage": "Preflight",
+    "status": "Done",
+    "at": "2026-12-29T10:50:38Z",
+    "seconds": 258,
+    "note": "Selected M. Isolated read and write tools, reviewed Apple Design 6be1c6ff, Chrome 159. Dry stop reached zero processes."
+  },
+  {
+    "stage": "Freeze",
+    "status": "Done",
+    "at": "2026-12-29T10:56:54Z",
+    "seconds": 634,
+    "note": "Starter passed dry checks. Two identical clones. Protocol, prompts and C01–C09 frozen."
+  },
+  {
+    "stage": "Default",
+    "status": "Done",
+    "at": "2026-12-29T11:00:38Z",
+    "seconds": 858,
+    "note": "pilot-01-neutral ready. gpt-6.3-astra medium. Exit 0, zero processes. See neutral.json."
+  },
+  {
+    "stage": "Explicit",
+    "status": "Done",
+    "at": "2026-12-29T11:03:41Z",
+    "seconds": 1041,
+    "note": "pilot-01-treatment ready. gpt-6.3-astra medium. Exit 0, zero processes. See treatment.json."
+  },
+  {
+    "stage": "Source review",
+    "status": "Blocked",
+    "at": "2026-12-29T11:04:37Z",
+    "seconds": 1097,
+    "note": "Both originals of the submitted designs are safe to render. Frozen guard rejected decorative SVG. Separate diagnostic path recorded in source-screen.json."
+  },
+  {
+    "stage": "Smoke",
+    "status": "Done",
+    "at": "2026-12-29T11:05:02Z",
+    "seconds": 1122,
+    "note": "Both loaded offline. C04–06 passed. C01 caught extra SVG IDs. Neither candidate was changed."
+  },
+  {
+    "stage": "Verification",
+    "status": "Done",
+    "at": "2026-12-29T11:08:49Z",
+    "seconds": 1349,
+    "note": "12 images. C02–08 passed at both sizes. C01 failed both. Explicit C09 incomplete. No scores. See *-grade.json."
+  },
+  {
+    "stage": "Coach",
+    "status": "Done",
+    "at": "2026-12-29T11:08:50Z",
+    "seconds": 1350,
+    "note": "quick_validate passed both copies. SHA-256 matched. Activation untested."
+  },
+  {
+    "stage": "Viewer",
+    "status": "Done",
+    "at": "2026-12-29T11:22:28Z",
+    "seconds": 2168,
+    "note": "Offline index and 34 local evidence files built. Layout smoke at 320, 390, 700, 1280 and 1440 px."
+  },
+  {
+    "stage": "QA",
+    "status": "Done",
+    "at": "2026-12-29T11:25:57Z",
+    "seconds": 2377,
+    "note": "19 widths, keyboard, touch, reduced motion and four exact Coach downloads passed. Browser receipt in viewer-qa.json."
+  },
+  {
+    "stage": "Feature freeze",
+    "status": "Done",
+    "at": "2026-12-29T11:26:51Z",
+    "seconds": 2431,
+    "note": "Offline report, raw evidence and Coach complete. No further experiments."
+  },
+  {
+    "stage": "Rehearsals",
+    "status": "Done",
+    "at": "2026-12-29T11:28:43Z",
+    "seconds": 2543,
+    "note": "Two separate extractions passed. Local filters worked on all three pages at both sizes. See rehearsal-1.json and rehearsal-2.json."
+  },
+  {
+    "stage": "Delivery",
+    "status": "Done",
+    "at": "2026-12-29T11:31:10Z",
+    "seconds": 2690,
+    "note": "Source text verified. Both diffs reconstruct the outputs. Local checks rejected damaged downloads and unsafe paths. Closed without ranking."
+  }
+]

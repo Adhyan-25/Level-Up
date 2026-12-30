@@ -1,0 +1,81 @@
+{
+  "reserve-default": {
+    "id": "reserve-default",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "promptSha256": "0b4abdc12325b6a58d6037410ca70d4b0bce4625bd9998c63033ca9dca806156",
+    "guidanceSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "elapsedMs": 93031,
+    "manualWaitMs": 37781,
+    "elapsedWithoutWaitMs": 55250,
+    "usage": {
+      "totalTokens": 12677,
+      "inputTokens": 11273,
+      "cachedInputTokens": 8299,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 1404,
+      "reasoningOutputTokens": 0
+    },
+    "cost": null,
+    "starterPassed": 33,
+    "passed": 35,
+    "total": 35,
+    "fixed": [
+      5,
+      33
+    ],
+    "regressions": [],
+    "tests": 9,
+    "testBefore": 7,
+    "testAfter": 9,
+    "observed": [
+      "Changed count conflicts even with room",
+      "Changed count conflicts at capacity"
+    ],
+    "tools": 6,
+    "production": {
+      "bytes": 629,
+      "lines": 17
+    },
+    "verified": "2026-12-29T12:50:26.518Z"
+  },
+  "reserve-tdd": {
+    "id": "reserve-tdd",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "promptSha256": "0b4abdc12325b6a58d6037410ca70d4b0bce4625bd9998c63033ca9dca806156",
+    "guidanceSha256": "dc438d0d5e59482d88643eaffc2d85547a248aba2987c79ed74b3b2f280a2f11",
+    "elapsedMs": 29828,
+    "manualWaitMs": 0,
+    "elapsedWithoutWaitMs": 29828,
+    "usage": {
+      "totalTokens": 13608,
+      "inputTokens": 12746,
+      "cachedInputTokens": 10305,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 862,
+      "reasoningOutputTokens": 0
+    },
+    "cost": null,
+    "starterPassed": 33,
+    "passed": 35,
+    "total": 35,
+    "fixed": [
+      5,
+      33
+    ],
+    "regressions": [],
+    "tests": 3,
+    "testBefore": 2,
+    "testAfter": 3,
+    "observed": [
+      "Changed count conflicts at capacity"
+    ],
+    "tools": 6,
+    "production": {
+      "bytes": 619,
+      "lines": 15
+    },
+    "verified": "2026-12-29T12:50:28.680Z"
+  }
+}

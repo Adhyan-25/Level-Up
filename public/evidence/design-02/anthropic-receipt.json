@@ -1,0 +1,56 @@
+{
+  "id": "anthropic",
+  "protocol": "aad74d6d4eb200b9cb63cf23ca22df55a44a61ae22908e29d0bf736f32eaf3da",
+  "promptSha256": "3d4183332ea822a0a8cd696c7c35d734420f99a5b1c24cf52d2177199b42ac69",
+  "filesBefore": {
+    "app.js": "061f2f7f4de5fab169d51630e9a2e433a88510e5fe3ab6161fe505117ffb02ba",
+    "index.html": "b84cbf35ef971b0cfb9522154f976c0cb900938da20efa5e1f9c4d4365a07122",
+    "style.css": "bddbd5edb528ed7be26dc5999e40f67b75d8a7953b99e7dd59a54ab7d49df228"
+  },
+  "developerSha256": "fa0aed485652e6f576106fb7e0b08efa94f11763d460e455fbf7cebd0ef360b5",
+  "guidanceSha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+  "trace": [
+    {
+      "tool": "save_css",
+      "ms": 32719,
+      "success": true,
+      "bytes": 4530,
+      "sha256": "c042538133372e0c2834f6df0f937ca9a6dbaca11557790e214041f066e2274e"
+    }
+  ],
+  "turnStatus": "completed",
+  "usage": {
+    "totalTokens": 10653,
+    "inputTokens": 8736,
+    "cachedInputTokens": 3407,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 1917,
+    "reasoningOutputTokens": 279
+  },
+  "cost": null,
+  "retryEvents": 0,
+  "rerouted": false,
+  "unexpected": false,
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "isolated": true,
+  "jobProcesses": 3,
+  "turnStarted": "2026-12-29T12:51:49.305Z",
+  "promptEchoMatches": true,
+  "turnCompleted": "2026-12-29T12:52:22.481Z",
+  "durationMs": 33136,
+  "launch": "2026-12-29T12:51:47.659Z",
+  "exit": "2026-12-29T12:52:22.715Z",
+  "elapsedMs": 35062,
+  "exitCode": 0,
+  "timeout": false,
+  "forcedStop": false,
+  "activeAfter": 0,
+  "filesAfter": {
+    "app.js": "061f2f7f4de5fab169d51630e9a2e433a88510e5fe3ab6161fe505117ffb02ba",
+    "index.html": "b84cbf35ef971b0cfb9522154f976c0cb900938da20efa5e1f9c4d4365a07122",
+    "style.css": "c042538133372e0c2834f6df0f937ca9a6dbaca11557790e214041f066e2274e"
+  },
+  "integrity": true,
+  "status": "ready"
+}

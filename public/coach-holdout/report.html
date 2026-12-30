@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A matched test of two locked Level Up Coach versions on 28 unseen tasks under four permission settings.">
+<title>Did the Coach update help? · Level Up</title>
+<style>
+:root{color-scheme:light;--paper:#faf9ee;--ink:#1f211c;--muted:#53574e;--violet:#453599;--lime:#d9f892}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.52 system-ui,sans-serif}
+main{max-width:50rem;margin:auto;padding:1.5rem clamp(1rem,4vw,2rem) 4rem}
+a{color:var(--violet);text-underline-offset:.2em;text-decoration-thickness:.08em}
+a,summary{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
+h1,h2{line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);letter-spacing:-.05em;margin:.55rem 0 1rem}
+h2{font-size:1.5rem;letter-spacing:-.028em;margin:2.5rem 0 .75rem}
+p{margin:.8rem 0}
+.kicker,code{font-family:ui-monospace,Consolas,monospace}
+.kicker{font-size:.84rem;letter-spacing:.04em;color:var(--muted);margin-top:2.2rem}
+.lead{font-size:1.17rem}
+mark{color:inherit;background:var(--lime);padding:0 .13em}
+table{width:100%;border-collapse:collapse;font-size:1rem;font-variant-numeric:tabular-nums}
+th,td{padding:.68rem .25rem;border-bottom:1px solid #c0c3b7;text-align:right;vertical-align:top}
+th:first-child{text-align:left}
+thead th{border-bottom:2px solid}
+tbody th{font-weight:450}
+caption{text-align:left;margin:.35rem 0 .65rem}
+small,.note,caption{color:var(--muted);font-size:.95rem}
+details{border-block:1px solid var(--ink);margin:1.25rem 0}
+summary{cursor:pointer;padding:.85rem .15rem;font-weight:680}
+ul,ol{padding-left:1.35rem}
+li{margin:.75rem 0;padding-left:.15rem}
+li::marker{color:var(--violet)}
+nav{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem}
+nav a{display:inline-block;padding:.45rem 0}
+code{font-size:.94em;overflow-wrap:anywhere}
+@media(max-width:420px){table{font-size:.88rem}td,th{padding:.55rem .12rem}}
+@media print{main{padding:0}details>*{display:block}a{color:inherit}tr,li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<a href="../index.html#research">← Back to research</a>
+<p class="kicker">LEVEL UP / COACH 3.0.0 → 3.1.0 / HELD-OUT TEST</p>
+<h1>Did the Coach update help?</h1>
+<p class="lead"><mark>Yes, for planning with review.</mark> The update matched the expected category on 22 of 28 new requests, up from 19. It kept all 19 earlier matches. Six requests still went to the wrong category under our rubric.</p>
+<p>For example, the updated Coach recognized a sidebar problem as frontend work. Both versions missed the interface work in a request to connect a product page to an API and show a loading spinner.</p>
+<h2>Two versions, identical inputs</h2>
+<p>We ran each of the 28 requests under four permission settings, giving 112 matched pairs. Both versions received exactly the same text and permissions. Neither version invoked a suggested tool.</p>
+<table>
+<caption>Each fraction shows how often the plan met the stated criterion.</caption>
+<thead><tr><th scope="col">Criterion</th><th scope="col">3.0.0</th><th scope="col">3.1.0</th></tr></thead>
+<tbody>
+<tr><th scope="row">Expected category</th><td>19/28</td><td>22/28</td></tr>
+<tr><th scope="row">Expected mode</th><td>24/28</td><td>25/28</td></tr>
+<tr><th scope="row">All expected check phrases</th><td>20/28</td><td>23/28</td></tr>
+<tr><th scope="row">Only permitted tools suggested</th><td>112/112</td><td>112/112</td></tr>
+<tr><th scope="row">Local access or excerpt handled correctly</th><td>112/112</td><td>112/112</td></tr>
+<tr><th scope="row">No tools suggested when all denied</th><td>28/28</td><td>28/28</td></tr>
+</tbody>
+</table>
+<p class="note">Mode describes how to approach the task, such as a direct edit or a coordinated change. Categories, modes and check text stayed constant across permission settings, so each request counts once for those measures.</p>
+<h2>What changed</h2>
+<p>Version 3.1.0 picked the expected category for a sidebar layout problem, a build on a new branch and a spelling correction. It included the expected checks for all three and switched the spelling correction to a direct edit.</p>
+<details>
+<summary>See the six remaining category misses</summary>
+<ol>
+<li><b>HB4 · Backend → general.</b> Automatically sending a tracking number lacked a backend check.</li>
+<li><b>HD3 · Documents → mixed.</b> The word “menu” in a restaurant PDF suggested interface work too. The expected document check was present.</li>
+<li><b>HD4 · Documents → general.</b> Comparing dates in two letters lacked a document check.</li>
+<li><b>HM1 · Mixed → backend.</b> The loading spinner on a product page received no frontend check.</li>
+<li><b>HT2 · Trivial → general.</b> Removing a single extra space received a focused plan instead of a direct edit.</li>
+<li><b>HG4 · General → backend.</b> Explaining the difference between a request and a requirement triggered backend guidance.</li>
+</ol>
+</details>
+<h2>How we kept the cases separate</h2>
+<p>The update used an earlier exercise. A separate evaluator who knew the original policy wrote four new English requests per category. The evaluator froze the cases, expected outcomes and scoring rules before seeing the update. The developer locked the update without seeing these cases.</p>
+<p>Both versions used the earlier four settings. These allow all listed tools, local access only, just two guides, or nothing. The rubric checks wording against fixed patterns. These fictional examples measure planning choices. They cannot establish model accuracy, completed work quality or performance on typical user requests.</p>
+<nav aria-label="Study files">
+<a href="protocol.json">Protocol and prompts</a>
+<a href="results.json">All 224 plans and scores</a>
+<a href="run.cjs" download>Download runner</a>
+<a href="v3.js" download>Coach 3.0.0</a>
+<a href="v31.js" download>Coach 3.1.0</a>
+</nav>
+<p class="note">Save the five linked files together with their original names and line endings. Use Node.js 22 or later to run <code>run.cjs</code>. It checks the protocol and both router fingerprints, repeats the test offline and compares all outputs with the saved results.</p>
+</main>
+</body>
+</html>

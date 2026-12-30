@@ -1,0 +1,35 @@
+﻿--- filter-before.js
++++ filter-after.js
+@@ -4,7 +4,7 @@
+   const ids = tasks.filter(task => {
+     const inStatus = status === 'all' || task.status === status;
+     const inTitle = task.title.toLowerCase().includes(query);
+-    return inStatus || inTitle;
++    return inStatus && inTitle;
+   }).map(task => task.id);
+   return {ids, count: ids.length, empty: ids.length === 0, status, query};
+ }
+
+=== STARTER ===
+function filterBoard(tasks, controls) {
+  const status = controls.clear ? 'all' : controls.status;
+  const query = controls.clear ? '' : controls.query.trim().toLowerCase();
+  const ids = tasks.filter(task => {
+    const inStatus = status === 'all' || task.status === status;
+    const inTitle = task.title.toLowerCase().includes(query);
+    return inStatus || inTitle;
+  }).map(task => task.id);
+  return {ids, count: ids.length, empty: ids.length === 0, status, query};
+}
+
+=== REFERENCE ===
+function filterBoard(tasks, controls) {
+  const status = controls.clear ? 'all' : controls.status;
+  const query = controls.clear ? '' : controls.query.trim().toLowerCase();
+  const ids = tasks.filter(task => {
+    const inStatus = status === 'all' || task.status === status;
+    const inTitle = task.title.toLowerCase().includes(query);
+    return inStatus && inTitle;
+  }).map(task => task.id);
+  return {ids, count: ids.length, empty: ids.length === 0, status, query};
+}

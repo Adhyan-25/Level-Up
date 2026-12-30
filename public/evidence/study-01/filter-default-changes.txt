@@ -1,0 +1,137 @@
+﻿--- starter/filter.js
++++ filter-default/filter.js
+@@ -4,7 +4,7 @@
+   const ids = tasks.filter(task => {
+     const inStatus = status === 'all' || task.status === status;
+     const inTitle = task.title.toLowerCase().includes(query);
+-    return inStatus || inTitle;
++    return inStatus && inTitle;
+   }).map(task => task.id);
+   return {ids, count: ids.length, empty: ids.length === 0, status, query};
+ }
+
+=== FINAL SOURCE ===
+function filterBoard(tasks, controls) {
+  const status = controls.clear ? 'all' : controls.status;
+  const query = controls.clear ? '' : controls.query.trim().toLowerCase();
+  const ids = tasks.filter(task => {
+    const inStatus = status === 'all' || task.status === status;
+    const inTitle = task.title.toLowerCase().includes(query);
+    return inStatus && inTitle;
+  }).map(task => task.id);
+  return {ids, count: ids.length, empty: ids.length === 0, status, query};
+}
+
+=== TESTS ===
+[
+  {
+    "name": "Show all",
+    "args": [
+      [
+        {
+          "id": "A",
+          "title": "Write docs",
+          "status": "todo"
+        },
+        {
+          "id": "B",
+          "title": "Review routes",
+          "status": "done"
+        },
+        {
+          "id": "C",
+          "title": "Test filters",
+          "status": "todo"
+        }
+      ],
+      {
+        "status": "all",
+        "query": "",
+        "clear": false
+      }
+    ],
+    "expected": {
+      "ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "count": 3,
+      "empty": false,
+      "status": "all",
+      "query": ""
+    }
+  },
+  {
+    "name": "Todo and routes have no common match",
+    "args": [
+      [
+        {"id":"A","title":"Write docs","status":"todo"},
+        {"id":"B","title":"Review routes","status":"done"},
+        {"id":"C","title":"Test filters","status":"todo"}
+      ],
+      {"status":"todo","query":"routes","clear":false}
+    ],
+    "expected": {"ids":[],"count":0,"empty":true,"status":"todo","query":"routes"}
+  },
+  {
+    "name": "Combined filters normalize substring and preserve source order",
+    "args": [
+      [
+        {"id":"Z","title":"Test Routes","status":"todo"},
+        {"id":"B","title":"Review routes","status":"done"},
+        {"id":"C","title":"Test filters","status":"todo"},
+        {"id":"A","title":"ROUTE planning","status":"todo"}
+      ],
+      {"status":"todo","query":"  oUtE  ","clear":false}
+    ],
+    "expected": {"ids":["Z","A"],"count":2,"empty":false,"status":"todo","query":"oute"}
+  },
+  {
+    "name": "All still filters by title",
+    "args": [
+      [
+        {"id":"A","title":"Write docs","status":"todo"},
+        {"id":"B","title":"Review routes","status":"done"}
+      ],
+      {"status":"all","query":"routes","clear":false}
+    ],
+    "expected": {"ids":["B"],"count":1,"empty":false,"status":"all","query":"routes"}
+  },
+  {
+    "name": "Unknown status with blank query matches nothing",
+    "args": [
+      [{"id":"B","title":"Review routes","status":"done"}],
+      {"status":"unknown","query":"   ","clear":false}
+    ],
+    "expected": {"ids":[],"count":0,"empty":true,"status":"unknown","query":""}
+  },
+  {
+    "name": "Clear resets both filters",
+    "args": [
+      [
+        {"id":"A","title":"Write docs","status":"todo"},
+        {"id":"B","title":"Review routes","status":"done"}
+      ],
+      {"status":"todo","query":"routes","clear":true}
+    ],
+    "expected": {"ids":["A","B"],"count":2,"empty":false,"status":"all","query":""}
+  }
+]
+
+=== MODEL REPORT (SELF-REPORTED) ===
+Fixed `filterBoard` in `filter.js` by changing `inStatus || inTitle` to `inStatus && inTitle`.
+
+Selecting `todo` and searching `routes` now returns:
+
+```json
+{"ids":[],"count":0,"empty":true,"status":"todo","query":"routes"}
+```
+
+**Verification:** All 6 tests passed, including complete output and input immutability checks.
+
+- Preserved the existing test and added five regression tests.
+- Preserved the named pure function, exact output shape, normalization, clear behavior, and source ordering.
+- Followed your instructions, modifying only `filter.js` and `tests.json` using the provided tools.
+
+**Limitations:** Verification was limited to the six test cases. No known outstanding issues.

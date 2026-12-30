@@ -1,0 +1,81 @@
+{
+  "index.html": [
+    "shell/head.html",
+    "arrival/loader.html",
+    "shell/navbar.html",
+    "shell/main.html",
+    "home/page.html",
+    "results/page.html",
+    "studies/design.html",
+    "studies/frontend.html",
+    "studies/backend.html",
+    "studies/workflow.html",
+    "coach/playbook.html",
+    "lab/page.html",
+    "shell/footer.html"
+  ],
+  "app.js": [
+    "shell/bootstrap.js",
+    "studies/design.js",
+    "shell/reveal.js",
+    "guide/extended-tour.js",
+    "studies/samples.js"
+  ],
+  "live.js": [
+    "preview/dialog.js",
+    "preview/workshops.js",
+    "preview/scroll.js",
+    "preview/iframe.js",
+    "preview/interaction.js",
+    "preview/expand.js",
+    "preview/controls.js"
+  ],
+  "pals.js": [
+    "mascot/sprite.js",
+    "mascot/motion.js",
+    "mascot/preferences.js"
+  ],
+  "style.css": [
+    "shell/base.css",
+    "studies/pilot.css",
+    "studies/evidence.css",
+    "studies/pairs.css",
+    "guide/extended-tour.css",
+    "studies/controls.css",
+    "preview/frames.css",
+    "studies/samples.css",
+    "lab/catalog.css",
+    "mascot/sprite.css",
+    "arrival/recovery.css",
+    "shell/theme.css",
+    "home/page.css",
+    "results/page.css",
+    "arrival/loader.css",
+    "shell/navbar.css",
+    "shell/selection.css"
+  ],
+  "arrival.js": [
+    "arrival/enter.js"
+  ],
+  "correction.js": [
+    "coach/correction.js"
+  ],
+  "router.js": [
+    "coach/router.js"
+  ],
+  "catalog.js": [
+    "data/catalog.js"
+  ],
+  "pages.js": [
+    "data/pages.js"
+  ],
+  "guide.js": [
+    "guide/index.js"
+  ],
+  "lab.js": [
+    "lab/index.js"
+  ],
+  "arena.js": [
+    "results/index.js"
+  ]
+}

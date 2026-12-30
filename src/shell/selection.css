@@ -1,0 +1,15 @@
+/* Keep the interface from highlighting during taps or dragging.
+   Readers can still select page copy, prompts, evidence and input values. */
+:where(body > header, .initial-loader, .lab-art, #traveller, button, summary,
+       .group, .walk-controls, .starts, .letter, .live-actions, .live-switch,
+       .live-label, .live-title, .mascot-dock, .more-tests, .labTabs, .ic) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+:where(.brand, .brand img, .initial-loader img, .lab-art svg, .ic) {
+  -webkit-user-drag: none;
+}
+:where(input, textarea, [contenteditable="true"], code, pre, blockquote, .practice) {
+  -webkit-user-select: text;
+  user-select: text;
+}

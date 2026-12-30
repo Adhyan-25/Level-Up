@@ -1,0 +1,35 @@
+{
+  "id": "reserve-default",
+  "status": "partial",
+  "protocol": "b18fd1a8250643a6edd4689985c9e1094be4e163e5f20a55eb36ab7a493a9577",
+  "promptSha256": "6704866fcfec98adbcb2e48c9189d92050d46a76b3590399bf6850e0e83a55a0",
+  "filesBefore": {
+    "reserve.js": "83f9c58d92ef6e46bc2430a0e51def4e0374d09de8c28e1e807e3544b6524a34",
+    "tests.json": "418567e4f7da44ae536a530ec7e5328fb99ac810a9636fd7c75a5b7ee9f944cf"
+  },
+  "filesAfter": {
+    "reserve.js": "826f01a26b9fbeded51293ffae858af03db708580a4a0a9f6a29458fecd3b5dc",
+    "tests.json": "002d06da671f639fbecf916e6bf867736afe1679128532ad2edb978a3b2fd73a"
+  },
+  "trace": null,
+  "model": null,
+  "effort": null,
+  "elapsedMs": null,
+  "usage": null,
+  "cost": null,
+  "exitCode": null,
+  "activeAfter": 0,
+  "integrity": null,
+  "launch": "2026-12-29T12:28:22.968Z",
+  "exit": null,
+  "exception": "Post-run receipt writer passed a string index to a Path while checking sibling hashes. The exception occurred after the zero-process assertion and final report write. The in-memory trace and provider metadata were lost. Remaining workspaces matched their original hashes. No arm was repeated.",
+  "console": [
+    "Starting reserve-default 2026-12-29T12:28:22.968Z",
+    "initialize",
+    "thread/start",
+    "turn/start",
+    "reserve-default tests 7 9",
+    "reserve-default tests 9 9"
+  ],
+  "recoveredAt": "2026-12-29T12:30:03.794Z"
+}

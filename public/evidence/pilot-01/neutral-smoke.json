@@ -1,0 +1,105 @@
+{
+  "arm": "neutral",
+  "mode": "smoke",
+  "browser": "159.0.8154.113",
+  "started": "2026-12-29T11:04:46.788Z",
+  "screens": {
+    "desktop": {
+      "C01": {
+        "status": "Fail",
+        "observed": {
+          "drift": [
+            "ids"
+          ],
+          "sha256": {
+            "index.html": "b67d0b93422e3a08aa3a4a412e2745b418c27fac752927039a2e091fc1871bc0",
+            "style.css": "42c5103f1714c277ea712bec8468b8942060c35f403d1ea9ab993e657f89cbf2",
+            "app.js": "061f2f7f4de5fab169d51630e9a2e433a88510e5fe3ab6161fe505117ffb02ba"
+          }
+        }
+      },
+      "C02": {
+        "status": "Pass",
+        "observed": {
+          "errors": [],
+          "blocked": 0,
+          "served": [
+            "index.html",
+            "style.css",
+            "app.js"
+          ],
+          "offline": true,
+          "dpr": 1,
+          "zoom": 1,
+          "scrollY": 0,
+          "fonts": "loaded"
+        }
+      },
+      "C04": {
+        "status": "Pass",
+        "observed": [
+          {
+            "ids": "ABC",
+            "count": "3 workshops",
+            "empty": false,
+            "category": "all",
+            "query": ""
+          },
+          {
+            "ids": "AC",
+            "count": "2 workshops",
+            "empty": false,
+            "category": "ai",
+            "query": ""
+          },
+          {
+            "ids": "B",
+            "count": "1 workshop",
+            "empty": false,
+            "category": "backend",
+            "query": ""
+          }
+        ]
+      },
+      "C05": {
+        "status": "Pass",
+        "observed": [
+          {
+            "ids": "C",
+            "count": "1 workshop",
+            "empty": false,
+            "category": "ai",
+            "query": "  pRoMpT  "
+          },
+          {
+            "ids": "",
+            "count": "0 workshops",
+            "empty": true,
+            "category": "backend",
+            "query": "  pRoMpT  "
+          }
+        ]
+      },
+      "C06": {
+        "status": "Pass",
+        "observed": [
+          {
+            "ids": "",
+            "count": "0 workshops",
+            "empty": true,
+            "category": "all",
+            "query": "zzz"
+          },
+          {
+            "ids": "ABC",
+            "count": "3 workshops",
+            "empty": false,
+            "category": "all",
+            "query": ""
+          }
+        ]
+      }
+    }
+  },
+  "completed": "2026-12-29T11:04:50.352Z"
+}

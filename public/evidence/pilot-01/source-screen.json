@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-29T11:04:37Z",
+  "frozenBlock": {
+    "neutral": "tag pattern",
+    "treatment": "tag filter"
+  },
+  "manual": "Both HTML and CSS sources reviewed in masked order. Inline SVG with fragment-only references to local path, gradient, pattern and Gaussian blur definitions. All designated IDs, words, data and immutable script preserved. New decorative IDs differ from exact DOM inventory. No external resources, hooks or handlers.",
+  "decision": "Supplementary offline render only. Frozen verifier unchanged. Do not promote to a controlled result or score.",
+  "supplement": {
+    "render.cjs": "510cbf9ebdb49b20bfde6c4adb27d4ef7646d6a9e5c64e8ccfda65d0dd7e6e4d",
+    "reviewed.py": "82881ec6724f64b6c80c781b798e71e058cf4f8f6ec1d80cff83d48b8a2a0241"
+  }
+}

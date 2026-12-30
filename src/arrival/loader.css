@@ -1,0 +1,15 @@
+#initial-loader .loader-inner>img{width:min(444px,78vw,72vh);height:auto;aspect-ratio:176/42;transform-origin:top left;will-change:transform;position:relative;z-index:2}
+#initial-loader .slogan{font:700 clamp(20px,3.3vw,36px)/1.2 Space,system-ui;letter-spacing:-.045em;margin-top:-.28em;background:linear-gradient(transparent 58%,var(--lime) 58%,var(--lime) 94%,transparent 94%);padding-inline:4px}
+#initial-loader .loader-inner{gap:clamp(9px,1.6vh,18px)}
+#initial-loader .splash-art{width:min(380px,78vw,72vh)}
+#initial-loader.landing{background:transparent;transition:background-color .42s .08s}
+#initial-loader.landing .loader-inner>:not(img){opacity:0;transition:opacity .18s}
+body:has(#initial-loader.landing) .brand img{visibility:hidden}
+@media(max-height:490px){
+ #initial-loader .loader-inner{gap:5px;padding:4px}
+ #initial-loader .loader-inner>img{width:min(56vh,68vw)}
+ #initial-loader .splash-art{width:min(84vh,75vw)}
+ #initial-loader .loader-inner p{display:none}
+}
+
+

@@ -1,0 +1,941 @@
+{
+  "id": "context-01",
+  "started": "2026-12-29T16:53:04.012+00:00",
+  "finished": "2026-12-29T16:53:05.596+00:00",
+  "protocol": "1e3b269a947e7b65f6699902064a1022dcfa6ac79adafaaed08e2f9a2ad06b9f",
+  "python": "3.12.14",
+  "pypdf": "6.21.4",
+  "callsToModels": 0,
+  "modelTokens": null,
+  "price": null,
+  "rounds": 10,
+  "warmBatches": 20,
+  "questions": [
+    {
+      "id": "H01",
+      "text": "Which room hosts Ash?",
+      "expected": [
+        "Slate room",
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "id": "H02",
+      "text": "What time does Oak open?",
+      "expected": [
+        "09:25",
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "id": "H03",
+      "text": "How many A02 bookings are in the attendance ledger?",
+      "expected": [
+        22,
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "id": "H04",
+      "text": "How long is the O02 queue?",
+      "expected": [
+        4,
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "id": "H05",
+      "text": "Which workshop has code A03?",
+      "expected": [
+        "Finding patterns",
+        [
+          3
+        ]
+      ]
+    },
+    {
+      "id": "H06",
+      "text": "How many open seats remain for O03?",
+      "expected": [
+        3,
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "id": "H07",
+      "text": "How many seats are offered across E03, A03 and O03?",
+      "expected": [
+        69,
+        [
+          1,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "H08",
+      "text": "How many people are queued across E02, P02, A02 and O02?",
+      "expected": [
+        18,
+        [
+          1,
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "H09",
+      "text": "How many more bookings does A02 have than O02?",
+      "expected": [
+        7,
+        [
+          3,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "H10",
+      "text": "What is the seat limit for O04?",
+      "expected": [
+        null,
+        []
+      ]
+    },
+    {
+      "id": "H11",
+      "text": "Who leads Oak?",
+      "expected": [
+        "Sana Bell",
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "id": "H12",
+      "text": "How many open seats remain for A02?",
+      "expected": [
+        0,
+        [
+          3
+        ]
+      ]
+    }
+  ],
+  "calibration": {
+    "direct": {
+      "questions": 6,
+      "exact": 6,
+      "exactPages": 6,
+      "answered": 5,
+      "available": 5,
+      "sourcedFields": 7,
+      "requiredFields": 7,
+      "correctAbstentions": 1,
+      "missing": 1
+    },
+    "index": {
+      "questions": 6,
+      "exact": 6,
+      "exactPages": 6,
+      "answered": 5,
+      "available": 5,
+      "sourcedFields": 7,
+      "requiredFields": 7,
+      "correctAbstentions": 1,
+      "missing": 1
+    }
+  },
+  "results": {
+    "direct": {
+      "metrics": {
+        "questions": 12,
+        "exact": 12,
+        "exactPages": 12,
+        "answered": 11,
+        "available": 11,
+        "sourcedFields": 19,
+        "requiredFields": 19,
+        "correctAbstentions": 1,
+        "missing": 1
+      },
+      "cells": {
+        "matched": 48,
+        "total": 48
+      },
+      "outputs": [
+        {
+          "id": "H01",
+          "answer": "Slate room",
+          "pages": [
+            3
+          ],
+          "evidence": [
+            {
+              "field": "Ash.Room",
+              "value": "Slate room",
+              "page": 3,
+              "line": "Room = Slate room"
+            }
+          ]
+        },
+        {
+          "id": "H02",
+          "answer": "09:25",
+          "pages": [
+            4
+          ],
+          "evidence": [
+            {
+              "field": "Oak.Doors",
+              "value": "09:25",
+              "page": 4,
+              "line": "Doors = 09:25"
+            }
+          ]
+        },
+        {
+          "id": "H03",
+          "answer": 22,
+          "pages": [
+            3
+          ],
+          "evidence": [
+            {
+              "field": "A02.Booked",
+              "value": 22,
+              "page": 3,
+              "line": "A02 Data sketches 22 22 5"
+            }
+          ]
+        },
+        {
+          "id": "H04",
+          "answer": 4,
+          "pages": [
+            4
+          ],
+          "evidence": [
+            {
+              "field": "O02.Queue",
+              "value": 4,
+              "page": 4,
+              "line": "O02 Finding patterns 15 15 4"
+            }
+          ]
+        },
+        {
+          "id": "H05",
+          "answer": "Finding patterns",
+          "pages": [
+            3
+          ],
+          "evidence": [
+            {
+              "field": "A03.Workshop",
+              "value": "Finding patterns",
+              "page": 3,
+              "line": "A03 Finding patterns 21 17 0"
+            }
+          ]
+        },
+        {
+          "id": "H06",
+          "answer": 3,
+          "pages": [
+            4
+          ],
+          "evidence": [
+            {
+              "field": "O03.Seats",
+              "value": 30,
+              "page": 4,
+              "line": "O03 Access by design 30 27 0"
+            },
+            {
+              "field": "O03.Booked",
+              "value": 27,
+              "page": 4,
+              "line": "O03 Access by design 30 27 0"
+            }
+          ]
+        },
+        {
+          "id": "H07",
+          "answer": 69,
+          "pages": [
+            1,
+            3,
+            4
+          ],
+          "evidence": [
+            {
+              "field": "E03.Seats",
+              "value": 18,
+              "page": 1,
+              "line": "E03 Data sketches 18 11 0"
+            },
+            {
+              "field": "A03.Seats",
+              "value": 21,
+              "page": 3,
+              "line": "A03 Finding patterns 21 17 0"
+            },
+            {
+              "field": "O03.Seats",
+              "value": 30,
+              "page": 4,
+              "line": "O03 Access by design 30 27 0"
+            }
+          ]
+        },
+        {
+          "id": "H08",
+          "answer": 18,
+          "pages": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "evidence": [
+            {
+              "field": "E02.Queue",
+              "value": 6,
+              "page": 1,
+              "line": "E02 Browser layouts 32 32 6"
+            },
+            {
+              "field": "P02.Queue",
+              "value": 3,
+              "page": 2,
+              "line": "P02 Access by design 24 24 3"
+            },
+            {
+              "field": "A02.Queue",
+              "value": 5,
+              "page": 3,
+              "line": "A02 Data sketches 22 22 5"
+            },
+            {
+              "field": "O02.Queue",
+              "value": 4,
+              "page": 4,
+              "line": "O02 Finding patterns 15 15 4"
+            }
+          ]
+        },
+        {
+          "id": "H09",
+          "answer": 7,
+          "pages": [
+            3,
+            4
+          ],
+          "evidence": [
+            {
+              "field": "A02.Booked",
+              "value": 22,
+              "page": 3,
+              "line": "A02 Data sketches 22 22 5"
+            },
+            {
+              "field": "O02.Booked",
+              "value": 15,
+              "page": 4,
+              "line": "O02 Finding patterns 15 15 4"
+            }
+          ]
+        },
+        {
+          "id": "H10",
+          "answer": null,
+          "pages": [],
+          "evidence": []
+        },
+        {
+          "id": "H11",
+          "answer": "Sana Bell",
+          "pages": [
+            4
+          ],
+          "evidence": [
+            {
+              "field": "Oak.Lead",
+              "value": "Sana Bell",
+              "page": 4,
+              "line": "Lead = Sana Bell"
+            }
+          ]
+        },
+        {
+          "id": "H12",
+          "answer": 0,
+          "pages": [
+            3
+          ],
+          "evidence": [
+            {
+              "field": "A02.Seats",
+              "value": 22,
+              "page": 3,
+              "line": "A02 Data sketches 22 22 5"
+            },
+            {
+              "field": "A02.Booked",
+              "value": 22,
+              "page": 3,
+              "line": "A02 Data sketches 22 22 5"
+            }
+          ]
+        }
+      ]
+    },
+    "index": {
+      "metrics": {
+        "questions": 12,
+        "exact": 12,
+        "exactPages": 12,
+        "answered": 11,
+        "available": 11,
+        "sourcedFields": 19,
+        "requiredFields": 19,
+        "correctAbstentions": 1,
+        "missing": 1
+      },
+      "cells": {
+        "matched": 48,
+        "total": 48
+      },
+      "outputs": [
+        {
+          "id": "H01",
+          "answer": "Slate room",
+          "pages": [
+            3
+          ],
+          "evidence": [
+            {
+              "field": "Ash.Room",
+              "value": "Slate room",
+              "page": 3,
+              "line": "Room = Slate room"
+            }
+          ]
+        },
+        {
+          "id": "H02",
+          "answer": "09:25",
+          "pages": [
+            4
+          ],
+          "evidence": [
+            {
+              "field": "Oak.Doors",
+              "value": "09:25",
+              "page": 4,
+              "line": "Doors = 09:25"
+            }
+          ]
+        },
+        {
+          "id": "H03",
+          "answer": 22,
+          "pages": [
+            3
+          ],
+          "evidence": [
+            {
+              "field": "A02.Booked",
+              "value": 22,
+              "page": 3,
+              "line": "A02 Data sketches 22 22 5"
+            }
+          ]
+        },
+        {
+          "id": "H04",
+          "answer": 4,
+          "pages": [
+            4
+          ],
+          "evidence": [
+            {
+              "field": "O02.Queue",
+              "value": 4,
+              "page": 4,
+              "line": "O02 Finding patterns 15 15 4"
+            }
+          ]
+        },
+        {
+          "id": "H05",
+          "answer": "Finding patterns",
+          "pages": [
+            3
+          ],
+          "evidence": [
+            {
+              "field": "A03.Workshop",
+              "value": "Finding patterns",
+              "page": 3,
+              "line": "A03 Finding patterns 21 17 0"
+            }
+          ]
+        },
+        {
+          "id": "H06",
+          "answer": 3,
+          "pages": [
+            4
+          ],
+          "evidence": [
+            {
+              "field": "O03.Seats",
+              "value": 30,
+              "page": 4,
+              "line": "O03 Access by design 30 27 0"
+            },
+            {
+              "field": "O03.Booked",
+              "value": 27,
+              "page": 4,
+              "line": "O03 Access by design 30 27 0"
+            }
+          ]
+        },
+        {
+          "id": "H07",
+          "answer": 69,
+          "pages": [
+            1,
+            3,
+            4
+          ],
+          "evidence": [
+            {
+              "field": "E03.Seats",
+              "value": 18,
+              "page": 1,
+              "line": "E03 Data sketches 18 11 0"
+            },
+            {
+              "field": "A03.Seats",
+              "value": 21,
+              "page": 3,
+              "line": "A03 Finding patterns 21 17 0"
+            },
+            {
+              "field": "O03.Seats",
+              "value": 30,
+              "page": 4,
+              "line": "O03 Access by design 30 27 0"
+            }
+          ]
+        },
+        {
+          "id": "H08",
+          "answer": 18,
+          "pages": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "evidence": [
+            {
+              "field": "E02.Queue",
+              "value": 6,
+              "page": 1,
+              "line": "E02 Browser layouts 32 32 6"
+            },
+            {
+              "field": "P02.Queue",
+              "value": 3,
+              "page": 2,
+              "line": "P02 Access by design 24 24 3"
+            },
+            {
+              "field": "A02.Queue",
+              "value": 5,
+              "page": 3,
+              "line": "A02 Data sketches 22 22 5"
+            },
+            {
+              "field": "O02.Queue",
+              "value": 4,
+              "page": 4,
+              "line": "O02 Finding patterns 15 15 4"
+            }
+          ]
+        },
+        {
+          "id": "H09",
+          "answer": 7,
+          "pages": [
+            3,
+            4
+          ],
+          "evidence": [
+            {
+              "field": "A02.Booked",
+              "value": 22,
+              "page": 3,
+              "line": "A02 Data sketches 22 22 5"
+            },
+            {
+              "field": "O02.Booked",
+              "value": 15,
+              "page": 4,
+              "line": "O02 Finding patterns 15 15 4"
+            }
+          ]
+        },
+        {
+          "id": "H10",
+          "answer": null,
+          "pages": [],
+          "evidence": []
+        },
+        {
+          "id": "H11",
+          "answer": "Sana Bell",
+          "pages": [
+            4
+          ],
+          "evidence": [
+            {
+              "field": "Oak.Lead",
+              "value": "Sana Bell",
+              "page": 4,
+              "line": "Lead = Sana Bell"
+            }
+          ]
+        },
+        {
+          "id": "H12",
+          "answer": 0,
+          "pages": [
+            3
+          ],
+          "evidence": [
+            {
+              "field": "A02.Seats",
+              "value": 22,
+              "page": 3,
+              "line": "A02 Data sketches 22 22 5"
+            },
+            {
+              "field": "A02.Booked",
+              "value": 22,
+              "page": 3,
+              "line": "A02 Data sketches 22 22 5"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "measurements": [
+    {
+      "round": 1,
+      "order": [
+        "direct",
+        "index"
+      ],
+      "direct": {
+        "prepareNs": 41690200,
+        "coldAnswerNs": 3402900,
+        "coldVerifyNs": 49300,
+        "coldTotalNs": 45142400,
+        "warmLookupTotalNs": 62998000,
+        "warmVerifyTotalNs": 646400,
+        "warmTotalNs": 63644400
+      },
+      "index": {
+        "prepareNs": 33912100,
+        "coldAnswerNs": 56400,
+        "coldVerifyNs": 32100,
+        "coldTotalNs": 34000600,
+        "warmLookupTotalNs": 1454600,
+        "warmVerifyTotalNs": 929600,
+        "warmTotalNs": 2384200
+      }
+    },
+    {
+      "round": 2,
+      "order": [
+        "index",
+        "direct"
+      ],
+      "index": {
+        "prepareNs": 36110000,
+        "coldAnswerNs": 56300,
+        "coldVerifyNs": 30900,
+        "coldTotalNs": 36197200,
+        "warmLookupTotalNs": 1558100,
+        "warmVerifyTotalNs": 884400,
+        "warmTotalNs": 2442500
+      },
+      "direct": {
+        "prepareNs": 32804300,
+        "coldAnswerNs": 2630200,
+        "coldVerifyNs": 35900,
+        "coldTotalNs": 35470400,
+        "warmLookupTotalNs": 64374400,
+        "warmVerifyTotalNs": 903500,
+        "warmTotalNs": 65277900
+      }
+    },
+    {
+      "round": 3,
+      "order": [
+        "direct",
+        "index"
+      ],
+      "direct": {
+        "prepareNs": 32905900,
+        "coldAnswerNs": 3467500,
+        "coldVerifyNs": 41200,
+        "coldTotalNs": 36414600,
+        "warmLookupTotalNs": 74485700,
+        "warmVerifyTotalNs": 1238700,
+        "warmTotalNs": 75724400
+      },
+      "index": {
+        "prepareNs": 38043800,
+        "coldAnswerNs": 317500,
+        "coldVerifyNs": 68900,
+        "coldTotalNs": 38430200,
+        "warmLookupTotalNs": 2563000,
+        "warmVerifyTotalNs": 884500,
+        "warmTotalNs": 3447500
+      }
+    },
+    {
+      "round": 4,
+      "order": [
+        "index",
+        "direct"
+      ],
+      "index": {
+        "prepareNs": 36558100,
+        "coldAnswerNs": 62000,
+        "coldVerifyNs": 36200,
+        "coldTotalNs": 36656300,
+        "warmLookupTotalNs": 1217600,
+        "warmVerifyTotalNs": 627000,
+        "warmTotalNs": 1844600
+      },
+      "direct": {
+        "prepareNs": 35529000,
+        "coldAnswerNs": 2784100,
+        "coldVerifyNs": 37600,
+        "coldTotalNs": 38350700,
+        "warmLookupTotalNs": 65777800,
+        "warmVerifyTotalNs": 666300,
+        "warmTotalNs": 66444100
+      }
+    },
+    {
+      "round": 5,
+      "order": [
+        "direct",
+        "index"
+      ],
+      "direct": {
+        "prepareNs": 35676800,
+        "coldAnswerNs": 3886900,
+        "coldVerifyNs": 49700,
+        "coldTotalNs": 39613400,
+        "warmLookupTotalNs": 67012800,
+        "warmVerifyTotalNs": 727700,
+        "warmTotalNs": 67740500
+      },
+      "index": {
+        "prepareNs": 38791600,
+        "coldAnswerNs": 82400,
+        "coldVerifyNs": 45600,
+        "coldTotalNs": 38919600,
+        "warmLookupTotalNs": 1634900,
+        "warmVerifyTotalNs": 1280700,
+        "warmTotalNs": 2915600
+      }
+    },
+    {
+      "round": 6,
+      "order": [
+        "index",
+        "direct"
+      ],
+      "index": {
+        "prepareNs": 34210700,
+        "coldAnswerNs": 62800,
+        "coldVerifyNs": 37100,
+        "coldTotalNs": 34310600,
+        "warmLookupTotalNs": 1242100,
+        "warmVerifyTotalNs": 599100,
+        "warmTotalNs": 1841200
+      },
+      "direct": {
+        "prepareNs": 34029600,
+        "coldAnswerNs": 3154900,
+        "coldVerifyNs": 139900,
+        "coldTotalNs": 37324400,
+        "warmLookupTotalNs": 57897600,
+        "warmVerifyTotalNs": 727900,
+        "warmTotalNs": 58625500
+      }
+    },
+    {
+      "round": 7,
+      "order": [
+        "direct",
+        "index"
+      ],
+      "direct": {
+        "prepareNs": 31410900,
+        "coldAnswerNs": 2582000,
+        "coldVerifyNs": 34000,
+        "coldTotalNs": 34026900,
+        "warmLookupTotalNs": 60603300,
+        "warmVerifyTotalNs": 654500,
+        "warmTotalNs": 61257800
+      },
+      "index": {
+        "prepareNs": 35310300,
+        "coldAnswerNs": 87900,
+        "coldVerifyNs": 55000,
+        "coldTotalNs": 35453200,
+        "warmLookupTotalNs": 1856900,
+        "warmVerifyTotalNs": 899700,
+        "warmTotalNs": 2756600
+      }
+    },
+    {
+      "round": 8,
+      "order": [
+        "index",
+        "direct"
+      ],
+      "index": {
+        "prepareNs": 48124900,
+        "coldAnswerNs": 93100,
+        "coldVerifyNs": 54300,
+        "coldTotalNs": 48272300,
+        "warmLookupTotalNs": 2260400,
+        "warmVerifyTotalNs": 926800,
+        "warmTotalNs": 3187200
+      },
+      "direct": {
+        "prepareNs": 32900300,
+        "coldAnswerNs": 2630700,
+        "coldVerifyNs": 34700,
+        "coldTotalNs": 35565700,
+        "warmLookupTotalNs": 59408400,
+        "warmVerifyTotalNs": 901800,
+        "warmTotalNs": 60310200
+      }
+    },
+    {
+      "round": 9,
+      "order": [
+        "direct",
+        "index"
+      ],
+      "direct": {
+        "prepareNs": 37598500,
+        "coldAnswerNs": 2892500,
+        "coldVerifyNs": 41700,
+        "coldTotalNs": 40532700,
+        "warmLookupTotalNs": 61235400,
+        "warmVerifyTotalNs": 672500,
+        "warmTotalNs": 61907900
+      },
+      "index": {
+        "prepareNs": 38505100,
+        "coldAnswerNs": 93300,
+        "coldVerifyNs": 47000,
+        "coldTotalNs": 38645400,
+        "warmLookupTotalNs": 1310700,
+        "warmVerifyTotalNs": 595800,
+        "warmTotalNs": 1906500
+      }
+    },
+    {
+      "round": 10,
+      "order": [
+        "index",
+        "direct"
+      ],
+      "index": {
+        "prepareNs": 34393800,
+        "coldAnswerNs": 61700,
+        "coldVerifyNs": 36400,
+        "coldTotalNs": 34491900,
+        "warmLookupTotalNs": 1232100,
+        "warmVerifyTotalNs": 595400,
+        "warmTotalNs": 1827500
+      },
+      "direct": {
+        "prepareNs": 37607700,
+        "coldAnswerNs": 3384000,
+        "coldVerifyNs": 58900,
+        "coldTotalNs": 41050600,
+        "warmLookupTotalNs": 70944400,
+        "warmVerifyTotalNs": 914600,
+        "warmTotalNs": 71859000
+      }
+    }
+  ],
+  "timing": {
+    "direct": {
+      "cold": {
+        "medianMs": 37.83755,
+        "minMs": 34.0269,
+        "maxMs": 45.1424
+      },
+      "warm": {
+        "medianMs": 3.223058,
+        "minMs": 2.931275,
+        "maxMs": 3.78622
+      },
+      "prepare": {
+        "medianMs": 34.7793,
+        "minMs": 31.4109,
+        "maxMs": 41.6902
+      }
+    },
+    "index": {
+      "cold": {
+        "medianMs": 36.42675,
+        "minMs": 34.0006,
+        "maxMs": 48.2723
+      },
+      "warm": {
+        "medianMs": 0.120667,
+        "minMs": 0.091375,
+        "maxMs": 0.172375
+      },
+      "prepare": {
+        "medianMs": 36.33405,
+        "minMs": 33.9121,
+        "maxMs": 48.1249
+      }
+    }
+  }
+}

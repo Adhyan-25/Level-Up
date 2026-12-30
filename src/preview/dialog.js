@@ -1,0 +1,25 @@
+(() => {
+  'use strict';
+  const pages=window.LevelUpPages;
+  delete window.LevelUpPages;
+  if(!pages||Object.keys(pages).length<8)return;
+  const all=(q,p=document)=>Array.from(p.querySelectorAll(q));
+  const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt)a.textContent=txt;return a};
+  const btn=(name,cls,click)=>{const b=el('button',cls,name);b.type='button';b.addEventListener('click',click);return b};
+  const zoom=el('dialog','live-dialog');
+  const zoomTop=el('div','live-title');
+  const heading=el('strong');heading.id='live-title';zoom.setAttribute('aria-labelledby',heading.id);
+  const dismiss=btn('Close ×','live-close',()=>zoom.close());
+  const toggleSize=btn('Actual size','live-size',()=>{zoom.classList.toggle('actual');toggleSize.textContent=zoom.classList.contains('actual')?'Fit width':'Actual size';if(big)fit(big)});
+  const swap=btn('Show B','live-swap',()=>{
+    const other=big.group.other(big.key);
+    if(!other)return;
+    remove(big);
+    showLarge(other);
+    zoom.scrollTop=0;
+  });
+  heading.setAttribute('aria-live','polite');
+  zoomTop.append(heading,swap,toggleSize,dismiss);
+  zoom.append(zoomTop);document.body.append(zoom);
+  // The controller is built from the fixed, reviewed directory script.
+// The sandboxed page contains markup and styles only. It cannot run scripts.

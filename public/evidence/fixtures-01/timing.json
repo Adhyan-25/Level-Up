@@ -1,0 +1,451 @@
+{
+  "kind": "Deterministic fixtures only. No model, skill or workflow intervention was measured.",
+  "node": "v22.23.2",
+  "started": "2026-12-29T12:09:05.382Z",
+  "protocol": "aaf8ad3ec6a9da2cbe633cbb3534b9cebf2c377e41610aacc483a67e9fecc1a5",
+  "mode": "timing",
+  "worker": "Permission-restricted Node subprocess. 20 s timeout, 128 MiB old space, 1 MiB output limit. Reviewed code only.",
+  "runtime": {
+    "exit": 0,
+    "wallMs": 5476.718,
+    "series": [
+      {
+        "file": "aggregate-scans.js",
+        "sha256": "795f2fce56028397b470677ea5f579f6d911ea699c2cdf62612a54b728e40f5d",
+        "rawNs": [
+          288922600,
+          278795200,
+          299495200,
+          287419600,
+          327539100,
+          290954800,
+          273518200
+        ],
+        "medianNs": 288922600,
+        "minNs": 273518200,
+        "maxNs": 327539100
+      },
+      {
+        "file": "aggregate-single.js",
+        "sha256": "61dca2cdf7c5e5bebcfc7fe06b6c3b98bf7339419b36d3cf8b169c33b3868108",
+        "rawNs": [
+          241323700,
+          276049200,
+          254083400,
+          281496000,
+          258640000,
+          264924800,
+          244132800
+        ],
+        "medianNs": 258640000,
+        "minNs": 241323700,
+        "maxNs": 281496000
+      }
+    ],
+    "config": {
+      "rows": 10000,
+      "groups": 5,
+      "rounds": 7,
+      "calls": 24,
+      "warmups": 2,
+      "seeds": [
+        7,
+        11,
+        17,
+        23,
+        29,
+        37,
+        43
+      ],
+      "order": "Alternate first implementation by batch, starting with repeated scans.",
+      "baseline": [
+        97000,
+        99000,
+        101000,
+        103000,
+        105000
+      ],
+      "rule": "For i from 0 to 9999, group = (i + seed) % 5. For nonzero seeds, amount = ((i * 7919 + seed * 104729) % 2000001) - 1000000. For seed 0 use i % 100 + 1.",
+      "clock": "Worker monotonic nanoseconds. Time the function only. Use a fresh copy per call outside the timer. Sum 24 call durations per batch. Discard two warm-up rounds per implementation. All outputs must match the independent parent sums.",
+      "edges": [
+        {
+          "rows": [],
+          "answer": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "rows": [
+            {
+              "group": 1,
+              "amount": 3
+            },
+            {
+              "group": 1,
+              "amount": 3
+            },
+            {
+              "group": 4,
+              "amount": -7
+            }
+          ],
+          "answer": [
+            0,
+            6,
+            0,
+            0,
+            -7
+          ]
+        },
+        {
+          "rows": [
+            {
+              "group": 0,
+              "amount": 1000000
+            },
+            {
+              "group": 4,
+              "amount": -1000000
+            }
+          ],
+          "answer": [
+            1000000,
+            0,
+            0,
+            0,
+            -1000000
+          ]
+        },
+        {
+          "rows": null,
+          "error": "TypeError"
+        },
+        {
+          "rows": {},
+          "error": "TypeError"
+        },
+        {
+          "rows": [
+            null
+          ],
+          "error": "TypeError"
+        },
+        {
+          "rows": [
+            {}
+          ],
+          "error": "TypeError"
+        },
+        {
+          "rows": [
+            {
+              "group": 5,
+              "amount": 1
+            }
+          ],
+          "error": "TypeError"
+        },
+        {
+          "rows": [
+            {
+              "group": -1,
+              "amount": 1
+            }
+          ],
+          "error": "TypeError"
+        },
+        {
+          "rows": [
+            {
+              "group": 2.5,
+              "amount": 1
+            }
+          ],
+          "error": "TypeError"
+        },
+        {
+          "rows": [
+            {
+              "group": 0,
+              "amount": 1000001
+            }
+          ],
+          "error": "TypeError"
+        },
+        {
+          "rows": [
+            {
+              "group": 0,
+              "amount": -1000001
+            }
+          ],
+          "error": "TypeError"
+        },
+        {
+          "rows": [
+            {
+              "group": 1,
+              "amount": "1"
+            }
+          ],
+          "error": "TypeError"
+        },
+        {
+          "rows": [
+            {
+              "group": 2,
+              "amount": 0.125
+            }
+          ],
+          "error": "TypeError"
+        },
+        {
+          "oversize": true,
+          "error": "TypeError"
+        }
+      ]
+    },
+    "validation": [
+      [
+        {
+          "output": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exception": null,
+          "unchanged": true
+        },
+        {
+          "output": [
+            0,
+            6,
+            0,
+            0,
+            -7
+          ],
+          "exception": null,
+          "unchanged": true
+        },
+        {
+          "output": [
+            1000000,
+            0,
+            0,
+            0,
+            -1000000
+          ],
+          "exception": null,
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        }
+      ],
+      [
+        {
+          "output": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "exception": null,
+          "unchanged": true
+        },
+        {
+          "output": [
+            0,
+            6,
+            0,
+            0,
+            -7
+          ],
+          "exception": null,
+          "unchanged": true
+        },
+        {
+          "output": [
+            1000000,
+            0,
+            0,
+            0,
+            -1000000
+          ],
+          "exception": null,
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        },
+        {
+          "exception": "TypeError",
+          "unchanged": true
+        }
+      ]
+    ],
+    "answers": [
+      [
+        97000,
+        99000,
+        101000,
+        103000,
+        105000
+      ],
+      [
+        10085673,
+        9923665,
+        10571697,
+        10409689,
+        8247680
+      ],
+      [
+        3755243,
+        6403276,
+        6241268,
+        6079260,
+        3917251
+      ],
+      [
+        -7335383,
+        -9497392,
+        -8849360,
+        -7011367,
+        -7173375
+      ],
+      [
+        -426000,
+        -588008,
+        1249985,
+        -2101985,
+        1736009
+      ],
+      [
+        6483383,
+        8321376,
+        6159367,
+        7997360,
+        8645392
+      ],
+      [
+        -12177480,
+        -8339486,
+        -9691455,
+        -7853462,
+        -10015471
+      ],
+      [
+        4731908,
+        2569899,
+        4407892,
+        3055923,
+        893914
+      ]
+    ],
+    "inputHashes": [
+      "d575c409b1f94ab44e9fe5acffc884cc7892ce3eff5a48bd40d4f90e008ad864",
+      "92c0a9d4804d42d065dbfc2e9d53e904c1b132c9004a3a175a49627797ac90c4",
+      "9ba760e35c02e0e5afec1824fa9fd1caa81af5e38953ff3fcb8c50e2fbfa6c9b",
+      "ed74984903ea68b6865975aa1a815df43f33ed47601ec8b9c0768f39c7cb1e1f",
+      "bcab15a85b5c0a8ad9ac164903d314238e2d34b0acf9d43f1b6bebaf53c76938",
+      "d25ace5d20391f42e6e56a4045a5101629dd1ea095b9ce81feccc50d7edf0273",
+      "05edbc3a6151ad31e8388459e18e224186f78d8e8baba021299fe7272e89b2d6",
+      "ea3e3389bc74555e070db945bbc43461bd79ccd16e3591ede7d969af667d8e5e"
+    ],
+    "verifiedCallsPerImplementation": 168
+  },
+  "completed": "2026-12-29T12:09:12.050Z"
+}

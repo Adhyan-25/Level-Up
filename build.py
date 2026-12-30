@@ -1,0 +1,55 @@
+"""Build the static site with Python 3.10+. No packages or network required."""
+import argparse
+import json
+import re
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SOURCE = ROOT / 'src'
+OUTPUT = ROOT / 'dist'
+PART = re.compile(r'/\* INCLUDE ([\w./-]+) \*/')
+
+
+def render(name, stack=()):
+    path = (SOURCE / name).resolve()
+    if not path.is_relative_to(SOURCE) or path in stack:
+        raise ValueError(f'Invalid or circular include: {name}')
+    text = path.read_bytes().decode()
+    if path.suffix == '.js' and (stack or PART.search(text)):
+        text = text.replace('\r\n', '\n')
+    if path.suffix == '.json':
+        json.loads(text)
+        return text
+    return PART.sub(lambda match: render(match[1], (*stack, path)), text)
+
+
+def build():
+    plan = json.loads((ROOT / 'entries.json').read_text())
+    OUTPUT.mkdir(exist_ok=True)
+    shutil.copytree(ROOT / 'public', OUTPUT, dirs_exist_ok=True)
+    for name, parts in plan.items():
+        if Path(name).name != name or (ROOT / 'public' / name).exists():
+            raise ValueError(f'Invalid bundle name: {name}')
+        content = ''.join(render(part) for part in parts)
+        (OUTPUT / name).write_bytes(content.encode())
+    expected = set(plan) | {p.relative_to(ROOT / 'public').as_posix()
+                            for p in (ROOT / 'public').rglob('*') if p.is_file()}
+    actual = {p.relative_to(OUTPUT).as_posix() for p in OUTPUT.rglob('*') if p.is_file()}
+    if actual != expected:
+        raise ValueError(f'Unexpected files in dist: {actual ^ expected}')
+    print(f'Built {len(actual)} files in {OUTPUT}')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--serve', action='store_true', help='Preview at http://127.0.0.1:4173')
+    args = parser.parse_args()
+    build()
+    if args.serve:
+        from functools import partial
+        from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+        handler = partial(SimpleHTTPRequestHandler, directory=str(OUTPUT))
+        with ThreadingHTTPServer(('127.0.0.1', 4173), handler) as server:
+            print('http://127.0.0.1:4173', flush=True)
+            server.serve_forever()

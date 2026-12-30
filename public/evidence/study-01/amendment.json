@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-29T12:30:03.830Z",
+  "original": "b18fd1a8250643a6edd4689985c9e1094be4e163e5f20a55eb36ab7a493a9577",
+  "reason": "Post-run receipt writer passed a string index to a Path while checking sibling hashes. The exception occurred after the zero-process assertion and final report write. The in-memory trace and provider metadata were lost. Remaining workspaces matched their original hashes. No arm was repeated.",
+  "changes": [
+    "Save a checkpoint after shutdown and before checking sibling hashes.",
+    "Replace snap(base[n]) with snap(base/n) in the post-run sibling check."
+  ],
+  "runnerTextSha256": "d93ea738639082f4ed4fd7bf9f8ff9ee361083ee1592e40eb3664566adadcf09",
+  "recoverySha256": "3c3a62b183de4ef1edcc3fe5dc6a0e922ac1f5ec0eab5fa5b4e1c64f80f08cda",
+  "remaining": [
+    "reserve-tdd",
+    "filter-agents",
+    "filter-default"
+  ]
+}

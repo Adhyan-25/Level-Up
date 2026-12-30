@@ -1,0 +1,118 @@
+﻿=== index.html ===
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buildroom — Build useful things together</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <strong>Buildroom</strong>
+    <nav aria-label="Main">
+      <a href="#overview">Overview</a>
+      <a href="#workshops">Workshops</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+  <main>
+    <section id="overview">
+      <p class="eyebrow">Developer sessions</p>
+      <h1>Build useful things together</h1>
+      <p class="intro">Join a small group of developers for a hands-on workshop in AI or backend engineering.</p>
+      <a class="browse" href="#workshops">Browse workshops</a>
+    </section>
+    <section id="workshops">
+      <h2>Workshops</h2>
+      <div class="filters">
+        <div>
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="all">All</option>
+            <option value="ai">AI</option>
+            <option value="backend">Backend</option>
+          </select>
+        </div>
+        <div>
+          <label for="query">Search workshops</label>
+          <input id="query" type="search">
+        </div>
+        <button type="button" id="clear">Clear filters</button>
+      </div>
+      <p id="count" aria-live="polite">3 workshops</p>
+      <div class="cards">
+        <article data-workshop-id="A" data-category="ai" data-seats="2">
+          <span>AI</span>
+          <h3>Intro to AI</h3>
+          <p>2 seats left</p>
+        </article>
+        <article data-workshop-id="B" data-category="backend" data-seats="0">
+          <span>Backend</span>
+          <h3>Backend APIs: HTTP caching, observability and debugging fundamentals</h3>
+          <p class="waitlist">Waitlist</p>
+        </article>
+        <article data-workshop-id="C" data-category="ai" data-seats="1">
+          <span>AI</span>
+          <h3>Prompt clinic</h3>
+          <p>1 seat left</p>
+        </article>
+      </div>
+      <p id="empty" hidden>No workshops match your filters.</p>
+    </section>
+    <section id="faq">
+      <h2>FAQ</h2>
+      <h3>What should I bring?</h3>
+      <p>Bring a laptop with your preferred code editor.</p>
+      <h3>What happens when a workshop is full?</h3>
+      <p>Full workshops are marked Waitlist.</p>
+    </section>
+  </main>
+  <footer>Buildroom</footer>
+</body>
+</html>
+
+
+=== style.css ===
+* { box-sizing: border-box; }
+body { margin: auto; padding: 16px; max-width: 960px; font: 16px/1.5 Arial, sans-serif; color: #222; background: white; }
+header, nav, .filters, .cards { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+header { justify-content: space-between; }
+header, footer { padding-block: 12px; border-bottom: 1px solid #aaa; }
+section { padding: 16px 0; }
+label { display: block; }
+input, select, button { font: inherit; max-width: 100%; padding: 6px; }
+.filters { align-items: end; }
+.cards { align-items: stretch; }
+article { flex: 1 1 240px; border: 1px solid #aaa; padding: 14px; }
+a { color: #00479a; }
+:focus-visible { outline: 3px solid #00479a; outline-offset: 2px; }
+[hidden] { display: none; }
+
+
+=== app.js ===
+'use strict';
+const category = document.querySelector('#category');
+const query = document.querySelector('#query');
+const workshops = [...document.querySelectorAll('[data-workshop-id]')];
+function update() {
+  const term = query.value.trim().toLowerCase();
+  let count = 0;
+  for (const card of workshops) {
+    const matchesCategory = category.value === 'all' || category.value === card.dataset.category;
+    const matchesTitle = card.querySelector('h3').textContent.toLowerCase().includes(term);
+    card.hidden = !(matchesCategory && matchesTitle);
+    if (!card.hidden) count++;
+  }
+  document.querySelector('#count').textContent = count + (count === 1 ? ' workshop' : ' workshops');
+  document.querySelector('#empty').hidden = count !== 0;
+}
+category.addEventListener('change', update);
+query.addEventListener('input', update);
+document.querySelector('#clear').addEventListener('click', () => {
+  category.value = 'all';
+  query.value = '';
+  update();
+});
+update();

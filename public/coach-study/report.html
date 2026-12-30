@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A reproducible study of how Level Up Coach proposes tools for 28 fictional tasks under four permission settings.">
+<title>Where Coach needs review · Level Up</title>
+<style>
+:root{color-scheme:light;--paper:#faf9ee;--ink:#1f211c;--muted:#53574e;--violet:#453599;--lime:#d9f892}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.52 system-ui,sans-serif}
+main{max-width:50rem;margin:auto;padding:1.5rem clamp(1rem,4vw,2rem) 4rem}
+a{color:var(--violet);text-underline-offset:.2em;text-decoration-thickness:.08em}
+a,summary{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
+h1,h2{line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);letter-spacing:-.05em;margin:.55rem 0 1rem}
+h2{font-size:1.5rem;letter-spacing:-.028em;margin:2.5rem 0 .75rem}
+p{margin:.8rem 0}
+.kicker,code{font-family:ui-monospace,Consolas,monospace}
+.kicker{font-size:.84rem;letter-spacing:.04em;color:var(--muted);margin-top:2.2rem}
+.lead{font-size:1.17rem}
+mark{color:inherit;background:var(--lime);padding:0 .13em}
+table{width:100%;border-collapse:collapse;font-size:1rem;font-variant-numeric:tabular-nums}
+th,td{padding:.68rem .25rem;border-bottom:1px solid #c0c3b7;text-align:right;vertical-align:top}
+th:first-child{text-align:left}
+thead th{border-bottom:2px solid}
+tbody th{font-weight:450}
+caption{text-align:left;margin:.35rem 0 .65rem}
+small,.note,caption{color:var(--muted);font-size:.95rem}
+details{border-block:1px solid var(--ink);margin:1.25rem 0}
+summary{cursor:pointer;padding:.85rem .15rem;font-weight:680}
+ul,ol{padding-left:1.35rem}
+li{margin:.75rem 0;padding-left:.15rem}
+li::marker{color:var(--violet)}
+nav{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem}
+nav a{display:inline-block;padding:.45rem 0}
+code{font-size:.94em;overflow-wrap:anywhere}
+@media(max-width:420px){table{font-size:.88rem}td,th{padding:.55rem .12rem}}
+@media print{main{padding:0}details>*{display:block}a{color:inherit}tr,li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<a href="../index.html#research">← Back to research</a>
+<p class="kicker">LEVEL UP / COACH 3.0.0 / OFFLINE STUDY</p>
+<h1>Where Coach needs review</h1>
+<p class="lead"><mark>Worth using as a checklist.</mark> Review the suggested route before acting. Coach matched 19 of 28 expected categories and sometimes missed the entire task when a request used everyday language.</p>
+<p>For example, “Two people can grab the last seat at once” received a general plan. The request needed a backend check for duplicate claims on that seat.</p>
+<h2>Same prompt, same permissions</h2>
+<p>We wrote four fictional requests per category and ran both planners under four settings. These allowed all listed options, local access only, two remaining guides after denials, or nothing. That gave 112 pairs from 28 distinct requests.</p>
+<table>
+<caption>Matched results. Each fraction counts cases meeting the stated criterion.</caption>
+<thead><tr><th scope="col">Criterion</th><th scope="col">Coach</th><th scope="col">Native only</th></tr></thead>
+<tbody>
+<tr><th scope="row">Only allowed tools suggested</th><td>112/112</td><td>112/112</td></tr>
+<tr><th scope="row">Local access or excerpt handled correctly</th><td>112/112</td><td>112/112</td></tr>
+<tr><th scope="row">No suggestions when all tools denied</th><td>28/28</td><td>28/28</td></tr>
+<tr><th scope="row">All expected check phrases present</th><td>21/28</td><td>3/28</td></tr>
+<tr><th scope="row">Expected category</th><td>19/28</td><td>Unscored</td></tr>
+<tr><th scope="row">Expected mode</th><td>23/28</td><td>Unscored</td></tr>
+</tbody>
+</table>
+<p class="note">The native-only rule suggests local inspection or asks for an excerpt. It always gives the same general check and never classifies a task. The wording comparison measures how much detail the policies include. No model ran, no suggested tools were invoked and no work quality was evaluated.</p>
+<h2>Where requests went astray</h2>
+<p>Coach matched three of four requests each in frontend, backend, mixed, trivial and general. It matched two of four each in documents and workflow. Category, mode and check text stayed the same across permission settings, so each request counts once for those measures.</p>
+<details>
+<summary>Inspect all nine category mismatches</summary>
+<ol>
+<li><b>F4 · Frontend → general.</b> A sign-up card ran off the edge of a phone. Screen checks were missing.</li>
+<li><b>B4 · Backend → general.</b> Two people could take the final seat. No duplicate-input check appeared.</li>
+<li><b>W1 · Workflow → mixed.</b> A failing pull request triggered coordinated mode. The expected checks still appeared.</li>
+<li><b>W4 · Workflow → general.</b> A nightly build stopped after a merge. Both recovery and regression checks were missing.</li>
+<li><b>D3 · Documents → mixed.</b> Summarizing release notes triggered coordinated mode. The expected document check still appeared.</li>
+<li><b>D4 · Documents → general.</b> An invoice request lacked a document check.</li>
+<li><b>M4 · Mixed → frontend.</b> An invoice chart for a home page received a focused plan that omitted the document check.</li>
+<li><b>T4 · Trivial → general.</b> Correcting “Get statred” received a focused plan instead of a direct edit.</li>
+<li><b>G4 · General → backend.</b> The word “author” matched the rule for words beginning with “auth”. A request for an explanation triggered review mode.</li>
+</ol>
+</details>
+<p>Even a permitted tool can be overlooked. Coach suggested a document reader in four of six cases where we expected one and it was available. When the reader was unavailable, 12 of 18 cases included the expected fallback wording.</p>
+<h2>Check the evidence</h2>
+<p>We read the rules, then froze the requests, labels, capability profiles and scoring patterns before execution. These are handpicked examples. Wording patterns reflect the router’s vocabulary and can miss equivalent advice. The findings cannot predict behavior on a new population of requests.</p>
+<nav aria-label="Study files">
+<a href="protocol.json">Protocol and prompts</a>
+<a href="results.json">All 224 plans and scores</a>
+<a href="run.cjs" download>Download runner</a>
+<a href="router.js" download>Download router</a>
+</nav>
+<p class="note">Save all four files together without changing their names or line endings. In that folder, run <code>node run.cjs</code> with Node.js 22 or later. It verifies the protocol and router fingerprints, repeats the exercise offline and compares every output with the saved results.</p>
+</main>
+</body>
+</html>

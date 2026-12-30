@@ -1,0 +1,155 @@
+/* Local test cases and measured batches */
+.lab {padding-bottom:46px}
+.lab .intro {padding:22px 0}
+.lab h1 {font-size:clamp(34px,3.65vw,56px);letter-spacing:-.052em}
+.lab .art {width:clamp(190px,21vw,295px)}
+#backend .tag,#workflow .tag {background:#e6f6cb;color:#365018;border-color:#acbf8a}
+.lab-context,.lab-links,.meterline,.picker,.case-heading,.outcome>div,.arrows,.case-modes,.raw summary {display:flex;align-items:center}
+.lab-context {gap:12px 20px;padding:18px 0 22px;color:var(--soft);font-size:14px}
+.lab-context strong {color:var(--ink);flex:none}
+.explorer {display:grid;grid-template-columns:minmax(265px,29%) minmax(0,1fr);gap:clamp(18px,2.5vw,38px);align-items:start}
+.label-sm,.delta,.case-heading span,.case-modes button,.verdict,.lab-links>span,.board small,.board .found,.board .absent,.batch small {font:600 13px/1.5 var(--mono)}
+.label-sm,.case-heading span {text-transform:uppercase;letter-spacing:.075em}
+.label-sm,.case-heading span,.lab-links>span,.batch small {color:var(--soft)}
+.comparison {padding:10px 0}
+.meterline {justify-content:space-between;gap:12px;margin:17px 0 6px}
+.meterline strong {font-weight:700}
+.meterline b,.comparison .meterline strong {font:700 16px/1.4 var(--mono)}
+.lab meter {display:block;appearance:none;width:100%;height:16px;border:1px solid var(--ink);background:#ecece1;border-radius:0;--bar:var(--ink)}
+.lab meter::-webkit-meter-bar {border:0;height:14px;border-radius:0;background:#ecece1}
+.lab meter::-webkit-meter-optimum-value {background:var(--bar)}
+.lab meter::-moz-meter-bar {background:var(--bar)}
+.lab .comparison meter:nth-of-type(2),.lab .batch:last-child meter {--bar:var(--lime)}
+.delta {font-size:14px;color:#355516;margin:14px 0}
+.change {border-top:1px solid var(--line);margin-top:22px;padding-top:20px}
+.change p {font-size:16px;line-height:1.5;margin:9px 0 14px}
+.change code {font-size:14px;display:block;padding:7px 10px}
+.oldcode {background:#fae9dd;color:#732f20}
+.newcode {background:#e4f3d0;color:#29460f}
+.change a,.lab-links a {font-weight:590;font-size:14px;display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.change a {margin-top:5px}
+.casebox {border:2px solid var(--ink);background:var(--milk);box-shadow:3px 4px 0 #d8d8c8;min-width:0}
+.picker {padding:14px;gap:14px;border-bottom:1px solid var(--ink);background:#f2f2e8}
+.case-modes {border:1px solid var(--ink);background:var(--milk);flex:none}
+.case-modes button {height:40px;padding:0 14px}
+.case-modes button+button {border-left:1px solid var(--ink)}
+.case-modes button[aria-pressed="true"] {background:var(--lime)}
+.picker label {flex:1;min-width:0}
+.picker select {width:100%;appearance:auto;background:var(--milk);font-weight:550;border:1px solid #7b7e71;font-size:15px;height:42px;padding:0 9px;letter-spacing:0;text-overflow:ellipsis}
+.arrows {gap:6px;flex:none}
+.arrows button {font-size:21px;font-weight:600;background:var(--milk);width:42px;height:42px;border:1px solid var(--ink);line-height:1}
+.record {padding:clamp(17px,2vw,28px)}
+.case-heading {border:0;background:transparent;gap:14px;flex-wrap:wrap}
+.case-heading h3 {font-size:clamp(21px,2vw,28px);margin:0;line-height:1.16;letter-spacing:-.037em}
+.inputs {margin:20px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));column-gap:18px;row-gap:12px}
+.inputs dt {font-size:13px;color:var(--soft)}
+.inputs dd {margin:3px 0 0}
+.inputs code {font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600}
+.outcomes,.chart {display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.outcome {padding:16px 18px;border:1px solid #cccdbd;background:#f8f8ef}
+.outcome>div {font-weight:600;gap:6px;justify-content:space-between;font-size:14px}
+.verdict {padding:0 6px}
+.verdict.good {color:#304f13;background:#dbf4ae}
+.verdict.bad {color:#8d3419;background:#ffe0ce}
+.outcome>strong {display:block;margin:8px 0 2px;letter-spacing:-.04em;font-size:clamp(20px,2vw,30px);line-height:1.2}
+.outcome>span {color:var(--soft);font-size:14px}
+.explain {padding:16px 0;line-height:1.52}
+.explain p {color:#4a4e43;margin:4px 0 0;font-size:15px}
+.raw {border-top:1px solid var(--line)}
+.raw summary {padding:12px 0 0;min-height:36px;font-weight:600;font-size:14px;justify-content:space-between}
+.raw[open] summary {border:0;padding-bottom:12px}
+.raw summary span,.lab summary b {display:block;font:bold 20px/1 var(--mono);margin-left:auto}
+.lab details[open] summary b,.raw[open] summary span {transform:rotate(45deg)}
+.raw pre {max-height:310px;overflow:auto;font-size:13px}
+.board {border:1px solid var(--line)}
+.board ul {list-style:none;padding:0;margin:0}
+.board>div,.board li {display:grid;grid-template-columns:minmax(0,1.65fr) 1fr 1fr;align-items:center;padding:9px 15px;gap:6px}
+.board>div {background:#efefe4;font-weight:610;font-size:14px}
+.board li {border-top:1px solid var(--line);font-size:15px}
+.board small {color:var(--soft);margin-left:10px;font-weight:400}
+.board .found {color:#30511e}
+.board .found::before {content:"";display:inline-block;background:var(--lime);border:1px solid #365216;width:8px;height:8px;margin-right:6px}
+.board .absent {font-weight:400;color:#626658}
+.lab-links {flex-wrap:wrap;gap:5px 20px;padding:18px 0 24px}
+.lab-links>span {margin-right:auto;font-weight:400}
+.runtime {border-top:1px solid var(--line);margin:0 0 22px;padding:26px 0 0}
+.runtime h2 {margin:7px 0 10px}
+.runtime>p {color:var(--soft)}
+.chart {margin:6px 0 24px;gap:4px clamp(24px,5vw,82px)}
+.batch small {display:block;margin-top:8px;font-weight:400}
+.lab .planned .article {padding:0 20px 32px;margin:auto}
+.lab .planned summary .ic {margin-left:auto}
+.lab .planned summary span {font:600 13px var(--mono);display:block}
+@media(hover:hover){
+ .case-modes button[aria-pressed=false]:hover,.arrows button:hover,.raw summary:hover {background:#e3f0cb}
+}
+@media(max-width:1050px){
+  .explorer {grid-template-columns:minmax(215px,27%) minmax(0,1fr)}
+  .picker {gap:8px;padding:10px}
+  .case-modes button {padding:0 9px}
+  .outcome {padding:12px}
+  .board small {display:block;margin:0}
+  .inputs {grid-template-columns:1fr 1fr}
+}
+@media(max-width:870px){
+  .lab-context {flex-direction:column;align-items:flex-start;gap:5px}
+  .explorer {grid-template-columns:minmax(0,1fr)}
+  .comparison {display:grid;grid-template-columns:1fr 1fr;column-gap:22px;padding:0}
+  .comparison>.label-sm {grid-column:1 / -1}
+  .comparison .meterline {grid-row:2;margin-top:9px}
+  .comparison meter {grid-row:3}
+  .comparison .delta {margin:10px 0 0;grid-column:1 / -1}
+  .change {grid-row:5;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 0;padding:6px 0 0}
+  .change .label-sm,.change code {display:none}
+  .change p {margin:0;font-size:14px}
+  .change a {flex:none;margin:0;font-size:13px}
+  .lab-links {gap:6px 18px}
+}
+@media(max-width:690px){
+  .lab .intro {padding:18px 0}
+  .lab h1 {font-size:clamp(29px,7.5vw,38px)}
+  .lab .kicker {gap:8px;flex-wrap:wrap}
+  .lab .kicker span,.lab .kicker .tag {font-size:11px}
+  .lab-context {padding:14px 0}
+  .meterline,.meterline b,.comparison .meterline strong {font-size:14px}
+  .chart {grid-template-columns:1fr}
+  .picker {display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .picker label {grid-column:1/-1;grid-row:2}
+  .case-modes {width:max-content}
+  .case-modes button {font-size:13px}
+  .case-heading {gap:5px;display:block}
+  .case-heading h3 {margin-top:5px}
+  .record {padding:15px}
+  .inputs {margin:16px 0;gap:9px}
+  .inputs dd {margin-top:0}
+  .inputs code {font-size:14px}
+  .outcomes {gap:9px}
+  .outcome {padding:10px}
+  .outcome>div {flex-wrap:wrap;font-size:13px}
+  .outcome>strong {font-size:18px}
+  .outcome>span {font-size:13px}
+  .board li,.board>div {padding:9px 7px;grid-template-columns:minmax(0,1.5fr) 1fr 1fr;font-size:13px}
+  .board>div {font-size:12px}
+  .board .found,.board .absent {font-size:12px}
+  .board small {font-size:11px}
+  .change {display:block}
+  .change p {margin-top:5px}
+  .casebox {margin-top:-10px}
+  .lab-links>span {flex-basis:100%}
+  .lab-links a {font-size:13px}
+  .lab .planned summary {align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:15px}
+  .lab .planned .article {padding:0 13px 20px}
+}
+@media(max-width:370px){
+ .comparison {gap:4px 12px}
+ .meterline {gap:5px}
+ .meterline,.comparison .meterline strong {font-size:13px}
+ .record {padding:12px}
+ .outcome {padding:7px}
+ .outcome>strong {font-size:16px}
+ .outcome .verdict {font-size:11px;padding:0 3px}
+ .arrows button {width:38px}
+ .case-modes button {font-size:12px;padding:0 6px}
+}
+
+

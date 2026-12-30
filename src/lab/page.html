@@ -1,0 +1,137 @@
+<section id="research" class="page lab" aria-label="Research lab">
+  <div class="intro"><div><div class="kicker"><span>Level Up / Lab</span><span class="tag">30 Dec 2026</span></div>
+  <h1>Which tools help?</h1><p>Try a shipping rule, look up a skill or see how Coach would handle your own request.</p></div>
+  </div>
+  <div class="labTabs" role="group" aria-label="Lab sections">
+    <button data-notebook="shipping" aria-pressed="true">Shipping study</button>
+    <button data-notebook="catalog" aria-pressed="false">Library (76)</button>
+    <button data-notebook="tips" aria-pressed="false">Prompt tips</button>
+    <button data-notebook="coach" aria-pressed="false">Try Coach</button>
+    <button data-notebook="pdf" aria-pressed="false">PDF study</button>
+    <button data-notebook="reading" aria-pressed="false">Sources</button>
+  </div>
+  <div data-sheet="shipping">
+    <div class="labSplit">
+    <div>
+      <div class="eyeline">Study 03 / 8 recorded runs</div>
+      <h2>Does adding TDD or AGENTS.md fix more bugs?</h2>
+      <p class="answer"><strong>No extra benefit here.</strong> All four approaches fixed the rule twice. Even the prompt alone produced a failing test before each fix. The guided runs used more tokens.</p>
+      <p>Each session got the same task, starter, three file tools and three minutes. We reversed the order for the second round. All eight used GPT-6.3 Astra at medium effort. Only the supplied instructions changed.</p>
+      <details><summary>Read the exact prompt and method</summary><blockquote id="shippingPrompt"></blockquote><p>The agent could add and run tests and edit three settings in a simulated delivery file. We supplied written guidance directly. Automatic skill activation and file discovery were outside this test. An independent grader replayed each edit and tested the final settings against 60 withheld orders.</p>
+      <div class="labLinks"><a href="evidence/delivery-03/protocol.json" target="_blank" rel="noopener">Protocol ↗</a><a href="evidence/delivery-03/cases.json" target="_blank" rel="noopener">All orders ↗</a><a href="evidence/delivery-03/summary.json" target="_blank" rel="noopener">Scores ↗</a></div></details>
+    </div>
+    <div class="labCard">
+      <div class="eyeline">Try the recorded rules</div><h3>Would this order ship free?</h3>
+      <div class="orderForm">
+        <label>Order time<select id="shipHour"></select></label>
+        <label>Subtotal in cents<input id="shipAmount" type="number" min="0" max="100000" value="5000" required></label>
+      </div>
+      <div class="orderForm"><label class="inline"><input id="shipRush" type="checkbox" checked>Rush order</label><label>Replay<select id="shipRound"><option value="1">Round 1</option><option value="2">Round 2</option></select></label></div>
+      <div id="fees" aria-live="polite"></div>
+      <p class="fine">Each row calculates the fee from that run’s saved settings. Try 14:00 or 4,999 cents.</p>
+    </div>
+    </div>
+    <h3>Results by approach</h3>
+    <div class="labTable" tabindex="0" role="region" aria-label="Raw results by approach"><table><thead><tr><th>Guidance</th><th>Orders passed</th><th>Test first</th><th>Elapsed</th><th>Total tokens</th><th>Run logs</th></tr></thead><tbody id="shippingRows"></tbody></table></div>
+    <p class="fine">Each cell shows round 1 / round 2. The original passed 46 of 60 checks. Elapsed time includes launch and shutdown. Cached input varied across runs and the price is unknown. Two repetitions on one task cannot establish a general ranking.</p>
+    <div class="labLinks"><a href="#backend">Compare booking fixes →</a><a href="#workflow">Compare project guidance →</a></div>
+  </div>
+  <div data-sheet="catalog" hidden>
+    <h2>Find the right tools</h2>
+    <p>Grouped by task area and capability type. Installs show popularity. “Measured” means we tested the entry. “One run” means we only finished one attempt.</p>
+    <div class="catalogFilters">
+      <label>Search<input id="catSearch" type="search" placeholder="Name, role or repository" maxlength="120"></label>
+      <label>Category<select id="catCategory"><option value="">All areas</option></select></label>
+      <label>Kind<select id="catKind"><option value="">All kinds</option></select></label>
+      <label>Evidence<select id="catEvidence"><option value="">All evidence</option></select></label>
+      <label>Order within group<select id="catSort"><option value="evidence">Evidence first</option><option value="name">Name A–Z</option><option value="installs">Popular installs</option><option value="stars">Repository stars</option></select></label>
+    </div>
+    <div class="labSpread"><span id="catCount" role="status"></span><button id="catReset">Clear filters</button></div>
+    <div id="catalogList"></div>
+    <p class="fine">Measured means a completed run. Partial means incomplete execution or grading. Reference entries provide materials or tooling. Unverified candidates still need review and testing. Only compare scores from the same task.</p>
+    <a href="research/catalog.json" download>Download catalog and source notes</a>
+  </div>
+    <div data-sheet="tips" hidden>
+    <div class="builder">
+      <div>
+        <label for="prompt-task">What are you building?</label>
+        <textarea id="prompt-task" rows="3" maxlength="2600">Fix the booking form so a double click can’t create a second reservation.</textarea>
+        <label for="technique">Choose one technique</label>
+        <select id="technique"></select>
+        <p id="tip-note"></p>
+        <a id="tip-reference" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+      <div class="output-panel">
+        <label for="prompt-output">Your prompt</label>
+        <textarea id="prompt-output" readonly rows="6"></textarea>
+        <div class="output-actions"><button id="copy-prompt" class="labPrimary">Copy prompt</button><button id="send-plan">Plan with Coach</button><span id="copy-state" role="status"></span></div>
+      </div>
+    </div>
+    <section class="stack-builder" aria-label="Suggested stacks"><div class="eyeline">COMBINE TECHNIQUES</div><h2>Build a stack</h2><p>Combine complementary guidance for your task. These bundles are proposed, not measured as a combined experiment.</p><div id="stack-list"></div></section>
+    <section class="result-block" aria-label="Shipping experiments">
+      <h2>Did the extra instructions help?</h2>
+      <p id="method-answer"></p>
+      <p>We gave each run the same shipping bug. It had to charge the right fee for 60 orders the AI couldn’t see. A token is a small piece of text the AI reads or writes.</p>
+      <div id="prompt-scores"></div>
+      <details id="procedure"><summary>See the exact task, instructions and run logs</summary>
+        <p>The prompt experiment ran twice in reverse order. The skill experiment stopped partway through its first round. Each new session used GPT-6.3 Astra at medium effort, three editing and testing tools and a three-minute limit. Only the extra instructions varied. A fresh reviewer got a separate session with the plain run’s files and tests. We count the cost of both sessions.</p>
+        <blockquote id="method-task"></blockquote>
+        <p>The model received skill text directly in a separate set of runs. We did not install the skills, test automatic activation or change the user request. Actual prices are unknown. Elapsed time includes startup and shutdown. The short task limits what these results tell us.</p>
+        <div id="method-log"></div>
+        <a href="research/runs.zip" download>Download both studies and the offline checker</a>
+      </details>
+    </section>
+  </div>
+
+  <div data-sheet="coach" hidden>
+    <div class="labSplit">
+      <div><div class="eyeline">Coach / Local planner</div><h2>What do you want to change?</h2>
+      <p>Write a request in plain English. Coach matches it to relevant checks using local rules. The browser keeps your text in this tab and runs no commands.</p>
+      <form id="planForm" autocomplete="off">
+        <label>Task<textarea id="planTask" required maxlength="4096" rows="4">Redesign my workshop page so the filters work well on mobile.</textarea></label>
+        <div class="exampleLine"><span>Try</span><button type="button" data-example="Fix a booking API that charges twice when a request is retried.">Booking bug</button><button type="button" data-example="Fix a typo in the title.">Typo</button><button type="button" data-example="Extract a table from my PDF and include citations.">PDF table</button></div>
+        <label>Example workspace<select id="toolSet"><option value="ready">Reviewed guides and test tools</option><option value="native">Local files only</option><option value="denied">Browser access denied</option></select></label>
+        <div class="planActions"><button type="submit" class="labPrimary">Show my plan →</button>
+        <button type="button" id="tryEdit">Try a typo fix</button></div>
+      </form>
+      <div id="scratch" hidden>
+        <h3>Try the edit here</h3>
+        <p class="fine">Paste plain text below. The file name in your prompt is just a label. Only this draft changes, and you can download a copy.</p>
+        <label>Draft <textarea id="editText" autocomplete="off" spellcheck="false" rows="4" maxlength="65536">Recieve a confirmation when your workshop is booked.</textarea></label>
+        <div class="planActions"><button type="button" id="editPreview">Preview edit</button><button type="button" class="labPrimary" id="editApply" disabled>Apply to draft</button></div>
+        <div id="editDiff" hidden></div>
+        <div id="editStatus" role="status"></div>
+        <div class="planActions"><button type="button" id="editUndo" disabled>Undo</button><button type="button" id="editDownload" disabled>Download text ↓</button></div>
+      </div>
+      </div>
+      <div class="labCard"><div id="planStatus" role="status" class="eyeline"></div><div id="planResult"></div></div>
+    </div>
+    <div class="coach-kit-grid"><div class="kit">
+      <div class="eyeline">Coach 3.1 / Routing study</div>
+      <h3>Is Coach worth using for planning?</h3>
+      <p class="answer"><strong>Yes, with review.</strong> On 28 new example requests, the updated planner matched 22 expected categories, up from 19. It still missed six. Both versions respected all four permission profiles on every request.</p>
+      <p>These tests measure how local rules choose a plan. They do not measure model quality or whether an agent finished a task.</p>
+      <div class="labLinks"><a href="coach-holdout/report.html">Inspect the new comparison →</a><a href="coach-study/report.html">Read the first study →</a></div>
+    </div>
+    <div class="kit"><h3>Use Coach on your own project</h3>
+      <p>The local Node.js kit checks files, resumes a matching run and manages reviewed guides. It can now correct a single word in a Markdown or text file. Preview each change first. Both applying and undoing require <code>--write</code>.</p>
+      <div class="labLinks"><a class="labPrimary" href="downloads/coach-kit.zip" download>Download local kit ↓</a><a href="#playbook">Read the Coach skill →</a></div>
+      <p class="fine">Extract the ZIP and read README.md. To preview a correction in a neighboring project folder, run <code>node coach.cjs apply ../my-project "Fix the typo 'Recieve' to 'Receive' in README.md"</code>. Keep the hidden <code>.level-up</code> folder private. Its undo record contains the file path and word pair.</p>
+    </div>
+  </div></div>
+  <div data-sheet="pdf" hidden>
+    <div class="eyeline">Context 01 / 10 rounds</div>
+    <h2>Is an index worth building for a short PDF?</h2>
+    <p class="answer"><strong>Yes for repeated lookups in this test.</strong> Both methods answered all 12 questions correctly. The first batch showed no clear speed advantage. With cached data, the index cut median time for a batch from 3.22 ms to 0.12 ms.</p>
+    <p>The study used a four-page fictional fieldbook. Direct search and indexed lookup both recovered all 19 required fields and all 48 table cells. One question had no answer in the source. Both methods correctly said so.</p>
+    <p>These are local Python search times. No AI model was called. The study does not measure token savings, API cost or performance on scans.</p>
+    <div class="labLinks"><a class="labPrimary" href="research/context.html">Open the full study →</a><a href="research/fieldbook.pdf" target="_blank" rel="noopener">Read the PDF ↗</a><a href="research/results.json" download>Download results ↓</a></div>
+  </div>
+  <div data-sheet="reading" hidden>
+    <h2>Research and sources</h2>
+    <p>These references informed the experiments and catalog. Community reports suggest things to test. The verdicts come from the recorded comparisons.</p>
+    <div class="labLinks"><a href="research/UX.md" target="_blank" rel="noopener">19 usability checks for the preview ↗</a></div>
+    <div id="readingList"></div>
+  </div>
+</section>
+

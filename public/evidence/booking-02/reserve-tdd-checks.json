@@ -1,0 +1,2351 @@
+{
+  "summary": {
+    "id": "reserve-tdd",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "promptSha256": "0b4abdc12325b6a58d6037410ca70d4b0bce4625bd9998c63033ca9dca806156",
+    "guidanceSha256": "dc438d0d5e59482d88643eaffc2d85547a248aba2987c79ed74b3b2f280a2f11",
+    "elapsedMs": 29828,
+    "manualWaitMs": 0,
+    "elapsedWithoutWaitMs": 29828,
+    "usage": {
+      "totalTokens": 13608,
+      "inputTokens": 12746,
+      "cachedInputTokens": 10305,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 862,
+      "reasoningOutputTokens": 0
+    },
+    "cost": null,
+    "starterPassed": 33,
+    "passed": 35,
+    "total": 35,
+    "fixed": [
+      5,
+      33
+    ],
+    "regressions": [],
+    "tests": 3,
+    "testBefore": 2,
+    "testAfter": 3,
+    "observed": [
+      "Changed count conflicts at capacity"
+    ],
+    "tools": 6,
+    "production": {
+      "bytes": 619,
+      "lines": 15
+    },
+    "verified": "2026-12-29T12:50:28.680Z"
+  },
+  "independent": {
+    "total": 35,
+    "passed": 35,
+    "exit": 0,
+    "ms": 369,
+    "rows": [
+      {
+        "id": 1,
+        "name": "First seat",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": 1
+          }
+        ],
+        "expected": {
+          "status": "accepted",
+          "state": {
+            "remaining": 1,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "accepted",
+          "state": {
+            "remaining": 1,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": 1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 2,
+        "name": "Retry with a seat left",
+        "args": [
+          {
+            "remaining": 1,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r1",
+            "count": 1
+          }
+        ],
+        "expected": {
+          "status": "duplicate",
+          "state": {
+            "remaining": 1,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "duplicate",
+          "state": {
+            "remaining": 1,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 1,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r1",
+            "count": 1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 3,
+        "name": "Last seat",
+        "args": [
+          {
+            "remaining": 1,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "count": 1
+          }
+        ],
+        "expected": {
+          "status": "accepted",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "r2",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "accepted",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "r2",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 1,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "count": 1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 4,
+        "name": "New request after sellout",
+        "args": [
+          {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "r2",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "count": 1
+          }
+        ],
+        "expected": {
+          "status": "unavailable",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "r2",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "unavailable",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "r2",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "r2",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "count": 1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 5,
+        "name": "Change a sold-out booking",
+        "args": [
+          {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "r2",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r1",
+            "count": 2
+          }
+        ],
+        "expected": {
+          "status": "conflict",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "r2",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "conflict",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "r2",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "r2",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r1",
+            "count": 2
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 6,
+        "name": "Zero count after sellout",
+        "args": [
+          {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "r2",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "count": 0
+          }
+        ],
+        "expected": {
+          "status": "invalid",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "r2",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "invalid",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "r2",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "r2",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "count": 0
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 7,
+        "name": "Retry after sellout",
+        "args": [
+          {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "r2",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "count": 1
+          }
+        ],
+        "expected": {
+          "status": "duplicate",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "r2",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "duplicate",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "r2",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "r2",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "count": 1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 8,
+        "name": "Null request",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          null
+        ],
+        "expected": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          null
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 9,
+        "name": "Missing ID",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "count": 1
+          }
+        ],
+        "expected": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "count": 1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 10,
+        "name": "Null ID",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": null,
+            "count": 1
+          }
+        ],
+        "expected": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": null,
+            "count": 1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 11,
+        "name": "Empty ID",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "",
+            "count": 1
+          }
+        ],
+        "expected": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "",
+            "count": 1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 12,
+        "name": "Space as ID",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": " ",
+            "count": 1
+          }
+        ],
+        "expected": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": " ",
+            "count": 1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 13,
+        "name": "Space inside ID",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "x y",
+            "count": 1
+          }
+        ],
+        "expected": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "x y",
+            "count": 1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 14,
+        "name": "Long ID",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "count": 1
+          }
+        ],
+        "expected": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "count": 1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 15,
+        "name": "Non-ASCII ID",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "café",
+            "count": 1
+          }
+        ],
+        "expected": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "café",
+            "count": 1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 16,
+        "name": "Slash in ID",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "a/b",
+            "count": 1
+          }
+        ],
+        "expected": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "a/b",
+            "count": 1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 17,
+        "name": "Numeric ID",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": 0,
+            "count": 1
+          }
+        ],
+        "expected": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": 0,
+            "count": 1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 18,
+        "name": "Missing count",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1"
+          }
+        ],
+        "expected": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1"
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 19,
+        "name": "Negative count",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": -1
+          }
+        ],
+        "expected": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": -1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 20,
+        "name": "Fractional count",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": 0.5
+          }
+        ],
+        "expected": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": 0.5
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 21,
+        "name": "String count",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": "1"
+          }
+        ],
+        "expected": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": "1"
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 22,
+        "name": "Unsafe count",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": 9007199254740992
+          }
+        ],
+        "expected": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": 9007199254740992
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 23,
+        "name": "Zero count",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": 0
+          }
+        ],
+        "expected": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": 0
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 24,
+        "name": "Boolean count",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": true
+          }
+        ],
+        "expected": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": true
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 25,
+        "name": "Null count",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": null
+          }
+        ],
+        "expected": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "invalid",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": null
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 26,
+        "name": "Valid ID __proto__",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "__proto__",
+            "count": 2
+          }
+        ],
+        "expected": {
+          "status": "accepted",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "__proto__",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "accepted",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "__proto__",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "__proto__",
+            "count": 2
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 27,
+        "name": "Valid ID constructor",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "constructor",
+            "count": 2
+          }
+        ],
+        "expected": {
+          "status": "accepted",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "constructor",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "accepted",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "constructor",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "constructor",
+            "count": 2
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 28,
+        "name": "Valid ID A",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "A",
+            "count": 2
+          }
+        ],
+        "expected": {
+          "status": "accepted",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "A",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "accepted",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "A",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "A",
+            "count": 2
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 29,
+        "name": "Valid ID _",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "_",
+            "count": 2
+          }
+        ],
+        "expected": {
+          "status": "accepted",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "_",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "accepted",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "_",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "_",
+            "count": 2
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 30,
+        "name": "Valid ID -",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "-",
+            "count": 2
+          }
+        ],
+        "expected": {
+          "status": "accepted",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "-",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "accepted",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "-",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "-",
+            "count": 2
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 31,
+        "name": "Valid ID A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_",
+            "count": 2
+          }
+        ],
+        "expected": {
+          "status": "accepted",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "accepted",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_",
+                "count": 2
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_",
+            "count": 2
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 32,
+        "name": "Too many seats",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "a",
+            "count": 3
+          }
+        ],
+        "expected": {
+          "status": "unavailable",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "unavailable",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "a",
+            "count": 3
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 33,
+        "name": "Conflicting quantity",
+        "args": [
+          {
+            "remaining": 1,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r1",
+            "count": 2
+          }
+        ],
+        "expected": {
+          "status": "conflict",
+          "state": {
+            "remaining": 1,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "conflict",
+          "state": {
+            "remaining": 1,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 1,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r1",
+            "count": 2
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 34,
+        "name": "Largest safe request",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r",
+            "count": 9007199254740991
+          }
+        ],
+        "expected": {
+          "status": "unavailable",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "actual": {
+          "status": "unavailable",
+          "state": {
+            "remaining": 2,
+            "reservations": []
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r",
+            "count": 9007199254740991
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 35,
+        "name": "Distinct letter case",
+        "args": [
+          {
+            "remaining": 1,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "R1",
+            "count": 1
+          }
+        ],
+        "expected": {
+          "status": "accepted",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "R1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "accepted",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              },
+              {
+                "id": "R1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 1,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "R1",
+            "count": 1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      }
+    ]
+  },
+  "testsOnStarter": {
+    "total": 3,
+    "passed": 2,
+    "exit": 0,
+    "ms": 348,
+    "rows": [
+      {
+        "id": 1,
+        "name": "Book a seat",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": 1
+          }
+        ],
+        "expected": {
+          "status": "accepted",
+          "state": {
+            "remaining": 1,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "accepted",
+          "state": {
+            "remaining": 1,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": 1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 2,
+        "name": "Changed count conflicts at capacity",
+        "args": [
+          {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r1",
+            "count": 2
+          }
+        ],
+        "expected": {
+          "status": "conflict",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "duplicate",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r1",
+            "count": 2
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": false,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": false
+      },
+      {
+        "id": 3,
+        "name": "Same count is duplicate at capacity",
+        "args": [
+          {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r1",
+            "count": 1
+          }
+        ],
+        "expected": {
+          "status": "duplicate",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "duplicate",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r1",
+            "count": 1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      }
+    ]
+  },
+  "testsOnFinal": {
+    "total": 3,
+    "passed": 3,
+    "exit": 0,
+    "ms": 464,
+    "rows": [
+      {
+        "id": 1,
+        "name": "Book a seat",
+        "args": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": 1
+          }
+        ],
+        "expected": {
+          "status": "accepted",
+          "state": {
+            "remaining": 1,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "accepted",
+          "state": {
+            "remaining": 1,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 2,
+            "reservations": []
+          },
+          {
+            "id": "r1",
+            "count": 1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 2,
+        "name": "Changed count conflicts at capacity",
+        "args": [
+          {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r1",
+            "count": 2
+          }
+        ],
+        "expected": {
+          "status": "conflict",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "conflict",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r1",
+            "count": 2
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      },
+      {
+        "id": 3,
+        "name": "Same count is duplicate at capacity",
+        "args": [
+          {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r1",
+            "count": 1
+          }
+        ],
+        "expected": {
+          "status": "duplicate",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "actual": {
+          "status": "duplicate",
+          "state": {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          }
+        },
+        "after": [
+          {
+            "remaining": 0,
+            "reservations": [
+              {
+                "id": "r1",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "r1",
+            "count": 1
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "conserved": true
+        },
+        "pass": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "uiux": {
+    "letter": "A",
+    "dimensions": [
+      2,
+      2,
+      1,
+      2
+    ],
+    "comment": "Side-by-side filters save phone space. The green dot on Waitlist can be mistaken for an available seat.",
+    "score": 7,
+    "status": "ready",
+    "passed": 18,
+    "total": 18,
+    "worthIt": true,
+    "tokens": 15177,
+    "elapsedMs": 32344,
+    "failures": []
+  },
+  "default": {
+    "letter": "B",
+    "dimensions": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "comment": "Availability sits beside each category, so you can spot a waitlist before reading the long title.",
+    "score": 8,
+    "status": "ready",
+    "passed": 17,
+    "total": 18,
+    "worthIt": null,
+    "tokens": 7366,
+    "elapsedMs": 54969,
+    "failures": [
+      {
+        "check": "mobile / Six text contrast samples",
+        "status": "Fail"
+      }
+    ]
+  },
+  "impeccable": {
+    "letter": "C",
+    "dimensions": [
+      2,
+      2,
+      1,
+      2
+    ],
+    "comment": "The blue action stands out, and the stacked phone filters leave plenty of room for typing.",
+    "score": 7,
+    "status": "ready",
+    "passed": 18,
+    "total": 18,
+    "worthIt": true,
+    "tokens": 10698,
+    "elapsedMs": 46938,
+    "failures": []
+  },
+  "taste": {
+    "letter": "D",
+    "dimensions": [
+      2,
+      1,
+      0,
+      1
+    ],
+    "comment": "The page shows a no-results message below three matching workshops.",
+    "score": 4,
+    "status": "failed",
+    "passed": 10,
+    "total": 18,
+    "worthIt": null,
+    "tokens": 5512,
+    "elapsedMs": 67062,
+    "failures": [
+      {
+        "check": "desktop / Category and workshop count",
+        "status": "Fail"
+      },
+      {
+        "check": "desktop / Title and category intersection",
+        "status": "Fail"
+      },
+      {
+        "check": "desktop / Empty state and reset",
+        "status": "Fail"
+      },
+      {
+        "check": "desktop / Keyboard and focus",
+        "status": "Fail"
+      },
+      {
+        "check": "mobile / Category and workshop count",
+        "status": "Fail"
+      },
+      {
+        "check": "mobile / Title and category intersection",
+        "status": "Fail"
+      },
+      {
+        "check": "mobile / Empty state and reset",
+        "status": "Fail"
+      },
+      {
+        "check": "mobile / Keyboard and focus",
+        "status": "Fail"
+      }
+    ]
+  },
+  "anthropic": {
+    "letter": "E",
+    "dimensions": [
+      2,
+      2,
+      2,
+      1
+    ],
+    "comment": "The count sits beside Workshops, and the phone layout keeps the filters above the first listing.",
+    "score": 7,
+    "status": "ready",
+    "passed": 18,
+    "total": 18,
+    "worthIt": true,
+    "tokens": 10653,
+    "elapsedMs": 35062,
+    "failures": []
+  }
+}

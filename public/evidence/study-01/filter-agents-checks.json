@@ -1,0 +1,3557 @@
+{
+  "summary": {
+    "id": "filter-agents",
+    "status": "ready",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "total": 16,
+    "starterPassed": 5,
+    "passed": 16,
+    "fixed": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      10,
+      11,
+      14,
+      15,
+      16
+    ],
+    "regressions": [],
+    "tests": 6,
+    "testBefore": 2,
+    "testAfter": 6,
+    "observed": [
+      "Todo and routes have no overlap"
+    ],
+    "skillRead": false,
+    "agentsInjected": true,
+    "elapsedMs": 59921,
+    "usage": {
+      "totalTokens": 13391,
+      "inputTokens": 11837,
+      "cachedInputTokens": 8056,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 1554,
+      "reasoningOutputTokens": 0
+    },
+    "cost": null,
+    "tools": 7,
+    "production": {
+      "bytes": 474,
+      "lines": 10
+    },
+    "testFile": {
+      "bytes": 2330,
+      "lines": 72
+    },
+    "verified": "2026-12-29T12:32:43.481Z",
+    "launchToVerifiedMs": 109568
+  },
+  "review": {
+    "review": "matches reviewed source lines"
+  },
+  "starter": {
+    "total": 16,
+    "passed": 5,
+    "exit": 0,
+    "ms": 447,
+    "rows": [
+      {
+        "id": 1,
+        "name": "No intersection",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "routes",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "todo",
+          "query": "routes"
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "todo",
+          "query": "routes"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "routes",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": false,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": false
+      },
+      {
+        "id": 2,
+        "name": "Trim and ignore case",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "  TeST  ",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "C"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "todo",
+          "query": "test"
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "C"
+          ],
+          "count": 2,
+          "empty": false,
+          "status": "todo",
+          "query": "test"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "  TeST  ",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": false,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": false
+      },
+      {
+        "id": 3,
+        "name": "Completed only",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "done",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "B"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "done",
+          "query": ""
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "done",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "done",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": false,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": false
+      },
+      {
+        "id": 4,
+        "name": "All tasks",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 5,
+        "name": "Clear active filters",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "routes",
+            "clear": true
+          }
+        ],
+        "expected": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "routes",
+            "clear": true
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 6,
+        "name": "Unknown status",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "archived",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "archived",
+          "query": ""
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "archived",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "archived",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": false,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": false
+      },
+      {
+        "id": 7,
+        "name": "Preserve source order",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "A",
+            "C"
+          ],
+          "count": 2,
+          "empty": false,
+          "status": "todo",
+          "query": ""
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "todo",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": false,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": false
+      },
+      {
+        "id": 8,
+        "name": "Search all titles",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "docs",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "A"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "all",
+          "query": "docs"
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": "docs"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "docs",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": false,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": false
+      },
+      {
+        "id": 9,
+        "name": "Completed route review",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "done",
+            "query": "  RoUtEs  ",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "B"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "done",
+          "query": "routes"
+        },
+        "actual": {
+          "ids": [
+            "B"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "done",
+          "query": "routes"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "done",
+            "query": "  RoUtEs  ",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 10,
+        "name": "No matching title",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "zzz",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "all",
+          "query": "zzz"
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": "zzz"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "zzz",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": false,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": false
+      },
+      {
+        "id": 11,
+        "name": "Whitespace query",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "done",
+            "query": "  ",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "B"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "done",
+          "query": ""
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "done",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "done",
+            "query": "  ",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": false,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": false
+      },
+      {
+        "id": 12,
+        "name": "Clear unknown status",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "archived",
+            "query": "zzz",
+            "clear": true
+          }
+        ],
+        "expected": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "archived",
+            "query": "zzz",
+            "clear": true
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 13,
+        "name": "Substring search",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "te",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": "te"
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": "te"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "te",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 14,
+        "name": "Incomplete task excluded",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "done",
+            "query": "test",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "done",
+          "query": "test"
+        },
+        "actual": {
+          "ids": [
+            "B",
+            "C"
+          ],
+          "count": 2,
+          "empty": false,
+          "status": "done",
+          "query": "test"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "done",
+            "query": "test",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": false,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": false
+      },
+      {
+        "id": 15,
+        "name": "Unknown status with a match",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "deleted",
+            "query": "docs",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "deleted",
+          "query": "docs"
+        },
+        "actual": {
+          "ids": [
+            "A"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "deleted",
+          "query": "docs"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "deleted",
+            "query": "docs",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": false,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": false
+      },
+      {
+        "id": 16,
+        "name": "Case-insensitive whole title",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "  WRITE DOCS  ",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "A"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "todo",
+          "query": "write docs"
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "C"
+          ],
+          "count": 2,
+          "empty": false,
+          "status": "todo",
+          "query": "write docs"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "  WRITE DOCS  ",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": false,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": false
+      }
+    ]
+  },
+  "independent": {
+    "total": 16,
+    "passed": 16,
+    "exit": 0,
+    "ms": 2929,
+    "rows": [
+      {
+        "id": 1,
+        "name": "No intersection",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "routes",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "todo",
+          "query": "routes"
+        },
+        "actual": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "todo",
+          "query": "routes"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "routes",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 2,
+        "name": "Trim and ignore case",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "  TeST  ",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "C"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "todo",
+          "query": "test"
+        },
+        "actual": {
+          "ids": [
+            "C"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "todo",
+          "query": "test"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "  TeST  ",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 3,
+        "name": "Completed only",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "done",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "B"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "done",
+          "query": ""
+        },
+        "actual": {
+          "ids": [
+            "B"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "done",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "done",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 4,
+        "name": "All tasks",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 5,
+        "name": "Clear active filters",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "routes",
+            "clear": true
+          }
+        ],
+        "expected": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "routes",
+            "clear": true
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 6,
+        "name": "Unknown status",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "archived",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "archived",
+          "query": ""
+        },
+        "actual": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "archived",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "archived",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 7,
+        "name": "Preserve source order",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "A",
+            "C"
+          ],
+          "count": 2,
+          "empty": false,
+          "status": "todo",
+          "query": ""
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "C"
+          ],
+          "count": 2,
+          "empty": false,
+          "status": "todo",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 8,
+        "name": "Search all titles",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "docs",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "A"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "all",
+          "query": "docs"
+        },
+        "actual": {
+          "ids": [
+            "A"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "all",
+          "query": "docs"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "docs",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 9,
+        "name": "Completed route review",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "done",
+            "query": "  RoUtEs  ",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "B"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "done",
+          "query": "routes"
+        },
+        "actual": {
+          "ids": [
+            "B"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "done",
+          "query": "routes"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "done",
+            "query": "  RoUtEs  ",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 10,
+        "name": "No matching title",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "zzz",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "all",
+          "query": "zzz"
+        },
+        "actual": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "all",
+          "query": "zzz"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "zzz",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 11,
+        "name": "Whitespace query",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "done",
+            "query": "  ",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "B"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "done",
+          "query": ""
+        },
+        "actual": {
+          "ids": [
+            "B"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "done",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "done",
+            "query": "  ",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 12,
+        "name": "Clear unknown status",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "archived",
+            "query": "zzz",
+            "clear": true
+          }
+        ],
+        "expected": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "archived",
+            "query": "zzz",
+            "clear": true
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 13,
+        "name": "Substring search",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "te",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": "te"
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": "te"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "te",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 14,
+        "name": "Incomplete task excluded",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "done",
+            "query": "test",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "done",
+          "query": "test"
+        },
+        "actual": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "done",
+          "query": "test"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "done",
+            "query": "test",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 15,
+        "name": "Unknown status with a match",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "deleted",
+            "query": "docs",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "deleted",
+          "query": "docs"
+        },
+        "actual": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "deleted",
+          "query": "docs"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "deleted",
+            "query": "docs",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 16,
+        "name": "Case-insensitive whole title",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "  WRITE DOCS  ",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "A"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "todo",
+          "query": "write docs"
+        },
+        "actual": {
+          "ids": [
+            "A"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "todo",
+          "query": "write docs"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "  WRITE DOCS  ",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      }
+    ]
+  },
+  "testsOnStarter": {
+    "total": 6,
+    "passed": 2,
+    "exit": 0,
+    "ms": 982,
+    "rows": [
+      {
+        "id": 1,
+        "name": "Show all",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 2,
+        "name": "Todo and routes have no overlap",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "routes",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "todo",
+          "query": "routes"
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "todo",
+          "query": "routes"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "routes",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": false,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": false
+      },
+      {
+        "id": 3,
+        "name": "Intersect status and normalized substring in source order",
+        "args": [
+          [
+            {
+              "id": "D",
+              "title": "Test Routes",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            },
+            {
+              "id": "A",
+              "title": "ROUTE docs",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "  rOuT  ",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "D",
+            "A"
+          ],
+          "count": 2,
+          "empty": false,
+          "status": "todo",
+          "query": "rout"
+        },
+        "actual": {
+          "ids": [
+            "D",
+            "B",
+            "C",
+            "A"
+          ],
+          "count": 4,
+          "empty": false,
+          "status": "todo",
+          "query": "rout"
+        },
+        "after": [
+          [
+            {
+              "id": "D",
+              "title": "Test Routes",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            },
+            {
+              "id": "A",
+              "title": "ROUTE docs",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "  rOuT  ",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": false,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": false
+      },
+      {
+        "id": 4,
+        "name": "Clear resets both filters",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "routes",
+            "clear": true
+          }
+        ],
+        "expected": {
+          "ids": [
+            "A",
+            "B"
+          ],
+          "count": 2,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B"
+          ],
+          "count": 2,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "routes",
+            "clear": true
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 5,
+        "name": "All statuses still respect the query",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "routes",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "B"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "all",
+          "query": "routes"
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B"
+          ],
+          "count": 2,
+          "empty": false,
+          "status": "all",
+          "query": "routes"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "routes",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": false,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": false
+      },
+      {
+        "id": 6,
+        "name": "Unknown status with empty query",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            }
+          ],
+          {
+            "status": "unknown",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "unknown",
+          "query": ""
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B"
+          ],
+          "count": 2,
+          "empty": false,
+          "status": "unknown",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            }
+          ],
+          {
+            "status": "unknown",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": false,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": false
+      }
+    ]
+  },
+  "testsOnFinal": {
+    "total": 6,
+    "passed": 6,
+    "exit": 0,
+    "ms": 917,
+    "rows": [
+      {
+        "id": 1,
+        "name": "Show all",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B",
+            "C"
+          ],
+          "count": 3,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 2,
+        "name": "Todo and routes have no overlap",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "routes",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "todo",
+          "query": "routes"
+        },
+        "actual": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "todo",
+          "query": "routes"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "routes",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 3,
+        "name": "Intersect status and normalized substring in source order",
+        "args": [
+          [
+            {
+              "id": "D",
+              "title": "Test Routes",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            },
+            {
+              "id": "A",
+              "title": "ROUTE docs",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "  rOuT  ",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "D",
+            "A"
+          ],
+          "count": 2,
+          "empty": false,
+          "status": "todo",
+          "query": "rout"
+        },
+        "actual": {
+          "ids": [
+            "D",
+            "A"
+          ],
+          "count": 2,
+          "empty": false,
+          "status": "todo",
+          "query": "rout"
+        },
+        "after": [
+          [
+            {
+              "id": "D",
+              "title": "Test Routes",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            },
+            {
+              "id": "C",
+              "title": "Test filters",
+              "status": "todo"
+            },
+            {
+              "id": "A",
+              "title": "ROUTE docs",
+              "status": "todo"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "  rOuT  ",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 4,
+        "name": "Clear resets both filters",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "routes",
+            "clear": true
+          }
+        ],
+        "expected": {
+          "ids": [
+            "A",
+            "B"
+          ],
+          "count": 2,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "actual": {
+          "ids": [
+            "A",
+            "B"
+          ],
+          "count": 2,
+          "empty": false,
+          "status": "all",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            }
+          ],
+          {
+            "status": "todo",
+            "query": "routes",
+            "clear": true
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 5,
+        "name": "All statuses still respect the query",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "routes",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [
+            "B"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "all",
+          "query": "routes"
+        },
+        "actual": {
+          "ids": [
+            "B"
+          ],
+          "count": 1,
+          "empty": false,
+          "status": "all",
+          "query": "routes"
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            }
+          ],
+          {
+            "status": "all",
+            "query": "routes",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      },
+      {
+        "id": 6,
+        "name": "Unknown status with empty query",
+        "args": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            }
+          ],
+          {
+            "status": "unknown",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "expected": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "unknown",
+          "query": ""
+        },
+        "actual": {
+          "ids": [],
+          "count": 0,
+          "empty": true,
+          "status": "unknown",
+          "query": ""
+        },
+        "after": [
+          [
+            {
+              "id": "A",
+              "title": "Write docs",
+              "status": "todo"
+            },
+            {
+              "id": "B",
+              "title": "Review routes",
+              "status": "done"
+            }
+          ],
+          {
+            "status": "unknown",
+            "query": "",
+            "clear": false
+          }
+        ],
+        "exception": null,
+        "checks": {
+          "inputUnchanged": true,
+          "expected": true,
+          "noException": true,
+          "countAndEmpty": true,
+          "sourceOrder": true
+        },
+        "pass": true
+      }
+    ]
+  }
+}

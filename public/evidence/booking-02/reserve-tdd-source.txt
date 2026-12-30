@@ -1,0 +1,15 @@
+function reserve(state, request) {
+  const {id, count} = request ?? {};
+  if (typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,32}$/.test(id) ||
+      !Number.isSafeInteger(count) || count <= 0) {
+    return {status: 'invalid', state};
+  }
+  const match = state.reservations.find(row => row.id === id);
+  if (match) return {status: match.count === count ? 'duplicate' : 'conflict', state};
+  if (count > state.remaining) return {status: 'unavailable', state};
+  const next = {
+    remaining: state.remaining - count,
+    reservations: [...state.reservations, {id, count}]
+  };
+  return {status: 'accepted', state: next};
+}

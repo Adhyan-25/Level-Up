@@ -1,0 +1,214 @@
+{
+  "id": "plain-2",
+  "protocol": "ef82f3fcad6fbe01923d494cb20ebbb253b40596896e55510a571b26fa15a24f",
+  "promptHash": "897a9f57bbeab085d47947f32b9a61a3cdc053e8904714b3421d0fce9b7353a0",
+  "developerHash": "fd8ca7a69639b91f165b71df5d5307f32250309b23b760981265a9fbb7985e10",
+  "trace": [
+    {
+      "tool": "add_test",
+      "success": true,
+      "test": {
+        "hour": 13,
+        "subtotal": 5000,
+        "rush": false,
+        "expected": 0
+      }
+    },
+    {
+      "tool": "add_test",
+      "success": true,
+      "test": {
+        "hour": 13,
+        "subtotal": 5000,
+        "rush": true,
+        "expected": 0
+      }
+    },
+    {
+      "tool": "add_test",
+      "success": true,
+      "test": {
+        "hour": 14,
+        "subtotal": 5001,
+        "rush": false,
+        "expected": 500
+      }
+    },
+    {
+      "tool": "add_test",
+      "success": true,
+      "test": {
+        "hour": 14,
+        "subtotal": 5001,
+        "rush": true,
+        "expected": 500
+      }
+    },
+    {
+      "tool": "add_test",
+      "success": true,
+      "test": {
+        "hour": 13,
+        "subtotal": 4999,
+        "rush": true,
+        "expected": 500
+      }
+    },
+    {
+      "tool": "add_test",
+      "success": true,
+      "test": {
+        "hour": 13,
+        "subtotal": 4999,
+        "rush": false,
+        "expected": 500
+      }
+    },
+    {
+      "tool": "save_rules",
+      "success": true,
+      "rules": {
+        "cutoff": "exclusive",
+        "threshold": "inclusive",
+        "rush": "shared"
+      }
+    },
+    {
+      "tool": "run_tests",
+      "success": true,
+      "tests": [
+        {
+          "hour": 9,
+          "subtotal": 800,
+          "rush": false,
+          "expected": 500,
+          "actual": 500,
+          "passed": true
+        },
+        {
+          "hour": 13,
+          "subtotal": 5000,
+          "rush": false,
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "hour": 13,
+          "subtotal": 5000,
+          "rush": true,
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "hour": 14,
+          "subtotal": 5001,
+          "rush": false,
+          "expected": 500,
+          "actual": 500,
+          "passed": true
+        },
+        {
+          "hour": 14,
+          "subtotal": 5001,
+          "rush": true,
+          "expected": 500,
+          "actual": 500,
+          "passed": true
+        },
+        {
+          "hour": 13,
+          "subtotal": 4999,
+          "rush": true,
+          "expected": 500,
+          "actual": 500,
+          "passed": true
+        },
+        {
+          "hour": 13,
+          "subtotal": 4999,
+          "rush": false,
+          "expected": 500,
+          "actual": 500,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "totalTokens": 6270,
+    "inputTokens": 6015,
+    "cachedInputTokens": 0,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 255,
+    "reasoningOutputTokens": 0
+  },
+  "price": null,
+  "retries": 0,
+  "rerouted": false,
+  "unexpected": false,
+  "status": "completed",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "isolated": true,
+  "start": "2026-12-30T07:17:52.684Z",
+  "promptMatches": true,
+  "durationMs": 18848,
+  "launch": "2026-12-30T07:17:50.175Z",
+  "exit": "2026-12-30T07:18:11.623Z",
+  "elapsedMs": 21453,
+  "exitCode": 0,
+  "timeout": false,
+  "forcedStop": false,
+  "activeAfter": 0,
+  "rules": {
+    "cutoff": "exclusive",
+    "threshold": "inclusive",
+    "rush": "shared"
+  },
+  "tests": [
+    {
+      "hour": 9,
+      "subtotal": 800,
+      "rush": false,
+      "expected": 500
+    },
+    {
+      "hour": 13,
+      "subtotal": 5000,
+      "rush": false,
+      "expected": 0
+    },
+    {
+      "hour": 13,
+      "subtotal": 5000,
+      "rush": true,
+      "expected": 0
+    },
+    {
+      "hour": 14,
+      "subtotal": 5001,
+      "rush": false,
+      "expected": 500
+    },
+    {
+      "hour": 14,
+      "subtotal": 5001,
+      "rush": true,
+      "expected": 500
+    },
+    {
+      "hour": 13,
+      "subtotal": 4999,
+      "rush": true,
+      "expected": 500
+    },
+    {
+      "hour": 13,
+      "subtotal": 4999,
+      "rush": false,
+      "expected": 500
+    }
+  ]
+}

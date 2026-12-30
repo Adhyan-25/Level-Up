@@ -1,0 +1,6525 @@
+{
+  "kind": "Deterministic fixtures only. No model, skill or workflow intervention was measured.",
+  "node": "v22.23.2",
+  "started": "2026-12-29T12:08:58.721Z",
+  "protocol": "aaf8ad3ec6a9da2cbe633cbb3534b9cebf2c377e41610aacc483a67e9fecc1a5",
+  "mode": "verify",
+  "worker": "Permission-restricted Node subprocess. 20 s timeout, 128 MiB old space, 1 MiB output limit. Reviewed code only.",
+  "reserve": {
+    "before": {
+      "source": "reserve-before.js",
+      "sha256": "83f9c58d92ef6e46bc2430a0e51def4e0374d09de8c28e1e807e3544b6524a34",
+      "exit": 0,
+      "wallMs": 158.129,
+      "total": 35,
+      "passed": 32,
+      "rows": [
+        {
+          "id": 1,
+          "name": "First seat",
+          "group": "Sequence",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "accepted",
+            "state": {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "accepted",
+            "state": {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 2,
+          "name": "Retry with a seat left",
+          "group": "Sequence",
+          "args": [
+            {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r1",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "duplicate",
+            "state": {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "duplicate",
+            "state": {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r1",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 3,
+          "name": "Last seat",
+          "group": "Sequence",
+          "args": [
+            {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 4,
+          "name": "New request after sellout",
+          "group": "Sequence",
+          "args": [
+            {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "unavailable",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "unavailable",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 5,
+          "name": "Change a sold-out booking",
+          "group": "Sequence",
+          "args": [
+            {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r1",
+              "count": 2
+            }
+          ],
+          "expected": {
+            "status": "conflict",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "unavailable",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r1",
+              "count": 2
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": false,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": false
+        },
+        {
+          "id": 6,
+          "name": "Zero count after sellout",
+          "group": "Sequence",
+          "args": [
+            {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r4",
+              "count": 0
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r4",
+              "count": 0
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 7,
+          "name": "Retry after sellout",
+          "group": "Sequence",
+          "args": [
+            {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "duplicate",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "unavailable",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": false,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": false
+        },
+        {
+          "id": 8,
+          "name": "Null request",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            null
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            null
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 9,
+          "name": "Missing ID",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 10,
+          "name": "Null ID",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": null,
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": null,
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 11,
+          "name": "Empty ID",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 12,
+          "name": "Space as ID",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": " ",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": " ",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 13,
+          "name": "Space inside ID",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "x y",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "x y",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 14,
+          "name": "Long ID",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 15,
+          "name": "Non-ASCII ID",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "café",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "café",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 16,
+          "name": "Slash in ID",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "a/b",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "a/b",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 17,
+          "name": "Numeric ID",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": 0,
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": 0,
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 18,
+          "name": "Missing count",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1"
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1"
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 19,
+          "name": "Negative count",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": -1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": -1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 20,
+          "name": "Fractional count",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": 0.5
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": 0.5
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 21,
+          "name": "String count",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": "1"
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": "1"
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 22,
+          "name": "Unsafe count",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": 9007199254740992
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": 9007199254740992
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 23,
+          "name": "Zero count",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": 0
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": 0
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 24,
+          "name": "Boolean count",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": true
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": true
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 25,
+          "name": "Null count",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": null
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": null
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 26,
+          "name": "Valid ID __proto__",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "__proto__",
+              "count": 2
+            }
+          ],
+          "expected": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "__proto__",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "__proto__",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "__proto__",
+              "count": 2
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 27,
+          "name": "Valid ID constructor",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "constructor",
+              "count": 2
+            }
+          ],
+          "expected": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "constructor",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "constructor",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "constructor",
+              "count": 2
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 28,
+          "name": "Valid ID A",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "A",
+              "count": 2
+            }
+          ],
+          "expected": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "A",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "A",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "A",
+              "count": 2
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 29,
+          "name": "Valid ID _",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "_",
+              "count": 2
+            }
+          ],
+          "expected": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "_",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "_",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "_",
+              "count": 2
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 30,
+          "name": "Valid ID -",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "-",
+              "count": 2
+            }
+          ],
+          "expected": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "-",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "-",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "-",
+              "count": 2
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 31,
+          "name": "Valid ID A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_",
+              "count": 2
+            }
+          ],
+          "expected": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_",
+              "count": 2
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 32,
+          "name": "Too many seats",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "a",
+              "count": 3
+            }
+          ],
+          "expected": {
+            "status": "unavailable",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "unavailable",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "a",
+              "count": 3
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 33,
+          "name": "Conflicting quantity",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r1",
+              "count": 2
+            }
+          ],
+          "expected": {
+            "status": "conflict",
+            "state": {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "unavailable",
+            "state": {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r1",
+              "count": 2
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": false,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": false
+        },
+        {
+          "id": 34,
+          "name": "Largest safe request",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r",
+              "count": 9007199254740991
+            }
+          ],
+          "expected": {
+            "status": "unavailable",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "unavailable",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r",
+              "count": 9007199254740991
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 35,
+          "name": "Distinct letter case",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "R1",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "R1",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "R1",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "R1",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        }
+      ]
+    },
+    "after": {
+      "source": "reserve-after.js",
+      "sha256": "826f01a26b9fbeded51293ffae858af03db708580a4a0a9f6a29458fecd3b5dc",
+      "exit": 0,
+      "wallMs": 152.604,
+      "total": 35,
+      "passed": 35,
+      "rows": [
+        {
+          "id": 1,
+          "name": "First seat",
+          "group": "Sequence",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "accepted",
+            "state": {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "accepted",
+            "state": {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 2,
+          "name": "Retry with a seat left",
+          "group": "Sequence",
+          "args": [
+            {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r1",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "duplicate",
+            "state": {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "duplicate",
+            "state": {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r1",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 3,
+          "name": "Last seat",
+          "group": "Sequence",
+          "args": [
+            {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 4,
+          "name": "New request after sellout",
+          "group": "Sequence",
+          "args": [
+            {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "unavailable",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "unavailable",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r3",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 5,
+          "name": "Change a sold-out booking",
+          "group": "Sequence",
+          "args": [
+            {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r1",
+              "count": 2
+            }
+          ],
+          "expected": {
+            "status": "conflict",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "conflict",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r1",
+              "count": 2
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 6,
+          "name": "Zero count after sellout",
+          "group": "Sequence",
+          "args": [
+            {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r4",
+              "count": 0
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r4",
+              "count": 0
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 7,
+          "name": "Retry after sellout",
+          "group": "Sequence",
+          "args": [
+            {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "duplicate",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "duplicate",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "r2",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r2",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 8,
+          "name": "Null request",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            null
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            null
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 9,
+          "name": "Missing ID",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 10,
+          "name": "Null ID",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": null,
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": null,
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 11,
+          "name": "Empty ID",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 12,
+          "name": "Space as ID",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": " ",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": " ",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 13,
+          "name": "Space inside ID",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "x y",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "x y",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 14,
+          "name": "Long ID",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 15,
+          "name": "Non-ASCII ID",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "café",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "café",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 16,
+          "name": "Slash in ID",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "a/b",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "a/b",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 17,
+          "name": "Numeric ID",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": 0,
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": 0,
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 18,
+          "name": "Missing count",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1"
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1"
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 19,
+          "name": "Negative count",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": -1
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": -1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 20,
+          "name": "Fractional count",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": 0.5
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": 0.5
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 21,
+          "name": "String count",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": "1"
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": "1"
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 22,
+          "name": "Unsafe count",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": 9007199254740992
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": 9007199254740992
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 23,
+          "name": "Zero count",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": 0
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": 0
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 24,
+          "name": "Boolean count",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": true
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": true
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 25,
+          "name": "Null count",
+          "group": "Validation",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": null
+            }
+          ],
+          "expected": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "invalid",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r1",
+              "count": null
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 26,
+          "name": "Valid ID __proto__",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "__proto__",
+              "count": 2
+            }
+          ],
+          "expected": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "__proto__",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "__proto__",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "__proto__",
+              "count": 2
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 27,
+          "name": "Valid ID constructor",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "constructor",
+              "count": 2
+            }
+          ],
+          "expected": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "constructor",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "constructor",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "constructor",
+              "count": 2
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 28,
+          "name": "Valid ID A",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "A",
+              "count": 2
+            }
+          ],
+          "expected": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "A",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "A",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "A",
+              "count": 2
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 29,
+          "name": "Valid ID _",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "_",
+              "count": 2
+            }
+          ],
+          "expected": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "_",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "_",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "_",
+              "count": 2
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 30,
+          "name": "Valid ID -",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "-",
+              "count": 2
+            }
+          ],
+          "expected": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "-",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "-",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "-",
+              "count": 2
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 31,
+          "name": "Valid ID A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_",
+              "count": 2
+            }
+          ],
+          "expected": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_",
+                  "count": 2
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_",
+              "count": 2
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 32,
+          "name": "Too many seats",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "a",
+              "count": 3
+            }
+          ],
+          "expected": {
+            "status": "unavailable",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "unavailable",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "a",
+              "count": 3
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 33,
+          "name": "Conflicting quantity",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r1",
+              "count": 2
+            }
+          ],
+          "expected": {
+            "status": "conflict",
+            "state": {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "conflict",
+            "state": {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "r1",
+              "count": 2
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 34,
+          "name": "Largest safe request",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r",
+              "count": 9007199254740991
+            }
+          ],
+          "expected": {
+            "status": "unavailable",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "actual": {
+            "status": "unavailable",
+            "state": {
+              "remaining": 2,
+              "reservations": []
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 2,
+              "reservations": []
+            },
+            {
+              "id": "r",
+              "count": 9007199254740991
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        },
+        {
+          "id": 35,
+          "name": "Distinct letter case",
+          "group": "Boundaries",
+          "args": [
+            {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "R1",
+              "count": 1
+            }
+          ],
+          "expected": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "R1",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "actual": {
+            "status": "accepted",
+            "state": {
+              "remaining": 0,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                },
+                {
+                  "id": "R1",
+                  "count": 1
+                }
+              ]
+            }
+          },
+          "exception": null,
+          "after": [
+            {
+              "remaining": 1,
+              "reservations": [
+                {
+                  "id": "r1",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "id": "R1",
+              "count": 1
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "conserved": true
+          },
+          "pass": true
+        }
+      ]
+    }
+  },
+  "filter": {
+    "before": {
+      "source": "filter-before.js",
+      "sha256": "b59e5e0f8c7dd06f96f8f52c936ed124bf2345592bb1c18a65c4d36388476a52",
+      "exit": 0,
+      "wallMs": 151.6,
+      "total": 16,
+      "passed": 5,
+      "rows": [
+        {
+          "id": 1,
+          "name": "No intersection",
+          "group": "todo",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "routes",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [],
+            "count": 0,
+            "empty": true,
+            "status": "todo",
+            "query": "routes"
+          },
+          "actual": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "todo",
+            "query": "routes"
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "routes",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": false,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": false
+        },
+        {
+          "id": 2,
+          "name": "Trim and ignore case",
+          "group": "todo",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "  TeST  ",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [
+              "C"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "todo",
+            "query": "test"
+          },
+          "actual": {
+            "ids": [
+              "A",
+              "C"
+            ],
+            "count": 2,
+            "empty": false,
+            "status": "todo",
+            "query": "test"
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "  TeST  ",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": false,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": false
+        },
+        {
+          "id": 3,
+          "name": "Completed only",
+          "group": "done",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "done",
+              "query": "",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [
+              "B"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "done",
+            "query": ""
+          },
+          "actual": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "done",
+            "query": ""
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "done",
+              "query": "",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": false,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": false
+        },
+        {
+          "id": 4,
+          "name": "All tasks",
+          "group": "all",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "all",
+              "query": "",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "all",
+            "query": ""
+          },
+          "actual": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "all",
+            "query": ""
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "all",
+              "query": "",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 5,
+          "name": "Clear active filters",
+          "group": "Reset",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "routes",
+              "clear": true
+            }
+          ],
+          "expected": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "all",
+            "query": ""
+          },
+          "actual": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "all",
+            "query": ""
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "routes",
+              "clear": true
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 6,
+          "name": "Unknown status",
+          "group": "archived",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "archived",
+              "query": "",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [],
+            "count": 0,
+            "empty": true,
+            "status": "archived",
+            "query": ""
+          },
+          "actual": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "archived",
+            "query": ""
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "archived",
+              "query": "",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": false,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": false
+        },
+        {
+          "id": 7,
+          "name": "Preserve source order",
+          "group": "todo",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [
+              "A",
+              "C"
+            ],
+            "count": 2,
+            "empty": false,
+            "status": "todo",
+            "query": ""
+          },
+          "actual": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "todo",
+            "query": ""
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": false,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": false
+        },
+        {
+          "id": 8,
+          "name": "Search all titles",
+          "group": "all",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "all",
+              "query": "docs",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [
+              "A"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "all",
+            "query": "docs"
+          },
+          "actual": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "all",
+            "query": "docs"
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "all",
+              "query": "docs",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": false,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": false
+        },
+        {
+          "id": 9,
+          "name": "Completed route review",
+          "group": "done",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "done",
+              "query": "  RoUtEs  ",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [
+              "B"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "done",
+            "query": "routes"
+          },
+          "actual": {
+            "ids": [
+              "B"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "done",
+            "query": "routes"
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "done",
+              "query": "  RoUtEs  ",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 10,
+          "name": "No matching title",
+          "group": "all",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "all",
+              "query": "zzz",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [],
+            "count": 0,
+            "empty": true,
+            "status": "all",
+            "query": "zzz"
+          },
+          "actual": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "all",
+            "query": "zzz"
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "all",
+              "query": "zzz",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": false,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": false
+        },
+        {
+          "id": 11,
+          "name": "Whitespace query",
+          "group": "done",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "done",
+              "query": "  ",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [
+              "B"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "done",
+            "query": ""
+          },
+          "actual": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "done",
+            "query": ""
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "done",
+              "query": "  ",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": false,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": false
+        },
+        {
+          "id": 12,
+          "name": "Clear unknown status",
+          "group": "Reset",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "archived",
+              "query": "zzz",
+              "clear": true
+            }
+          ],
+          "expected": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "all",
+            "query": ""
+          },
+          "actual": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "all",
+            "query": ""
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "archived",
+              "query": "zzz",
+              "clear": true
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 13,
+          "name": "Substring search",
+          "group": "all",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "all",
+              "query": "te",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "all",
+            "query": "te"
+          },
+          "actual": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "all",
+            "query": "te"
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "all",
+              "query": "te",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 14,
+          "name": "Incomplete task excluded",
+          "group": "done",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "done",
+              "query": "test",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [],
+            "count": 0,
+            "empty": true,
+            "status": "done",
+            "query": "test"
+          },
+          "actual": {
+            "ids": [
+              "B",
+              "C"
+            ],
+            "count": 2,
+            "empty": false,
+            "status": "done",
+            "query": "test"
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "done",
+              "query": "test",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": false,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": false
+        },
+        {
+          "id": 15,
+          "name": "Unknown status with a match",
+          "group": "deleted",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "deleted",
+              "query": "docs",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [],
+            "count": 0,
+            "empty": true,
+            "status": "deleted",
+            "query": "docs"
+          },
+          "actual": {
+            "ids": [
+              "A"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "deleted",
+            "query": "docs"
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "deleted",
+              "query": "docs",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": false,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": false
+        },
+        {
+          "id": 16,
+          "name": "Case-insensitive whole title",
+          "group": "todo",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "  WRITE DOCS  ",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [
+              "A"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "todo",
+            "query": "write docs"
+          },
+          "actual": {
+            "ids": [
+              "A",
+              "C"
+            ],
+            "count": 2,
+            "empty": false,
+            "status": "todo",
+            "query": "write docs"
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "  WRITE DOCS  ",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": false,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": false
+        }
+      ]
+    },
+    "after": {
+      "source": "filter-after.js",
+      "sha256": "b152625a58b234ba520d012efa4b5f94b2c234560f557ea62dd65cb40ba4727b",
+      "exit": 0,
+      "wallMs": 163.019,
+      "total": 16,
+      "passed": 16,
+      "rows": [
+        {
+          "id": 1,
+          "name": "No intersection",
+          "group": "todo",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "routes",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [],
+            "count": 0,
+            "empty": true,
+            "status": "todo",
+            "query": "routes"
+          },
+          "actual": {
+            "ids": [],
+            "count": 0,
+            "empty": true,
+            "status": "todo",
+            "query": "routes"
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "routes",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 2,
+          "name": "Trim and ignore case",
+          "group": "todo",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "  TeST  ",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [
+              "C"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "todo",
+            "query": "test"
+          },
+          "actual": {
+            "ids": [
+              "C"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "todo",
+            "query": "test"
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "  TeST  ",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 3,
+          "name": "Completed only",
+          "group": "done",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "done",
+              "query": "",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [
+              "B"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "done",
+            "query": ""
+          },
+          "actual": {
+            "ids": [
+              "B"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "done",
+            "query": ""
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "done",
+              "query": "",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 4,
+          "name": "All tasks",
+          "group": "all",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "all",
+              "query": "",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "all",
+            "query": ""
+          },
+          "actual": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "all",
+            "query": ""
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "all",
+              "query": "",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 5,
+          "name": "Clear active filters",
+          "group": "Reset",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "routes",
+              "clear": true
+            }
+          ],
+          "expected": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "all",
+            "query": ""
+          },
+          "actual": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "all",
+            "query": ""
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "routes",
+              "clear": true
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 6,
+          "name": "Unknown status",
+          "group": "archived",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "archived",
+              "query": "",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [],
+            "count": 0,
+            "empty": true,
+            "status": "archived",
+            "query": ""
+          },
+          "actual": {
+            "ids": [],
+            "count": 0,
+            "empty": true,
+            "status": "archived",
+            "query": ""
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "archived",
+              "query": "",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 7,
+          "name": "Preserve source order",
+          "group": "todo",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [
+              "A",
+              "C"
+            ],
+            "count": 2,
+            "empty": false,
+            "status": "todo",
+            "query": ""
+          },
+          "actual": {
+            "ids": [
+              "A",
+              "C"
+            ],
+            "count": 2,
+            "empty": false,
+            "status": "todo",
+            "query": ""
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 8,
+          "name": "Search all titles",
+          "group": "all",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "all",
+              "query": "docs",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [
+              "A"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "all",
+            "query": "docs"
+          },
+          "actual": {
+            "ids": [
+              "A"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "all",
+            "query": "docs"
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "all",
+              "query": "docs",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 9,
+          "name": "Completed route review",
+          "group": "done",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "done",
+              "query": "  RoUtEs  ",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [
+              "B"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "done",
+            "query": "routes"
+          },
+          "actual": {
+            "ids": [
+              "B"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "done",
+            "query": "routes"
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "done",
+              "query": "  RoUtEs  ",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 10,
+          "name": "No matching title",
+          "group": "all",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "all",
+              "query": "zzz",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [],
+            "count": 0,
+            "empty": true,
+            "status": "all",
+            "query": "zzz"
+          },
+          "actual": {
+            "ids": [],
+            "count": 0,
+            "empty": true,
+            "status": "all",
+            "query": "zzz"
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "all",
+              "query": "zzz",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 11,
+          "name": "Whitespace query",
+          "group": "done",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "done",
+              "query": "  ",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [
+              "B"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "done",
+            "query": ""
+          },
+          "actual": {
+            "ids": [
+              "B"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "done",
+            "query": ""
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "done",
+              "query": "  ",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 12,
+          "name": "Clear unknown status",
+          "group": "Reset",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "archived",
+              "query": "zzz",
+              "clear": true
+            }
+          ],
+          "expected": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "all",
+            "query": ""
+          },
+          "actual": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "all",
+            "query": ""
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "archived",
+              "query": "zzz",
+              "clear": true
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 13,
+          "name": "Substring search",
+          "group": "all",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "all",
+              "query": "te",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "all",
+            "query": "te"
+          },
+          "actual": {
+            "ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "count": 3,
+            "empty": false,
+            "status": "all",
+            "query": "te"
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "all",
+              "query": "te",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 14,
+          "name": "Incomplete task excluded",
+          "group": "done",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "done",
+              "query": "test",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [],
+            "count": 0,
+            "empty": true,
+            "status": "done",
+            "query": "test"
+          },
+          "actual": {
+            "ids": [],
+            "count": 0,
+            "empty": true,
+            "status": "done",
+            "query": "test"
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "done",
+              "query": "test",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 15,
+          "name": "Unknown status with a match",
+          "group": "deleted",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "deleted",
+              "query": "docs",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [],
+            "count": 0,
+            "empty": true,
+            "status": "deleted",
+            "query": "docs"
+          },
+          "actual": {
+            "ids": [],
+            "count": 0,
+            "empty": true,
+            "status": "deleted",
+            "query": "docs"
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "deleted",
+              "query": "docs",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        },
+        {
+          "id": 16,
+          "name": "Case-insensitive whole title",
+          "group": "todo",
+          "args": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "  WRITE DOCS  ",
+              "clear": false
+            }
+          ],
+          "expected": {
+            "ids": [
+              "A"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "todo",
+            "query": "write docs"
+          },
+          "actual": {
+            "ids": [
+              "A"
+            ],
+            "count": 1,
+            "empty": false,
+            "status": "todo",
+            "query": "write docs"
+          },
+          "exception": null,
+          "after": [
+            [
+              {
+                "id": "A",
+                "title": "Write docs",
+                "status": "todo"
+              },
+              {
+                "id": "B",
+                "title": "Review routes",
+                "status": "done"
+              },
+              {
+                "id": "C",
+                "title": "Test filters",
+                "status": "todo"
+              }
+            ],
+            {
+              "status": "todo",
+              "query": "  WRITE DOCS  ",
+              "clear": false
+            }
+          ],
+          "checks": {
+            "inputUnchanged": true,
+            "expected": true,
+            "noException": true,
+            "countAndEmpty": true,
+            "sourceOrder": true
+          },
+          "pass": true
+        }
+      ]
+    }
+  },
+  "completed": "2026-12-29T12:08:59.368Z"
+}

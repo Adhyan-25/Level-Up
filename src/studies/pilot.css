@@ -1,0 +1,103 @@
+/* The comparison stays in place while the evidence and preview change. */
+#frontend .intro {padding:22px 0}
+#frontend .intro h1 {font-size:clamp(35px,3.65vw,56px);letter-spacing:-.052em}
+#frontend .art {width:clamp(190px,21vw,295px)}
+#frontend .tag {background:#f7f2df;color:#60522f;border-color:#b5a779}
+.toolbar {padding-block:17px}
+.panelhead {height:50px}
+.observation {border-top:1px solid var(--line);padding:13px 17px 16px;color:#414539;font-size:15px;line-height:1.5}
+.context {margin:20px 0 17px}
+.result {align-items:center}
+.flag {background:var(--lime)}
+.jump {display:inline-flex;align-items:center;gap:7px;min-height:42px;font-weight:650;white-space:nowrap;margin-left:auto;padding:0 12px;border:1px solid var(--ink);background:var(--milk);font-size:14px}
+#proof {scroll-margin-top:12px}
+#proof .inside {padding:0 clamp(14px,3vw,34px) 32px;max-width:1120px}
+.receipt-nav,.copyline,.switcher,.dialogfoot {display:flex;align-items:center}
+.receipt-nav {background:var(--milk);padding-top:10px;gap:4px 16px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.receipt-nav button {padding:12px 6px;color:var(--soft);font-size:15px;font-weight:560;border-bottom:4px solid transparent}
+.receipt-nav button[aria-pressed=true] {color:var(--ink);border-color:#95c62b;font-weight:700}
+#proof h2 {margin-top:22px}
+#proof .tablebox {margin-top:15px}
+#proof #follow h3 {font-size:19px}
+#follow table td {white-space:nowrap;font-family:var(--mono)}
+#follow table th {min-width:98px}
+.copyline {gap:12px;flex-wrap:wrap;margin:18px 0 12px}
+.copyline button,.dialogfoot button {border:1px solid var(--ink);font-weight:600;font-size:14px;padding:10px 14px}
+#manual-copy {width:100%;padding:14px;font:14px/1.6 var(--mono)}
+#copy-message {font-size:14px;color:#365617}
+dialog {width:min(96vw,1284px);max-height:96dvh;overflow:auto}
+dialog.portrait {width:min(96vw,540px)}
+.dialoghead {min-height:49px}
+.dialoghead #close {flex:none}
+.switcher {padding:8px 12px;justify-content:center;border-bottom:1px solid var(--ink);gap:3px;background:var(--paper)}
+.switcher button {font-weight:630;font-size:14px;padding:10px 17px;line-height:1.25;border:1px solid transparent}
+.switcher button[aria-pressed=true] {background:var(--lime);border-color:var(--ink)}
+.large {display:flex;align-items:center;justify-content:center;background:#ececdf;max-height:calc(96dvh - 177px);overflow:auto;overscroll-behavior:contain}
+.large img {display:block;max-width:100%;max-height:calc(96dvh - 177px);height:auto;width:auto;flex:none;object-fit:contain}
+.large.native {align-items:flex-start;justify-content:flex-start}
+.large.native img {margin:auto;max-height:none;max-width:none;width:1280px;height:auto}
+.portrait .large.native img {width:390px}
+.large:focus-visible {outline:3px solid #5e46c2;outline-offset:-3px}
+.dialogfoot {gap:18px;justify-content:flex-end;border-top:1px solid var(--ink);padding:5px 17px;min-height:54px}
+.dialogfoot .hint {font:13px var(--mono);color:var(--soft);margin-right:auto}
+.dialogfoot button {padding:7px 13px;min-height:37px}
+#open-file {border:0;min-height:38px}
+@media (hover:hover) {
+ .jump:hover,.copyline button:hover,.dialogfoot button:hover,.switcher button[aria-pressed=false]:hover,.receipt-nav button:hover {background:#e4f3bb}
+}
+@media (max-width:820px){
+ #frontend .art {width:165px}
+ .result {align-items:flex-start;flex-wrap:wrap;gap:10px}
+ .result p {flex:1 1 calc(100% - 35px)}
+ .jump {margin-left:32px}
+ .observation {font-size:14px;padding:12px}
+ .receipt-nav {gap:3px 9px}
+}
+@media (max-width:690px){
+ #frontend .intro {padding:18px 0}
+ #frontend .intro h1 {font-size:clamp(30px,7.8vw,39px)}
+ .toolbar {padding:14px 0 8px}
+ .receipt-nav {display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:10px 0}
+ .receipt-nav button {font-size:13px;line-height:1.25;min-height:44px;padding:5px;border:1px solid var(--line)}
+ .receipt-nav button[aria-pressed=true] {background:var(--lime);border-color:var(--ink)}
+ .dialoghead {font-size:13px}
+ .switcher {padding:7px 5px}
+ .switcher button {font-size:13px;padding:10px 6px;flex:auto;min-height:42px}
+ .dialogfoot .hint {display:none}
+ .dialogfoot {justify-content:space-between;gap:9px}
+ .dialogfoot button {font-size:13px;min-height:40px}
+ .copyline {gap:8px}
+ .copyline button {font-size:13px;flex:1;min-height:52px;padding:6px}
+ .mobile .shot img {max-width:min(390px,100%)}
+ #follow table th {min-width:80px}
+}
+@media (max-width:380px){
+ .switcher button {font-size:12px;padding:9px 4px}
+ .dialoghead {font-size:12px}
+ .receipt-nav button {font-size:12px}
+}
+@media (max-height:450px){
+ .large,.large img {max-height:max(155px,calc(96dvh - 167px))}
+ .switcher {padding:2px}
+ .dialoghead {min-height:42px;padding-block:1px}
+ .dialogfoot {min-height:44px;padding-block:2px}
+}
+@media (max-width:560px){
+  #follow table {table-layout:fixed}
+  #follow table th,#follow table td {min-width:0;white-space:normal;padding:10px 4px;font-size:13px}
+  #follow table td {font-size:12px}
+  #follow table th:first-child {width:26%}
+  #follow table th:last-child {width:26%}
+  #follow .ratio {display:block;white-space:nowrap}
+  #follow .between {display:none}
+  #follow .ratio+.between+.ratio {color:#5836a0;margin-top:4px}
+  #follow th:not(:first-child),#follow td {text-align:center}
+  #gates table th,#gates table td,#usage table th,#usage table td {padding:10px 5px}
+  #gates table .state {white-space:normal}
+}
+@media (max-width:370px){
+  #follow table td,#follow table th {padding-inline:2px;font-size:12px}
+  #usage table td {font-size:12px}
+  #gates table th,#gates table td,#usage table th,#usage table td {padding-inline:3px;font-size:12px;overflow-wrap:anywhere}
+}
+

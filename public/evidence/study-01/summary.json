@@ -1,0 +1,184 @@
+{
+  "reserve-default": {
+    "id": "reserve-default",
+    "status": "partial",
+    "model": null,
+    "effort": null,
+    "total": 35,
+    "starterPassed": 32,
+    "passed": 35,
+    "fixed": [
+      5,
+      7,
+      33
+    ],
+    "regressions": [],
+    "tests": 9,
+    "testBefore": 7,
+    "testAfter": 9,
+    "observed": null,
+    "skillRead": null,
+    "agentsInjected": false,
+    "elapsedMs": null,
+    "usage": null,
+    "cost": null,
+    "tools": null,
+    "production": {
+      "bytes": 619,
+      "lines": 15
+    },
+    "testFile": {
+      "bytes": 2410,
+      "lines": 67
+    },
+    "verified": "2026-12-29T12:31:43.548Z",
+    "launchToVerifiedMs": null
+  },
+  "reserve-tdd": {
+    "id": "reserve-tdd",
+    "status": "ready",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "total": 35,
+    "starterPassed": 32,
+    "passed": 35,
+    "fixed": [
+      5,
+      7,
+      33
+    ],
+    "regressions": [],
+    "tests": 5,
+    "testBefore": 3,
+    "testAfter": 5,
+    "observed": [
+      "Same count is duplicate when full",
+      "Changed count is conflict when full"
+    ],
+    "skillRead": true,
+    "agentsInjected": false,
+    "elapsedMs": 49672,
+    "usage": {
+      "totalTokens": 16247,
+      "inputTokens": 15075,
+      "cachedInputTokens": 11647,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 1172,
+      "reasoningOutputTokens": 0
+    },
+    "cost": null,
+    "tools": 7,
+    "production": {
+      "bytes": 619,
+      "lines": 15
+    },
+    "testFile": {
+      "bytes": 1632,
+      "lines": 71
+    },
+    "verified": "2026-12-29T12:31:49.841Z",
+    "launchToVerifiedMs": 105789
+  },
+  "filter-agents": {
+    "id": "filter-agents",
+    "status": "ready",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "total": 16,
+    "starterPassed": 5,
+    "passed": 16,
+    "fixed": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      10,
+      11,
+      14,
+      15,
+      16
+    ],
+    "regressions": [],
+    "tests": 6,
+    "testBefore": 2,
+    "testAfter": 6,
+    "observed": [
+      "Todo and routes have no overlap"
+    ],
+    "skillRead": false,
+    "agentsInjected": true,
+    "elapsedMs": 59921,
+    "usage": {
+      "totalTokens": 13391,
+      "inputTokens": 11837,
+      "cachedInputTokens": 8056,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 1554,
+      "reasoningOutputTokens": 0
+    },
+    "cost": null,
+    "tools": 7,
+    "production": {
+      "bytes": 474,
+      "lines": 10
+    },
+    "testFile": {
+      "bytes": 2330,
+      "lines": 72
+    },
+    "verified": "2026-12-29T12:32:43.481Z",
+    "launchToVerifiedMs": 109568
+  },
+  "filter-default": {
+    "id": "filter-default",
+    "status": "ready",
+    "model": "gpt-6.3-astra",
+    "effort": "medium",
+    "total": 16,
+    "starterPassed": 5,
+    "passed": 16,
+    "fixed": [
+      1,
+      2,
+      3,
+      6,
+      7,
+      8,
+      10,
+      11,
+      14,
+      15,
+      16
+    ],
+    "regressions": [],
+    "tests": 6,
+    "testBefore": 2,
+    "testAfter": 6,
+    "observed": [],
+    "skillRead": false,
+    "agentsInjected": false,
+    "elapsedMs": 54406,
+    "usage": {
+      "totalTokens": 7950,
+      "inputTokens": 6681,
+      "cachedInputTokens": 3557,
+      "cacheWriteInputTokens": 0,
+      "outputTokens": 1269,
+      "reasoningOutputTokens": 0
+    },
+    "cost": null,
+    "tools": 5,
+    "production": {
+      "bytes": 474,
+      "lines": 10
+    },
+    "testFile": {
+      "bytes": 2531,
+      "lines": 95
+    },
+    "verified": "2026-12-29T12:33:03.025Z",
+    "launchToVerifiedMs": 68981
+  }
+}

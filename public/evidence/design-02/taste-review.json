@@ -1,0 +1,1 @@
+{"sha256": "441caae5c6a9824538567a984d031e05deb3d80749b71ae97e2ae018bbc794c5", "safe": true, "notes": "Inspected saved CSS. Local gradients, layout and system fonts only. The model turn failed after the tool wrote this stylesheet. Grade the artifact only."}

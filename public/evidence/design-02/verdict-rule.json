@@ -1,0 +1,13 @@
+{
+  "defined": "2026-12-29T12:49:57Z",
+  "purpose": "Would I use this guidance again on this directory? One observation per version. A qualitative recommendation, not a statistical ranking.",
+  "eligibility": "Same user prompt, model, effort, tool and budget. All 18 browser checks must pass for a positive recommendation. An incomplete check withholds endorsement. An incomplete baseline prevents direct ranking.",
+  "opinion": "Inspect the desktop and phone screenshots under shuffled letters without names, timings or usage. Give 0 for a clear usability problem, 1 for a workable result and 2 for a particularly clear result on each dimension.",
+  "dimensions": [
+    "Hierarchy and first action",
+    "Search and filter clarity",
+    "Workshop title and availability scanability",
+    "Responsive composition"
+  ],
+  "decision": "Worth it for this task if eligible and the default fails, or if both are eligible and the visual review improves by at least two points out of eight. Otherwise no demonstrated reason to switch. Review time and token counts separately. No extrapolation to full plugin workflows."
+}

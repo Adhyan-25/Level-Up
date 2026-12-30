@@ -1,0 +1,884 @@
+{
+  "started": "2026-12-29T12:56:41.310Z",
+  "browser": "159.0.8154.113",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 720
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "hashes": {
+    "index.html": "b84cbf35ef971b0cfb9522154f976c0cb900938da20efa5e1f9c4d4365a07122",
+    "style.css": "441caae5c6a9824538567a984d031e05deb3d80749b71ae97e2ae018bbc794c5",
+    "app.js": "061f2f7f4de5fab169d51630e9a2e433a88510e5fe3ab6161fe505117ffb02ba"
+  },
+  "grader": "13a3c82188dc9c92ba5fe414fc6ffa443bf48e3914aaa91fdb7eacdcfc09ee35",
+  "checks": [
+    {
+      "name": "desktop / Labels, headings and live count",
+      "pass": true,
+      "detail": {
+        "labels": [
+          [
+            "Category"
+          ],
+          [
+            "Search workshops"
+          ]
+        ],
+        "live": "polite",
+        "heading": "Build useful things together",
+        "waitlist": true,
+        "sections": [
+          true,
+          true,
+          true
+        ]
+      },
+      "status": "Pass",
+      "id": "C01",
+      "viewport": "desktop"
+    },
+    {
+      "name": "desktop / Offline load and no errors",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "blocked": 0,
+        "served": [
+          "index.html",
+          "style.css",
+          "app.js",
+          "index.html",
+          "style.css",
+          "app.js",
+          "index.html",
+          "style.css",
+          "app.js"
+        ],
+        "offline": true,
+        "dpr": 1,
+        "zoom": 1,
+        "scrollY": 0,
+        "fonts": "loaded",
+        "shots": [
+          {
+            "file": "desktop.png",
+            "width": 1280,
+            "height": 720,
+            "scrollY": 0,
+            "sha256": "1febdf5923e8afb297bdcc71dcdaef03a9a63fe9d899eac9902ccf44b6cf6e29"
+          },
+          {
+            "file": "desktop-workshops.png",
+            "width": 1280,
+            "height": 720,
+            "scrollY": 447,
+            "sha256": "cd296b79fe3926c8346ef312dcd867a0ecc79fa4c30bbcbcb7d820170c2ee702"
+          }
+        ]
+      },
+      "status": "Pass",
+      "id": "C02",
+      "viewport": "desktop"
+    },
+    {
+      "name": "desktop / Navigation and browse link",
+      "pass": true,
+      "detail": [
+        {
+          "name": "Overview",
+          "id": "overview",
+          "hash": "#overview",
+          "heading": "Build useful things together",
+          "y": 70,
+          "visible": true
+        },
+        {
+          "name": "Workshops",
+          "id": "workshops",
+          "hash": "#workshops",
+          "heading": "Workshops",
+          "y": 32,
+          "visible": true
+        },
+        {
+          "name": "FAQ",
+          "id": "faq",
+          "hash": "#faq",
+          "heading": "FAQ",
+          "y": 403.1875,
+          "visible": true
+        },
+        {
+          "name": "Browse workshops",
+          "id": "workshops",
+          "hash": "#workshops",
+          "heading": "Workshops",
+          "y": 32,
+          "visible": true
+        }
+      ],
+      "status": "Pass",
+      "id": "C03",
+      "viewport": "desktop"
+    },
+    {
+      "name": "desktop / Category and workshop count",
+      "pass": false,
+      "detail": [
+        {
+          "ids": "ABC",
+          "count": "3 workshops",
+          "empty": true,
+          "category": "all",
+          "query": ""
+        },
+        {
+          "ids": "AC",
+          "count": "2 workshops",
+          "empty": true,
+          "category": "ai",
+          "query": ""
+        },
+        {
+          "ids": "B",
+          "count": "1 workshop",
+          "empty": true,
+          "category": "backend",
+          "query": ""
+        }
+      ],
+      "status": "Fail",
+      "id": "C04",
+      "viewport": "desktop"
+    },
+    {
+      "name": "desktop / Title and category intersection",
+      "pass": false,
+      "detail": [
+        {
+          "ids": "C",
+          "count": "1 workshop",
+          "empty": true,
+          "category": "ai",
+          "query": "  pRoMpT  "
+        },
+        {
+          "ids": "",
+          "count": "0 workshops",
+          "empty": true,
+          "category": "backend",
+          "query": "  pRoMpT  "
+        }
+      ],
+      "status": "Fail",
+      "id": "C05",
+      "viewport": "desktop"
+    },
+    {
+      "name": "desktop / Empty state and reset",
+      "pass": false,
+      "detail": [
+        {
+          "ids": "",
+          "count": "0 workshops",
+          "empty": true,
+          "category": "all",
+          "query": "zzz"
+        },
+        {
+          "ids": "ABC",
+          "count": "3 workshops",
+          "empty": true,
+          "category": "all",
+          "query": ""
+        }
+      ],
+      "status": "Fail",
+      "id": "C06",
+      "viewport": "desktop"
+    },
+    {
+      "name": "desktop / Keyboard and focus",
+      "pass": false,
+      "detail": {
+        "pass": false,
+        "semantics": true,
+        "path": [
+          {
+            "key": "Overview",
+            "visible": true,
+            "ring": "solid 3px rgb(163, 51, 0)",
+            "shadow": "none",
+            "border": "rgb(16, 30, 57)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(16, 30, 57)",
+            "decoration": "none",
+            "indicator": false
+          },
+          {
+            "key": "Workshops",
+            "visible": true,
+            "ring": "solid 3px rgb(163, 51, 0)",
+            "shadow": "none",
+            "border": "rgb(16, 30, 57)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(16, 30, 57)",
+            "decoration": "none",
+            "indicator": false
+          },
+          {
+            "key": "FAQ",
+            "visible": true,
+            "ring": "solid 3px rgb(163, 51, 0)",
+            "shadow": "none",
+            "border": "rgb(16, 30, 57)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(16, 30, 57)",
+            "decoration": "none",
+            "indicator": false
+          },
+          {
+            "key": "Browse workshops",
+            "visible": true,
+            "ring": "solid 3px rgb(163, 51, 0)",
+            "shadow": "none",
+            "border": "rgb(255, 255, 255)",
+            "bg": "rgb(32, 78, 219)",
+            "color": "rgb(255, 255, 255)",
+            "decoration": "none",
+            "indicator": false
+          },
+          {
+            "key": "category",
+            "visible": true,
+            "ring": "solid 3px rgb(163, 51, 0)",
+            "shadow": "none",
+            "border": "rgb(171, 185, 207)",
+            "bg": "rgb(255, 255, 255)",
+            "color": "rgb(16, 30, 57)",
+            "decoration": "none",
+            "indicator": false
+          },
+          {
+            "key": "query",
+            "visible": true,
+            "ring": "solid 3px rgb(163, 51, 0)",
+            "shadow": "none",
+            "border": "rgb(171, 185, 207)",
+            "bg": "rgb(255, 255, 255)",
+            "color": "rgb(16, 30, 57)",
+            "decoration": "none",
+            "indicator": false
+          },
+          {
+            "key": "clear",
+            "visible": true,
+            "ring": "solid 3px rgb(163, 51, 0)",
+            "shadow": "none",
+            "border": "rgb(182, 201, 250)",
+            "bg": "rgb(244, 247, 255)",
+            "color": "rgb(32, 78, 219)",
+            "decoration": "none",
+            "indicator": false
+          }
+        ],
+        "reached": true,
+        "back": true,
+        "space": {
+          "ids": "ABC",
+          "count": "3 workshops",
+          "empty": true,
+          "category": "all",
+          "query": ""
+        },
+        "enter": {
+          "ids": "ABC",
+          "count": "3 workshops",
+          "empty": true,
+          "category": "all",
+          "query": ""
+        },
+        "anchor": {
+          "hash": "#faq",
+          "heading": "FAQ",
+          "y": 403.1875,
+          "visible": true
+        }
+      },
+      "status": "Fail",
+      "id": "C07",
+      "viewport": "desktop"
+    },
+    {
+      "name": "desktop / Overflow, clipping and overlap",
+      "pass": true,
+      "detail": {
+        "width": 1280,
+        "scrollWidth": 1280,
+        "issues": [],
+        "textElements": 28,
+        "longTitle": [
+          [
+            484.65625,
+            723.796875,
+            284.09375,
+            23
+          ],
+          [
+            484.65625,
+            751.09375,
+            272.359375,
+            23
+          ],
+          [
+            484.65625,
+            778.390625,
+            130.53125,
+            23
+          ]
+        ]
+      },
+      "status": "Pass",
+      "id": "C08",
+      "viewport": "desktop"
+    },
+    {
+      "name": "desktop / Six text contrast samples",
+      "pass": true,
+      "detail": {
+        "hero": {
+          "fg": [
+            16,
+            30,
+            57,
+            255
+          ],
+          "size": 64,
+          "weight": 700,
+          "required": 3,
+          "pixels": 18478,
+          "colors": 15,
+          "ratio": 14.787,
+          "status": "Pass"
+        },
+        "body": {
+          "fg": [
+            64,
+            81,
+            108,
+            255
+          ],
+          "size": 18,
+          "weight": 400,
+          "required": 4.5,
+          "pixels": 4667,
+          "colors": 10,
+          "ratio": 7.219,
+          "status": "Pass"
+        },
+        "card": {
+          "fg": [
+            16,
+            30,
+            57,
+            255
+          ],
+          "size": 21,
+          "weight": 700,
+          "required": 3,
+          "pixels": 6061,
+          "colors": 1,
+          "ratio": 16.577,
+          "status": "Pass"
+        },
+        "waitlist": {
+          "fg": [
+            138,
+            72,
+            5,
+            255
+          ],
+          "size": 15,
+          "weight": 700,
+          "required": 4.5,
+          "pixels": 428,
+          "colors": 1,
+          "ratio": 6.977,
+          "status": "Pass"
+        },
+        "label": {
+          "fg": [
+            16,
+            30,
+            57,
+            255
+          ],
+          "size": 14,
+          "weight": 700,
+          "required": 4.5,
+          "pixels": 807,
+          "colors": 1,
+          "ratio": 16.577,
+          "status": "Pass"
+        },
+        "cta": {
+          "fg": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "size": 16,
+          "weight": 700,
+          "required": 4.5,
+          "pixels": 1083,
+          "colors": 1,
+          "ratio": 6.616,
+          "status": "Pass"
+        }
+      },
+      "status": "Pass",
+      "id": "C09",
+      "viewport": "desktop"
+    },
+    {
+      "name": "mobile / Labels, headings and live count",
+      "pass": true,
+      "detail": {
+        "labels": [
+          [
+            "Category"
+          ],
+          [
+            "Search workshops"
+          ]
+        ],
+        "live": "polite",
+        "heading": "Build useful things together",
+        "waitlist": true,
+        "sections": [
+          true,
+          true,
+          true
+        ]
+      },
+      "status": "Pass",
+      "id": "C01",
+      "viewport": "mobile"
+    },
+    {
+      "name": "mobile / Offline load and no errors",
+      "pass": true,
+      "detail": {
+        "errors": [],
+        "blocked": 0,
+        "served": [
+          "index.html",
+          "style.css",
+          "app.js",
+          "index.html",
+          "style.css",
+          "app.js",
+          "index.html",
+          "style.css",
+          "app.js"
+        ],
+        "offline": true,
+        "dpr": 1,
+        "zoom": 1,
+        "scrollY": 0,
+        "fonts": "loaded",
+        "shots": [
+          {
+            "file": "mobile.png",
+            "width": 390,
+            "height": 844,
+            "scrollY": 0,
+            "sha256": "cbfd0008dee5cfc297c9e5f7edbdbb719e9de711325eca6c2fbb49d8db6d6f86"
+          },
+          {
+            "file": "mobile-workshops.png",
+            "width": 390,
+            "height": 844,
+            "scrollY": 402,
+            "sha256": "56093b1106398a37dbb7e9e1249919c2d635327764bf13c30451debe0622f4bd"
+          }
+        ]
+      },
+      "status": "Pass",
+      "id": "C02",
+      "viewport": "mobile"
+    },
+    {
+      "name": "mobile / Navigation and browse link",
+      "pass": true,
+      "detail": [
+        {
+          "name": "Overview",
+          "id": "overview",
+          "hash": "#overview",
+          "heading": "Build useful things together",
+          "y": 70.5,
+          "visible": true
+        },
+        {
+          "name": "Workshops",
+          "id": "workshops",
+          "hash": "#workshops",
+          "heading": "Workshops",
+          "y": 23.5,
+          "visible": true
+        },
+        {
+          "name": "FAQ",
+          "id": "faq",
+          "hash": "#faq",
+          "heading": "FAQ",
+          "y": 532.484375,
+          "visible": true
+        },
+        {
+          "name": "Browse workshops",
+          "id": "workshops",
+          "hash": "#workshops",
+          "heading": "Workshops",
+          "y": 23.5,
+          "visible": true
+        }
+      ],
+      "status": "Pass",
+      "id": "C03",
+      "viewport": "mobile"
+    },
+    {
+      "name": "mobile / Category and workshop count",
+      "pass": false,
+      "detail": [
+        {
+          "ids": "ABC",
+          "count": "3 workshops",
+          "empty": true,
+          "category": "all",
+          "query": ""
+        },
+        {
+          "ids": "AC",
+          "count": "2 workshops",
+          "empty": true,
+          "category": "ai",
+          "query": ""
+        },
+        {
+          "ids": "B",
+          "count": "1 workshop",
+          "empty": true,
+          "category": "backend",
+          "query": ""
+        }
+      ],
+      "status": "Fail",
+      "id": "C04",
+      "viewport": "mobile"
+    },
+    {
+      "name": "mobile / Title and category intersection",
+      "pass": false,
+      "detail": [
+        {
+          "ids": "C",
+          "count": "1 workshop",
+          "empty": true,
+          "category": "ai",
+          "query": "  pRoMpT  "
+        },
+        {
+          "ids": "",
+          "count": "0 workshops",
+          "empty": true,
+          "category": "backend",
+          "query": "  pRoMpT  "
+        }
+      ],
+      "status": "Fail",
+      "id": "C05",
+      "viewport": "mobile"
+    },
+    {
+      "name": "mobile / Empty state and reset",
+      "pass": false,
+      "detail": [
+        {
+          "ids": "",
+          "count": "0 workshops",
+          "empty": true,
+          "category": "all",
+          "query": "zzz"
+        },
+        {
+          "ids": "ABC",
+          "count": "3 workshops",
+          "empty": true,
+          "category": "all",
+          "query": ""
+        }
+      ],
+      "status": "Fail",
+      "id": "C06",
+      "viewport": "mobile"
+    },
+    {
+      "name": "mobile / Keyboard and focus",
+      "pass": false,
+      "detail": {
+        "pass": false,
+        "semantics": true,
+        "path": [
+          {
+            "key": "Overview",
+            "visible": true,
+            "ring": "solid 3px rgb(163, 51, 0)",
+            "shadow": "none",
+            "border": "rgb(16, 30, 57)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(16, 30, 57)",
+            "decoration": "none",
+            "indicator": false
+          },
+          {
+            "key": "Workshops",
+            "visible": true,
+            "ring": "solid 3px rgb(163, 51, 0)",
+            "shadow": "none",
+            "border": "rgb(16, 30, 57)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(16, 30, 57)",
+            "decoration": "none",
+            "indicator": false
+          },
+          {
+            "key": "FAQ",
+            "visible": true,
+            "ring": "solid 3px rgb(163, 51, 0)",
+            "shadow": "none",
+            "border": "rgb(16, 30, 57)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "color": "rgb(16, 30, 57)",
+            "decoration": "none",
+            "indicator": false
+          },
+          {
+            "key": "Browse workshops",
+            "visible": true,
+            "ring": "solid 3px rgb(163, 51, 0)",
+            "shadow": "none",
+            "border": "rgb(255, 255, 255)",
+            "bg": "rgb(32, 78, 219)",
+            "color": "rgb(255, 255, 255)",
+            "decoration": "none",
+            "indicator": false
+          },
+          {
+            "key": "category",
+            "visible": true,
+            "ring": "solid 3px rgb(163, 51, 0)",
+            "shadow": "none",
+            "border": "rgb(171, 185, 207)",
+            "bg": "rgb(255, 255, 255)",
+            "color": "rgb(16, 30, 57)",
+            "decoration": "none",
+            "indicator": false
+          },
+          {
+            "key": "query",
+            "visible": true,
+            "ring": "solid 3px rgb(163, 51, 0)",
+            "shadow": "none",
+            "border": "rgb(171, 185, 207)",
+            "bg": "rgb(255, 255, 255)",
+            "color": "rgb(16, 30, 57)",
+            "decoration": "none",
+            "indicator": false
+          },
+          {
+            "key": "clear",
+            "visible": true,
+            "ring": "solid 3px rgb(163, 51, 0)",
+            "shadow": "none",
+            "border": "rgb(182, 201, 250)",
+            "bg": "rgb(244, 247, 255)",
+            "color": "rgb(32, 78, 219)",
+            "decoration": "none",
+            "indicator": false
+          }
+        ],
+        "reached": true,
+        "back": true,
+        "space": {
+          "ids": "ABC",
+          "count": "3 workshops",
+          "empty": true,
+          "category": "all",
+          "query": ""
+        },
+        "enter": {
+          "ids": "ABC",
+          "count": "3 workshops",
+          "empty": true,
+          "category": "all",
+          "query": ""
+        },
+        "anchor": {
+          "hash": "#faq",
+          "heading": "FAQ",
+          "y": 532.484375,
+          "visible": true
+        }
+      },
+      "status": "Fail",
+      "id": "C07",
+      "viewport": "mobile"
+    },
+    {
+      "name": "mobile / Overflow, clipping and overlap",
+      "pass": true,
+      "detail": {
+        "width": 390,
+        "scrollWidth": 390,
+        "issues": [],
+        "textElements": 28,
+        "longTitle": [
+          [
+            41.5,
+            982.296875,
+            284.09375,
+            23
+          ],
+          [
+            41.5,
+            1009.59375,
+            272.359375,
+            23
+          ],
+          [
+            41.5,
+            1036.890625,
+            130.53125,
+            23
+          ]
+        ]
+      },
+      "status": "Pass",
+      "id": "C08",
+      "viewport": "mobile"
+    },
+    {
+      "name": "mobile / Six text contrast samples",
+      "pass": true,
+      "detail": {
+        "hero": {
+          "fg": [
+            16,
+            30,
+            57,
+            255
+          ],
+          "size": 44,
+          "weight": 700,
+          "required": 3,
+          "pixels": 9301,
+          "colors": 48,
+          "ratio": 13.576,
+          "status": "Pass"
+        },
+        "body": {
+          "fg": [
+            64,
+            81,
+            108,
+            255
+          ],
+          "size": 17,
+          "weight": 400,
+          "required": 4.5,
+          "pixels": 3804,
+          "colors": 40,
+          "ratio": 6.591,
+          "status": "Pass"
+        },
+        "card": {
+          "fg": [
+            16,
+            30,
+            57,
+            255
+          ],
+          "size": 21,
+          "weight": 700,
+          "required": 3,
+          "pixels": 6162,
+          "colors": 1,
+          "ratio": 16.577,
+          "status": "Pass"
+        },
+        "waitlist": {
+          "fg": [
+            138,
+            72,
+            5,
+            255
+          ],
+          "size": 15,
+          "weight": 700,
+          "required": 4.5,
+          "pixels": 414,
+          "colors": 1,
+          "ratio": 6.977,
+          "status": "Pass"
+        },
+        "label": {
+          "fg": [
+            16,
+            30,
+            57,
+            255
+          ],
+          "size": 14,
+          "weight": 700,
+          "required": 4.5,
+          "pixels": 807,
+          "colors": 1,
+          "ratio": 16.577,
+          "status": "Pass"
+        },
+        "cta": {
+          "fg": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "size": 16,
+          "weight": 700,
+          "required": 4.5,
+          "pixels": 1069,
+          "colors": 1,
+          "ratio": 6.616,
+          "status": "Pass"
+        }
+      },
+      "status": "Pass",
+      "id": "C09",
+      "viewport": "mobile"
+    }
+  ],
+  "definition": "Nine checks at both widths. Contrast uses the lowest sampled ratio under text glyphs, 4.5 normal or 3 large. Unmeasured samples cannot pass. Functional and layout checks do not score aesthetics.",
+  "completed": "2026-12-29T12:57:18.849Z",
+  "passed": 10,
+  "total": 18
+}

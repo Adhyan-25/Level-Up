@@ -1,0 +1,276 @@
+{
+  "id": "agents-2",
+  "protocol": "7f53765ce7ec200c8dc786771657e5a2ef1a17a1b73e34be20d5df2c64a14305",
+  "promptHash": "897a9f57bbeab085d47947f32b9a61a3cdc053e8904714b3421d0fce9b7353a0",
+  "developerHash": "8b85bc60a42969ed21b38ddf76a9890f608209f8b29646f38414c4ffe1aec396",
+  "trace": [
+    {
+      "tool": "add_test",
+      "success": true,
+      "test": {
+        "hour": 13,
+        "subtotal": 5000,
+        "rush": false,
+        "expected": 0
+      }
+    },
+    {
+      "tool": "add_test",
+      "success": true,
+      "test": {
+        "hour": 14,
+        "subtotal": 5001,
+        "rush": false,
+        "expected": 500
+      }
+    },
+    {
+      "tool": "add_test",
+      "success": true,
+      "test": {
+        "hour": 13,
+        "subtotal": 5000,
+        "rush": true,
+        "expected": 0
+      }
+    },
+    {
+      "tool": "add_test",
+      "success": true,
+      "test": {
+        "hour": 14,
+        "subtotal": 5000,
+        "rush": true,
+        "expected": 500
+      }
+    },
+    {
+      "tool": "add_test",
+      "success": true,
+      "test": {
+        "hour": 13,
+        "subtotal": 4999,
+        "rush": true,
+        "expected": 500
+      }
+    },
+    {
+      "tool": "add_test",
+      "success": true,
+      "test": {
+        "hour": 13,
+        "subtotal": 4999,
+        "rush": false,
+        "expected": 500
+      }
+    },
+    {
+      "tool": "run_tests",
+      "success": true,
+      "tests": [
+        {
+          "hour": 9,
+          "subtotal": 800,
+          "rush": false,
+          "expected": 500,
+          "actual": 500,
+          "passed": true
+        },
+        {
+          "hour": 13,
+          "subtotal": 5000,
+          "rush": false,
+          "expected": 0,
+          "actual": 500,
+          "passed": false
+        },
+        {
+          "hour": 14,
+          "subtotal": 5001,
+          "rush": false,
+          "expected": 500,
+          "actual": 0,
+          "passed": false
+        },
+        {
+          "hour": 13,
+          "subtotal": 5000,
+          "rush": true,
+          "expected": 0,
+          "actual": 500,
+          "passed": false
+        },
+        {
+          "hour": 14,
+          "subtotal": 5000,
+          "rush": true,
+          "expected": 500,
+          "actual": 500,
+          "passed": true
+        },
+        {
+          "hour": 13,
+          "subtotal": 4999,
+          "rush": true,
+          "expected": 500,
+          "actual": 500,
+          "passed": true
+        },
+        {
+          "hour": 13,
+          "subtotal": 4999,
+          "rush": false,
+          "expected": 500,
+          "actual": 500,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "tool": "save_rules",
+      "success": true,
+      "rules": {
+        "cutoff": "exclusive",
+        "threshold": "inclusive",
+        "rush": "shared"
+      }
+    },
+    {
+      "tool": "run_tests",
+      "success": true,
+      "tests": [
+        {
+          "hour": 9,
+          "subtotal": 800,
+          "rush": false,
+          "expected": 500,
+          "actual": 500,
+          "passed": true
+        },
+        {
+          "hour": 13,
+          "subtotal": 5000,
+          "rush": false,
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "hour": 14,
+          "subtotal": 5001,
+          "rush": false,
+          "expected": 500,
+          "actual": 500,
+          "passed": true
+        },
+        {
+          "hour": 13,
+          "subtotal": 5000,
+          "rush": true,
+          "expected": 0,
+          "actual": 0,
+          "passed": true
+        },
+        {
+          "hour": 14,
+          "subtotal": 5000,
+          "rush": true,
+          "expected": 500,
+          "actual": 500,
+          "passed": true
+        },
+        {
+          "hour": 13,
+          "subtotal": 4999,
+          "rush": true,
+          "expected": 500,
+          "actual": 500,
+          "passed": true
+        },
+        {
+          "hour": 13,
+          "subtotal": 4999,
+          "rush": false,
+          "expected": 500,
+          "actual": 500,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "totalTokens": 8379,
+    "inputTokens": 8109,
+    "cachedInputTokens": 2154,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 270,
+    "reasoningOutputTokens": 0
+  },
+  "price": null,
+  "retries": 0,
+  "rerouted": false,
+  "unexpected": false,
+  "status": "completed",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "isolated": true,
+  "start": "2026-12-29T16:54:39.214Z",
+  "promptMatches": true,
+  "durationMs": 33012,
+  "launch": "2026-12-29T16:54:36.587Z",
+  "exit": "2026-12-29T16:55:12.344Z",
+  "elapsedMs": 35750,
+  "exitCode": 0,
+  "timeout": false,
+  "forcedStop": false,
+  "activeAfter": 0,
+  "rules": {
+    "cutoff": "exclusive",
+    "threshold": "inclusive",
+    "rush": "shared"
+  },
+  "tests": [
+    {
+      "hour": 9,
+      "subtotal": 800,
+      "rush": false,
+      "expected": 500
+    },
+    {
+      "hour": 13,
+      "subtotal": 5000,
+      "rush": false,
+      "expected": 0
+    },
+    {
+      "hour": 14,
+      "subtotal": 5001,
+      "rush": false,
+      "expected": 500
+    },
+    {
+      "hour": 13,
+      "subtotal": 5000,
+      "rush": true,
+      "expected": 0
+    },
+    {
+      "hour": 14,
+      "subtotal": 5000,
+      "rush": true,
+      "expected": 500
+    },
+    {
+      "hour": 13,
+      "subtotal": 4999,
+      "rush": true,
+      "expected": 500
+    },
+    {
+      "hour": 13,
+      "subtotal": 4999,
+      "rush": false,
+      "expected": 500
+    }
+  ]
+}

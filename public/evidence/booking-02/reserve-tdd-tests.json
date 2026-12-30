@@ -1,0 +1,49 @@
+[
+  {
+    "name": "Book a seat",
+    "args": [
+      {
+        "remaining": 2,
+        "reservations": []
+      },
+      {
+        "id": "r1",
+        "count": 1
+      }
+    ],
+    "expected": {
+      "status": "accepted",
+      "state": {
+        "remaining": 1,
+        "reservations": [
+          {
+            "id": "r1",
+            "count": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Changed count conflicts at capacity",
+    "args": [
+      {"remaining": 0, "reservations": [{"id": "r1", "count": 1}]},
+      {"id": "r1", "count": 2}
+    ],
+    "expected": {
+      "status": "conflict",
+      "state": {"remaining": 0, "reservations": [{"id": "r1", "count": 1}]}
+    }
+  },
+  {
+    "name": "Same count is duplicate at capacity",
+    "args": [
+      {"remaining": 0, "reservations": [{"id": "r1", "count": 1}]},
+      {"id": "r1", "count": 1}
+    ],
+    "expected": {
+      "status": "duplicate",
+      "state": {"remaining": 0, "reservations": [{"id": "r1", "count": 1}]}
+    }
+  }
+]

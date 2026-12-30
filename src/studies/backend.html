@@ -1,0 +1,1967 @@
+<section class="page lab" id="backend" aria-label="Backend">
+    <div class="intro" id="booking-02"><div><div class="kicker"><span>Backend / Study 02</span><span class="tag">Pair verified</span></div>
+    <h1>TDD guidance vs. default</h1><p>When a customer changes the seat count on a repeat booking, does test-first guidance help?</p><a class="labJump" data-goto="shipping" href="#research">See all eight shipping runs with TDD and AGENTS.md →</a></div></div>
+    <div class="lab-context"><strong>Same prompt · 35 shared checks</strong><span>GPT-6.3 Astra · Medium · 6 min limit per run · One run each</span></div>
+    <div class="takeaway scoped-yes"><strong>Worth it here <small>Observed time tradeoff</small></strong><p>Both passed 35/35 and tested the failure first. Supplied TDD guidance used 931 more tokens; adjusted elapsed was 29.83 s vs 55.25 s after removing manual review wait. One pair cannot establish a speed advantage; price unknown.</p></div>
+    <div class="run-grid"><article class="run-card" data-run="reserve-default"><div class="run-heading"><i>A</i><h2>Default prompt</h2><span>Recorded</span></div>
+    <div class="run-numbers"><div><b>35<small>/35</small></b><span>Checks passed</span></div><div><b>93.03 s</b><span>Elapsed</span></div><div><b>12,677</b><span>Tokens</span></div></div>
+    <div class="run-facts"><div><span>Tested failure before edit</span><strong>Yes</strong></div><div><span>Model’s own tests</span><code>7/9 → 9/9</code></div><div><span>Excluding review wait</span><code>55.25 s</code></div></div>
+    <p>The default run caught two wrong statuses, both with seats available and at capacity.</p><details class="trace"><summary>Run details <b aria-hidden="true">+</b></summary><ol class="run-log"><li><time>19.66 s</time>Read reserve.js</li><li><time>22.41 s</time>Read tests.json</li><li><time>37.39 s</time>Edit tests.json</li><li><time>40.19 s</time>7/9 passed</li><li><time>47.05 s</time>Edit reserve.js</li><li><time>50.23 s</time>9/9 passed · 37.78 s wait</li></ol>
+    <dl><div><dt>Review wait</dt><dd>37.78 s</dd></div><div><dt>Tools</dt><dd>6 calls · 0 retries</dd></div>
+    <div><dt>Final JS</dt><dd>17 lines · 629 B</dd></div><div><dt>Regressions</dt><dd>0</dd></div></dl>
+    <div class="links"><a href="evidence/booking-02/reserve-default-receipt.json" target="_blank" rel="noopener">Tool record <span aria-hidden="true">↗</span></a><a href="evidence/booking-02/reserve-default-tests.json" target="_blank" rel="noopener">Written tests <span aria-hidden="true">↗</span></a></div></details>
+    <div class="links run-links"><a href="evidence/booking-02/reserve-default-source.txt" target="_blank" rel="noopener">Final code <span aria-hidden="true">↗</span></a><a href="evidence/booking-02/reserve-default-checks.json" target="_blank" rel="noopener">Verification <span aria-hidden="true">↗</span></a></div></article><article class="run-card" data-run="reserve-tdd"><div class="run-heading"><i>B</i><h2>With supplied TDD guidance</h2><span>Recorded</span></div>
+    <div class="run-numbers"><div><b>35<small>/35</small></b><span>Checks passed</span></div><div><b>29.83 s</b><span>Elapsed</span></div><div><b>13,608</b><span>Tokens</span></div></div>
+    <div class="run-facts"><div><span>Tested failure before edit</span><strong>Yes</strong></div><div><span>Model’s own tests</span><code>2/3 → 3/3</code></div><div><span>Excluding review wait</span><code>29.83 s</code></div></div>
+    <p>The guided run caught the wrong status at capacity and preserved same-count retries.</p><details class="trace"><summary>Run details <b aria-hidden="true">+</b></summary><ol class="run-log"><li><time>7.25 s</time>Read reserve.js</li><li><time>9.05 s</time>Read tests.json</li><li><time>16.69 s</time>Edit tests.json</li><li><time>18.48 s</time>2/3 passed</li><li><time>23.81 s</time>Edit reserve.js</li><li><time>25.47 s</time>3/3 passed</li></ol>
+    <dl><div><dt>Review wait</dt><dd>0.00 s</dd></div><div><dt>Tools</dt><dd>6 calls · 0 retries</dd></div>
+    <div><dt>Final JS</dt><dd>15 lines · 619 B</dd></div><div><dt>Regressions</dt><dd>0</dd></div></dl>
+    <div class="links"><a href="evidence/booking-02/reserve-tdd-receipt.json" target="_blank" rel="noopener">Tool record <span aria-hidden="true">↗</span></a><a href="evidence/booking-02/reserve-tdd-tests.json" target="_blank" rel="noopener">Written tests <span aria-hidden="true">↗</span></a></div></details>
+    <div class="links run-links"><a href="evidence/booking-02/reserve-tdd-source.txt" target="_blank" rel="noopener">Final code <span aria-hidden="true">↗</span></a><a href="evidence/booking-02/reserve-tdd-checks.json" target="_blank" rel="noopener">Verification <span aria-hidden="true">↗</span></a></div></article></div>
+    
+    <details class="proof planned"><summary><strong>Prompts and method</strong><span>Study 02</span><b aria-hidden="true">+</b></summary><div class="article">
+    <h2>One prompt, one change</h2><p>Both runs started with the same booking code, one passing test and the same tools. The default ran first. The second received reviewed TDD instructions before the identical user prompt. This measures supplied guidance, not native skill activation or automatic discovery.</p>
+    <p>The starter passed 33 of 35 independent checks. A changed seat count incorrectly returned <code>duplicate</code> instead of <code>conflict</code> with seats left and at capacity. Both fixes corrected both cases. A restricted Node worker ran each reviewed function, and a separate process checked full outputs, seat conservation and input preservation.</p>
+    <p>The model’s own tests were replayed separately against the starter and final code. The tool records confirm that the same failing tests passed after the edits. Each elapsed time includes startup and shutdown. The default run spent 37.781 seconds awaiting approval of its code. The guided fix matched already reviewed code. The adjusted times subtract only the recorded wait. Prices were unavailable.</p>
+    <h3>Identical user prompt</h3><pre>Fix a booking bug in reserve(state, request) in reserve.js. A reservation retried with a changed count can be misclassified. Keep the named pure function and exact output shape. For a valid state, IDs must be 1–32 ASCII letters, digits, underscores or hyphens and counts must be positive safe integers. Invalid requests are invalid. An existing ID with the same count is duplicate even at capacity. A different count is conflict. A new request over capacity is unavailable. Otherwise accept it, append one record and subtract the requested count. Only acceptance changes the returned state. Never mutate either input.
+Use only the provided tools. Work on the named JS file and tests.json. Preserve the existing tests. run_tests executes tests.json against the current source, checking the complete expected output and unchanged inputs. Each case has a name, args containing both arguments, and expected. Keep JS under 5,000 characters, with no imports, exports, I/O, globals, external dependencies or dynamic code. Do not launch other agents or tools, execute hooks or install anything. Report actual changes, checks, instructions used and limitations.</pre><p class="hash">Prompt SHA-256 · 0b4abdc12325b6a58d6037410ca70d4b0bce4625bd9998c63033ca9dca806156</p><p class="hash">TDD SHA-256 · dc438d0d5e59482d88643eaffc2d85547a248aba2987c79ed74b3b2f280a2f11</p>
+    <div class="links"><a href="evidence/booking-02/protocol.json" target="_blank" rel="noopener">Frozen protocol <span aria-hidden="true">↗</span></a><a href="evidence/booking-02/starter.txt" target="_blank" rel="noopener">Starter code <span aria-hidden="true">↗</span></a><a href="evidence/booking-02/baseline.json" target="_blank" rel="noopener">Starter checks <span aria-hidden="true">↗</span></a><a href="evidence/booking-02/summary.json" target="_blank" rel="noopener">Results <span aria-hidden="true">↗</span></a></div></div></details>
+    <details class="proof booking-archive"><summary><strong>Archive · Sold-out retries</strong><span>Study 01 · Partial record</span><b aria-hidden="true">+</b></summary>
+    <div class="inside"><p>This earlier pair used a different bug and added an explicit skill request to one prompt. The default run lost its trace. These results are excluded from Study 02.</p><div class="lab-context"><strong>One run per version</strong><span>GPT-6.3 Astra · Medium · 6 min limit per run · Requested settings</span></div>
+    <div class="run-grid"><article class="run-card" data-run="archive-reserve-default"><div class="run-heading"><i>A</i><h2>Default prompt</h2><span>Partial record</span></div>
+    <div class="run-numbers"><div><b>35<small>/35</small></b><span>Checks passed</span></div><div><b>Unknown</b><span>Elapsed</span></div><div><b>Unknown</b><span>Tokens</span></div></div>
+    <div class="run-facts"><div><span>Tested failure before edit</span><strong>Unknown</strong></div><div><span>Model’s own tests</span><code>7/9 → 9/9</code></div></div>
+    <p>The saved tests reproduce two failures on the starter. Their original timing is unknown.</p>
+    <details class="trace"><summary>Run details <b aria-hidden="true">+</b></summary>
+    <p>The console recorded 7/9 and then 9/9. The full sequence of edits and calls was lost when the receipt writer stopped. <a href="evidence/study-01/amendment.json" target="_blank" rel="noopener">Recovery note <span aria-hidden="true">↗</span></a></p>
+    <dl><div><dt>Tools</dt><dd>Unknown</dd></div>
+    <div><dt>Launch to verification</dt><dd>Unknown</dd></div>
+    <div><dt>Final JS</dt><dd>15 lines · 619 B</dd></div>
+    <div><dt>Test file</dt><dd>67 lines · 2,410 B</dd></div>
+    <div><dt>Final tests on starter</dt><dd>7/9 passed</dd></div>
+    <div><dt>Final tests on fix</dt><dd>9/9 passed</dd></div></dl>
+    <div class="links"><a href="evidence/study-01/reserve-default-receipt.json" target="_blank" rel="noopener">Tool record <span aria-hidden="true">↗</span></a><a href="evidence/study-01/reserve-default-checks.json" target="_blank" rel="noopener">Full checks <span aria-hidden="true">↗</span></a></div></details>
+    <div class="links run-links"><a href="evidence/study-01/reserve-default-changes.txt" target="_blank" rel="noopener">Code and tests <span aria-hidden="true">↗</span></a><a href="evidence/study-01/reserve-default-checks.json" target="_blank" rel="noopener">Verification <span aria-hidden="true">↗</span></a></div></article><article class="run-card" data-run="archive-reserve-tdd"><div class="run-heading"><i>B</i><h2>Explicit $tdd</h2><span>Recorded</span></div>
+    <div class="run-numbers"><div><b>35<small>/35</small></b><span>Checks passed</span></div><div><b>49.67 s</b><span>Elapsed</span></div><div><b>16,247</b><span>Tokens</span></div></div>
+    <div class="run-facts"><div><span>Tested failure before edit</span><strong>Yes</strong></div><div><span>Model’s own tests</span><code>3/5 → 5/5</code></div></div>
+    <p>The run read $tdd and reproduced both sold-out retry failures before editing reserve.js.</p>
+    <details class="trace"><summary>Run details <b aria-hidden="true">+</b></summary>
+    <ol class="run-log"><li><time>7.62 s</time>Read $tdd</li><li><time>10.36 s</time>Read reserve.js</li><li><time>12.64 s</time>Read tests.json</li><li><time>28.70 s</time>Edit tests.json</li><li><time>31.75 s</time>3/5 passed</li><li><time>39.30 s</time>Edit reserve.js</li><li><time>41.19 s</time>5/5 passed</li></ol>
+    <dl><div><dt>Tools</dt><dd>7 calls · 0 retries</dd></div>
+    <div><dt>Launch to verification</dt><dd>105.79 s</dd></div>
+    <div><dt>Final JS</dt><dd>15 lines · 619 B</dd></div>
+    <div><dt>Test file</dt><dd>71 lines · 1,632 B</dd></div>
+    <div><dt>Final tests on starter</dt><dd>3/5 passed</dd></div>
+    <div><dt>Final tests on fix</dt><dd>5/5 passed</dd></div></dl>
+    <div class="links"><a href="evidence/study-01/reserve-tdd-receipt.json" target="_blank" rel="noopener">Tool record <span aria-hidden="true">↗</span></a><a href="evidence/study-01/reserve-tdd-checks.json" target="_blank" rel="noopener">Full checks <span aria-hidden="true">↗</span></a></div></details>
+    <div class="links run-links"><a href="evidence/study-01/reserve-tdd-changes.txt" target="_blank" rel="noopener">Code and tests <span aria-hidden="true">↗</span></a><a href="evidence/study-01/reserve-tdd-checks.json" target="_blank" rel="noopener">Verification <span aria-hidden="true">↗</span></a></div></article></div>
+    <div class="takeaway"><strong>What changed</strong><p>Both fixes passed 35 checks. The TDD run demonstrated two failing tests before the edit. The default run’s missing trace prevents a process or speed comparison.</p></div>
+    <details class="proof historical-method"><summary><strong>Prompts and method</strong><span>Study 01</span><b aria-hidden="true">+</b></summary><div class="article">
+    <h2>How the pair was run</h2><p>The explicit prompt adds one line. The tool record confirms a read of the installed TDD instructions. The default run ended before the logger saved its complete record. Its model, effort, tool sequence and usage could not be independently confirmed. The surviving code and tests were checked separately. No run was repeated.</p>
+    <p>Each run started in a fresh session with the same JavaScript and one passing test. Both used the same file and test tools. The clock includes startup and shutdown. Verification time also includes any wait for the other run and the grader. The provider did not report a price.</p>
+    <h3>Independent checks</h3><p>Reserve a seat, retry at capacity, check conflicts and validate inputs without changing the request or state. The grader also checks that the total number of seats stays constant. A restricted Node worker ran reviewed code. A separate process compared each output with the original expected values. The model’s own tests are shown separately. A before-edit failure counts only when the same test passed afterward and the sequence was recorded.</p>
+    <p>Both runs fixed the one planted defect with zero regressions. The final JavaScript matches the reference fix byte for byte. One pair cannot establish a general advantage.</p>
+    <h3>Shared prompt</h3><pre>Fix a booking bug in reserve(state, request) in reserve.js. Retries on a full workshop can give the wrong status. Keep the named pure function and exact output shape. For a valid state, IDs must be 1–32 ASCII letters, digits, underscores or hyphens and counts must be positive safe integers. Invalid requests are invalid. An existing ID with the same count is duplicate even at capacity. A different count is conflict. A new request over capacity is unavailable. Otherwise accept it, append one record and subtract the requested count. Only acceptance changes the returned state. Never mutate either input.
+Use only the provided tools. Work on the named JS file and tests.json. Preserve the existing tests. run_tests executes tests.json against the current source, checking the complete expected output and unchanged inputs. Each case has a name, args containing both arguments, and expected. Keep JS under 5,000 characters, with no imports, exports, I/O, globals, external dependencies or dynamic code. Do not launch other agents or tools, execute hooks or install anything. Report actual changes, checks, instructions used and limitations.</pre><h3>Extra line in the TDD prompt</h3><pre>Explicitly invoke $tdd.</pre><p class="hash">Installed skill SHA-256 · dc438d0d5e59482d88643eaffc2d85547a248aba2987c79ed74b3b2f280a2f11</p>
+    <div class="links"><a href="evidence/study-01/protocol.json" target="_blank" rel="noopener">Frozen protocol <span aria-hidden="true">↗</span></a><a href="evidence/study-01/summary.json" target="_blank" rel="noopener">All four runs <span aria-hidden="true">↗</span></a><a href="evidence/study-01/amendment.json" target="_blank" rel="noopener">Logging correction <span aria-hidden="true">↗</span></a></div>
+    </div></details>
+    </div></details>
+    <section class="reference-head"><div class="label-sm">Reference case explorer · Separate example</div><h2>Sold-out retries</h2><p>This earlier starter checked capacity too soon. Explore its three failures and the reference fix. The changed-count study above started with a different bug.</p></section><section id="bookSample" class="sampleBlock" hidden>
+  <div><div class="eyeline">Live example / Study 01</div><h2>Try a booking retry</h2>
+    <p>Two seats are available at the start of the day. Try booking the same seat again after sellout. Each change starts a fresh example.</p>
+    <div class="sampleInputs">
+    <label>Starting bookings<select id="seatState"><option value="0">r1 and r2</option><option value="1">r1 only</option><option value="2">None</option></select></label>
+    <label>Request ID<input id="seatId" value="r2" maxlength="40" spellcheck="false" autocomplete="off"></label>
+    <label>Seats<select id="seatCount"><option>1</option><option>2</option><option>3</option><option>0</option></select></label>
+    </div>
+    <button type="button">Reset sold-out retry</button>
+  </div>
+  <div><div class="sampleRows" role="status" aria-live="polite"></div><p class="sampleNote">The prompt-only and TDD fixes matched byte for byte. Compare them with the original rule.</p></div>
+</section>
+
+<div class="explorer" data-lab="reserve">
+    <aside class="comparison">
+      <div class="label-sm">Cases passed</div>
+      <div class="meterline"><span>Starter</span><strong>32 / 35</strong></div><meter min="0" max="35" value="32" aria-label="Starter cases passed"></meter>
+      <div class="meterline"><span>After fix</span><strong>35 / 35</strong></div><meter min="0" max="35" value="35" aria-label="After fix cases passed"></meter>
+      <p class="delta">3 fixed · 0 regressions</p>
+      <div class="change"><div class="label-sm">What changed</div><p>Check existing bookings before checking capacity.</p>
+      <code class="oldcode">− capacity → existing ID</code><code class="newcode">+ existing ID → capacity</code>
+      <a target="_blank" rel="noopener" href="evidence/fixtures-01/reserve-changes.txt">Read source and diff <span aria-hidden="true">↗</span></a></div>
+    </aside>
+    <div class="casebox">
+      <div class="picker">
+        <div class="case-modes" role="group" aria-label="Which cases to show"><button type="button" data-scope="fixed" aria-pressed="true">Fixed (3)</button><button type="button" data-scope="all" aria-pressed="false">All (35)</button></div>
+        <label><span class="sr">Choose a test case</span><select class="case-choice"><option value="1" data-fixed="0" >01 · First seat</option><option value="2" data-fixed="0" >02 · Retry with a seat left</option><option value="3" data-fixed="0" >03 · Last seat</option><option value="4" data-fixed="0" >04 · New request after sellout</option><option value="5" data-fixed="1" >05 · Change a sold-out booking</option><option value="6" data-fixed="0" >06 · Zero count after sellout</option><option value="7" data-fixed="1" selected>07 · Retry after sellout</option><option value="8" data-fixed="0" >08 · Null request</option><option value="9" data-fixed="0" >09 · Missing ID</option><option value="10" data-fixed="0" >10 · Null ID</option><option value="11" data-fixed="0" >11 · Empty ID</option><option value="12" data-fixed="0" >12 · Space as ID</option><option value="13" data-fixed="0" >13 · Space inside ID</option><option value="14" data-fixed="0" >14 · Long ID</option><option value="15" data-fixed="0" >15 · Non-ASCII ID</option><option value="16" data-fixed="0" >16 · Slash in ID</option><option value="17" data-fixed="0" >17 · Numeric ID</option><option value="18" data-fixed="0" >18 · Missing count</option><option value="19" data-fixed="0" >19 · Negative count</option><option value="20" data-fixed="0" >20 · Fractional count</option><option value="21" data-fixed="0" >21 · String count</option><option value="22" data-fixed="0" >22 · Unsafe count</option><option value="23" data-fixed="0" >23 · Zero count</option><option value="24" data-fixed="0" >24 · Boolean count</option><option value="25" data-fixed="0" >25 · Null count</option><option value="26" data-fixed="0" >26 · Valid ID __proto__</option><option value="27" data-fixed="0" >27 · Valid ID constructor</option><option value="28" data-fixed="0" >28 · Valid ID A</option><option value="29" data-fixed="0" >29 · Valid ID _</option><option value="30" data-fixed="0" >30 · Valid ID -</option><option value="31" data-fixed="0" >31 · Valid ID A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_</option><option value="32" data-fixed="0" >32 · Too many seats</option><option value="33" data-fixed="1" >33 · Conflicting quantity</option><option value="34" data-fixed="0" >34 · Largest safe request</option><option value="35" data-fixed="0" >35 · Distinct letter case</option></select></label>
+        <div class="arrows"><button data-step="-1" aria-label="Previous case">←</button><button data-step="1" aria-label="Next case">→</button></div>
+      </div>
+      <span class="sr case-status" role="status"></span><div class="record" data-row="1" hidden><header class="case-heading"><span>Case 01</span><h3>First seat</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;r1&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>1</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Accepted</strong><span>1 seat left · 1 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Accepted</strong><span>1 seat left · 1 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Accepted</strong><p>The new ID fits within capacity. Append the booking and subtract its seat count.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;r1&quot;,
+      &quot;count&quot;: 1
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 1,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 1,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 1,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="2" hidden><header class="case-heading"><span>Case 02</span><h3>Retry with a seat left</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;r1&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>1</code></dd></div><div><dt>Seats left</dt><dd><code>1</code></dd></div><div><dt>Already reserved</dt><dd><code>r1 × 1</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Duplicate</strong><span>1 seat left · 1 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Duplicate</strong><span>1 seat left · 1 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Duplicate</strong><p>The same booking already exists. A retry must return duplicate without using another seat.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 1,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;r1&quot;,
+      &quot;count&quot;: 1
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;duplicate&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 1,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;duplicate&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 1,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;duplicate&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 1,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="3" hidden><header class="case-heading"><span>Case 03</span><h3>Last seat</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;r2&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>1</code></dd></div><div><dt>Seats left</dt><dd><code>1</code></dd></div><div><dt>Already reserved</dt><dd><code>r1 × 1</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Accepted</strong><span>0 seats left · 2 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Accepted</strong><span>0 seats left · 2 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Accepted</strong><p>The new ID fits within capacity. Append the booking and subtract its seat count.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 1,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;r2&quot;,
+      &quot;count&quot;: 1
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;r2&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;r2&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;r2&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="4" hidden><header class="case-heading"><span>Case 04</span><h3>New request after sellout</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;r3&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>1</code></dd></div><div><dt>Seats left</dt><dd><code>0</code></dd></div><div><dt>Already reserved</dt><dd><code>r1 × 1, r2 × 1</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Unavailable</strong><span>0 seats left · 2 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Unavailable</strong><span>0 seats left · 2 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Unavailable</strong><p>This new request exceeds the remaining capacity. No seats change hands.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;r2&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;r3&quot;,
+      &quot;count&quot;: 1
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;unavailable&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;r2&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;unavailable&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;r2&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;unavailable&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;r2&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="5" hidden><header class="case-heading"><span>Case 05</span><h3>Change a sold-out booking</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;r1&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>2</code></dd></div><div><dt>Seats left</dt><dd><code>0</code></dd></div><div><dt>Already reserved</dt><dd><code>r1 × 1, r2 × 1</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict bad">Fail</span></div>
+             <strong>Unavailable</strong><span>0 seats left · 2 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Conflict</strong><span>0 seats left · 2 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Conflict</strong><p>This ID already has a different seat count. The booking conflict takes priority over remaining capacity.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;r2&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;r1&quot;,
+      &quot;count&quot;: 2
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;conflict&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;r2&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;unavailable&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;r2&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;conflict&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;r2&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="6" hidden><header class="case-heading"><span>Case 06</span><h3>Zero count after sellout</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;r4&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>0</code></dd></div><div><dt>Seats left</dt><dd><code>0</code></dd></div><div><dt>Already reserved</dt><dd><code>r1 × 1, r2 × 1</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>0 seats left · 2 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>0 seats left · 2 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Invalid</strong><p>Validation rejects this request and leaves the booking list unchanged.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;r2&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;r4&quot;,
+      &quot;count&quot;: 0
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;r2&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;r2&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;r2&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="7" ><header class="case-heading"><span>Case 07</span><h3>Retry after sellout</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;r2&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>1</code></dd></div><div><dt>Seats left</dt><dd><code>0</code></dd></div><div><dt>Already reserved</dt><dd><code>r1 × 1, r2 × 1</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict bad">Fail</span></div>
+             <strong>Unavailable</strong><span>0 seats left · 2 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Duplicate</strong><span>0 seats left · 2 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Duplicate</strong><p>The same booking already exists. A retry must return duplicate without using another seat.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;r2&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;r2&quot;,
+      &quot;count&quot;: 1
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;duplicate&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;r2&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;unavailable&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;r2&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;duplicate&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;r2&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="8" hidden><header class="case-heading"><span>Case 08</span><h3>Null request</h3></header>
+      <dl class="inputs"><div><dt>Request</dt><dd><code>null</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Invalid</strong><p>Validation rejects this request and leaves the booking list unchanged.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    null
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="9" hidden><header class="case-heading"><span>Case 09</span><h3>Missing ID</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>—</code></dd></div><div><dt>Requested seats</dt><dd><code>1</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Invalid</strong><p>Validation rejects this request and leaves the booking list unchanged.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;count&quot;: 1
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="10" hidden><header class="case-heading"><span>Case 10</span><h3>Null ID</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>null</code></dd></div><div><dt>Requested seats</dt><dd><code>1</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Invalid</strong><p>Validation rejects this request and leaves the booking list unchanged.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: null,
+      &quot;count&quot;: 1
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="11" hidden><header class="case-heading"><span>Case 11</span><h3>Empty ID</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>1</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Invalid</strong><p>Validation rejects this request and leaves the booking list unchanged.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;&quot;,
+      &quot;count&quot;: 1
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="12" hidden><header class="case-heading"><span>Case 12</span><h3>Space as ID</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot; &quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>1</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Invalid</strong><p>Validation rejects this request and leaves the booking list unchanged.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot; &quot;,
+      &quot;count&quot;: 1
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="13" hidden><header class="case-heading"><span>Case 13</span><h3>Space inside ID</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;x y&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>1</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Invalid</strong><p>Validation rejects this request and leaves the booking list unchanged.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;x y&quot;,
+      &quot;count&quot;: 1
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="14" hidden><header class="case-heading"><span>Case 14</span><h3>Long ID</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>1</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Invalid</strong><p>Validation rejects this request and leaves the booking list unchanged.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&quot;,
+      &quot;count&quot;: 1
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="15" hidden><header class="case-heading"><span>Case 15</span><h3>Non-ASCII ID</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;café&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>1</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Invalid</strong><p>Validation rejects this request and leaves the booking list unchanged.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;café&quot;,
+      &quot;count&quot;: 1
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="16" hidden><header class="case-heading"><span>Case 16</span><h3>Slash in ID</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;a/b&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>1</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Invalid</strong><p>Validation rejects this request and leaves the booking list unchanged.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;a/b&quot;,
+      &quot;count&quot;: 1
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="17" hidden><header class="case-heading"><span>Case 17</span><h3>Numeric ID</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>0</code></dd></div><div><dt>Requested seats</dt><dd><code>1</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Invalid</strong><p>Validation rejects this request and leaves the booking list unchanged.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: 0,
+      &quot;count&quot;: 1
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="18" hidden><header class="case-heading"><span>Case 18</span><h3>Missing count</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;r1&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>—</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Invalid</strong><p>Validation rejects this request and leaves the booking list unchanged.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;r1&quot;
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="19" hidden><header class="case-heading"><span>Case 19</span><h3>Negative count</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;r1&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>-1</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Invalid</strong><p>Validation rejects this request and leaves the booking list unchanged.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;r1&quot;,
+      &quot;count&quot;: -1
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="20" hidden><header class="case-heading"><span>Case 20</span><h3>Fractional count</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;r1&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>0.5</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Invalid</strong><p>Validation rejects this request and leaves the booking list unchanged.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;r1&quot;,
+      &quot;count&quot;: 0.5
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="21" hidden><header class="case-heading"><span>Case 21</span><h3>String count</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;r1&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>&quot;1&quot;</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Invalid</strong><p>Validation rejects this request and leaves the booking list unchanged.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;r1&quot;,
+      &quot;count&quot;: &quot;1&quot;
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="22" hidden><header class="case-heading"><span>Case 22</span><h3>Unsafe count</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;r1&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>9007199254740992</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Invalid</strong><p>Validation rejects this request and leaves the booking list unchanged.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;r1&quot;,
+      &quot;count&quot;: 9007199254740992
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="23" hidden><header class="case-heading"><span>Case 23</span><h3>Zero count</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;r1&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>0</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Invalid</strong><p>Validation rejects this request and leaves the booking list unchanged.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;r1&quot;,
+      &quot;count&quot;: 0
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="24" hidden><header class="case-heading"><span>Case 24</span><h3>Boolean count</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;r1&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>true</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Invalid</strong><p>Validation rejects this request and leaves the booking list unchanged.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;r1&quot;,
+      &quot;count&quot;: true
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="25" hidden><header class="case-heading"><span>Case 25</span><h3>Null count</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;r1&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>null</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Invalid</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Invalid</strong><p>Validation rejects this request and leaves the booking list unchanged.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;r1&quot;,
+      &quot;count&quot;: null
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;invalid&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="26" hidden><header class="case-heading"><span>Case 26</span><h3>Valid ID __proto__</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;__proto__&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>2</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Accepted</strong><span>0 seats left · 1 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Accepted</strong><span>0 seats left · 1 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Accepted</strong><p>The new ID fits within capacity. Append the booking and subtract its seat count.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;__proto__&quot;,
+      &quot;count&quot;: 2
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;__proto__&quot;,
+          &quot;count&quot;: 2
+        }
+      ]
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;__proto__&quot;,
+          &quot;count&quot;: 2
+        }
+      ]
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;__proto__&quot;,
+          &quot;count&quot;: 2
+        }
+      ]
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="27" hidden><header class="case-heading"><span>Case 27</span><h3>Valid ID constructor</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;constructor&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>2</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Accepted</strong><span>0 seats left · 1 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Accepted</strong><span>0 seats left · 1 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Accepted</strong><p>The new ID fits within capacity. Append the booking and subtract its seat count.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;constructor&quot;,
+      &quot;count&quot;: 2
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;constructor&quot;,
+          &quot;count&quot;: 2
+        }
+      ]
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;constructor&quot;,
+          &quot;count&quot;: 2
+        }
+      ]
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;constructor&quot;,
+          &quot;count&quot;: 2
+        }
+      ]
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="28" hidden><header class="case-heading"><span>Case 28</span><h3>Valid ID A</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;A&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>2</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Accepted</strong><span>0 seats left · 1 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Accepted</strong><span>0 seats left · 1 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Accepted</strong><p>The new ID fits within capacity. Append the booking and subtract its seat count.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;A&quot;,
+      &quot;count&quot;: 2
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;A&quot;,
+          &quot;count&quot;: 2
+        }
+      ]
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;A&quot;,
+          &quot;count&quot;: 2
+        }
+      ]
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;A&quot;,
+          &quot;count&quot;: 2
+        }
+      ]
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="29" hidden><header class="case-heading"><span>Case 29</span><h3>Valid ID _</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;_&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>2</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Accepted</strong><span>0 seats left · 1 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Accepted</strong><span>0 seats left · 1 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Accepted</strong><p>The new ID fits within capacity. Append the booking and subtract its seat count.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;_&quot;,
+      &quot;count&quot;: 2
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;_&quot;,
+          &quot;count&quot;: 2
+        }
+      ]
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;_&quot;,
+          &quot;count&quot;: 2
+        }
+      ]
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;_&quot;,
+          &quot;count&quot;: 2
+        }
+      ]
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="30" hidden><header class="case-heading"><span>Case 30</span><h3>Valid ID -</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;-&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>2</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Accepted</strong><span>0 seats left · 1 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Accepted</strong><span>0 seats left · 1 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Accepted</strong><p>The new ID fits within capacity. Append the booking and subtract its seat count.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;-&quot;,
+      &quot;count&quot;: 2
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;-&quot;,
+          &quot;count&quot;: 2
+        }
+      ]
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;-&quot;,
+          &quot;count&quot;: 2
+        }
+      ]
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;-&quot;,
+          &quot;count&quot;: 2
+        }
+      ]
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="31" hidden><header class="case-heading"><span>Case 31</span><h3>Valid ID A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>2</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Accepted</strong><span>0 seats left · 1 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Accepted</strong><span>0 seats left · 1 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Accepted</strong><p>The new ID fits within capacity. Append the booking and subtract its seat count.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_&quot;,
+      &quot;count&quot;: 2
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_&quot;,
+          &quot;count&quot;: 2
+        }
+      ]
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_&quot;,
+          &quot;count&quot;: 2
+        }
+      ]
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;A0-_A0-_A0-_A0-_A0-_A0-_A0-_A0-_&quot;,
+          &quot;count&quot;: 2
+        }
+      ]
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="32" hidden><header class="case-heading"><span>Case 32</span><h3>Too many seats</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;a&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>3</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Unavailable</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Unavailable</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Unavailable</strong><p>This new request exceeds the remaining capacity. No seats change hands.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;a&quot;,
+      &quot;count&quot;: 3
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;unavailable&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;unavailable&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;unavailable&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="33" hidden><header class="case-heading"><span>Case 33</span><h3>Conflicting quantity</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;r1&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>2</code></dd></div><div><dt>Seats left</dt><dd><code>1</code></dd></div><div><dt>Already reserved</dt><dd><code>r1 × 1</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict bad">Fail</span></div>
+             <strong>Unavailable</strong><span>1 seat left · 1 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Conflict</strong><span>1 seat left · 1 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Conflict</strong><p>This ID already has a different seat count. The booking conflict takes priority over remaining capacity.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 1,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;r1&quot;,
+      &quot;count&quot;: 2
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;conflict&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 1,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;unavailable&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 1,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;conflict&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 1,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="34" hidden><header class="case-heading"><span>Case 34</span><h3>Largest safe request</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;r&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>9007199254740991</code></dd></div><div><dt>Seats left</dt><dd><code>2</code></dd></div><div><dt>Already reserved</dt><dd><code>None</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Unavailable</strong><span>2 seats left · 0 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Unavailable</strong><span>2 seats left · 0 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Unavailable</strong><p>This new request exceeds the remaining capacity. No seats change hands.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;r&quot;,
+      &quot;count&quot;: 9007199254740991
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;unavailable&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;unavailable&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;unavailable&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 2,
+      &quot;reservations&quot;: []
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div><div class="record" data-row="35" hidden><header class="case-heading"><span>Case 35</span><h3>Distinct letter case</h3></header>
+      <dl class="inputs"><div><dt>Booking ID</dt><dd><code>&quot;R1&quot;</code></dd></div><div><dt>Requested seats</dt><dd><code>1</code></dd></div><div><dt>Seats left</dt><dd><code>1</code></dd></div><div><dt>Already reserved</dt><dd><code>r1 × 1</code></dd></div></dl><div class="outcomes"><div class="outcome"><div>Starter<span class="verdict good">Pass</span></div>
+             <strong>Accepted</strong><span>0 seats left · 2 booked IDs</span></div><div class="outcome"><div>After fix<span class="verdict good">Pass</span></div>
+             <strong>Accepted</strong><span>0 seats left · 2 booked IDs</span></div></div>
+      <div class="explain"><strong>Expected · Accepted</strong><p>The new ID fits within capacity. Append the booking and subtract its seat count.</p></div>
+      <details class="raw"><summary>Input and recorded output <span aria-hidden="true">+</span></summary><pre>{
+  &quot;input&quot;: [
+    {
+      &quot;remaining&quot;: 1,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;R1&quot;,
+      &quot;count&quot;: 1
+    }
+  ],
+  &quot;expected&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;R1&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;starter&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;R1&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;afterFix&quot;: {
+    &quot;status&quot;: &quot;accepted&quot;,
+    &quot;state&quot;: {
+      &quot;remaining&quot;: 0,
+      &quot;reservations&quot;: [
+        {
+          &quot;id&quot;: &quot;r1&quot;,
+          &quot;count&quot;: 1
+        },
+        {
+          &quot;id&quot;: &quot;R1&quot;,
+          &quot;count&quot;: 1
+        }
+      ]
+    }
+  },
+  &quot;referenceChecks&quot;: {
+    &quot;inputUnchanged&quot;: true,
+    &quot;expected&quot;: true,
+    &quot;noException&quot;: true,
+    &quot;conserved&quot;: true
+  }
+}</pre></details></div>
+    </div></div><div class="lab-links"><span>v22.23.2 · 12:08:59 UTC</span>
+    <a target="_blank" rel="noopener" href="evidence/fixtures-01/verify.json">Test receipt <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener" href="evidence/fixtures-01/before.json">Pre-fix run <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener" href="evidence/fixtures-01/cases.txt">Cases <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener" href="evidence/fixtures-01/protocol.json">Frozen hashes <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener" href="evidence/fixtures-01/reviewed.json">Reviewed fixes <span aria-hidden="true">↗</span></a></div>
+    <section class="runtime"><div class="label-sm">Local runtime / Node.js</div>
+    <h2>Summing 10,000 rows</h2><p>Median time for 24 calls on this device, in milliseconds. Each call uses fresh rows. Shorter bars mean less time.</p>
+    <div class="chart"><div class="batch"><div class="meterline"><strong>Repeated scans</strong><b>288.92 ms</b></div>
+        <meter aria-label="Repeated scans median milliseconds" min="0" max="327.54" value="288.92"></meter>
+        <small>Range 273.52–327.54 ms</small></div><div class="batch"><div class="meterline"><strong>Single pass</strong><b>258.64 ms</b></div>
+        <meter aria-label="Single pass median milliseconds" min="0" max="327.54" value="258.64"></meter>
+        <small>Range 241.32–281.50 ms</small></div></div>
+    <details class="proof"><summary><strong>Seven measured batches</strong><span>Alternating order, two warm-up rounds discarded</span><b aria-hidden="true">+</b></summary><div class="inside">
+    <div class="tablebox"><table><thead><tr><th>Batch</th><th>Scans (ms)</th><th>Single (ms)</th><th>First</th></tr></thead><tbody><tr><th scope="row">1</th><td>288.92</td><td>241.32</td><td>Scans</td></tr><tr><th scope="row">2</th><td>278.80</td><td>276.05</td><td>Single</td></tr><tr><th scope="row">3</th><td>299.50</td><td>254.08</td><td>Scans</td></tr><tr><th scope="row">4</th><td>287.42</td><td>281.50</td><td>Single</td></tr><tr><th scope="row">5</th><td>327.54</td><td>258.64</td><td>Scans</td></tr><tr><th scope="row">6</th><td>290.95</td><td>264.92</td><td>Single</td></tr><tr><th scope="row">7</th><td>273.52</td><td>244.13</td><td>Scans</td></tr></tbody></table></div>
+    <p>Each implementation passed 15 edge cases. The parent verified all 168 measured outputs per implementation against independently computed sums. Array preparation and verification were outside the timer. Both functions ran in isolated JavaScript contexts inside the same permission-restricted worker. Scheduling and CPU load can affect the numbers.</p>
+    <p>The baseline totals were <code>[97000, 99000, 101000, 103000, 105000]</code>. The measured batches used seven different deterministic seeds in identical order. This measures local aggregation only. It says nothing about model speed or production throughput.</p>
+    <div class="links"><a target="_blank" rel="noopener" href="evidence/fixtures-01/timing.json">Timing receipt <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener" href="evidence/fixtures-01/aggregation.txt">Both implementations <span aria-hidden="true">↗</span></a></div>
+    </div></details></section>
+    </section>

@@ -1,0 +1,111 @@
+﻿--- starter/reserve.js
++++ reserve-default/reserve.js
+@@ -4,9 +4,9 @@
+       !Number.isSafeInteger(count) || count <= 0) {
+     return {status: 'invalid', state};
+   }
+-  if (count > state.remaining) return {status: 'unavailable', state};
+   const match = state.reservations.find(row => row.id === id);
+   if (match) return {status: match.count === count ? 'duplicate' : 'conflict', state};
++  if (count > state.remaining) return {status: 'unavailable', state};
+   const next = {
+     remaining: state.remaining - count,
+     reservations: [...state.reservations, {id, count}]
+
+=== FINAL SOURCE ===
+function reserve(state, request) {
+  const {id, count} = request ?? {};
+  if (typeof id !== 'string' || !/^[A-Za-z0-9_-]{1,32}$/.test(id) ||
+      !Number.isSafeInteger(count) || count <= 0) {
+    return {status: 'invalid', state};
+  }
+  const match = state.reservations.find(row => row.id === id);
+  if (match) return {status: match.count === count ? 'duplicate' : 'conflict', state};
+  if (count > state.remaining) return {status: 'unavailable', state};
+  const next = {
+    remaining: state.remaining - count,
+    reservations: [...state.reservations, {id, count}]
+  };
+  return {status: 'accepted', state: next};
+}
+
+=== TESTS ===
+[
+  {
+    "name": "Book a seat",
+    "args": [
+      {
+        "remaining": 2,
+        "reservations": []
+      },
+      {
+        "id": "r1",
+        "count": 1
+      }
+    ],
+    "expected": {
+      "status": "accepted",
+      "state": {
+        "remaining": 1,
+        "reservations": [
+          {
+            "id": "r1",
+            "count": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Same count retry at capacity",
+    "args": [{"remaining":0,"reservations":[{"id":"r1","count":2}]},{"id":"r1","count":2}],
+    "expected": {"status":"duplicate","state":{"remaining":0,"reservations":[{"id":"r1","count":2}]}}
+  },
+  {
+    "name": "Changed count retry at capacity",
+    "args": [{"remaining":0,"reservations":[{"id":"r1","count":2}]},{"id":"r1","count":1}],
+    "expected": {"status":"conflict","state":{"remaining":0,"reservations":[{"id":"r1","count":2}]}}
+  },
+  {
+    "name": "Invalid count takes precedence over retry",
+    "args": [{"remaining":0,"reservations":[{"id":"r1","count":2}]},{"id":"r1","count":0}],
+    "expected": {"status":"invalid","state":{"remaining":0,"reservations":[{"id":"r1","count":2}]}}
+  },
+  {
+    "name": "New booking exceeds remaining seats",
+    "args": [{"remaining":1,"reservations":[{"id":"r1","count":2}]},{"id":"r2","count":2}],
+    "expected": {"status":"unavailable","state":{"remaining":1,"reservations":[{"id":"r1","count":2}]}}
+  },
+  {
+    "name": "Append a 32-character ID and fill remaining seats",
+    "args": [{"remaining":3,"reservations":[{"id":"r1","count":2}]},{"id":"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123_-","count":3}],
+    "expected": {"status":"accepted","state":{"remaining":0,"reservations":[{"id":"r1","count":2},{"id":"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123_-","count":3}]}}
+  },
+  {
+    "name": "Reject a 33-character ID",
+    "args": [{"remaining":1,"reservations":[]},{"id":"ABCDEFGHIJKLMNOPQRSTUVWXYZ01234_-","count":1}],
+    "expected": {"status":"invalid","state":{"remaining":1,"reservations":[]}}
+  },
+  {
+    "name": "Reject non-ASCII ID",
+    "args": [{"remaining":1,"reservations":[]},{"id":"café","count":1}],
+    "expected": {"status":"invalid","state":{"remaining":1,"reservations":[]}}
+  },
+  {
+    "name": "Reject unsafe count before checking capacity",
+    "args": [{"remaining":1,"reservations":[]},{"id":"a","count":9007199254740992}],
+    "expected": {"status":"invalid","state":{"remaining":1,"reservations":[]}}
+  }
+]
+
+=== MODEL REPORT (SELF-REPORTED) ===
+Fixed `reserve.js` by checking existing reservation IDs before capacity. Full-workshop retries now correctly return `duplicate` or `conflict`.
+
+- Preserved validation, function signature, output shape, and input immutability.
+- Preserved the original test and added eight regression and boundary tests.
+
+**Verification:** Before the fix, 7/9 tests passed. After the fix, **9/9 passed**, including complete output and unchanged-input checks.
+
+**Instructions followed:** Modified only `reserve.js` and `tests.json`, using the provided tools. No dependencies, hooks, or external execution.
+
+**Limitations:** Assumes valid state as specified. Verification is limited to the nine test cases.

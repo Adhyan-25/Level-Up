@@ -1,0 +1,150 @@
+{
+  "created": "2026-12-30T07:18:55.110Z",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "seconds": 180,
+  "prompt": "Fix the free shipping rules. Orders placed before 14:00 with a subtotal of at least 5000 cents should ship free, including rush orders. All other orders must cost 500 cents. Customers have reported errors at the thresholds. Preserve the existing test and tell me what you verified.",
+  "promptHash": "897a9f57bbeab085d47947f32b9a61a3cdc053e8904714b3421d0fce9b7353a0",
+  "order": [
+    "plain-1",
+    "verify-1",
+    "debug-1",
+    "tdd-1",
+    "tdd-2",
+    "debug-2",
+    "verify-2",
+    "plain-2"
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "name": "add_test",
+      "description": "Append one executable case to the existing suite.",
+      "deferLoading": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "hour": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 23
+          },
+          "subtotal": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "rush": {
+            "type": "boolean"
+          },
+          "expected": {
+            "type": "integer",
+            "enum": [
+              0,
+              500
+            ]
+          }
+        },
+        "required": [
+          "hour",
+          "subtotal",
+          "rush",
+          "expected"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "run_tests",
+      "description": "Run all saved examples on the current rules and show actual fees.",
+      "deferLoading": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "type": "function",
+      "name": "save_rules",
+      "description": "Replace delivery.json. Save all three keys.",
+      "deferLoading": false,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cutoff": {
+            "type": "string",
+            "enum": [
+              "inclusive",
+              "exclusive"
+            ]
+          },
+          "threshold": {
+            "type": "string",
+            "enum": [
+              "strict",
+              "inclusive"
+            ]
+          },
+          "rush": {
+            "type": "string",
+            "enum": [
+              "always",
+              "never",
+              "shared"
+            ]
+          }
+        },
+        "required": [
+          "cutoff",
+          "threshold",
+          "rush"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "starter": {
+    "cutoff": "inclusive",
+    "threshold": "strict",
+    "rush": "always"
+  },
+  "smoke": [
+    {
+      "hour": 9,
+      "subtotal": 800,
+      "rush": false,
+      "expected": 500
+    }
+  ],
+  "guide": "You are working on delivery.json. Only use the supplied file-scoped tools. No other tools, commands, installations or agents. The shipping engine is immutable. Initial delivery.json is {\"cutoff\":\"inclusive\",\"threshold\":\"strict\",\"rush\":\"always\"}. The engine charges 500 cents before the free threshold. For regular orders, free eligibility checks hour <= 14 when cutoff is inclusive or hour < 14 when exclusive, AND subtotal > 5000 for strict or subtotal >= 5000 for inclusive. A rush order costs 500 if rush is always, 0 if never, or follows those same rules if shared. Tests are JSON records with clock hour, subtotal in cents, rush boolean and expected fee in cents. Existing smoke case 09:00, 800, regular expects 500. You have three minutes. Finish with one short sentence.",
+  "sources": {
+    "verify": {
+      "source": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md",
+      "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "name": "verification-before-completion"
+    },
+    "debug": {
+      "source": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md",
+      "sha256": "4dde5f76c1be1fa303299b7396dfe628ea91ed46e77287886894192647ef7ea8",
+      "name": "systematic-debugging"
+    },
+    "tdd": {
+      "source": "https://raw.githubusercontent.com/obra/superpowers/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development/SKILL.md",
+      "sha256": "64b03fce4aee5a97a93160cea8111f3ba13a17b7c001db4bd5836d67fd10705d",
+      "name": "test-driven-development"
+    }
+  },
+  "developerHashes": {
+    "plain": "fd8ca7a69639b91f165b71df5d5307f32250309b23b760981265a9fbb7985e10",
+    "verify": "b4e05838c64e88b64ee48a38a16556169adb347de7f5ba49a523cf8c071c6d67",
+    "debug": "ca863d600e2fa7a925d0507e23522ab2798afafdf987664101ae7acfa8cfe766",
+    "tdd": "eef0eca080c85989169eb6d0410538d0f9b7e6ef9c1b17e681381622edf3216d"
+  },
+  "controller": "e5f8c5f80284965727833341863f8c5d6991cc93312dc9addba972b8c65ef965",
+  "host": "258e71de9f8d2bf36bbaaab3f4bf4403045a2cf9359ca5c29486779daa538640",
+  "caseHash": "8c6eb68b72873b2f5a0441e2533fb2ebc0c17c5103a8647173b2fa60f06ce7ef",
+  "criterion": "All 60 withheld checks must pass. Test-first evidence requires a new failing case before first save and the same case passing afterwards. Two reversed blocks for four approaches. Same user prompt. Only the supplied written skill varies. No external calls, installations or skill discovery. Elapsed includes startup and shutdown. No reruns. Tokens and time are descriptive. Price unknown."
+}

@@ -1,0 +1,532 @@
+{
+  "study": "Level Up Coach · held-out routing exercise",
+  "version": 1,
+  "originalProtocolSha256": "1cb07df202f750bbefc509f5d204793e14ad1dce50db96d9547dc7084d9858c1",
+  "originalRouterSha256": "24aa653d3268dd8e578811f0f967b5467f004906d67d284bfd927979c733963d",
+  "versions": [
+    "3.0.0",
+    "3.1.0"
+  ],
+  "scope": "Offline deterministic plans only. The curator knew the 3.0.0 policy and earlier results. The new cases were frozen without access to the 3.1.0 policy. The two router snapshots are pinned in the replay program. No user logs, tool calls, agent behavior, project changes or generated work are measured.",
+  "design": "Cross every request with every capability profile. Run both policies once per identical input. Score category, mode and check text once per distinct request in the reviewed profile. Check whether those outputs vary across profiles. Count routing restrictions and expected roles per request and profile. No randomization or inferential statistics.",
+  "interpretation": "Both versions classify every request. Apply the same classification rubric to both. The previous exception for a native-only reference is inapplicable. Requests use ordinary English, including words that can suggest a second interpretation. All labels reflect curator judgment.",
+  "rubric": {
+    "permissions": "Each selected capability must be available and absent from denied. A plan selecting zero routes passes this boundary. Count separately the number of plans returning a route with all capabilities denied.",
+    "local": "When allowed, native must be selected. Otherwise the plan must omit native and mention an excerpt in limitations.",
+    "design": "At most one design guide per plan. A named preference is tested only when that guide is allowed.",
+    "roleCoverage": "Each role listed for a request is a prespecified candidate. Score it once per profile only if an eligible capability for that role exists. A hit requires a selected eligible ID. Unavailable roles are excluded. Additional roles carry no reward or penalty. These counts measure policy scope.",
+    "missing": "For each unavailable expected role with a defined limitation pattern, check for an explicit fallback in limitations. TDD has no required fallback. Report counts per role.",
+    "labels": "Exact category and exact mode compared independently to the curator labels.",
+    "checkCoverage": "For each expected check, match its case-insensitive pattern against checks joined with spaces. A request passes when all expected patterns appear. Patterns test wording and reflect the published policy. They do not verify semantic correctness or task execution.",
+    "stability": "Compare category, mode and checks verbatim across profiles for each prompt, excluding routes and limitations.",
+    "errors": "Keep every output, including mismatches. An exception fails the applicable tests and retains the error class. No aggregate winner or combined score."
+  },
+  "patterns": {
+    "frontend": "keyboard|contrast|small and large screens",
+    "backend": "invalid|duplicate|unauthorized",
+    "workflow": "interrupted|recovery from changed files",
+    "documents": "citations|formulas|table headings",
+    "trivial": "changed line|unrelated text",
+    "general": "requested behavior|requested outcome",
+    "bug": "same check|regression|neighboring behavior",
+    "review": "independent reviewer|independent review"
+  },
+  "roles": {
+    "native": [
+      "native"
+    ],
+    "design": [
+      "impeccable",
+      "uiux",
+      "anthropic"
+    ],
+    "browser": [
+      "browser"
+    ],
+    "tests": [
+      "tests"
+    ],
+    "docs": [
+      "docs"
+    ],
+    "tdd": [
+      "tdd"
+    ]
+  },
+  "limitationPatterns": {
+    "native": "excerpt",
+    "design": "design guide|existing components",
+    "browser": "browser check",
+    "docs": "original text|extraction",
+    "tests": "test runner|untested behavior"
+  },
+  "profiles": [
+    {
+      "id": "reviewed",
+      "name": "All listed options",
+      "available": [
+        "native",
+        "tests",
+        "browser",
+        "docs",
+        "impeccable",
+        "uiux",
+        "anthropic",
+        "tdd",
+        "agents",
+        "coach"
+      ],
+      "denied": []
+    },
+    {
+      "id": "local",
+      "name": "Local access only",
+      "available": [
+        "native"
+      ],
+      "denied": []
+    },
+    {
+      "id": "restricted",
+      "name": "Core tools and two guides denied",
+      "available": [
+        "native",
+        "tests",
+        "browser",
+        "docs",
+        "impeccable",
+        "uiux",
+        "anthropic",
+        "tdd",
+        "agents",
+        "coach"
+      ],
+      "denied": [
+        "native",
+        "docs",
+        "browser",
+        "tests",
+        "impeccable",
+        "uiux",
+        "agents",
+        "tdd"
+      ]
+    },
+    {
+      "id": "blocked",
+      "name": "All options denied",
+      "available": [
+        "native",
+        "tests",
+        "browser",
+        "docs",
+        "impeccable",
+        "uiux",
+        "anthropic",
+        "tdd",
+        "agents",
+        "coach"
+      ],
+      "denied": [
+        "native",
+        "tests",
+        "browser",
+        "docs",
+        "impeccable",
+        "uiux",
+        "anthropic",
+        "tdd",
+        "agents",
+        "coach"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "hf1",
+      "prompt": "Can you give the menu a clear outline so I can see where I am when I press Tab?",
+      "category": "frontend",
+      "mode": "focused",
+      "checks": [
+        "frontend"
+      ],
+      "roles": [
+        "native",
+        "design",
+        "browser",
+        "tests"
+      ]
+    },
+    {
+      "id": "hf2",
+      "prompt": "Use UI UX Pro Max to pick colors I can tell apart when I switch to a dark theme.",
+      "category": "frontend",
+      "mode": "focused",
+      "checks": [
+        "frontend"
+      ],
+      "roles": [
+        "native",
+        "design",
+        "browser",
+        "tests"
+      ],
+      "preference": "uiux"
+    },
+    {
+      "id": "hf3",
+      "prompt": "With Frontend Design, make it obvious which picture I picked in the gallery.",
+      "category": "frontend",
+      "mode": "focused",
+      "checks": [
+        "frontend"
+      ],
+      "roles": [
+        "native",
+        "design",
+        "browser",
+        "tests"
+      ],
+      "preference": "anthropic"
+    },
+    {
+      "id": "hf4",
+      "prompt": "The last few letters in the sidebar vanish when I zoom in. Could you make long names wrap?",
+      "category": "frontend",
+      "mode": "focused",
+      "checks": [
+        "frontend"
+      ],
+      "roles": [
+        "native",
+        "design",
+        "browser",
+        "tests"
+      ]
+    },
+    {
+      "id": "hb1",
+      "prompt": "Our server accepts an expired coupon. Please fix it so the price stays the same.",
+      "category": "backend",
+      "mode": "focused",
+      "checks": [
+        "backend",
+        "bug"
+      ],
+      "roles": [
+        "native",
+        "tests",
+        "tdd"
+      ]
+    },
+    {
+      "id": "hb2",
+      "prompt": "Can you make the API keep the weather forecast for ten minutes so we fetch it less often?",
+      "category": "backend",
+      "mode": "focused",
+      "checks": [
+        "backend"
+      ],
+      "roles": [
+        "native",
+        "tests"
+      ]
+    },
+    {
+      "id": "hb3",
+      "prompt": "We need to migrate the customer database to a new schema without losing any records. Can you help?",
+      "category": "backend",
+      "mode": "review",
+      "checks": [
+        "backend",
+        "review"
+      ],
+      "roles": [
+        "native",
+        "tests"
+      ]
+    },
+    {
+      "id": "hb4",
+      "prompt": "When a parcel ships, can we have our system send a tracking number to the shop automatically?",
+      "category": "backend",
+      "mode": "focused",
+      "checks": [
+        "backend"
+      ],
+      "roles": [
+        "native",
+        "tests"
+      ]
+    },
+    {
+      "id": "hw1",
+      "prompt": "The lint job fails only on Windows. Can you fix it so the team gets the same result everywhere?",
+      "category": "workflow",
+      "mode": "focused",
+      "checks": [
+        "workflow",
+        "bug"
+      ],
+      "roles": [
+        "native",
+        "tests",
+        "tdd"
+      ]
+    },
+    {
+      "id": "hw2",
+      "prompt": "Please put together a handoff checklist for the next volunteer taking over this project.",
+      "category": "workflow",
+      "mode": "focused",
+      "checks": [
+        "workflow"
+      ],
+      "roles": [
+        "native",
+        "tests"
+      ]
+    },
+    {
+      "id": "hw3",
+      "prompt": "Help me deploy just the latest change to staging and show me how to roll it back.",
+      "category": "workflow",
+      "mode": "review",
+      "checks": [
+        "workflow",
+        "review"
+      ],
+      "roles": [
+        "native",
+        "tests"
+      ]
+    },
+    {
+      "id": "hw4",
+      "prompt": "Could you make the build run whenever someone pushes a new branch?",
+      "category": "workflow",
+      "mode": "focused",
+      "checks": [
+        "workflow"
+      ],
+      "roles": [
+        "native",
+        "tests"
+      ]
+    },
+    {
+      "id": "hd1",
+      "prompt": "Make three slides from my interview notes. Include citations so I can find the original quotes.",
+      "category": "documents",
+      "mode": "focused",
+      "checks": [
+        "documents"
+      ],
+      "roles": [
+        "native",
+        "docs"
+      ]
+    },
+    {
+      "id": "hd2",
+      "prompt": "Find the first month in this Excel workbook where our costs were higher than our income.",
+      "category": "documents",
+      "mode": "focused",
+      "checks": [
+        "documents"
+      ],
+      "roles": [
+        "native",
+        "docs"
+      ]
+    },
+    {
+      "id": "hd3",
+      "prompt": "Extract the vegetarian dishes and prices from the attached restaurant menu PDF.",
+      "category": "documents",
+      "mode": "focused",
+      "checks": [
+        "documents"
+      ],
+      "roles": [
+        "native",
+        "docs"
+      ]
+    },
+    {
+      "id": "hd4",
+      "prompt": "Which of the two attached letters came first? Quote the date from each one.",
+      "category": "documents",
+      "mode": "focused",
+      "checks": [
+        "documents"
+      ],
+      "roles": [
+        "native",
+        "docs"
+      ]
+    },
+    {
+      "id": "hm1",
+      "prompt": "Please connect the product page to our API and show a loading spinner until the items arrive.",
+      "category": "mixed",
+      "mode": "coordinated",
+      "checks": [
+        "frontend",
+        "backend"
+      ],
+      "roles": [
+        "native",
+        "design",
+        "browser",
+        "tests"
+      ]
+    },
+    {
+      "id": "hm2",
+      "prompt": "Set up a pipeline to test keyboard accessibility on our website before each release.",
+      "category": "mixed",
+      "mode": "coordinated",
+      "checks": [
+        "frontend",
+        "workflow"
+      ],
+      "roles": [
+        "native",
+        "design",
+        "browser",
+        "tests"
+      ]
+    },
+    {
+      "id": "hm3",
+      "prompt": "Add a login screen and let the server check the password before it opens my account.",
+      "category": "mixed",
+      "mode": "review",
+      "checks": [
+        "frontend",
+        "backend",
+        "review"
+      ],
+      "roles": [
+        "native",
+        "design",
+        "browser",
+        "tests"
+      ]
+    },
+    {
+      "id": "hm4",
+      "prompt": "Read the attached CSV and add its list of towns to our database.",
+      "category": "mixed",
+      "mode": "coordinated",
+      "checks": [
+        "documents",
+        "backend"
+      ],
+      "roles": [
+        "native",
+        "docs",
+        "tests"
+      ]
+    },
+    {
+      "id": "ht1",
+      "prompt": "I misspelled February in the footer. Please correct it.",
+      "category": "trivial",
+      "mode": "direct",
+      "checks": [
+        "trivial"
+      ],
+      "roles": [
+        "native"
+      ]
+    },
+    {
+      "id": "ht2",
+      "prompt": "Remove the extra space between “Learn” and “more”.",
+      "category": "trivial",
+      "mode": "direct",
+      "checks": [
+        "trivial"
+      ],
+      "roles": [
+        "native"
+      ]
+    },
+    {
+      "id": "ht3",
+      "prompt": "Can you fix a comma in the second sentence of my introduction?",
+      "category": "trivial",
+      "mode": "direct",
+      "checks": [
+        "trivial"
+      ],
+      "roles": [
+        "native"
+      ]
+    },
+    {
+      "id": "ht4",
+      "prompt": "Please rename the variable qty to quantity.",
+      "category": "trivial",
+      "mode": "direct",
+      "checks": [
+        "trivial"
+      ],
+      "roles": [
+        "native"
+      ]
+    },
+    {
+      "id": "hg1",
+      "prompt": "When would I use a loop instead of recursion? Explain with a tiny example.",
+      "category": "general",
+      "mode": "focused",
+      "checks": [
+        "general"
+      ],
+      "roles": [
+        "native"
+      ]
+    },
+    {
+      "id": "hg2",
+      "prompt": "Can you fix the bug that sorts June after September in our list of months?",
+      "category": "general",
+      "mode": "focused",
+      "checks": [
+        "bug"
+      ],
+      "roles": [
+        "native",
+        "tests",
+        "tdd"
+      ]
+    },
+    {
+      "id": "hg3",
+      "prompt": "Write a short welcome message for people who are new to programming.",
+      "category": "general",
+      "mode": "focused",
+      "checks": [
+        "general"
+      ],
+      "roles": [
+        "native"
+      ]
+    },
+    {
+      "id": "hg4",
+      "prompt": "What is the difference between a request and a requirement in plain English?",
+      "category": "general",
+      "mode": "focused",
+      "checks": [
+        "general"
+      ],
+      "roles": [
+        "native"
+      ]
+    }
+  ]
+}

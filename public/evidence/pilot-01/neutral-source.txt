@@ -1,0 +1,305 @@
+﻿=== index.html ===
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buildroom — Build useful things together</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <strong><svg viewBox="0 0 36 36" aria-hidden="true"><path fill="currentColor" d="M1 9 18 0l17 9-17 9zm0 4 15 8v15L1 28zm19 8 15-8v6l-15 8zm0 9 15-8v6l-15 8z"/></svg>Buildroom</strong>
+    <nav aria-label="Main">
+      <a href="#overview">Overview</a>
+      <a href="#workshops">Workshops</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+  <main>
+    <section id="overview">
+      <p class="eyebrow">Developer sessions</p>
+      <h1>Build useful<br> things together</h1>
+      <p class="intro">Join a small group of developers for a hands-on workshop in AI or backend engineering.</p>
+      <a class="browse" href="#workshops">Browse workshops<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      <div class="diagram" aria-hidden="true">
+        <svg viewBox="0 0 500 348" fill="none" stroke="#20211f" stroke-width="2.5" stroke-linejoin="round">
+          <defs>
+            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M-1 1 1-1M0 6 6 0M5 7 7 5" stroke-width="1"/></pattern>
+            <path id="cross" d="M-6 0H6M0-6V6"/>
+            <path id="face" d="M95 97 250 22 405 97 250 172Z"/>
+            <path id="edge" d="M95 97v21l155 75 155-75V97l-155 75Z"/>
+          </defs>
+          <g stroke-width="1.3" stroke="#767772">
+            <path stroke-dasharray="5 5" d="M32 66 468 277M32 277 468 66M95 48v231M405 48v231M250 6v335"/>
+            <use href="#cross" x="54" y="37"/><use href="#cross" x="446" y="37"/><use href="#cross" x="54" y="304"/><use href="#cross" x="446" y="304"/>
+          </g>
+          <use href="#face" y="162" fill="url(#hatch)" stroke="none"/>
+          <g transform="translate(0 130)">
+            <use href="#edge" fill="#20211f"/><use href="#face" fill="#434440"/>
+            <path d="M250 174v17m-141-77 38 18" stroke="#faf8f1" stroke-width="2"/>
+            <path d="m348 137 44-21" stroke="#ff5a34" stroke-width="6" stroke-dasharray="5 5"/>
+          </g>
+          <g transform="translate(0 65)">
+            <use href="#edge" fill="#fffdf5"/><path d="M250 172v21l155-75V97Z" fill="#d9d8cf"/>
+            <use href="#face" fill="#fffdf5"/>
+            <path stroke-width="1.3" d="m126 82 155 75M157 67l155 75M188 52l155 75M219 37l155 75M126 112l155-75M157 127l155-75M188 142l155-75M219 157l155-75"/>
+            <path d="M110 115l34 16" stroke-width="6" stroke-dasharray="3 4"/>
+          </g>
+          <path d="M95 118v44m310-44v44M250 193v44m0 21v44M95 183v44m310-44v44" stroke-width="1.6" stroke-dasharray="4 4"/>
+          <use href="#edge" fill="#ff6039"/><path d="M250 172v21l155-75V97Z" fill="#cf3715"/>
+          <use href="#face" fill="#ff5025"/>
+          <path transform="matrix(1 .484 -1 .484 250 97)" d="M-29-27 -56 0l27 27M13-43l-26 86M29-27 56 0 29 27" stroke="#fffaf0" stroke-width="13" stroke-linejoin="miter"/>
+          <path d="m110 115 26 12" stroke-width="6" stroke-dasharray="4 5"/>
+        </svg>
+      </div>
+    </section>
+    <section id="workshops">
+      <h2>Workshops</h2>
+      <div class="filters">
+        <div>
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="all">All</option>
+            <option value="ai">AI</option>
+            <option value="backend">Backend</option>
+          </select>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+        <div>
+          <label for="query">Search workshops</label>
+          <input id="query" type="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        </div>
+        <button type="button" id="clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 1 7"/></svg>Clear filters</button>
+      </div>
+      <p id="count" aria-live="polite">3 workshops</p>
+      <div class="cards">
+        <article data-workshop-id="A" data-category="ai" data-seats="2">
+          <span>AI</span>
+          <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="20" cy="20" rx="8" ry="18"/><ellipse cx="20" cy="20" rx="8" ry="18" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="8" ry="18" transform="rotate(120 20 20)"/></svg>
+          <h3>Intro to AI</h3>
+          <p>2 seats left</p>
+        </article>
+        <article data-workshop-id="B" data-category="backend" data-seats="0">
+          <span>Backend</span>
+          <svg viewBox="0 0 40 40" aria-hidden="true" fill="currentColor"><path d="M1 11 20 2l19 9-19 9zm0 9 6-3 13 6 13-6 6 3-19 9zm0 9 6-3 13 6 13-6 6 3-19 9z"/></svg>
+          <h3>Backend APIs: HTTP caching, observability and debugging fundamentals</h3>
+          <p class="waitlist">Waitlist</p>
+        </article>
+        <article data-workshop-id="C" data-category="ai" data-seats="1">
+          <span>AI</span>
+          <svg viewBox="0 0 40 40" aria-hidden="true" fill="currentColor"><path d="M16 1Q17 23 32 24 17 25 16 39 15 25 0 24 15 23 16 1M31 0Q32 9 40 10 32 11 31 20 30 11 22 10 30 9 31 0"/></svg>
+          <h3>Prompt clinic</h3>
+          <p>1 seat left</p>
+        </article>
+      </div>
+      <p id="empty" hidden>No workshops match your filters.</p>
+    </section>
+    <section id="faq">
+      <h2>FAQ</h2>
+      <h3>What should I bring?</h3>
+      <p>Bring a laptop with your preferred code editor.</p>
+      <h3>What happens when a workshop is full?</h3>
+      <p>Full workshops are marked Waitlist.</p>
+    </section>
+  </main>
+  <footer>Buildroom</footer>
+</body>
+</html>
+
+=== style.css ===
+* { box-sizing: border-box; }
+:root {
+  --ink: #20211f;
+  --muted: #565952;
+  --line: #d9dad3;
+  --accent: #ed4820;
+  --gutter: max(6vw, (100% - 1120px) / 2);
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fafaf7;
+  font: 16px/1.5 Arial, Helvetica, sans-serif;
+}
+h1, h2, h3, p { margin: 0; }
+header, section, footer { padding-inline: var(--gutter); }
+header, footer { background: #fff; }
+header, header strong, nav, .browse, button, .eyebrow, article p { display: flex; align-items: center; }
+header { justify-content: space-between; border-bottom: 1px solid var(--line); }
+header strong { gap: 10px; font-size: 24px; letter-spacing: -1.15px; }
+header svg { width: 32px; color: var(--accent); }
+nav { gap: 34px; }
+a { color: inherit; text-decoration: none; }
+nav a { position: relative; padding: 23px 0; color: #4c4e49; font-size: 15px; font-weight: 600; }
+nav a::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; }
+body:not(:has(:target)) a[href="#overview"]::after,
+body:has(#overview:target) a[href="#overview"]::after,
+body:has(#workshops:target) nav a[href="#workshops"]::after,
+body:has(#faq:target) a[href="#faq"]::after { background: var(--accent); }
+nav a:hover { color: #bd3211; }
+#overview {
+  position: relative;
+  background: #f5f4ed;
+  border-bottom: 1px solid var(--line);
+  padding-block: 38px;
+}
+.eyebrow, article span, #count { font: bold 12px/1.4 'Courier New', monospace; }
+.eyebrow { gap: 10px; letter-spacing: 1.45px; text-transform: uppercase; color: #a93513; }
+.eyebrow::before { content: ''; width: 27px; height: 3px; background: var(--accent); }
+h1 { margin-block: 13px 16px; font-size: clamp(48px, 5.3vw, 68px); line-height: .99; letter-spacing: -.061em; }
+.intro { max-width: min(50%, 490px); color: var(--muted); font-size: 18px; line-height: 1.45; }
+.browse, button { justify-content: center; gap: 10px; border-radius: 7px; font: bold 15px/1.2 Arial, sans-serif; }
+.browse { width: fit-content; margin-top: 23px; padding: 15px 20px; background: var(--ink); color: #fff; gap: 18px; }
+.browse:hover { background: #ae3415; }
+.browse svg, .filters svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.diagram {
+  position: absolute;
+  right: var(--gutter);
+  width: min(43%, 520px);
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+.diagram::before {
+  content: '';
+  position: absolute;
+  inset: 0 -9%;
+  background: radial-gradient(#b5b6aa .9px, transparent 1.1px) center / 17px 17px;
+  mask-image: radial-gradient(ellipse, black 35%, transparent 75%);
+}
+.diagram svg { position: relative; display: block; width: 100%; height: 96%; top: 2%; }
+#workshops {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 20px 16px;
+  padding-block: 34px 46px;
+}
+h2 { font-size: 34px; line-height: 1.15; letter-spacing: -.045em; }
+#count { grid-area: 1 / 2; color: var(--muted); font-weight: 400; font-size: 14px; padding-top: 5px; }
+.filters, .cards, #empty { grid-column: 1 / -1; }
+.filters { display: grid; grid-template-columns: 24% 1fr auto; align-items: end; gap: 16px; }
+.filters div { position: relative; min-width: 0; }
+label { display: block; font-size: 14px; font-weight: bold; margin-bottom: 6px; }
+input, select, button {
+  color: inherit;
+  height: 46px;
+  background: white;
+  border: 1px solid #90928a;
+  border-radius: 7px;
+}
+input, select { width: 100%; font: inherit; padding: 0 14px; }
+input { padding-left: 42px; }
+select { appearance: none; cursor: pointer; padding-right: 36px; }
+.filters div svg { position: absolute; bottom: 14px; left: 14px; color: var(--muted); pointer-events: none; }
+.filters select + svg { left: auto; right: 13px; color: var(--ink); }
+button { padding: 0 18px; background: transparent; cursor: pointer; }
+button:hover { background: #eeeee7; }
+input:hover, select:hover, button:hover { border-color: #52544e; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+article, #empty { padding: 22px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+article { position: relative; display: flex; flex-direction: column; box-shadow: 0 3px 5px #28281306; }
+article span { align-self: start; padding: 4px 10px; border-radius: 5px; color: #ad3312; background: #ffebe2; font-size: 13px; }
+article svg { position: absolute; right: 20px; top: 17px; width: 36px; color: var(--accent); }
+[data-category="backend"] span { background: #e8edff; color: #304ca9; }
+[data-category="backend"] svg { color: #526bc3; }
+h3 { font-size: 21px; line-height: 1.24; letter-spacing: -.025em; }
+article h3 { margin-block: 19px 24px; }
+article p { margin-top: auto; gap: 8px; color: #21644a; font-size: 14px; font-weight: bold; }
+article p::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #259466; }
+article .waitlist { color: #855109; }
+.waitlist::before { background: #dc901e; }
+#empty { text-align: center; padding-block: 40px; color: var(--muted); }
+#faq { border-top: 1px solid var(--line); padding-block: 36px 52px; }
+#faq h3 { margin: 24px 0 6px; font-size: 18px; }
+#faq p { color: var(--muted); }
+footer { border-top: 1px solid var(--line); font-weight: bold; padding-block: 24px; }
+:focus-visible { outline: 3px solid #2456c4; outline-offset: 3px; }
+[hidden] { display: none; }
+@media (min-width: 741px) and (max-height: 780px) {
+  nav a { padding-block: 20px; }
+  #overview { padding-block: 30px; }
+  h1 { font-size: clamp(48px, 5.1vw, 64px); }
+  #workshops { padding-top: 28px; row-gap: 17px; }
+  article h3 { margin-top: 16px; }
+}
+@media (max-width: 920px) {
+  :root { --gutter: 4vw; }
+  .diagram { width: 44%; }
+  .intro { font-size: 16px; }
+  .cards { gap: 12px; }
+  article { padding: 18px; }
+  article svg { width: 30px; right: 16px; top: 15px; }
+  h3 { font-size: 19px; }
+}
+@media (max-width: 740px) {
+  :root { --gutter: 5vw; }
+  header strong { font-size: 20px; gap: 6px; }
+  header svg { width: 26px; }
+  nav { gap: 18px; }
+  nav a { font-size: 14px; padding-block: 20px; }
+  #overview { padding-block: 30px 36px; }
+  h1 { font-size: clamp(36px, 11.7vw, 54px); }
+  .intro { max-width: 480px; }
+  .diagram { top: auto; right: 2vw; width: min(41vw, 184px); height: 116px; bottom: 4px; }
+  .diagram::before { inset: 0; background-size: 10px 10px; }
+  .browse { padding: 14px 16px; gap: 12px; font-size: 14px; margin-top: 34px; }
+  #workshops { padding-block: 24px 30px; grid-template-columns: minmax(116px, 34%) 1fr; gap: 14px 12px; }
+  h2 { font-size: 28px; }
+  #workshops h2 { grid-column: 1 / -1; grid-row: 1; justify-self: start; }
+  .filters { display: contents; }
+  .filters div { grid-row: 2; }
+  #clear { grid-area: 1 / 2; justify-self: end; font-size: 14px; gap: 6px; border: none; padding: 0 2px; }
+  #clear svg { width: 16px; }
+  #count { grid-area: 3 / 1 / 4 / -1; padding-top: 2px; }
+  .cards { grid-template-columns: 1fr; }
+  article h3 { margin-block: 14px 18px; font-size: 21px; }
+  #faq { padding-block: 26px 34px; }
+}
+@media (max-width: 500px) {
+  header strong { font-size: 18px; letter-spacing: -.9px; }
+  header svg { width: 23px; }
+  nav { gap: 13px; }
+  nav a { font-size: 13px; }
+  .eyebrow { font-size: 11px; }
+  select { padding-left: 10px; padding-right: 27px; }
+  .filters select + svg { right: 7px; }
+}
+@media (max-width: 365px) {
+  header { flex-direction: column; padding-top: 12px; }
+  nav { gap: 26px; }
+  nav a { padding-block: 12px; }
+  .diagram { width: 36vw; }
+  .browse { gap: 6px; padding-inline: 10px; }
+  label { font-size: 13px; }
+}
+
+
+=== app.js ===
+'use strict';
+const category = document.querySelector('#category');
+const query = document.querySelector('#query');
+const workshops = [...document.querySelectorAll('[data-workshop-id]')];
+function update() {
+  const term = query.value.trim().toLowerCase();
+  let count = 0;
+  for (const card of workshops) {
+    const matchesCategory = category.value === 'all' || category.value === card.dataset.category;
+    const matchesTitle = card.querySelector('h3').textContent.toLowerCase().includes(term);
+    card.hidden = !(matchesCategory && matchesTitle);
+    if (!card.hidden) count++;
+  }
+  document.querySelector('#count').textContent = count + (count === 1 ? ' workshop' : ' workshops');
+  document.querySelector('#empty').hidden = count !== 0;
+}
+category.addEventListener('change', update);
+query.addEventListener('input', update);
+document.querySelector('#clear').addEventListener('click', () => {
+  category.value = 'all';
+  query.value = '';
+  update();
+});
+update();

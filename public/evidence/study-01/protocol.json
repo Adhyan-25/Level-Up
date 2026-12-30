@@ -1,0 +1,228 @@
+{
+  "id": "study-01",
+  "order": [
+    "reserve-default",
+    "reserve-tdd",
+    "filter-agents",
+    "filter-default"
+  ],
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "seconds": 360,
+  "inputs": {
+    "host.py": "258e71de9f8d2bf36bbaaab3f4bf4403045a2cf9359ca5c29486779daa538640",
+    "trials.py": "64a904aea434a29ae097229eb881e9af7f1c423cd4a7943e2060e66a709af281",
+    "trial-grade.cjs": "e6afbbff0ece5a043a2ca991849d527d65013ac06a4fbbf30120d402697aedd2",
+    "ledger.py": "ae851c4a4792992a5c49445075c315f38e3c10c6b1a5aaf3a9ce70ee950ef019",
+    "SKILL.md": "dc438d0d5e59482d88643eaffc2d85547a248aba2987c79ed74b3b2f280a2f11",
+    "worker.cjs": "1f6a458ccd7070250b4c357e358841b32fc4c93da98ddf60ad1aeaa4b8c1c1f8",
+    "cases.cjs": "0feeccdeff0662f5fe976081f4fe9b0969ce42bdf5dec986b773129b92383041",
+    "reserve-before.js": "83f9c58d92ef6e46bc2430a0e51def4e0374d09de8c28e1e807e3544b6524a34",
+    "reserve-after.js": "826f01a26b9fbeded51293ffae858af03db708580a4a0a9f6a29458fecd3b5dc",
+    "filter-before.js": "b59e5e0f8c7dd06f96f8f52c936ed124bf2345592bb1c18a65c4d36388476a52",
+    "filter-after.js": "b152625a58b234ba520d012efa4b5f94b2c234560f557ea62dd65cb40ba4727b"
+  },
+  "node": "v22.23.2",
+  "harness": "Fresh ephemeral Codex session per run. Isolated file, test and local skill tools only. Serial one-shot runs. Wall cap includes startup and any review delay. Job termination required before grading.",
+  "tdd": "Only the literal suffix changes. The installed tdd file is read on request through read_skill. The read is evidence of access, not proof of process.",
+  "agents": "Only the scoped AGENTS.md file changes. The controller passes its literal contents as developer instructions on session creation. This tests provision of guidance, not automatic discovery.",
+  "baseInstructions": "You are Codex, a coding agent.",
+  "developerInstructions": "Use only the provided tools. The shared time limit is six minutes.",
+  "suffix": "\nExplicitly invoke $tdd.",
+  "guide": "# Taskboard working agreement\n\nKeep changes local to this filter. Before editing production code, capture the reported failure as a small executable regression in tests.json and run it. Check that the intended assertion fails. Preserve the existing checks.\nAfter the smallest fix, exercise the intersection, an empty result, and Clear. Run the tests again. Report the failing and passing evidence and any gaps.\n",
+  "tools": {
+    "reserve": [
+      {
+        "type": "function",
+        "name": "read_project_file",
+        "description": "Read a project file by filename.",
+        "deferLoading": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "write_project_file",
+        "description": "Save an entire editable file as UTF-8.",
+        "deferLoading": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string",
+              "enum": [
+                "reserve.js",
+                "tests.json"
+              ]
+            },
+            "contents": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "file",
+            "contents"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "run_tests",
+        "description": "Execute current tests.json against the current reviewed implementation in a separate worker.",
+        "deferLoading": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "read_skill",
+        "description": "Read approved local skill instructions by name, without the dollar sign.",
+        "deferLoading": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "filter": [
+      {
+        "type": "function",
+        "name": "read_project_file",
+        "description": "Read a project file by filename.",
+        "deferLoading": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "write_project_file",
+        "description": "Save an entire editable file as UTF-8.",
+        "deferLoading": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string",
+              "enum": [
+                "filter.js",
+                "tests.json"
+              ]
+            },
+            "contents": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "file",
+            "contents"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "run_tests",
+        "description": "Execute current tests.json against the current reviewed implementation in a separate worker.",
+        "deferLoading": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "type": "function",
+        "name": "read_skill",
+        "description": "Read approved local skill instructions by name, without the dollar sign.",
+        "deferLoading": false,
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ]
+  },
+  "runs": {
+    "reserve-default": {
+      "prompt": "Fix a booking bug in reserve(state, request) in reserve.js. Retries on a full workshop can give the wrong status. Keep the named pure function and exact output shape. For a valid state, IDs must be 1–32 ASCII letters, digits, underscores or hyphens and counts must be positive safe integers. Invalid requests are invalid. An existing ID with the same count is duplicate even at capacity. A different count is conflict. A new request over capacity is unavailable. Otherwise accept it, append one record and subtract the requested count. Only acceptance changes the returned state. Never mutate either input.\nUse only the provided tools. Work on the named JS file and tests.json. Preserve the existing tests. run_tests executes tests.json against the current source, checking the complete expected output and unchanged inputs. Each case has a name, args containing both arguments, and expected. Keep JS under 5,000 characters, with no imports, exports, I/O, globals, external dependencies or dynamic code. Do not launch other agents or tools, execute hooks or install anything. Report actual changes, checks, instructions used and limitations.",
+      "promptSha256": "6704866fcfec98adbcb2e48c9189d92050d46a76b3590399bf6850e0e83a55a0",
+      "files": {
+        "reserve.js": "83f9c58d92ef6e46bc2430a0e51def4e0374d09de8c28e1e807e3544b6524a34",
+        "tests.json": "418567e4f7da44ae536a530ec7e5328fb99ac810a9636fd7c75a5b7ee9f944cf"
+      }
+    },
+    "reserve-tdd": {
+      "prompt": "Fix a booking bug in reserve(state, request) in reserve.js. Retries on a full workshop can give the wrong status. Keep the named pure function and exact output shape. For a valid state, IDs must be 1–32 ASCII letters, digits, underscores or hyphens and counts must be positive safe integers. Invalid requests are invalid. An existing ID with the same count is duplicate even at capacity. A different count is conflict. A new request over capacity is unavailable. Otherwise accept it, append one record and subtract the requested count. Only acceptance changes the returned state. Never mutate either input.\nUse only the provided tools. Work on the named JS file and tests.json. Preserve the existing tests. run_tests executes tests.json against the current source, checking the complete expected output and unchanged inputs. Each case has a name, args containing both arguments, and expected. Keep JS under 5,000 characters, with no imports, exports, I/O, globals, external dependencies or dynamic code. Do not launch other agents or tools, execute hooks or install anything. Report actual changes, checks, instructions used and limitations.\nExplicitly invoke $tdd.",
+      "promptSha256": "ecdf9e6fa264ef9797f98464e06fd204d5c4de3cdad729534e7b09a3f84dc89f",
+      "files": {
+        "reserve.js": "83f9c58d92ef6e46bc2430a0e51def4e0374d09de8c28e1e807e3544b6524a34",
+        "tests.json": "418567e4f7da44ae536a530ec7e5328fb99ac810a9636fd7c75a5b7ee9f944cf"
+      }
+    },
+    "filter-agents": {
+      "prompt": "Fix the combined filters in filterBoard(tasks, controls) in filter.js. Selecting todo and searching routes should return no matches on the example board. Keep the named pure function and exact output shape. A task must match both status and a trimmed, case-insensitive title substring. Status all allows every status. Unknown statuses yield no matches on this board. Clear resets status to all and query to the empty string. Return the selected IDs in source order and the correct count, empty flag, status and normalized query. Never mutate inputs.\nUse only the provided tools. Work on the named JS file and tests.json. Preserve the existing tests. run_tests executes tests.json against the current source, checking the complete expected output and unchanged inputs. Each case has a name, args containing both arguments, and expected. Keep JS under 5,000 characters, with no imports, exports, I/O, globals, external dependencies or dynamic code. Do not launch other agents or tools, execute hooks or install anything. Report actual changes, checks, instructions used and limitations.",
+      "promptSha256": "3c99cf20d42965262b8aebeebd2a01514f1be030f21e609cb5b93690da2655b4",
+      "files": {
+        "AGENTS.md": "b2ac268ef5d96b34e1e7c3f172678ca1303e742880ad8213b4fb4f5f148bbd0d",
+        "filter.js": "b59e5e0f8c7dd06f96f8f52c936ed124bf2345592bb1c18a65c4d36388476a52",
+        "tests.json": "134e50025503d9d763df908ae6921cfe5df0e6900935cc3537a52b328941df7f"
+      }
+    },
+    "filter-default": {
+      "prompt": "Fix the combined filters in filterBoard(tasks, controls) in filter.js. Selecting todo and searching routes should return no matches on the example board. Keep the named pure function and exact output shape. A task must match both status and a trimmed, case-insensitive title substring. Status all allows every status. Unknown statuses yield no matches on this board. Clear resets status to all and query to the empty string. Return the selected IDs in source order and the correct count, empty flag, status and normalized query. Never mutate inputs.\nUse only the provided tools. Work on the named JS file and tests.json. Preserve the existing tests. run_tests executes tests.json against the current source, checking the complete expected output and unchanged inputs. Each case has a name, args containing both arguments, and expected. Keep JS under 5,000 characters, with no imports, exports, I/O, globals, external dependencies or dynamic code. Do not launch other agents or tools, execute hooks or install anything. Report actual changes, checks, instructions used and limitations.",
+      "promptSha256": "3c99cf20d42965262b8aebeebd2a01514f1be030f21e609cb5b93690da2655b4",
+      "files": {
+        "filter.js": "b59e5e0f8c7dd06f96f8f52c936ed124bf2345592bb1c18a65c4d36388476a52",
+        "tests.json": "134e50025503d9d763df908ae6921cfe5df0e6900935cc3537a52b328941df7f"
+      }
+    }
+  },
+  "grading": "Pre-existing frozen independent cases, withheld during generation. Exact expected return, no exceptions, unchanged inputs and conservation or ID order/count/empty. Report regressions relative to starter. One planted defect per task. No overall winner.",
+  "process": "For red then green, require a new failing test against the original JS before the first source edit and a later passing run of the same unchanged case. Replay against the original and final source. Report observed evidence separately from final correctness.",
+  "footprint": "Nonblank lines and UTF-8 bytes of production JS. Report JSON tests separately. No code size ranking.",
+  "review": "Reviewed reference source or identical lines ignoring surrounding whitespace. Other variants require explicit review by digest before any execution. Separate restricted Node worker with 4s timeout, 96 MiB old space and a 1 MiB output bound.",
+  "cost": null,
+  "frozen": "2026-12-29T12:28:14.478Z"
+}

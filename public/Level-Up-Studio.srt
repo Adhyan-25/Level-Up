@@ -1,0 +1,115 @@
+1
+00:00:00,000 --> 00:00:02,800
+Would you add a skill?
+One prompt, a shared starting point and the same checks for every design.
+
+2
+00:00:02,800 --> 00:00:05,900
+Start with the prompt alone and Impeccable.
+These are the saved pages. Links, buttons and filters work inside both previews.
+
+3
+00:00:05,900 --> 00:00:10,200
+Type once. Check both results.
+Linked filters send the same search to both pages.
+
+4
+00:00:10,200 --> 00:00:12,850
+Does the empty state make sense?
+“Prompt” matches one AI workshop. Choosing Backend leaves no matches in either design.
+
+5
+00:00:12,850 --> 00:00:14,650
+Clear returns all three workshops.
+Turn off Sync filters to try different inputs on each side.
+
+6
+00:00:14,650 --> 00:00:16,850
+Inspect the prompt-only version.
+Switch in place to compare spacing, type and buttons at the same viewport.
+
+7
+00:00:16,850 --> 00:00:19,350
+Now try Impeccable.
+Same workshop data, different styling. Both versions share the original behavior.
+
+8
+00:00:19,350 --> 00:00:22,350
+Switch to UI UX Pro Max on a phone.
+Both pages run at 390 pixels wide. Compare the layout of the controls.
+
+9
+00:00:22,350 --> 00:00:25,050
+Compare stacked and side-by-side filters.
+The two pages use the same search, categories and workshop list.
+
+10
+00:00:25,050 --> 00:00:29,050
+Three guides gained one browser check.
+The baseline scored 17/18. Taste stopped early. Each design was tried once.
+
+11
+00:00:29,050 --> 00:00:32,050
+Compare the original with Apple Design.
+This earlier pilot used an explicit skill request. Its original grading stayed incomplete.
+
+12
+00:00:32,050 --> 00:00:34,950
+Retry a booking after sellout.
+The original says unavailable. Both fixes recognize the duplicate.
+
+13
+00:00:34,950 --> 00:00:37,350
+Change the seat count.
+Both fixes flag the conflict. Their saved code matched byte for byte.
+
+14
+00:00:37,350 --> 00:00:41,150
+Try a title and status together.
+Both fixes return zero matches. Only the AGENTS.md run demonstrated a failure before editing.
+
+15
+00:00:41,150 --> 00:00:44,250
+Replay the rules from eight real runs.
+A rush order at the threshold ships free before 14:00. Change the time to test the cutoff.
+
+16
+00:00:44,250 --> 00:00:46,150
+At 14:00 the fee is 500 cents.
+The four approaches agree on the boundary.
+
+17
+00:00:46,150 --> 00:00:50,150
+Extra guidance did not improve this fix.
+Prompt only, TDD, AGENTS.md and both passed 60/60 twice. Guidance used more tokens.
+
+18
+00:00:50,150 --> 00:00:53,750
+Filter 31 entries by the evidence available.
+Repository stars measure popularity. Open any entry to inspect the source and scope.
+
+19
+00:00:53,750 --> 00:00:56,950
+Compare direct PDF search with an index.
+Both answered 12/12. The warm index was faster on this four-page local fixture.
+
+20
+00:00:56,950 --> 00:00:59,950
+Write an ordinary request.
+The local planner suggests tools and checks for an example workspace. No model is called.
+
+21
+00:00:59,950 --> 00:01:02,850
+A typo takes the direct route.
+The downloadable kit adds local checks and private receipts. Your coding agent still edits the files.
+
+22
+00:01:02,850 --> 00:01:05,450
+Take the instructions with you.
+Read the skill or download it for your coding environment.
+
+23
+00:01:05,450 --> 00:01:09,050
+Explore the evidence for yourself.
+Try the controls, inspect the checks and decide what is worth using for your task.
+

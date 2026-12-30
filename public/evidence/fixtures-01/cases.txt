@@ -1,0 +1,78 @@
+﻿'use strict';
+// Explicit expectations. Each call has an independent, known starting state.
+// The first seven reservation calls also form an ordered journey.
+const r1={id:'r1', count:1}, r2={id:'r2', count:1};
+const open={remaining:2,reservations:[]};
+const one={remaining:1,reservations:[r1]};
+const full={remaining:0,reservations:[r1,r2]};
+const req=(id,count)=>({id,count});
+const reserve=[];
+function book(name,start,request,status,next=start,group='Sequence') {
+  reserve.push({name,group,args:[start,request],expected:{status,state:next}});
+}
+book('First seat',open,r1,'accepted',one);
+book('Retry with a seat left',one,r1,'duplicate');
+book('Last seat',one,r2,'accepted',full);
+book('New request after sellout',full,req('r3',1),'unavailable');
+book('Change a sold-out booking',full,req('r1',2),'conflict');
+book('Zero count after sellout',full,req('r4',0),'invalid');
+book('Retry after sellout',full,r2,'duplicate');
+for (const [name,request] of [
+  ['Null request',null],['Missing ID',{count:1}],['Null ID',req(null,1)],['Empty ID',req('',1)],
+  ['Space as ID',req(' ',1)],['Space inside ID',req('x y',1)],['Long ID',req('a'.repeat(33),1)],
+  ['Non-ASCII ID',req('café',1)],['Slash in ID',req('a/b',1)],['Numeric ID',req(0,1)],
+  ['Missing count',{id:'r1'}],['Negative count',req('r1',-1)],['Fractional count',req('r1',0.5)],
+  ['String count',req('r1','1')],['Unsafe count',req('r1',9007199254740992)],['Zero count',req('r1',0)],
+  ['Boolean count',req('r1',true)],['Null count',req('r1',null)]
+]) book(name,open,request,'invalid',open,'Validation');
+for(const id of ['__proto__','constructor','A','_','-','A0-_'.repeat(8)]) {
+  book('Valid ID '+id,open,req(id,2),'accepted',{remaining:0,reservations:[req(id,2)]},'Boundaries');
+}
+book('Too many seats',open,req('a',3),'unavailable',open,'Boundaries');
+book('Conflicting quantity',one,req('r1',2),'conflict',one,'Boundaries');
+book('Largest safe request',open,req('r',Number.MAX_SAFE_INTEGER),'unavailable',open,'Boundaries');
+book('Distinct letter case',one,req('R1',1),'accepted',{remaining:0,reservations:[r1,req('R1',1)]},'Boundaries');
+const tasks=[
+ {id:'A',title:'Write docs',status:'todo'},
+ {id:'B',title:'Review routes',status:'done'},
+ {id:'C',title:'Test filters',status:'todo'}
+];
+const filter=[];
+function find(name,status,query,ids,clear=false){
+  filter.push({name,group:clear?'Reset':status,args:[tasks,{status,query,clear}],
+    expected:{ids:[...ids],count:ids.length,empty:ids.length===0,
+      status:clear?'all':status,query:clear?'':query.trim().toLowerCase()}});
+}
+find('No intersection','todo','routes','');
+find('Trim and ignore case','todo','  TeST  ','C');
+find('Completed only','done','','B');
+find('All tasks','all','','ABC');
+find('Clear active filters','todo','routes','ABC',true);
+find('Unknown status','archived','','');
+find('Preserve source order','todo','','AC');
+find('Search all titles','all','docs','A');
+find('Completed route review','done','  RoUtEs  ','B');
+find('No matching title','all','zzz','');
+find('Whitespace query','done','  ','B');
+find('Clear unknown status','archived','zzz','ABC',true);
+find('Substring search','all','te','ABC');
+find('Incomplete task excluded','done','test','');
+find('Unknown status with a match','deleted','docs','');
+find('Case-insensitive whole title','todo','  WRITE DOCS  ','A');
+const runtime={
+ rows:10000,groups:5,rounds:7,calls:24,warmups:2,seeds:[7,11,17,23,29,37,43],
+ order:'Alternate first implementation by batch, starting with repeated scans.',
+ baseline:[97000,99000,101000,103000,105000],
+ rule:'For i from 0 to 9999, group = (i + seed) % 5. For nonzero seeds, amount = ((i * 7919 + seed * 104729) % 2000001) - 1000000. For seed 0 use i % 100 + 1.',
+ clock:'Worker monotonic nanoseconds. Time the function only. Use a fresh copy per call outside the timer. Sum 24 call durations per batch. Discard two warm-up rounds per implementation. All outputs must match the independent parent sums.',
+ edges:[
+   {rows:[],answer:[0,0,0,0,0]},
+   {rows:[{group:1,amount:3},{group:1,amount:3},{group:4,amount:-7}],answer:[0,6,0,0,-7]},
+   {rows:[{group:0,amount:1000000},{group:4,amount:-1000000}],answer:[1000000,0,0,0,-1000000]},
+   ...[null,{},[null],[{}],[{group:5,amount:1}],[{group:-1,amount:1}],[{group:2.5,amount:1}],
+        [{group:0,amount:1000001}],[{group:0,amount:-1000001}],[{group:1,amount:'1'}],[{group:2,amount:0.125}]]
+     .map(rows=>({rows,error:'TypeError'})),
+   {oversize:true,error:'TypeError'}
+ ]
+};
+module.exports={reserve,filter,runtime};

@@ -1,5 +1,7 @@
 """Build the static site with Python 3.10+. No packages or network required."""
 import argparse
+import hashlib
+import html
 import json
 import re
 import shutil
@@ -27,7 +29,15 @@ def render(name, stack=()):
     if path.suffix == '.json':
         json.loads(text)
         return text
-    return PART.sub(lambda match: render(match[1], (*stack, path)), text)
+    text = PART.sub(lambda match: render(match[1], (*stack, path)), text)
+    if name == 'coach/playbook.html':
+        skill = (ROOT / 'public/downloads/level-up-coach/SKILL.md').read_bytes()
+        text = text.replace('{{COACH_SIZE}}', f'{len(skill):,}')
+        text = text.replace('{{COACH_SHA256}}', hashlib.sha256(skill).hexdigest())
+        # Character references preserve literal CR bytes through HTML parsing.
+        preview = html.escape(skill.decode(), quote=False).replace('\r', '&#13;')
+        text = text.replace('{{COACH_CONTENT}}', preview)
+    return text
 
 
 def build():

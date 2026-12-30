@@ -108,10 +108,11 @@
   // static href, but save the checked, embedded copy when running from disk.
   const skillLinks = all('a[download="SKILL.md"]');
   if (location.protocol === 'file:' && window.crypto?.subtle) {
-    const bytes = new TextEncoder().encode(one('#playbook pre').textContent);
+    const skill = one('#playbook pre');
+    const bytes = new TextEncoder().encode(skill.textContent);
     const valid = crypto.subtle.digest('SHA-256', bytes).then(buffer =>
       Array.from(new Uint8Array(buffer), v => v.toString(16).padStart(2, '0')).join('') ===
-      'a7a0fa7c78ee5961691f4e23d1288aec7bc4df37434aa896d5a97df38df9cabb'
+      skill.dataset.sha256
     );
     for (const link of skillLinks) link.addEventListener('click', async event => {
       event.preventDefault();

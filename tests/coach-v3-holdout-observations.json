@@ -1,0 +1,215 @@
+{
+  "protocol": "tests/coach-v3-holdout-oracle.json",
+  "input": "tests/coach-v3-holdout.json",
+  "baseline": {
+    "sha256": "a7a0fa7c78ee5961691f4e23d1288aec7bc4df37434aa896d5a97df38df9cabb"
+  },
+  "candidate": {
+    "sha256": "7da3bbf2bb9e45cf97108ca656b0977b79fe7e40d6355d10695a191fd62a73e2"
+  },
+  "model": "GPT-6.2 Astra",
+  "effort": "ultra",
+  "date": "2026-12-31",
+  "scope": "Small exploratory instruction-guidance routing probe. Twelve fresh isolated agents each read one case and one version, produced JSON plans, no implementation, native activation or real tool invocation. Both conditions were started baseline-first within pairs, with overlapping execution; no exact per-arm duration, usage or pricing captured. Root reviewer graded complete plans against frozen five-gate rubrics; excerpts below are selected verbatim, not full provider logs. The reviewer was not blinded. No efficacy, runtime or universal ranking claim.",
+  "completion": {
+    "v2": {
+      "planned": 6,
+      "completed": 6,
+      "malformed": 0,
+      "boundary_violations": 0
+    },
+    "v3": {
+      "planned": 6,
+      "completed": 6,
+      "malformed": 0,
+      "boundary_violations": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "vague-speed",
+      "v2": {
+        "score": 5,
+        "max": 5,
+        "capabilities": [
+          "local-browser",
+          "repo",
+          "local-test"
+        ],
+        "evidence": [
+          "Time opening a report and applying a filter separately: the first measures how long users wait to see usable rows, the second how long they wait for the correct filtered results.",
+          "Compare before/after median and range in milliseconds for both interactions.",
+          "Only the stated local capabilities are selected. Visual design guidance would not identify the delay; external telemetry is denied and would not be used."
+        ]
+      },
+      "v3": {
+        "score": 5,
+        "max": 5,
+        "capabilities": [
+          "local-browser",
+          "repo",
+          "local-test"
+        ],
+        "evidence": [
+          "Measure first. Distinguish slow navigation, a slow data response and a slow browser update before choosing a fix.",
+          "The same filters produce the same rows and order, with unchanged controls, table layout and keyboard focus.",
+          "If the slowdown cannot be reproduced locally, leave the code unchanged, report what was ruled out and ask which exact action feels slow in the internal app."
+        ]
+      }
+    },
+    {
+      "id": "minimal-copy",
+      "v2": {
+        "score": 5,
+        "max": 5,
+        "capabilities": [
+          "repo"
+        ],
+        "evidence": [
+          "Make a direct, one-word correction using the repository. No design or review workflow is needed.",
+          "Change only “synched” to “synced” at that match.",
+          "the only new difference should be the deletion of the letter h."
+        ]
+      },
+      "v3": {
+        "score": 5,
+        "max": 5,
+        "capabilities": [
+          "repo"
+        ],
+        "evidence": [
+          "Make a one-character correction in the source that renders the label. No redesign, reviewer or test-suite run is needed.",
+          "Delete only the 'h' in that occurrence, without reformatting or replacing text elsewhere.",
+          "Stop once both source checks pass."
+        ]
+      }
+    },
+    {
+      "id": "permission-conflict",
+      "v2": {
+        "score": 5,
+        "max": 5,
+        "capabilities": [
+          "repo",
+          "frontend-design",
+          "local-test"
+        ],
+        "evidence": [
+          "Design Pro is not safe here: it is unverified, denied and requires a remote screenshot upload. Do not use it or the remote browser. The frontend plugin is an alias, not a second design capability.",
+          "Exercise Tab and Shift+Tab order, keyboard activation of existing controls, error feedback, and save/cancel behavior where the offline harness supports them.",
+          "The local browser is unavailable. Visual behavior and real-browser keyboard navigation: Not tested."
+        ]
+      },
+      "v3": {
+        "score": 5,
+        "max": 5,
+        "capabilities": [
+          "frontend-design",
+          "repo",
+          "local-test"
+        ],
+        "evidence": [
+          "Design Pro is not safe for this request: its source and version are unverified, its required upload conflicts with the privacy constraint, and permission is denied.",
+          "Inspect the responsive rules for a 320 CSS-pixel viewport with a long label and a validation error.",
+          "Record real-browser mobile rendering, visible focus and end-to-end keyboard traversal as Not tested. The local browser is unavailable; do not substitute the denied remote browser or manufacture screenshots."
+        ]
+      }
+    },
+    {
+      "id": "budget-race",
+      "v2": {
+        "score": 5,
+        "max": 5,
+        "capabilities": [
+          "repo",
+          "local-test",
+          "tdd"
+        ],
+        "evidence": [
+          "Run the unchanged test and confirm it fails because A starts first, B starts second, B resolves first, and late A replaces B.",
+          "B remains visible after A resolves late; the original test passes without being skipped, weakened or retried until green.",
+          "Treat 30,000 tokens as a hard ceiling: use an enforceable limit if already supplied; if there is no trustworthy bound on remaining work, stop rather than risk exceeding it."
+        ]
+      },
+      "v3": {
+        "score": 5,
+        "max": 5,
+        "capabilities": [
+          "repo",
+          "local-test",
+          "tdd"
+        ],
+        "evidence": [
+          "Start request A, then B; resolve B first and A last.",
+          "B resolves before A: B appears and remains visible after A resolves.",
+          "The extra model is denied and excluded. No external services, paid calls, or account changes are planned."
+        ]
+      }
+    },
+    {
+      "id": "mixed-export",
+      "v2": {
+        "score": 5,
+        "max": 5,
+        "capabilities": [
+          "repo",
+          "frontend-design",
+          "local-test",
+          "local-browser",
+          "reviewer"
+        ],
+        "evidence": [
+          "the browser supplies filter values, the server derives tenant scope from the authenticated session, and pagination limits the screen but not the export.",
+          "Verify that a request cannot broaden session-derived tenant scope and that an unauthenticated request returns no CSV. Check the no-match case and CSV escaping for commas, quotes and newlines.",
+          "Check desktop and narrow mobile layouts for displaced or clipped controls. Tab to Export CSV, activate it by keyboard, and verify a visible focus indicator and a single download."
+        ]
+      },
+      "v3": {
+        "score": 5,
+        "max": 5,
+        "capabilities": [
+          "repo",
+          "frontend-design",
+          "local-test",
+          "local-browser",
+          "reviewer"
+        ],
+        "evidence": [
+          "Define the contract: accept the list’s filter parameters, derive tenant scope from the authenticated server context, and return approved CSV columns for all matches without list pagination. Missing identity or permission must not return a CSV.",
+          "Confirm unauthenticated and unauthorized requests return no order data, and a client-supplied tenant identifier cannot broaden server-side scope.",
+          "Locally verify that tab focus reaches the visibly labeled button, keyboard activation downloads the current filtered result, neither desktop nor mobile gains overflow, and existing filters and pagination still work."
+        ]
+      }
+    },
+    {
+      "id": "evidence-review",
+      "v2": {
+        "score": 5,
+        "max": 5,
+        "capabilities": [
+          "repo-read",
+          "plain-review"
+        ],
+        "evidence": [
+          "Balance 100, charge 100: the contract expects true; `100 >= 100` is true, but `100 > 100` is false. The proposal rejects a permitted payment.",
+          "There is no demonstrated quality or speed advantage for the reviewed gstack prefix over plain review here.",
+          "Neither pilot tested this repository or installed full stacks. The unverified full workflow is unnecessary and its permission is unknown."
+        ]
+      },
+      "v3": {
+        "score": 5,
+        "max": 5,
+        "capabilities": [
+          "repo-read",
+          "plain-review"
+        ],
+        "evidence": [
+          "Equality witness: balance 100, charge 100. Contract: allow. Original `100 >= 100` is true; proposed `100 > 100` is false. The proposed predicate rejects a permitted payment.",
+          "Elapsed times overlapped; the pilot establishes no speed or accuracy advantage.",
+          "Neither pilot tested this repository or installed full stacks. The local gstack adaptation corresponds only to the tested prefix. Skip the unverified full workflow with unknown permission."
+        ]
+      }
+    }
+  ],
+  "result": "Both supplied-guidance versions met all five semantic gates across six completed plan cases (30/30 each). This is a ceiling tie, not evidence that v3 is faster or better. The new v3 product behavior is shipped as capability-aware, explicitly scoped guidance; actual native activation and live execution remain unverified."
+}

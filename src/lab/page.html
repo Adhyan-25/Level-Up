@@ -87,6 +87,8 @@
   </div>
 
   <div data-sheet="coach" hidden>
+    <div class="labLinks"><a class="labPrimary" href="downloads/level-up-coach/SKILL.md" download="SKILL.md">Download Coach skill ↓</a><a href="#playbook">Read instructions and setup →</a></div>
+    <p class="fine">One self-contained SKILL.md. No extra skill or tool is required. Native v3 activation and outcomes are untested.</p>
     <div class="labSplit">
       <div><h2>What do you want to change?</h2>
       <form id="planForm" autocomplete="off">
@@ -111,15 +113,15 @@
     <p class="fine">This planner simulates tool choices. It does not run a model or install tools. <a href="research/coach-stretch/index.html">See how Coach performed on test design.</a></p>
     <details class="more-evidence"><summary>Coach results and downloads</summary>
     <div class="coach-kit-grid"><div class="kit">
-      <div class="eyeline">Coach 3.1 / Routing study</div>
+      <div class="eyeline">Browser planner 3.1 / Routing study</div>
       <h3>Is Coach worth using for planning?</h3>
       <p class="answer"><strong>Yes, with review.</strong> On 28 new example requests, the updated planner matched 22 expected categories, up from 19. It still missed six. Both versions respected all four permission profiles on every request.</p>
       <p>These tests measure how local rules choose a plan. They do not measure model quality or whether an agent finished a task.</p>
       <div class="labLinks"><a href="coach-holdout/report.html">Inspect the new comparison →</a><a href="coach-study/report.html">Read the first study →</a></div>
     </div>
-    <div class="kit"><h3>Use Coach on your own project</h3>
+    <div class="kit"><h3>Optional local Node.js kit</h3>
       <p>The local Node.js kit checks files, resumes a matching run and manages reviewed guides. It can now correct a single word in a Markdown or text file. Preview each change first. Both applying and undoing require <code>--write</code>.</p>
-      <div class="labLinks"><a class="labPrimary" href="downloads/coach-kit.zip" download>Download local kit ↓</a><a href="#playbook">Read the Coach skill →</a></div>
+      <div class="labLinks"><a href="downloads/coach-kit.zip" download>Download local kit ↓</a></div>
       <p class="fine">Extract the ZIP and read README.md. To preview a correction in a neighboring project folder, run <code>node coach.cjs apply ../my-project "Fix the typo 'Recieve' to 'Receive' in README.md"</code>. Keep the hidden <code>.level-up</code> folder private. Its undo record contains the file path and word pair.</p>
     </div>
   </div></details></div>

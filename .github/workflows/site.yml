@@ -27,6 +27,6 @@ jobs:
         shell: bash
         run: |
           set -e
-          for test in focused-pages landing-spacing landing-acceptance sheet-history arrival-focus arrival-motion pixel-interaction nav-pet-test; do
+          for test in home-scroll focused-pages landing-spacing landing-acceptance sheet-history arrival-focus arrival-motion pixel-interaction nav-pet-test; do
             node "tests/$test.cjs"
           done

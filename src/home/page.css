@@ -142,6 +142,10 @@ body .shell{width:min(90%,1190px)}
 
 /* Each home chapter occupies the space below the persistent navigation. */
 html:has(#home:target),html:not(:has(main>.page:target)){scroll-padding-top:var(--nav-height)}
+html:has(#home[data-paged]){
+  scroll-snap-type:y mandatory;
+  touch-action:pan-x pinch-zoom;
+}
 #home .home-stop{position:relative;scroll-snap-align:start;scroll-snap-stop:always}
 #home .story{
   display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
@@ -193,10 +197,18 @@ html:has(#home:target),html:not(:has(main>.page:target)){scroll-padding-top:var(
   #home .story{padding-top:20px;gap:20px}
 }
 @media(prefers-reduced-motion:no-preference){
-  html:has(#home:target),html:not(:has(main>.page:target)){scroll-snap-type:y proximity}
   #home .snapshot img:not([hidden]){animation:swap-in .35s ease-out}
   @keyframes swap-in{from{opacity:.45;transform:scale(1.04)}}
   @supports (animation-timeline:view()){
+    /* Switch chapters at the midpoint so two sets of copy never share the screen. */
+    #home[data-paged] .home-stop{
+      animation:chapter-stage linear both;
+      animation-timeline:view(block var(--nav-height) 0);
+    }
+    @keyframes chapter-stage{
+      0%,25%,75%,100%{opacity:0}
+      37%,63%{opacity:1}
+    }
     #home .story{view-timeline:--chapter block;view-timeline-inset:var(--nav-height) 0}
     #home .story-copy,#home .story-visual,#home .time-bar i{
       animation:chapter-copy linear both;animation-timeline:--chapter;animation-range:entry 4% exit 96%;
@@ -210,7 +222,7 @@ html:has(#home:target),html:not(:has(main>.page:target)){scroll-padding-top:var(
 }
 #home .home-stop :is(h1,h2):focus{outline:none}
 #home .story:has(:focus-visible) :is(.story-copy,.story-visual,.time-bar i){animation:none}
-@media(max-width:800px) and (max-height:670px){
+@media(max-width:800px) and (max-height:740px){
   body #home>.intro.home-stop{padding-block:10px;gap:18px}
   #home .story{padding:10px 0;gap:12px}
   #home .story .next-stop{display:none}
@@ -225,4 +237,46 @@ html:has(#home:target),html:not(:has(main>.page:target)){scroll-padding-top:var(
   #home .snapshot{margin-bottom:10px}
   #home .time-row{margin:12px 0 8px}
   #home .sample-label{gap:5px}
+}
+
+@media(min-width:460px) and (max-width:800px) and (max-height:920px){
+  #home .story{padding-block:24px;gap:18px}
+  #home .story .next-stop{display:none}
+  #home .story h2{font-size:clamp(34px,5.5vh,48px);margin:10px 0}
+  #home .story-copy a{margin-top:12px}
+  #home .story-visual,#home .lab-art{max-width:min(100%,57dvh);justify-self:center}
+  #home .lab-kicker{display:none}
+  body #home>.intro.home-stop{padding-block:14px;gap:18px}
+  #home .pitch h1{font-size:clamp(32px,6.2vh,52px)}
+  #home .pitch,#home .story-copy{width:100%;max-width:min(100%,64dvh)}
+}
+
+/* A short landscape window has room for two columns instead of a tall stack. */
+@media(min-width:620px) and (max-height:700px){
+  body #home>.intro.home-stop,#home .story{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    padding-block:12px;gap:clamp(20px,4vw,44px);
+  }
+  #home .home-stop .next-stop,#home .lab-kicker{display:none}
+  #home .pitch h1,#home .story h2{font-size:clamp(30px,min(5vw,9dvh),54px);margin:6px 0 10px!important}
+  #home .pitch p,#home .story-copy p{font-size:clamp(14px,2.6dvh,17px);line-height:1.38}
+  #home .starts,#home .story-copy a{margin-top:12px}
+  #home .story-visual,#home .lab-art{max-width:min(100%,88dvh)}
+  #home .skill-sample :is(button,.plain-score){min-height:clamp(44px,10dvh,64px)}
+  #home .story-visual{font-size:clamp(17px,2.4vw,24px)}
+  #home .sample-label{font-size:12px;gap:4px}
+  #home .preview-choices{margin-bottom:6px}
+  #home .snapshot{margin-bottom:10px}
+  #home .time-row{margin-top:12px}
+}
+@media(min-width:620px) and (max-height:480px){
+  #home .story-visual,#home .lab-art{max-width:min(100%,72dvh)}
+  #home .snapshot{max-height:calc(100dvh - var(--nav-height) - 106px);margin-inline:auto}
+  #home .preview-choices button{padding:4px 8px;font-size:13px}
+  #home .lab-caption{margin-top:0}
+  #home .lab-result{margin-top:3px;padding-inline:3px;font-size:11px}
+  #home .story-copy a{margin-top:8px;padding:6px 12px;min-height:44px}
+  #home .skill-sample a{margin-top:0}
+  #home .skill-sample strong{padding:2px 4px}
+  #home .time-bar i{height:24px}
 }

@@ -109,15 +109,81 @@
 ;(() => {
   const stops = [...document.querySelectorAll('#home .home-stop')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  stops.forEach((stop,index) => {
-    stop.querySelector('.next-stop').onclick = () => {
-      const next = stops[(index+1)%stops.length];
-      next.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
+  const home = document.getElementById('home');
+  const header = document.querySelector('body > header');
+  let lastWheel = -Infinity, wheelDistance = 0, wheelHandled = false, touchStart = null;
+  let lockedUntil = 0;
+
+  // Let the browser scroll normally when text zoom or a short viewport
+  // makes a chapter taller than the available space.
+  function measureChapters() {
+    const space = document.documentElement.clientHeight - header.offsetHeight;
+    const fits = home.offsetHeight > 0 && stops.every(stop => stop.offsetHeight <= space + 1);
+    home.toggleAttribute('data-paged', fits && (window.visualViewport?.scale ?? 1) <= 1);
+  }
+  const resize = new ResizeObserver(measureChapters);
+  for (const el of [header,...stops]) resize.observe(el);
+  window.visualViewport?.addEventListener('resize',measureChapters);
+  measureChapters();
+
+  function canPage() {
+    return home.hasAttribute('data-paged') && home.offsetHeight > 0 &&
+      document.getElementById('initial-loader').hidden;
+  }
+  function currentStop() {
+    const center = (innerHeight + header.offsetHeight) / 2;
+    return stops.findIndex(stop => stop.getBoundingClientRect().bottom > center);
+  }
+  function go(index,focus=false) {
+    const next = stops[index];
+    if (!next) return;
+    lockedUntil = performance.now() + (reduced.matches ? 100 : 550);
+    next.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
+    if (focus) {
       const heading = next.querySelector('h1,h2');
       heading.tabIndex = -1;
       heading.focus({preventScroll:true});
-    };
+    }
+  }
+  stops.forEach((stop,index) => {
+    stop.querySelector('.next-stop').onclick = () => go((index+1)%stops.length,true);
   });
+
+  // A trackpad sends a stream of decreasing deltas after the fingers lift.
+  // Consume that tail as part of the same gesture.
+  window.addEventListener('wheel',event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented ||
+        Math.abs(event.deltaY) <= Math.abs(event.deltaX) || !canPage()) return;
+    if (event.cancelable) event.preventDefault();
+    const now = performance.now();
+    const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+    if (now-lastWheel > 145 || delta*wheelDistance < 0) {
+      wheelDistance = 0;
+      wheelHandled = false;
+    }
+    lastWheel = now;
+    if (now < lockedUntil || wheelHandled) return;
+    wheelDistance += delta;
+    if (Math.abs(wheelDistance) < 16) return;
+    const direction = Math.sign(wheelDistance);
+    wheelHandled = true;
+    go(currentStop()+direction);
+  },{passive:false});
+
+  document.addEventListener('touchstart',event => {
+    touchStart = event.touches.length === 1 && canPage() ? event.touches[0] : null;
+  },{passive:true});
+  document.addEventListener('touchcancel',()=>{touchStart=null});
+  document.addEventListener('touchend',event => {
+    const start = touchStart;
+    touchStart = null;
+    if (!start || event.touches.length || !canPage()) return;
+    const end = event.changedTouches[0];
+    const dy = start.clientY-end.clientY;
+    if (Math.abs(dy) < 28 || Math.abs(dy) <= Math.abs(start.clientX-end.clientX)) return;
+    if (event.cancelable) event.preventDefault();
+    if (performance.now() >= lockedUntil) go(currentStop()+Math.sign(dy));
+  },{passive:false});
   const sample = document.querySelector('.design-sample');
   const buttons = [...sample.querySelectorAll('button')];
   const images = [...sample.querySelectorAll('img')];

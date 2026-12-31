@@ -97,7 +97,7 @@
       <h2 id="coach-heading">Level Up Coach</h2>
       <p>Coach picks relevant tools and defines what to check.</p>
       <a class="coach-proof-link" href="research/coach-local/index.html">
-        <span>Ticket calculator · completed runs <span aria-hidden="true">↗</span></span>
+        <span>Ticket calculator · completed CLI runs <span aria-hidden="true">↗</span></span>
         <span class="coach-scores">
           <span><strong>8/8</strong> Prompt alone · 1 run</span>
           <span><strong>8/8</strong> Coach v2 · 2 runs</span>
@@ -107,13 +107,14 @@
     </div>
     <div class="story-visual coach-kit">
       <span class="coach-kit-label">Install v3 / PowerShell</span>
-      <p>From your project folder.</p>
+      <p>Review first. Run in your project.</p>
       <div class="coach-actions">
         <button type="button" data-copy-coach hidden>Copy command</button>
         <a href="#playbook">Read skill <span aria-hidden="true">→</span></a>
       </div>
       <details class="coach-command">
         <summary>View command</summary>
+        <p>Installs instructions only. Native activation is untested.</p>
         <pre><code id="coach-install-command" tabindex="0" aria-label="PowerShell install command">&amp; {
   $ErrorActionPreference = 'Stop'
   $dir = New-Item -ItemType Directory -Force '.agents/skills/level-up-coach'
@@ -124,11 +125,14 @@
   try {
     cd -LiteralPath $dir.FullName
     Invoke-WebRequest -UseBasicParsing $url -OutFile $tmp.FullName
+    if ((Get-FileHash -LiteralPath $tmp.FullName -Algorithm SHA256).Hash -ne '7da3bbf2bb9e45cf97108ca656b0977b79fe7e40d6355d10695a191fd62a73e2') {
+      throw 'Coach checksum mismatch.'
+    }
     [IO.File]::Copy($tmp.FullName, (Join-Path $PWD 'SKILL.md'))
   } finally { cd -LiteralPath $project; $tmp.Delete() }
 }</code></pre>
       </details>
-      <p class="coach-invoke">New Codex session: <code>$level-up-coach</code>.</p>
+      <p class="coach-invoke">New Codex session in this project: <code>$level-up-coach</code>.</p>
       <p class="coach-copy-status" role="status"></p>
     </div>
     <button class="next-stop" type="button">Back to top <span>↑</span></button>

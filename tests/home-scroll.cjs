@@ -12,13 +12,27 @@ async function verify(browser,width,height,mobile) {
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(url);
   await page.waitForSelector('#initial-loader',{state:'hidden'});
+  if (mobile) await page.evaluate(() => {
+    document.addEventListener('touchstart', ({target}) => {
+      window.lastSwipeTarget = [target.tagName,target.id,target.className];
+    },{capture:true,passive:true});
+  });
   const client = await page.context().newCDPSession(page);
   async function swipe(direction) {
-    // Start on the chapter, not the draggable mascot in short landscape view.
-    const send = (type,y) => client.send('Input.dispatchTouchEvent',{
-      type,touchPoints:y == null ? [] : [{x:width/2,y}]
-    });
+    // A swipe on the roaming mascot is a drag (covered by home-mascot.cjs).
     const start = height*(direction>0?.76:.38);
+    const x = width <= height ? width/2 : await page.evaluate(y => {
+      for (const fraction of [.5,.35,.65,.2,.8]) {
+        const x = innerWidth*fraction;
+        const target = document.elementFromPoint(x,y);
+        if (target?.closest('#home .home-stop') &&
+            !target.closest('a,button,input,select,textarea,summary,[role="button"]')) return x;
+      }
+      throw Error('No noninteractive chapter target for swipe at y='+y);
+    },start);
+    const send = (type,y) => client.send('Input.dispatchTouchEvent',{
+      type,touchPoints:y == null ? [] : [{x,y}]
+    });
     await send('touchStart',start);
     for (let i=1;i<=8;i++) await send('touchMove',start-direction*i*height*.04);
     await send('touchEnd');
@@ -35,7 +49,7 @@ async function verify(browser,width,height,mobile) {
       });
     },index,{timeout:4500}).catch(async error=>{
       console.error({width,height,index},await page.evaluate(()=>({
-        scrollY,header:document.querySelector('header').offsetHeight,
+        target:window.lastSwipeTarget,scrollY,header:document.querySelector('header').offsetHeight,
         paged:document.querySelector('#home').hasAttribute('data-paged'),
         sizes:[...document.querySelectorAll('.home-stop')].map(el=>el.offsetHeight)
       })));

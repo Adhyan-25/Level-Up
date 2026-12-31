@@ -66,7 +66,7 @@ const url = process.argv[2] || pathToFileURL(path.resolve(__dirname,'../dist/ind
       const script = await command.textContent();
       assert.match(script, /\.agents\/skills\/level-up-coach/);
       assert.match(script, /\bcd -LiteralPath\b/);
-      assert.match(script, /Invoke-WebRequest/);
+      assert.match(script, /Invoke-WebRequest[\s\S]+Get-FileHash -LiteralPath \$tmp\.FullName -Algorithm SHA256\)\.Hash -ne '7da3bbf2bb9e45cf97108ca656b0977b79fe7e40d6355d10695a191fd62a73e2'[\s\S]+throw 'Coach checksum mismatch\.'[\s\S]+\[IO\.File\]::Copy/);
       assert.match(script, /https:\/\/raw\.githubusercontent\.com\/Adhyan-25\/Level-Up\/[a-f0-9]{40}\/public\/downloads\/level-up-coach\/SKILL\.md/);
       await page.evaluate(() => { window.copiedCoachCommand = undefined; });
       await copy.focus();

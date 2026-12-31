@@ -2,7 +2,14 @@
 
 This is the continuation record for any coding session. Root AGENTS.md defines how to update it. Reconcile the branch with git status before working.
 
-## Active checkpoint - interactive scenery and navigation
+## Active checkpoint - cleanup and reader load
+
+Visual release 280a636 verified on production dpl_JC6s26FSPKpxVHcHaV42bmeF8TXn before running the next batch. Home, both cursor files, mascot, loader and CSS matched the local build. Preserve the interactive SVG, visible mascot and compact header.
+- Updated public/research/native-skills HTML and JSON, skill-guide and tests/skill-guide.cjs to 33 pairs across 11 skills. See RESEARCH_FINDINGS.md for the mid nonanswer and blocked directory finder. Dot was asked for independent review of the two new skills. No complete stack is qualified.
+- Added a narrow manifest check to AGENTS.md and current Coach, pinned c5a942cd3b1ba74a12f9d26adcc2f8ecdeaf6edfcdc53a7e763d97e9fef8af2e in Home and tests/coach-installer.ps1. Seven Windows mock cases passed. Coach v3 unchanged.
+- Verify production SHA and changed bytes. For the Mstack finder, qualify local reference reads before scoring. Skip completed tasks and preserve subscription-only batches. No automatic schedule.
+
+## Historical checkpoint - interactive scenery and navigation
 
 Verified prior production 2b04faa on review/level-up-integration. Main trails the integration branch. Keep the nine-task Coach guide, original movement thresholds and prior benchmarks.
 - src/arrival and src/shell/theme.css replace the decorative climb with original layered pixel SVG, a trajectory from actual platform coordinates, synchronized landing and footprint effects. src/shell/base.css preserves static SVG transforms for reduced motion. Higgsfield connected, but the image connector rejected free generation in this workspace and standard cost exceeded the zero balance. No job, purchase or trial. No provider asset included.

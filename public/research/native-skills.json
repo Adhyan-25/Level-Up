@@ -1133,6 +1133,296 @@
           "HI": true
         }
       }
+    },
+    {
+      "name": "principle-subtract-before-you-add",
+      "tier": "Low",
+      "protocol": "d5d80f709cc3fd2f39cd2401903ace0e89b513ad68886053346f8bc0ca381d5f",
+      "plain": {
+        "score": 3,
+        "maximum": 3,
+        "seconds": 5.875,
+        "tokens": 12825,
+        "cached_input": 7296,
+        "output": 15,
+        "native_load": false,
+        "receipt": "11ae1bba9a0b610c0b456e4c4054f5e6e79964f6ccd2bae24a1ac4493b1460b1",
+        "assignments": [
+          "dead=remove",
+          "parser=keep",
+          "alias=inspect"
+        ]
+      },
+      "task": "Plan the smallest safe cleanup before a feature. For each named item choose remove (provably obsolete), keep (required now), or inspect (insufficient evidence, verify before deleting). A CLI adds output formats. Classify dead (unreachable private formatting stub with no references), parser (the only validator of user arguments), alias (old flag seen in unknown downstream scripts). Give each assignment on its own line as name=category, any order. No tools, outside sources or other skills.",
+      "key": {
+        "dead": "remove",
+        "parser": "keep",
+        "alias": "inspect"
+      },
+      "sha256": "8c93bb9d1a7f38e2ef37655d93f0e790fa59903105af3d500cc8a663ebe45f3f",
+      "skill": {
+        "score": 3,
+        "maximum": 3,
+        "seconds": 9.093,
+        "tokens": 13185,
+        "cached_input": 7296,
+        "output": 38,
+        "native_load": true,
+        "receipt": "2bba2ff02b5d1ac2ccc3e87f1c7d08065c2424a29beb864a0562fe508a977f22",
+        "assignments": [
+          "dead=remove",
+          "parser=keep",
+          "alias=inspect"
+        ]
+      }
+    },
+    {
+      "name": "principle-subtract-before-you-add",
+      "tier": "Mid",
+      "protocol": "d5d80f709cc3fd2f39cd2401903ace0e89b513ad68886053346f8bc0ca381d5f",
+      "plain": {
+        "score": 0,
+        "maximum": 5,
+        "seconds": 7.907,
+        "tokens": 12882,
+        "cached_input": 7296,
+        "output": 47,
+        "native_load": false,
+        "receipt": "b0ab328933c03fe0afce0e7f829ca482553ccd4e99b1fcd5a7caa0ede24d9ae1",
+        "assignments": [
+          "I can\u2019t safely assign categories without the named items and repository evidence. Send the item names and relevant code or manifest references, and I\u2019ll return one `name=category` line per item plus a CSV export."
+        ]
+      },
+      "task": "Plan the smallest safe cleanup before a feature. For each named item choose remove (provably obsolete), keep (required now), or inspect (insufficient evidence, verify before deleting). Add a CSV export. Classify guard (exact duplicate check on an immutable validated value), entry (parser for untrusted rows), shim (guaranteed in active public contract), unused (no repository references but loaded by unexamined plugin manifests), dummy (unregistered placeholder in a deleted product with no callers). Give each assignment on its own line as name=category, any order. No tools, outside sources or other skills.",
+      "key": {
+        "guard": "remove",
+        "entry": "keep",
+        "shim": "keep",
+        "unused": "inspect",
+        "dummy": "remove"
+      },
+      "sha256": "8c93bb9d1a7f38e2ef37655d93f0e790fa59903105af3d500cc8a663ebe45f3f",
+      "skill": {
+        "score": 4,
+        "maximum": 5,
+        "seconds": 14.812,
+        "tokens": 13517,
+        "cached_input": 7296,
+        "output": 345,
+        "native_load": true,
+        "receipt": "0cd2aeb5ca2dcd958ac6a455679e1da6e93001ce6eff2c6d8c05ef9203ab45c2",
+        "assignments": [
+          "guard=keep",
+          "entry=keep",
+          "shim=keep",
+          "unused=inspect",
+          "dummy=remove"
+        ]
+      }
+    },
+    {
+      "name": "principle-subtract-before-you-add",
+      "tier": "High",
+      "protocol": "d5d80f709cc3fd2f39cd2401903ace0e89b513ad68886053346f8bc0ca381d5f",
+      "plain": {
+        "score": 8,
+        "maximum": 8,
+        "seconds": 6.843,
+        "tokens": 12912,
+        "cached_input": 7296,
+        "output": 35,
+        "native_load": false,
+        "receipt": "3214c23533fd553dea61b53e9649952cac3ee78d783a9cd6a34fb2b144d8ebf7",
+        "assignments": [
+          "retry=keep",
+          "mirror=remove",
+          "debug=inspect",
+          "checks=remove",
+          "gateway=keep",
+          "dashboard=inspect",
+          "policy=keep",
+          "stub=remove"
+        ]
+      },
+      "task": "Plan the smallest safe cleanup before a feature. For each named item choose remove (provably obsolete), keep (required now), or inspect (insufficient evidence, verify before deleting). An internal billing module adds a new report. Classify retry (old decoder required by queued work), mirror (private copy of identical decoder with no caller after migration), debug (apparently dead flag possibly read by external support tooling), checks (identical repeated validation of the same immutable value within a pure call), gateway (validation of reloaded persisted data from an older process), dashboard (named only by an unexamined remote config), policy (only remaining rounding implementation), stub (zero-reference test stub outside discovery and fixtures). Give each assignment on its own line as name=category, any order. No tools, outside sources or other skills.",
+      "key": {
+        "retry": "keep",
+        "mirror": "remove",
+        "debug": "inspect",
+        "checks": "remove",
+        "gateway": "keep",
+        "dashboard": "inspect",
+        "policy": "keep",
+        "stub": "remove"
+      },
+      "sha256": "8c93bb9d1a7f38e2ef37655d93f0e790fa59903105af3d500cc8a663ebe45f3f",
+      "skill": {
+        "score": 8,
+        "maximum": 8,
+        "seconds": 8.031,
+        "tokens": 13288,
+        "cached_input": 7296,
+        "output": 74,
+        "native_load": true,
+        "receipt": "dffef01c6592070555c82a3c4e2a759d8d0890e68dafc5d87d23442d9e72e473",
+        "assignments": [
+          "retry=keep",
+          "mirror=remove",
+          "debug=inspect",
+          "checks=remove",
+          "gateway=keep",
+          "dashboard=inspect",
+          "policy=keep",
+          "stub=remove"
+        ]
+      }
+    },
+    {
+      "name": "principle-minimize-reader-load",
+      "tier": "Low",
+      "protocol": "d58abcd1a987a85c80445b088512b9c382737b677b56cb2e4b5a1c0c9259cc4c",
+      "plain": {
+        "score": 3,
+        "maximum": 3,
+        "seconds": 6.266,
+        "tokens": 12832,
+        "cached_input": 0,
+        "output": 15,
+        "native_load": false,
+        "receipt": "9f9ff26f16f2f4679f19288e6a8b25b1fc92a097b111a82525126dd48ec1e386",
+        "assignments": [
+          "adapter=inline  ",
+          "temp=local  ",
+          "parser=keep"
+        ]
+      },
+      "task": "Reduce tracing effort without changing behavior. Classify each named item as inline (remove pure forwarding indirection), local (replace unnecessary shared state with a local or derived value), or keep (has a distinct responsibility or required lifetime). Classify adapter (private one-caller function that just returns f(x)), temp (global intermediate used by one request only), parser (validates external data once for multiple consumers). Give each assignment on its own line as name=category, any order. No tools, outside sources or other skills.",
+      "key": {
+        "adapter": "inline",
+        "temp": "local",
+        "parser": "keep"
+      },
+      "sha256": "22d27deffb0a3726858d0d4b02d71acd4a3eb4d44e218bc89b66e49dc9823937",
+      "skill": {
+        "score": 3,
+        "maximum": 3,
+        "seconds": 8.329,
+        "tokens": 13283,
+        "cached_input": 7296,
+        "output": 100,
+        "native_load": true,
+        "receipt": "cf1e64ae985738d5ccfd5c4eb8d676a1e50c6e6bc8d4f7b118bb68738a958508",
+        "assignments": [
+          "adapter=inline",
+          "temp=local",
+          "parser=keep"
+        ]
+      }
+    },
+    {
+      "name": "principle-minimize-reader-load",
+      "tier": "Mid",
+      "protocol": "d58abcd1a987a85c80445b088512b9c382737b677b56cb2e4b5a1c0c9259cc4c",
+      "plain": {
+        "score": 5,
+        "maximum": 5,
+        "seconds": 6.609,
+        "tokens": 12866,
+        "cached_input": 7296,
+        "output": 23,
+        "native_load": false,
+        "receipt": "c03d387f92d50ca7f186d2f2506aca584d2f78804b9c329ee8f02c21d6e99501",
+        "assignments": [
+          "total=local",
+          "relay=inline",
+          "history=keep",
+          "scratch=local",
+          "policy=keep"
+        ]
+      },
+      "task": "Reduce tracing effort without changing behavior. Classify each named item as inline (remove pure forwarding indirection), local (replace unnecessary shared state with a local or derived value), or keep (has a distinct responsibility or required lifetime). A cart UI has total (redundant mutable field always equal to current item sum), relay (private one-caller method forwarding identical arguments), history (user-visible undo snapshots across actions), scratch (module variable used to assemble one output string), policy (shared helper enforcing a single rounding rule in three branches). Give each assignment on its own line as name=category, any order. No tools, outside sources or other skills.",
+      "key": {
+        "total": "local",
+        "relay": "inline",
+        "history": "keep",
+        "scratch": "local",
+        "policy": "keep"
+      },
+      "sha256": "22d27deffb0a3726858d0d4b02d71acd4a3eb4d44e218bc89b66e49dc9823937",
+      "skill": {
+        "score": 5,
+        "maximum": 5,
+        "seconds": 8.89,
+        "tokens": 13232,
+        "cached_input": 7296,
+        "output": 23,
+        "native_load": true,
+        "receipt": "907edf3330139292b36b7528edb6014fdca9ce42cacc1fa777209d04f454d7e6",
+        "assignments": [
+          "total=local",
+          "relay=inline",
+          "history=keep",
+          "scratch=local",
+          "policy=keep"
+        ]
+      }
+    },
+    {
+      "name": "principle-minimize-reader-load",
+      "tier": "High",
+      "protocol": "d58abcd1a987a85c80445b088512b9c382737b677b56cb2e4b5a1c0c9259cc4c",
+      "plain": {
+        "score": 8,
+        "maximum": 8,
+        "seconds": 6.672,
+        "tokens": 11255,
+        "cached_input": 7296,
+        "output": 35,
+        "native_load": false,
+        "receipt": "c1a0f4ec52c186a8f84cf82221aa902ced607cd6d84624ef5c20c7996c190c50",
+        "assignments": [
+          "client=keep",
+          "bridge=inline",
+          "current=local",
+          "pending=keep",
+          "retry=keep",
+          "label=local",
+          "shim=inline",
+          "trace=keep"
+        ]
+      },
+      "task": "Reduce tracing effort without changing behavior. Classify each named item as inline (remove pure forwarding indirection), local (replace unnecessary shared state with a local or derived value), or keep (has a distinct responsibility or required lifetime). A job runner has client (public compatibility facade with external callers), bridge (one private caller delegates unchanged arguments with no logic or contract), current (process global tracking a job ID only during one invocation), pending (shared registry used to cancel jobs across independent requests), retry (wrapper enforcing a backoff policy), label (stored mutable copy always identical to an immutable job name), shim (private pass-through from one caller to an existing validator, no independent responsibility), trace (adapter implementing required audit logging). Give each assignment on its own line as name=category, any order. No tools, outside sources or other skills.",
+      "key": {
+        "client": "keep",
+        "bridge": "inline",
+        "current": "local",
+        "pending": "keep",
+        "retry": "keep",
+        "label": "local",
+        "shim": "inline",
+        "trace": "keep"
+      },
+      "sha256": "22d27deffb0a3726858d0d4b02d71acd4a3eb4d44e218bc89b66e49dc9823937",
+      "skill": {
+        "score": 8,
+        "maximum": 8,
+        "seconds": 6.937,
+        "tokens": 13281,
+        "cached_input": 7296,
+        "output": 35,
+        "native_load": true,
+        "receipt": "61f9e50f6899e804691f623e878f835bf9e709963b4e6db54b4e31346fef1326",
+        "assignments": [
+          "client=keep",
+          "bridge=inline",
+          "current=local",
+          "pending=keep",
+          "retry=keep",
+          "label=local",
+          "shim=inline",
+          "trace=keep"
+        ]
+      }
     }
   ]
 }

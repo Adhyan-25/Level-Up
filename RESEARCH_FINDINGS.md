@@ -1,5 +1,13 @@
 # Level Up — Research Findings
 
+## Cleanup decisions and reader load
+
+[Six new native pairs](public/research/native-skills.json) used isolated Codex sessions configured for GPT-6 Luna medium. One run per condition and tier, guided first for low and high. Only guided transcripts included the explicitly invoked body. Both frozen graders checked incorrect, reversed, duplicate and missing fields. Totals include startup and cached input. Cost unknown.
+
+- Subtract before adding scored 3/3 each, 0/5 plain versus 4/5 guided, then 8/8 each. Plain took 20.625 s and 38,619 tokens. Guided took 31.936 s and 39,990 tokens. The plain mid answer requested the already supplied details. The exporter initially rejected that prose. It was preserved and scored with the unchanged grader, without a rerun. Guided missed a redundant guard but distinguished the unexamined plugin manifest from a confirmed dead placeholder. Use the manifest check for uncertain dynamic references. One nonanswer cannot establish general superiority.
+- Minimize reader load tied 3/3, 5/5 and 8/8. Plain took 19.547 s and 36,953 tokens. Guided took 24.156 s and 39,796 tokens. These are proposed changes, with no reading-time measurement. No rule adopted from this trial.
+- The separate Mstack directory finder pilot used the pinned 227-entry reference catalog. Its first guided session loaded the definition but local file reads failed at the CLI approval boundary. Stopped without a pair or score. This attempt consumed 74,093 tokens including 57,541 cached and took 20.485 s, excluded from matched totals. Protocol e0ebf016f3e674eec59ca3117d4ca31b25bbf17d3fe3128663aa5c68574781cf. No whole-stack activation.
+
 ## Sequencing verifiable changes
 
 [Three new pairs](public/research/native-skills.json) used six isolated CLI sessions configured for GPT-6 Luna medium. Only the explicitly invoked sessions received the pinned skill. Low and high ran guided first. Plain used 38,371 tokens over 25.656 seconds and guided used 39,441 over 24.906 seconds including cached input and startup. Cost and independently attested served model remain unknown.

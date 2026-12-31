@@ -17,6 +17,7 @@ Prefer the simpler option on a tie. Distinguish measured evidence for a similar 
 
 ## Choose guidance by the job
 - For responsive CSS, try one relevant source from the workshop comparison. Web Design Guidelines, Emil Design Eng and Impeccable scored 60/60, UI UX Pro Max and Prototype 58/60, and plain 54/60 across two attempts. These are supplied guidance results on one task. Check mobile contrast, focus, target size, text wrapping and primary actions at narrow and wide widths. Preserve native touch scrolling. Respect reduced motion.
+- Before a cleanup, separate confirmed dead code from active contracts and uncertain references. Check plugin manifests and configuration before deleting a symbol with no obvious callers.
 - For an API change, migrate active callers you control before deleting a private alias. Keep adapters required by supported clients and replayable jobs until their compatibility window closes.
 - When the contract promises exactly one external effect, assert the exact count at the receiving end. For example, check that the subscriber received one email. A nonempty mailbox also passes after a duplicate send.
 - For a reproducible defect, write a failing boundary case first when practical, then rerun it after the smallest repair. On Taskboard, project guidance improved test ordering at the same 16/16 score and added 5,441 tokens. Use this when regression protection matters.

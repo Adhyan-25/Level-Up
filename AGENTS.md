@@ -25,6 +25,7 @@ Apply the task-specific guidance in [current Coach](public/downloads/level-up-co
 Maintain the task, skill, MCP and rule table in the current Coach download. The site renders it at build time. Distinguish recommendations from observed use and measured results. Preserve local alternatives and scope each connection to the requested task.
 
 ## Engineering practice
+Before a cleanup, separate confirmed dead code from active contracts and uncertain references. Check plugin manifests and configuration before deleting a symbol with no obvious callers.
 For an API change, migrate active callers you control before deleting a private alias. Keep adapters required by supported clients and replayable jobs until their compatibility window closes.
 Keep the main action clear, match Home typography and spacing, and place optional detail behind accessible disclosures. Preserve native touch and wheel movement at every viewport.
 When the contract promises exactly one external effect, assert the exact count at the receiving end. For example, check that the subscriber received one email. A nonempty mailbox also passes after a duplicate send.

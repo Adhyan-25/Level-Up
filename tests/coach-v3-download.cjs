@@ -158,6 +158,7 @@ async function rejectTampered(browser) {
     await exercise(browser, `http://127.0.0.1:${server.address().port}/index.html`, canonical, digest, 1280);
     await exercise(browser, pathToFileURL(path.join(dist, 'index.html')).href, canonical, digest, 320);
     await rejectTampered(browser);
+    await require('./holdledger-report.cjs')(browser, dist, 'http://127.0.0.1:' + server.address().port + '/');
   } finally {
     if (browser) await browser.close();
     server.close();

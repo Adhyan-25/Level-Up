@@ -125,12 +125,18 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const home = document.getElementById('home');
   const header = document.querySelector('body > header');
-  let lastWheel = -Infinity, wheelDistance = 0, wheelHandled = false, touchStart = null;
+  const desktop = matchMedia('(min-width:901px) and (hover:hover) and (pointer:fine)');
+  const touchPointer = matchMedia('(any-pointer:coarse)');
+  let lastWheel = -Infinity, wheelDistance = 0, wheelHandled = false;
   let lockedUntil = 0;
 
   // Let the browser scroll normally when text zoom or a short viewport
   // makes a chapter taller than the available space.
   function measureChapters() {
+    if (!desktop.matches || touchPointer.matches || navigator.maxTouchPoints > 0) {
+      home.removeAttribute('data-paged');
+      return;
+    }
     const space = document.documentElement.clientHeight - header.offsetHeight;
     const fits = home.offsetHeight > 0 && stops.every(stop => stop.offsetHeight <= space + 1);
     home.toggleAttribute('data-paged', fits && (window.visualViewport?.scale ?? 1) <= 1);
@@ -138,11 +144,13 @@
   const resize = new ResizeObserver(measureChapters);
   for (const el of [header,...stops]) resize.observe(el);
   window.visualViewport?.addEventListener('resize',measureChapters);
+  for (const state of [desktop,touchPointer]) state.addEventListener('change',measureChapters);
   measureChapters();
 
   document.addEventListener('scrollend',()=>{lockedUntil=0});
   function canPage() {
-    return home.hasAttribute('data-paged') && home.offsetHeight > 0 &&
+    return desktop.matches && !touchPointer.matches && !navigator.maxTouchPoints &&
+      home.hasAttribute('data-paged') && home.offsetHeight > 0 &&
       document.getElementById('initial-loader').hidden;
   }
   function currentStop() {
@@ -185,20 +193,7 @@
     go(currentStop()+direction);
   },{passive:false});
 
-  document.addEventListener('touchstart',event => {
-    touchStart = event.target.id !== 'mascot-grip' && event.touches.length === 1 && canPage() ? event.touches[0] : null;
-  },{passive:true});
-  document.addEventListener('touchcancel',()=>{touchStart=null});
-  document.addEventListener('touchend',event => {
-    const start = touchStart;
-    touchStart = null;
-    if (!start || event.touches.length || !canPage()) return;
-    const end = event.changedTouches[0];
-    const dy = start.clientY-end.clientY;
-    if (Math.abs(dy) < 28 || Math.abs(dy) <= Math.abs(start.clientX-end.clientX)) return;
-    if (event.cancelable) event.preventDefault();
-    if (performance.now() >= lockedUntil) go(currentStop()+Math.sign(dy));
-  },{passive:false});
+  // Touch scrolling is always native; only explicit chapter buttons navigate.
   const sample = document.querySelector('.design-sample');
   const buttons = [...sample.querySelectorAll('button')];
   const images = [...sample.querySelectorAll('img')];

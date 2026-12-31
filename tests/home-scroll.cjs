@@ -42,6 +42,28 @@ async function verify(browser,width,height,mobile) {
     });
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
   }
+  if (mobile || width<=900) {
+    const state = () => page.evaluate(() => ({
+      paged:document.querySelector('#home').hasAttribute('data-paged'),
+      snap:getComputedStyle(document.documentElement).scrollSnapType,
+      y:scrollY
+    }));
+    await page.evaluate(()=>scrollTo({top:93,behavior:'instant'}));
+    await page.waitForTimeout(250);
+    assert.deepEqual(await state(),{paged:false,snap:'none',y:93});
+    if (mobile) await swipe(1); else await page.mouse.wheel(0,Math.round(height*.5));
+    await page.waitForFunction(()=>scrollY>93);
+    const after=await state();
+    assert.equal(after.paged,false);
+    assert.equal(after.snap,'none');
+    await page.locator('header nav a[href="#results"]').click();
+    await page.waitForSelector('#results h1');
+    assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollSnapType),'none');
+    assert.deepEqual(errors,[]);
+    console.log(width,height,'native scroll and route exit passed');
+    await page.close();
+    return;
+  }
   await settled(0);
   let previous=0;
   for(const i of [1,2,3,2,1,0]){
@@ -72,7 +94,7 @@ async function verify(browser,width,height,mobile) {
 (async()=>{
   const browser=await chromium.launch({channel:'chrome'});
   try {
-    for(const [width,height,touch] of [[1366,768,false],[390,844,true],[320,568,true],[844,390,true]]) {
+    for(const [width,height,touch] of [[1366,768,false],[390,844,true],[320,568,true],[844,390,true],[1024,768,true],[800,600,false]]) {
       await verify(browser,width,height,touch);
     }
   } finally {await browser.close()}

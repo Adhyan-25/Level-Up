@@ -1,0 +1,75 @@
+# Level Up — Research Findings
+
+## Scope
+Level Up compares coding-agent techniques under matched tasks, then uses the evidence to improve Coach. This document records aggregate results and methodological limitations. Raw fixture contents, hidden graders, private run artifacts, replay archives, personal data, and exact execution transcripts are intentionally not included. The website presents findings and selected sample screenshots; an omitted artifact is not evidence of a failed benchmark.
+
+## Current findings
+
+| Experiment | Technique comparison | Observed result | Interpretation |
+| --- | --- | --- | --- |
+| Durable multi-tenant job queue | Just prompt vs supplied TDD guidance, three independent outputs per condition | All six passed 48/48 and every critical gate. | Correctness ceiling; no correctness winner. Generation time, tokens and cost were not independently measured. |
+| Offline-board workflow migration | Just prompt, expert prompt, AGENTS.md, supplied TDD, expert + TDD, expert + AGENTS.md + TDD | All six passed 52/52 hidden checks on repeat grading. | Ceiling tie; a single generation per condition does not establish that extra guidance is beneficial. Not a full factorial experiment. |
+| Context/version migration | Just prompt, expert prompt, supplied context, combined treatment | All four passed 70/70. | No correctness difference measured; supplied context is not proof of native Context7 activation. |
+| NightDispatch parser, V2 | Just prompt, expert prompt, TDD and combined | Each passed 36/36 behavioral checks and 15/15 mutation checks. | No measured correctness lift. Observed orchestration timing is not provider inference latency. |
+| Flipbook property-based test writing | Just prompt, expert prompt, supplied TDD and combined | All four caught 12/12 planted faults across three seeds and passed both valid implementations. | Test-writing correctness ceiling; no general winner. |
+| Markdown context optimization | Original document vs Markdown representation | All 32 target facts retained, with 67% fewer context bytes. | Useful for this document; context bytes are not provider token usage. Rendering and tables may need separate preservation. |
+| HoldLedger agent delegation | Single agent vs four-agent team on the same warehouse reconciliation task | Both passed 25/25. Wall time approximately 103 s vs 140 s. | Single agent completed sooner on this one trial; neither correctness nor this time result supports a universal routing rule. Tokens and cost not recorded. |
+| Framed decoder | Just prompt, typed API contract, boundary examples, both | Each passed 60/60. | The extra techniques did not improve measured correctness on this task. |
+| Booking bug guidance | Just prompt vs supplied TDD guidance | 35/35 each; recorded 93.03 s vs 29.83 s; 12,677 vs 13,608 tokens. Excluding review wait: 55.25 vs 29.83 s. | A time-quality-cost tradeoff on this paired observation, not a universal effect. |
+| Coach planner holdout | Earlier vs revised deterministic planner | 19/28 vs 22/28 expected task categories; both respected four permission profiles. | Better category routing on this example set; not evidence of completed coding-task quality. |
+
+These measurements were obtained in different studies with different protocols. They should not be pooled or used as a cross-study leaderboard. A full-score tie is reported rather than turned into an invented ranking. Unless shown, token, time and cost figures are unknown; elapsed orchestration time, file bytes and test counts are not substitutes.
+
+## Catalog and frontend results
+
+The current catalog has **91 entries**: 61 skills, 4 plugins, 5 MCP operations, 9 workflows, 6 native tools and 6 libraries. Of the skills, 12 have measured supplied-guidance trials, two have single supplied-guidance runs, two are partial, one is a reference and 44 are unverified candidates. Of four plugins, one has a measured supplied-guidance trial (Pstack `/sharpen`, not a native installation). Of five MCP operations, one has actual connector measurements (Context7); one is a reference and three are unverified. These are catalog and evidence counts, not a claim that all entries have been installed, audited for security, or fully benchmarked.
+
+| Frontend guidance | Two completed arena runs (out of 60) |
+| --- | ---: |
+| Impeccable | 60 |
+| emil-design-eng | 60 |
+| Web Design Guidelines | 60 |
+| UI UX Pro Max | 58 |
+| prototype | 58 |
+| Just prompt | 54 |
+| Taste Skill | 54 |
+| Frontend Design | 53 |
+| High-End Visual Design | 52 |
+
+These were supplied-guidance CSS comparisons, not demonstrations of the complete native skills. Incomplete runs were excluded; Web Design Guidelines' selected first run was tied at 30/30, and its later historical aggregate was 60/60 against 54/60. Do not infer an aesthetics, animation, or universal performance winner from these checks alone.
+
+Other measured results: Context7's two actual documentation-lookup studies tied 15/15 for HTTPX and 44/44 for Pydantic across three conditions. Full native Pstack and Gstack remain untested; their narrow guidance comparisons are not substitutes. LiftLedger's four correct implementations measured 24.13x (plain), 28.52x (technical wording), 23.94x (stretch), and 30.05x (combined) speed relative to the simple baseline; variation prevents a reliable winner. ParcelSync's four correct implementations all processed 6,604 events and 3,487 database calls; the simple prompt had the lowest observed work proxy, not a general cost guarantee.
+
+## Next required matched studies
+
+- Whole-workflow comparisons: just prompt, complete Pstack, complete Gstack and Coach on the same independently graded frontend and backend tasks; verify actual native activation and explicitly mark unsupported arms, rather than substituting supplied excerpts.
+- Agent routing: easy, medium and hard tasks, matched budgets, one run per condition initially, report score, time, tokens where available. Easy tasks measure coordination overhead; medium tasks measure normal feature integration; hard tasks require separable work and difficult integration checks.
+- Rank techniques by task-specific output quality and resource use; keep the website numerical and visual, with detailed methodology here. Report null or ties honestly, and distinguish exploratory research from measured results.
+
+## Methodology for additional comparisons
+
+1. Select a representative, genuinely demanding task and write its visible requirements. Keep an independent grading rubric.
+2. Pre-register conditions, budgets, starting state, outcome measures and decision rule. Match the requested model and effort when the aim is to isolate guidance; record the served model and effort only where reported. Compare just prompt against one treatment, then test combined workflows independently. Use fresh contexts and avoid choosing the best of repeated attempts.
+3. Calibrate on known good and faulty implementations before authoring runs. Check that the rubric distinguishes realistic errors; if every candidate scores full marks, report a ceiling and expand task difficulty in a new, frozen study rather than retroactively changing the scoring.
+4. Record quality and correctness, security/access boundaries, performance and resource use as relevant. For frontend work, include screenshots at fixed viewports, a blinded visual assessment, accessibility, interaction, and loading performance. Backend comparisons should include concurrency, idempotency, authorization, failure recovery and other nontrivial behavior. Workflow comparisons should account for handoff completeness, rework, coordination overhead, and independently verifiable completion.
+5. Keep model authoring elapsed time, grader runtime, orchestration wall time, provider-reported input/output/cached tokens, and recorded price separate; do not fill unavailable fields with zeroes. Compare multiple samples and tasks, reporting uncertainty rather than claiming a guaranteed gain.
+6. Treat documented engineering practice and published experiments as candidate evidence with its own model, task and limitations. GitHub stars, downloads and social popularity are discovery signals, not measured effectiveness. Track source/version, actual native activation or supplied guidance, and applicability.
+7. Promote a practice into Coach only when evidence and safety justify it for the intended task. Use single-agent or multi-agent execution based on task separability and demonstrated tradeoffs, not simply agent count. User approval and least-privilege tool access remain independent constraints.
+
+## Public report locations in the Level Up project
+These source paths identify human-readable summaries, not raw proof locations or a promise that an updated file has been published.
+
+- `research/hard-backend-study/index.html`
+- `research/workflow-matrix-study/index.html`
+- `research/context-migration.html`
+- `research/nightdispatch-v2.html`
+- `research/flipbook-property-tests.html`
+- `research/document-context.html`
+- `research/agent-delegation/index.html`
+- `research/framed-decoder/index.html`
+- `coach-holdout/report.html`
+- `index.html` (booking comparison and project overview)
+
+## Limitations
+Most conditions have small samples, sometimes one attempt per treatment. Many comparisons reach a correctness ceiling. Supplied instructions do not establish native plugin or skill behavior. Model and effort labels distinguish requested from actually observed settings. Time measurements may include waiting and coordination. The study's strength lies in explicit matched comparisons and honest reporting of ties and missing measurements, not in claims of universal superiority.
+

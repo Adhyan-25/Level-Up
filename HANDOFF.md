@@ -8,7 +8,9 @@ Fix and redesign the entire frontend before further benchmarking. The existing t
 
 Inspect the live and local experience, repair problems across the main journeys, implement the redesign, test on mobile and desktop, deploy to the existing Vercel project and verify the public alias and commit. Update obsolete visual assertions without weakening functional coverage.
 
-Use Sonnet 5.6 subagents by default with effort matched to the task. Reserve Opus 5.6 at medium effort for genuinely difficult work that needs it. Check availability before dispatch. Disclose missing options before substituting models. Keep one integration owner.
+**Conserve my Claude Code allowance.** Check whether Claude Duet and its subagents are available and how their usage counts against my limits. Whenever doing so saves Claude Code usage, use Duet directly for self-contained work and Duet subagents for independent tasks such as mobile QA, accessibility review, isolated fixes and benchmark preparation. Give each worker distinct scope and ask for a short result with evidence. Keep one integration owner and avoid repeating completed work. If limits are shared or unclear, choose the lowest-overhead approach and do not assume savings.
+
+Use Sonnet 5.6 for subagents wherever selectable, with effort matched to each task. Reserve Opus 5.6 at medium effort for genuinely difficult work that needs it. Verify model availability and disclose missing options before substituting models. Keep the runtime, model and effort fixed within each scored benchmark pair. Record Duet runs separately from Claude Code and Codex runs.
 
 ## After the redesigned frontend is live
 
@@ -16,7 +18,7 @@ Resume unchecked native benchmarks in small batches on the existing subscription
 
 1. Start with Pstack `principle-fix-root-causes` if still unchecked. Run `python tools/skill-lookup.py principle-fix-root-causes --source Pstack --show`. Match the pinned source to the guide. Check for overlap with earlier bugfix attempts. Use a fresh low, mid and high debugging task with observable failures and deterministic checks. Include a legitimate empty state as well as an invalid state produced upstream. A guard may be correct in one case and conceal the fault in another.
 2. Next consider `principle-type-system-discipline`. Use compiler checks in an isolated evaluator if available. Verify companion requirements. Reassess a different stack in parallel where a genuine native entry point exists. These suggestions have no scores yet.
-3. Assign independent reviews to Sonnet subagents where useful. Avoid duplicate generations. The earlier Dot thread was unreachable. The last 12 Codex receipts were checked locally.
+3. Use the delegation guidance above for independent reviews. Avoid duplicate generations. The earlier Dot thread was unreachable. The last 12 Codex receipts were checked locally.
 4. If a task is blocked, log the attempted usage and reason separately and move to another eligible task. No timer or unattended schedule requested. A genuine subscription limit still applies.
 
 ## Release checkpoint

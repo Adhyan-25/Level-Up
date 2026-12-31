@@ -2,13 +2,21 @@
 
 Read [AGENTS.md](AGENTS.md) and check the branch and working tree before editing. This replaces the old action lists. The [previous handoff](https://github.com/Adhyan-25/Level-Up/blob/1c7d0255c6b3fcadd02270c78ea722028ba71d8e/HANDOFF.md) preserves the release history and recovery notes. Keep [RESEARCH_FINDINGS.md](RESEARCH_FINDINGS.md) as the detailed evidence log.
 
-## Resume here
+## First priority for Claude Code
 
-**Continue the unchecked native benchmarks.** The UI shipped first. No scheduled job or benchmark runner is active at this checkpoint. Work in small batches on the existing subscription. Move to the next eligible item without waiting for routine approval. Skip completed rules and unchanged proof. Do not buy credits, start trials, change accounts, bypass approvals or silently install a stack.
+Fix and redesign the entire frontend before further benchmarking. The existing tone is the only visual requirement. Earlier prescriptions about color, layout, typography, spacing and components are background for this redesign. The live features below describe the current release. Preserve functionality, accessibility and evidence integrity while using creative judgment throughout.
+
+Inspect the live and local experience, repair problems across the main journeys, implement the redesign, test on mobile and desktop, deploy to the existing Vercel project and verify the public alias and commit. Update obsolete visual assertions without weakening functional coverage.
+
+Use Sonnet 5.6 subagents by default with effort matched to the task. Reserve Opus 5.6 at medium effort for genuinely difficult work that needs it. Check availability before dispatch. Disclose missing options before substituting models. Keep one integration owner.
+
+## After the redesigned frontend is live
+
+Resume unchecked native benchmarks in small batches on the existing subscription. Keep Claude Code measurements separate from earlier Codex trials and match the model and effort within each pair. Skip completed rules and unchanged proof. Do not buy credits, start trials, change accounts, bypass approvals or silently install a stack.
 
 1. Start with Pstack `principle-fix-root-causes` if still unchecked. Run `python tools/skill-lookup.py principle-fix-root-causes --source Pstack --show`. Match the pinned source to the guide. Check for overlap with earlier bugfix attempts. Use a fresh low, mid and high debugging task with observable failures and deterministic checks. Include a legitimate empty state as well as an invalid state produced upstream. A guard may be correct in one case and conceal the fault in another.
 2. Next consider `principle-type-system-discipline`. Use compiler checks in an isolated evaluator if available. Verify companion requirements. Reassess a different stack in parallel where a genuine native entry point exists. These suggestions have no scores yet.
-3. Use Dot and six reviewers when available for distinct reviews, for example one per tier across two skills. Keep one integration owner, use the least expensive capable effort and avoid duplicate generations. Dot's last thread was unreachable. The latest 12 receipts were checked locally. No independent Dot sign-off for that batch.
+3. Assign independent reviews to Sonnet subagents where useful. Avoid duplicate generations. The earlier Dot thread was unreachable. The last 12 Codex receipts were checked locally.
 4. If a task is blocked, log the attempted usage and reason separately and move to another eligible task. No timer or unattended schedule requested. A genuine subscription limit still applies.
 
 ## Release checkpoint
@@ -17,7 +25,7 @@ Read [AGENTS.md](AGENTS.md) and check the branch and working tree before editing
 | --- | --- |
 | [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `1c7d0255c6b3fcadd02270c78ea722028ba71d8e`, deployment `dpl_5Zsy9Q5nf9pf7Addx8UkvMwkPmks`, project `level-up-lab` |
 | [Integration branch](https://github.com/Adhyan-25/Level-Up/tree/review/level-up-integration) | `review/level-up-integration` is the working branch. The last application commit was 15 ahead of `main` at `a3abc2b`. Check for newer commits before proceeding. |
-| This checkpoint | Documentation only. Rechecked the alias, Git refs and Coach hashes. No new model trials or runtime changes. No new production promotion needed. |
+| This checkpoint | Updated the Claude Code handoff and task order only. Checked the branch and documentation. No application changes, trials or deployment in this checkpoint. |
 
 The last release matched ten live files against the build, including the updated results, skill guide, Coach and visual assets. Preflight, release, archived contract and Chrome guide checks passed at 320, 390, 844 and 1366 px. Physical phone performance and remote CI on this exact commit remain unconfirmed. Do not release stale main, old PRs, recovery bundle `726ccc2` or earlier ZIPs over this tree.
 

@@ -45,6 +45,7 @@ const calls=[],issues=[];
  assert(await p.locator('#coachTasks details').nth(1).locator('dl').isVisible());
  assert.equal(count,calls.length);
  if(online){
+ await p.getByText('Coach results and downloads',{exact:true}).click();
  const [d]=await Promise.all([p.waitForEvent('download'),p.click('a[download][href$="coach-kit.zip"]')]);
  assert(fs.readFileSync(await d.path()).equals(fs.readFileSync(path.join(__dirname,'../dist/downloads/coach-kit.zip'))));
  }

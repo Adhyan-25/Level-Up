@@ -31,11 +31,13 @@ Resume unchecked native benchmarks in small batches on the existing subscription
 
 | Surface | Last verified state |
 | --- | --- |
-| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `1c7d0255c6b3fcadd02270c78ea722028ba71d8e`, deployment `dpl_5Zsy9Q5nf9pf7Addx8UkvMwkPmks`, project `level-up-lab` |
-| [Integration branch](https://github.com/Adhyan-25/Level-Up/tree/review/level-up-integration) | `review/level-up-integration` is the working branch. The last application commit was 15 ahead of `main` at `a3abc2b`. Check for newer commits before proceeding. |
-| This checkpoint | Updated the Claude Code handoff and task order only. Checked the branch and documentation. No application changes, trials or deployment in this checkpoint. |
+| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `3085055586742521f3530ffd367499e3a6958e18`, deployment `dpl_8Qk3BtrVDYGPFUELn6mLcz7TzamU`, project `level-up-lab` under the `adhyan-25` Vercel account |
+| [Integration branch](https://github.com/Adhyan-25/Level-Up/tree/review/level-up-integration) | `review/level-up-integration` is the working branch. Later commits may hold documentation or trials that are not in production. |
+| This checkpoint | Released the redesigned frontend. Next are the native skill trials. |
 
-The last release matched ten live files against the build, including the updated results, skill guide, Coach and visual assets. Preflight, release, archived contract and Chrome guide checks passed at 320, 390, 844 and 1366 px. Physical phone performance and remote CI on this exact commit remain unconfirmed. Do not release stale main, old PRs, recovery bundle `726ccc2` or earlier ZIPs over this tree.
+Thirteen live files matched the build byte for byte, including the page, styles, script, font, Coach and native results. Preflight, release, the archived contract, the installer mocks and all 30 browser checks passed locally. `pixel-interaction` timed out once under parallel load, then passed three reruns. Eight browser checks also ran against the public site. `focused-pages` timed out once while four ran together, then passed twice alone. `lab-test` needed to open the Coach downloads disclosure before its live-only download step. Physical phones and remote CI on this commit remain unconfirmed.
+
+To release, push the branch and wait for its preview. Then create a Vercel deployment from that preview's ID with target `production`. The promote endpoint rejects preview builds. Do not release stale main, old PRs, recovery bundle `726ccc2` or earlier ZIPs over this tree.
 
 ## What is already live
 

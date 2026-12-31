@@ -50,14 +50,16 @@
   }
   protect(document);
 
-  // Keep local demonstrations inside the same navigation shell. Only load
-  // HTML files linked by this page, never an arbitrary URL from a query.
+  // Only allow demos linked from the shell and the exact nested HoldLedger report.
   const viewer = document.getElementById('viewer');
-  const demos = new Set();
+  const holdLedger = 'research/agent-delegation/page/index.html';
+  const demos = new Set([holdLedger]);
   for (const link of document.querySelectorAll('main a[href$=".html"]:not([href*=":"]):not([href^="/"])')) {
     const path = link.getAttribute('href');
     if (!/^(forma|research|coach-holdout|coach-study)\/[a-z0-9_/-]+\.html$/i.test(path) || link.hasAttribute('download')) continue;
     demos.add(path);
+    // File-origin frames cannot reliably restore nested history after teardown.
+    if (location.protocol === 'file:' && path === 'research/benchmarks/index.html') continue;
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
@@ -77,6 +79,18 @@
       const anchor = event.target.closest('a[href]');
       if (!anchor) return;
       const url = new URL(anchor.href);
+      // Leaving the viewer removes its iframe and the frame's forward history.
+      if (doc.URL === new URL('research/benchmarks/index.html', location.href).href &&
+          url.href === new URL(holdLedger, location.href).href) {
+        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
+            event.shiftKey || event.altKey || anchor.target || anchor.hasAttribute('download')) return;
+        event.preventDefault();
+        const target = new URL(location.href);
+        target.searchParams.set('demo', holdLedger);
+        history.pushState(history.state, '', target);
+        update();
+        return;
+      }
       const index = path => path.replace(/\/index\.html$/, '/');
       if (index(url.pathname) !== index(location.pathname) || url.origin !== location.origin) return;
       event.preventDefault();
@@ -120,6 +134,9 @@
       const showing = location.hash === '#viewer';
       if (showing !== Boolean(viewer.firstElementChild)) {
         window.dispatchEvent(new HashChangeEvent('hashchange'));
+      } else if (showing && viewer.firstElementChild.getAttribute('src') !==
+          new URLSearchParams(location.search).get('demo')) {
+        update();
       }
     }, 0);
   });

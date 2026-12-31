@@ -133,8 +133,27 @@ async function rejectTampered(browser) {
     await page.locator(coachLink).click();
     await page.waitForFunction(() => document.querySelector('#error')?.textContent.includes('The Coach download failed its integrity check.'));
     await page.locator('#error').waitFor({state:'visible'});
-    assert.match(await page.locator('#error').innerText(), /The Coach download failed its integrity check\./);
+    const recovery = 'From the project folder, run python build.py. Keep the entire dist folder and open dist/index.html, or run python build.py --serve and open http://127.0.0.1:4173/.';
+    const alert = page.locator('#error');
+    assert.equal(await alert.getAttribute('role'), 'alert');
+    assert.match(await alert.innerText(), /The Coach download failed its integrity check\./);
+    assert.ok((await alert.innerText()).includes(recovery), 'integrity notice should offer correct offline recovery');
+    assert.doesNotMatch(await alert.innerText(), /viewer\/index\.html|full ZIP/i);
+    assert.ok(await alert.getByRole('button', {name:'Reload', exact:true}).isVisible());
+    assert.ok(await alert.getByRole('button', {name:'Dismiss notice', exact:true}).isVisible());
     assert.equal(downloads.length, 0, 'tampered embedded bytes must not download');
+
+    // Cause a real missing local image in the isolated page, not in the build.
+    const missing = 'missing-capture-regression.png';
+    await assert.rejects(fs.access(path.join(temp, missing)), {code:'ENOENT'});
+    await page.locator('dialog[aria-labelledby="full-title"]').evaluate(dialog => dialog.showModal());
+    const image = page.locator('#full-image');
+    await image.evaluate((img, filename) => { img.src = filename; }, missing);
+    const notice = page.locator('#full-image + .capture-notice');
+    await notice.waitFor({state:'visible'});
+    assert.equal(await notice.innerText(), 'Screenshot unavailable. ' + recovery);
+    assert.equal(await image.evaluate(img => img.complete && img.naturalWidth === 0 && img.hidden), true);
+    console.log('Coach tamper rejection and offline screenshot recovery guidance passed');
   } finally {
     await page.close();
     assert.equal(path.dirname(await fs.realpath(temp)), tempRoot);
@@ -158,6 +177,7 @@ async function rejectTampered(browser) {
     await exercise(browser, `http://127.0.0.1:${server.address().port}/index.html`, canonical, digest, 1280);
     await exercise(browser, pathToFileURL(path.join(dist, 'index.html')).href, canonical, digest, 320);
     await rejectTampered(browser);
+    await require('./holdledger-report.cjs')(browser, dist, 'http://127.0.0.1:' + server.address().port + '/');
   } finally {
     if (browser) await browser.close();
     server.close();

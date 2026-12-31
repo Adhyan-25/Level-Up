@@ -5,6 +5,19 @@ const {pathToFileURL}=require('node:url');
 
 async function check(page,width){
   await page.setViewportSize({width,height:605});
+  if(width===1024){
+    const reachable=await page.evaluate(async()=>{
+      for(let i=0;i<7;i++){
+        await new Promise(requestAnimationFrame);
+        if(i<2)continue;
+        const grip=document.querySelector('#mascot-grip');
+        const actor=document.querySelector('#traveller piix-pal').actor;
+        if(grip.hidden||actor.y>document.querySelector('header').offsetHeight+1)return false;
+      }
+      return true;
+    });
+    assert(reachable,'Mascot drag handle disappeared when the header shrank');
+  }
   await page.waitForFunction(()=>{const t=document.querySelector('#traveller'),a=t?.querySelector('piix-pal')?.actor;if(!a?.cv)return false;const r=a.cv.getBoundingClientRect(),l=t.getBoundingClientRect(),h=document.querySelector('body>header').getBoundingClientRect();return Number(getComputedStyle(a.node).opacity)>.8&&r.left>=l.left-1&&r.right<=l.right+1&&r.top>=0&&r.bottom<=h.bottom+1},undefined,{timeout:7000});
   const samples=await page.evaluate(async duration=>{
     const track=document.querySelector('#traveller');

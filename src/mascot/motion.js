@@ -232,6 +232,7 @@
       if(!tap||tap.id!==e.pointerId)return;
       const x=e.clientX+tap.dx;
       if(Math.abs(x-drag.x)>1)face=x>drag.x?1:-1;
+      if(Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>6)tap.moved=true;
       drag={x,y:e.clientY+tap.dy};
     }
     function pointerEnd(e){
@@ -314,13 +315,14 @@
             flight=null;handoff=false;path=[];speed=0;wait=.3;
           }
           const next=geometry(),hasSpots=next.spots.length>0;
+          const relocate=hasSpots&&mode!==next.mode;
+          if(position&&lastW!==innerWidth&&mode==='nav'&&hasSpots&&!relocate){
+            position=next.spots.reduce((a,b)=>distance(a,position)<distance(b,position)?a:b);
+          }
           const needsNav=position&&hasSpots&&next.mode==='nav'&&position.y>bar.getBoundingClientRect().bottom&&!handoff;
-          const relocate=hasSpots&&mode!==next.mode,launch=(mode==='hero'&&next.mode==='nav')||needsNav;
+          const launch=(mode==='hero'&&next.mode==='nav')||needsNav;
           g=next;geometryTime=.2;
           if(hasSpots)mode=g.mode;
-          if(position&&lastW!==innerWidth&&mode==='nav'&&hasSpots&&!relocate){
-            position=g.spots.reduce((a,b)=>distance(a,position)<distance(b,position)?a:b);
-          }
           lastScroll=scrollY;lastW=innerWidth;lastH=innerHeight;hash=location.hash;
           if(!position&&g.spots.length){position=pick(g.spots);wait=random(.6,2.3)}
           else if(!tap && position && hasSpots && (flight || narrow() || launch) &&
@@ -355,7 +357,7 @@
         if(!point&&scale>1.2){scale=1.2;point=g.fit(wanted,scale,inHero)}
         if(!point){scale=1;point=g.fit(wanted,1,inHero)}
         if(!point){grip.hidden=true;actor.node.style.opacity='0';return}
-        if(held && inHero && distance(point,wanted)>height*2){
+        if(tap?.moved && inHero && distance(point,wanted)>height*2){
           for(const size of [1.2,1]){
             const closer=g.fit(wanted,size,true);
             if(closer && distance(closer,wanted)+height<distance(point,wanted)){

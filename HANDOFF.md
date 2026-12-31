@@ -2,7 +2,14 @@
 
 This is the continuation record for any coding session. Root AGENTS.md defines how to update it. Reconcile the branch with git status before working.
 
-## Active checkpoint - Coach task guide
+## Active checkpoint - sequencing and header resize
+
+Verified previous live 1d60d67 at dpl_BEfbfrttrW5ap9LXP1dXNNjbzsMQ including the nine task guide, matching assets and 404 for both obsolete scripts. Main remains behind the integration branch.
+- Three native sequence pairs added to public/research/native-skills.html, native-skills.json and skill-guide.html. See RESEARCH_FINDINGS.md for the edge scoring limitation, independent Dot review and sole loss. tests/skill-guide.cjs passed four widths with 27 pairs. Coach unchanged.
+- src/mascot/motion.js now relocates the sprite before deciding to jump on a nav resize. Seven hidden frames at 390 to 1024 became seven visible frames. tests/nav-pet-test.cjs covers the early frames. An additional 320px press failure exposed the constrained scale fallback activating before drag. Apply that fallback only after movement. Original home-mascot drag, exclusion and vibration checks passed at 390, 320, 844 and 1366. Preserve browser-native scrolling.
+- Check the alias commit and changed bytes on release. Remaining native skills and stacks are incomplete. Continue only unchecked rules, separate supplied guidance and respect subscription limits.
+
+## Historical checkpoint - Coach task guide
 
 Previous production a4ab8dc on review/level-up-integration had verified native scrolling and eight individual native skill comparisons. Preserve the scrolling fix. Main trails this release branch.
 - The owner removed the browser planner and typo editor. The Coach route, catalog and playbook now lead to nine task disclosures, built from the current Coach SKILL.md by build.py. Edit its Task guide table to keep the site and download aligned. Keep the earlier evidence and local kit distinct. No MCP server is connected by browsing this page. Recommendations are conditional on availability and permission, not measured rankings.

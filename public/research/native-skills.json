@@ -968,6 +968,171 @@
           "spy=remove"
         ]
       }
+    },
+    {
+      "name": "principle-sequence-verifiable-units",
+      "tier": "Low",
+      "protocol": "69f5cfb02aaeae53a0db5406df4cdaba957be26de49bf8d9b04a1ba3ff939741",
+      "plain": {
+        "score": 3,
+        "maximum": 3,
+        "seconds": 6.953,
+        "tokens": 12665,
+        "cached_input": 7296,
+        "output": 8,
+        "native_load": false,
+        "receipt": "73b580d21c15e573fad23457cd6499eb8200dc3725fe0ac08a39cb4d90882b16",
+        "sequence": "B,D,A,C",
+        "checks": {
+          "BD": true,
+          "DA": true,
+          "AC": true
+        }
+      },
+      "task": "Arrange these operations into a safe, verifiable sequence. Use every ID exactly once. Assume every check gives the expected result. Fix a retry defect. A apply fix, B confirm existing suite passes on unmodified code, C verify new regression passes on fixed code, D add regression and observe it fail on old code. Return only a comma-separated list of letter IDs in execution order. No tools, outside sources or other skills.",
+      "precedence": [
+        "BD",
+        "DA",
+        "AC"
+      ],
+      "sha256": "ab0cc331cf317c07bb0ed6dd13ee9f618338b36e4e851521977bc5c4a8d429e1",
+      "skill": {
+        "score": 3,
+        "maximum": 3,
+        "seconds": 7.047,
+        "tokens": 13028,
+        "cached_input": 7296,
+        "output": 11,
+        "native_load": true,
+        "receipt": "6cac85470703a758e70ab69d1cc5a65da6f800c4ef273783eda4469a86f9bc2b",
+        "sequence": "B, D, A, C",
+        "checks": {
+          "BD": true,
+          "DA": true,
+          "AC": true
+        }
+      }
+    },
+    {
+      "name": "principle-sequence-verifiable-units",
+      "tier": "Mid",
+      "protocol": "69f5cfb02aaeae53a0db5406df4cdaba957be26de49bf8d9b04a1ba3ff939741",
+      "plain": {
+        "score": 7,
+        "maximum": 7,
+        "seconds": 6.375,
+        "tokens": 12714,
+        "cached_input": 7296,
+        "output": 12,
+        "native_load": false,
+        "receipt": "3a0ec2eded5e57ff41778d21775015dd785d26699e750faefcf1bbb0ee792333",
+        "sequence": "F,D,B,A,G,E,C,H",
+        "checks": {
+          "FD": true,
+          "DB": true,
+          "BA": true,
+          "AG": true,
+          "GE": true,
+          "EC": true,
+          "CH": true
+        }
+      },
+      "task": "Arrange these operations into a safe, verifiable sequence. Use every ID exactly once. Assume every check gives the expected result. Roll out a schema change while readers stay live. A switch all writers to new format, B verify mixed-format reader on old and new payloads, C remove old-format decoder, D install mixed reader, E prove no old payloads or outstanding old jobs remain, F replay old fixture against the original service for a baseline, G verify new writes and finish converting old payloads, H check new-only service after cleanup. Return only a comma-separated list of letter IDs in execution order. No tools, outside sources or other skills.",
+      "precedence": [
+        "FD",
+        "DB",
+        "BA",
+        "AG",
+        "GE",
+        "EC",
+        "CH"
+      ],
+      "sha256": "ab0cc331cf317c07bb0ed6dd13ee9f618338b36e4e851521977bc5c4a8d429e1",
+      "skill": {
+        "score": 7,
+        "maximum": 7,
+        "seconds": 7.922,
+        "tokens": 13135,
+        "cached_input": 7296,
+        "output": 73,
+        "native_load": true,
+        "receipt": "dec97e091f0831df34beb3d4efe45624886bf729be6b82bc222a2da33690468e",
+        "sequence": "F,D,B,A,G,E,C,H",
+        "checks": {
+          "FD": true,
+          "DB": true,
+          "BA": true,
+          "AG": true,
+          "GE": true,
+          "EC": true,
+          "CH": true
+        }
+      }
+    },
+    {
+      "name": "principle-sequence-verifiable-units",
+      "tier": "High",
+      "protocol": "69f5cfb02aaeae53a0db5406df4cdaba957be26de49bf8d9b04a1ba3ff939741",
+      "plain": {
+        "score": 10,
+        "maximum": 10,
+        "seconds": 12.328,
+        "tokens": 12992,
+        "cached_input": 7296,
+        "output": 265,
+        "native_load": false,
+        "receipt": "8f8a656f5518de356a26204ae2f466463ffc8f4b7d66d8b35de39b54b3908efe",
+        "sequence": "D, B, A, G, H, E, F, C, I",
+        "checks": {
+          "DB": true,
+          "BA": true,
+          "BG": true,
+          "AH": true,
+          "GH": true,
+          "DE": true,
+          "EF": true,
+          "FC": true,
+          "CI": true,
+          "HI": true
+        }
+      },
+      "task": "Arrange these operations into a safe, verifiable sequence. Use every ID exactly once. Assume every check gives the expected result. Deliver two changes independently. Both must start after the same clean baseline. A measure candidate throughput, B apply speed patch, C check new retry regression passes, D record baseline suite and throughput, E add and demonstrate failing retry regression, F fix retry, G validate output parity and error counts for the speed patch, H report throughput, I merge both verified changes and check integration. The speed trial and retry fix run on separate branches from D. Report only after measuring and validating the speed branch. Merge after both branches pass and the report is complete. Return only a comma-separated list of letter IDs in execution order. No tools, outside sources or other skills.",
+      "precedence": [
+        "DB",
+        "BA",
+        "BG",
+        "AH",
+        "GH",
+        "DE",
+        "EF",
+        "FC",
+        "CI",
+        "HI"
+      ],
+      "sha256": "ab0cc331cf317c07bb0ed6dd13ee9f618338b36e4e851521977bc5c4a8d429e1",
+      "skill": {
+        "score": 9,
+        "maximum": 10,
+        "seconds": 9.937,
+        "tokens": 13278,
+        "cached_input": 7296,
+        "output": 191,
+        "native_load": true,
+        "receipt": "7f6edf8bf5389a0c564813d94e8e9d15727ba238ed10973586cae98690cdef78",
+        "sequence": "D,A,B,G,H,E,F,C,I",
+        "checks": {
+          "DB": true,
+          "BA": false,
+          "BG": true,
+          "AH": true,
+          "GH": true,
+          "DE": true,
+          "EF": true,
+          "FC": true,
+          "CI": true,
+          "HI": true
+        }
+      }
     }
   ]
 }

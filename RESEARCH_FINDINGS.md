@@ -1,5 +1,13 @@
 # Level Up — Research Findings
 
+## Sequencing verifiable changes
+
+[Three new pairs](public/research/native-skills.json) used six isolated CLI sessions configured for GPT-6 Luna medium. Only the explicitly invoked sessions received the pinned skill. Low and high ran guided first. Plain used 38,371 tokens over 25.656 seconds and guided used 39,441 over 24.906 seconds including cached input and startup. Cost and independently attested served model remain unknown.
+
+Low tied 3/3 and mid tied 7/7. High plain met 10/10 prerequisites. Guided met 9/10 by proposing the candidate measurement before applying the patch. No adoption. This was sequence planning only, one pair per tier.
+
+The frozen scorer counts prerequisite pairs. Reversed, missing, duplicate and alternate legal sequence controls ran before launch. The scorer accepts all 70 valid high orderings among 362,880 permutations. It does not enforce the full output grammar and can ignore an extraneous ID or digit. Dot independently confirmed that all six recorded responses used the requested format, all receipt hashes matched and only the BA edge failed.
+
 ## Shared writes and API changes
 
 [Six new pairs](public/research/native-skills.json) used isolated local Codex sessions configured for GPT-6 Luna medium, one pair per tier. Only the explicit guided sessions received each pinned Pstack skill body. Both protocols calibrated reversed, incorrect, missing and duplicate assignments before generation. Guided ran first on low and high. Scoring covers classification of design choices only.

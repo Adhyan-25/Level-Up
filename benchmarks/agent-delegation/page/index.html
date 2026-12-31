@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>HoldLedger · Level Up benchmark</title>
+<style>
+:root{color-scheme:light;--bg:#f5f4ed;--panel:#fffcf5;--ink:#202c27;--muted:#52635b;--line:#cbd1c7;--accent:#20594b;--tint:#e2eee6}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#14201d;--panel:#1c2a25;--ink:#f0f1e6;--muted:#b8c5ba;--line:#485a51;--accent:#a1e3bc;--tint:#273e34}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,sans-serif}
+header,main,footer{max-width:65rem;margin:auto;padding:0 clamp(1rem,5vw,3rem)}
+header{padding-top:2rem}.mast{border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding-bottom:1rem}
+.mark{background:var(--accent);color:var(--panel);display:inline-grid;place-items:center;width:1.65rem;height:1.65rem;margin-right:.6rem;font:bold 1.2rem/1 system-ui;vertical-align:middle}
+.brand,.kicker,dt,thead th,.tag{font:650 .75rem/1.5 ui-monospace,Consolas,monospace;letter-spacing:.07em;text-transform:uppercase}.brand{font-size:.82rem}.mast a,.foot a{font-size:.9rem}
+a{color:var(--accent);text-decoration-thickness:.09em;text-underline-offset:.19em}a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+article{margin-top:clamp(2.2rem,7vw,5rem)}.kicker{color:var(--accent);margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;line-height:1.05;letter-spacing:-.035em}
+h1{font-size:clamp(2.65rem,7vw,5.4rem);margin:.55rem 0 1.1rem;max-width:17ch}h2{font-size:clamp(1.9rem,4vw,2.6rem);margin:0 0 .75rem}.lede{max-width:63ch;margin:0;font-size:1.1rem}
+.outcome{padding:1rem 1.15rem;background:var(--tint);border:1px solid var(--line);margin:1.1rem 0}.outcome h3{font-size:1.25rem;line-height:1.3;margin:.2rem 0 .5rem}.outcome p{margin:.4rem 0}.execution{border-left:3px solid var(--accent);padding:.2rem 0 .2rem 1rem;margin:1.2rem 0}.execution h3{font-size:1rem;margin:0}.execution p{margin:.3rem 0}
+section{margin:2.6rem 0}.panel{margin-top:1.15rem;background:var(--panel);border:1px solid var(--line);border-radius:3px}.section-intro{margin:0;color:var(--muted);max-width:70ch}
+table{width:100%;table-layout:fixed;border-collapse:collapse}col:first-child{width:37%}caption{text-align:left;background:var(--tint);font-size:.9rem;color:var(--accent);padding:.65rem 1rem;border-bottom:1px solid var(--line)}
+th,td{padding:.64rem clamp(.5rem,2vw,1rem);border-bottom:1px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+thead th{padding-top:.85rem;padding-bottom:.85rem;color:var(--muted)}tbody th{font-weight:570}tbody tr:last-child>*{border:0}td.missing{color:var(--muted);font-size:.9rem}
+#snapshot{font-weight:600;margin-top:.8rem}details{margin-top:1rem}summary{cursor:pointer;font-weight:650;color:var(--accent)}
+dl{display:grid;grid-template-columns:minmax(9rem,.45fr) 1fr;margin:0;padding:.4rem 1rem}dt,dd{border-bottom:1px solid var(--line);padding:.7rem 0;overflow-wrap:anywhere}dt{color:var(--muted);align-self:stretch;padding-right:.8rem}dd{margin:0;font-variant-numeric:tabular-nums}dt:last-of-type,dd:last-of-type{border:0}
+code{font-family:ui-monospace,Consolas,monospace}.note{color:var(--muted);font-size:.92rem}.links{display:flex;flex-wrap:wrap;gap:.6rem 1.3rem;padding:0;list-style:none}.links a{font-weight:600}.source{border-top:1px solid var(--line);padding-top:.8rem}.source p{margin:.5rem 0}input{font:inherit;max-width:100%}label{display:block;margin-bottom:.45rem}.foot{border-top:1px solid var(--line);padding:1.2rem 0 2.3rem;display:flex;align-items:baseline;justify-content:space-between;color:var(--muted)}.skip{position:fixed;top:-6rem;left:.4rem;background:var(--panel);padding:.6rem;z-index:2}.skip:focus{top:.4rem}
+@media(max-width:32rem){col:first-child{width:35%}thead th{font-size:.7rem}td,tbody th{font-size:.92rem}dl{grid-template-columns:minmax(6rem,.55fr) 1fr}.mast a{font-size:.78rem}.tag{font-size:.67rem}}
+@media print{body{background:white;color:black}.source,.skip,.mast a,.foot a{display:none}section{break-inside:avoid}.panel{background:transparent}main,header,footer{padding:0}article{margin-top:1rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#report">Skip to results</a>
+<header><div class="mast"><span class="brand"><span class="mark" aria-hidden="true">↗</span>Level Up / Field notes</span><a href="#evidence">Evidence files</a></div></header>
+<main><article>
+<p class="kicker">Agent delegation benchmark</p>
+<h1>One ledger, two ways to build it.</h1>
+<p class="lede">A single agent and a team tackle HoldLedger: reconcile two warehouse event feeds, track stock reservations, and join the results without mixing tenants.</p>
+<section id="report" aria-labelledby="report-title" tabindex="-1"><h2 id="report-title">The comparison</h2>
+<p class="section-intro">One attempt per condition; no best-of retries. These observations describe this task and these runs, not a reliable speedup or a general winner.</p>
+<p id="snapshot" aria-live="polite">Looking for the recorded results…</p>
+<div class="execution" id="native" hidden><h3>Native Codex did not start</h3><p id="native-reason"></p><p class="note" id="native-counts"></p></div>
+<div class="outcome" id="observed" hidden><p class="kicker">Observed result · <span id="sample">N/A</span></p><h3 id="conclusion-title"></h3><p id="conclusion"></p><p class="note" id="timing-note"></p></div>
+<noscript><p>JavaScript is needed to display the comparison. Open results.json in the benchmark bundle instead.</p></noscript>
+<div class="panel"><table><caption id="caption">Recorded measurements · missing values are not zero</caption><colgroup><col><col><col></colgroup><thead><tr><th scope="col">Measure</th><th scope="col">Single agent</th><th scope="col">Agent team</th></tr></thead><tbody id="metrics"></tbody></table></div>
+<details><summary>How to read the measurements</summary><p>Correctness covers component contracts. Integration checks exercise the assembled pipeline. A failing end-to-end check can also be caused by a component bug; its failure is not automatically a separate integration defect. Regression coverage is the frozen grader’s score for the submitted tests, not a percentage of source lines covered. Read baseline and mutant rows separately: passing on the unchanged implementation is a prerequisite, not a mutant kill.</p><p>Wall time includes root orchestration and sealing. The participant time proxy is the sum of intervals from the latest recorded dispatch bound to observed completion, including overlap. Dispatch uncertainty and completion observation delays mean neither figure gives actual model or CPU runtime. Coordination messages are a count, not an estimate of the time lost to coordination. A shorter elapsed run can use more compute. Cached input, if reported, is a subset of input; do not add it to total tokens twice. Token and cost totals are not estimated from wall time or agent count. An unrecorded metric is shown as “Not recorded.”</p></details>
+<details><summary>Execution and coordination notes</summary><h3>Single agent</h3><ul id="single-notes"></ul><h3>Agent team</h3><ul id="team-notes"></ul></details>
+</section>
+<section aria-labelledby="protocol-title"><h2 id="protocol-title">Run conditions</h2><p class="section-intro">Read the budgets alongside the scores. Matching the model alone does not make a parallel run equal in total compute.</p><div class="panel"><dl id="protocol"></dl></div><details><summary>Limits of this experiment</summary><ul id="limitations"></ul></details></section>
+<section id="evidence" aria-labelledby="evidence-title"><h2 id="evidence-title">Replay the evidence</h2><p class="section-intro">Use the archive and handoff to check the frozen grader against the submitted work. Regrading saved submissions is not a new model attempt.</p>
+<ul class="links" id="links"><li><a href="../results.json">Results JSON</a></li><li><a href="../HANDOFF.md">Handoff</a></li></ul>
+<details class="source" id="source"><summary>Open a local results file</summary><p class="note">To inspect a different result record, choose results.json from its benchmark bundle. The browser reads it locally; nothing is uploaded. Evidence links use the directory layout of the unpacked bundle.</p><label for="file">Choose results.json</label><input type="file" accept=".json,application/json" id="file"></details>
+</section></article></main><footer><div class="foot"><span class="tag">Level Up · HoldLedger</span><a href="#report">Back to comparison ↑</a></div></footer>
+<!-- FROZEN_RESULTS_EMBED -->
+<script>
+'use strict';
+const q=id=>document.getElementById(id);
+const base=/(?:^|\/)page\/(?:index\.html)?$/.test(location.pathname)?'../':'./';
+const absent='Not recorded', num=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
+const count=v=>Number.isInteger(v)&&v>=0;
+const show=v=>typeof v==='string'&&v.trim()?v:null;
+const formatNum=v=>v.toLocaleString('en-US',{maximumFractionDigits:3});
+const seconds=v=>num(v)?Math.round(v).toLocaleString('en-US')+' s (approx.)':null;
+const measure=(v,unit='')=>num(v)?formatNum(v)+unit:null;
+const ratio=v=>v&&count(v.passed)&&count(v.total)&&v.passed<=v.total?v.passed+' / '+v.total:null;
+const explain=v=>Array.isArray(v)?v.filter(x=>typeof x==='string').join('; ')||null:show(v);
+function node(tag,value){const el=document.createElement(tag);if(value!=null)el.textContent=value;return el}
+function localHref(s){
+ if(!show(s)||s.startsWith('/')||s.includes('\\')||s.includes(':')||s.includes('%')||s.split('/').some(x=>x==='..'||x===''))return null;
+ return base+s.replace(/^\.\//,'');
+}
+function links(artifacts={}){
+ const list=q('links');list.replaceChildren();
+ for(const [label,path] of [['Results JSON','results.json'],['Replay archive',artifacts.replay||'proof.zip'],['Handoff',artifacts.handoff||'HANDOFF.md']]){
+  const url=localHref(path);if(!url)continue;
+  const li=node('li'),a=node('a',label);a.href=url;li.append(a);list.append(li);
+ }
+}
+function fillList(id,values){
+ const list=q(id);list.replaceChildren();for(const v of values.filter(show))list.append(node('li',v));
+ if(!list.children.length)list.append(node('li',absent));
+}
+const sumScore=x=>{
+ const groups=[x.correctness,x.integration,x.regression];
+ return groups.every(ratio)?{passed:groups.reduce((n,r)=>n+r.passed,0),total:groups.reduce((n,r)=>n+r.total,0)}:null;
+};
+function boundedDispatchTime(x){
+ if(!Array.isArray(x.participants)||!x.participants.length)return null;
+ let min=0,max=0;
+ for(const p of x.participants){
+  const start=Date.parse(p.dispatch_interval?.[0]),end=Date.parse(p.dispatch_interval?.[1]),done=Date.parse(p.completion_observed_utc);
+  if(![start,end,done].every(Number.isFinite)||start>end||end>done)return null;
+  min+=(done-end)/1000;max+=(done-start)/1000;
+ }
+ return Math.round(min)+'–'+Math.round(max)+' s';
+}
+function handoffWait(x){
+ const people=Array.isArray(x.participants)?x.participants:[];
+ const lead=people.find(p=>p.role==='integrator'), workers=people.filter(p=>p.role!=='integrator');
+ if(!lead||!workers.length)return null;
+ const last=Math.max(...workers.map(p=>Date.parse(p.completion_observed_utc))),a=Date.parse(lead.dispatch_interval?.[0]),b=Date.parse(lead.dispatch_interval?.[1]);
+ return [last,a,b].every(Number.isFinite)&&last<=a&&a<=b?Math.round((a-last)/1000)+'–'+Math.round((b-last)/1000)+' s':null;
+}
+function report(data={}){
+ const p=data.protocol||{},c=data.conditions||{},single=c.single||{},team=c.team||{};
+ const native=data.codex_prestart_failure, failure=native?.status==='failed before solver start',exec=show(data.execution);
+ q('native').hidden=!failure;
+ q('native-reason').textContent=failure?String(native.reason||'Native launcher stopped before a solver started.'):'';
+ q('native-counts').textContent=failure?[count(native.launches)?native.launches+' process launches':null,count(native.actual_solver_attempts)?native.actual_solver_attempts+' native solver attempts':null,'Excluded from the comparison below.'].filter(Boolean).join(' · '):'';
+ q('caption').textContent=(exec||'Recorded')+' measurements · missing values are not zero';
+ const a=single.status==='completed'?sumScore(single):null,b=team.status==='completed'?sumScore(team):null;
+ q('observed').hidden=!a||!b;
+ q('sample').textContent=count(data.comparison?.sample_size_per_condition)?'n = '+data.comparison.sample_size_per_condition+' per condition':'sample size not recorded';
+ if(a&&b){
+  const equal=a.total===b.total&&a.passed===b.passed;
+  q('conclusion-title').textContent=equal?'Score tied: '+ratio(a)+' each':'Single: '+ratio(a)+' · Team: '+ratio(b);
+  const timing=num(single.wall_seconds)&&num(team.wall_seconds)?'Elapsed: '+seconds(single.wall_seconds)+' single; '+seconds(team.wall_seconds)+' team. ':'';
+  const del=data.comparison?.team_minus_single?.wall_seconds;
+  const diff=typeof del==='number'&&Number.isFinite(del)?'Team minus single: '+(del<0?'−':'+')+seconds(Math.abs(del))+'. ':'';
+  q('conclusion').textContent=timing+diff+(show(data.comparison?.conclusion)||'One paired observation is not a general result.');
+  const sa=boundedDispatchTime(single),ta=boundedDispatchTime(team);
+  q('timing-note').textContent='Wall times are rounded and include orchestration and sealing, not just agent work. '+(sa&&ta?'Recorded dispatch-to-observed-completion ranges sum to '+sa+' single and '+ta+' team; the table uses the latest-dispatch values. Actual agent work could be shorter.':'Time spent doing model inference was not measured.');
+ }
+ const noteList=x=>[...(Array.isArray(x.coordination?.notes)?x.coordination.notes:[]),...(Array.isArray(x.notes)?x.notes:[])];
+ fillList('single-notes',noteList(single));fillList('team-notes',noteList(team));fillList('limitations',Array.isArray(data.comparison?.limitations)?data.comparison.limitations:[]);
+ const rows=[
+ ['Attempt status',x=>show(x.status)],['Agents',x=>measure(x.agent_count)],['Total frozen checks passed',x=>ratio(sumScore(x))],['Correctness checks passed',x=>ratio(x.correctness)],
+ ['Regression checks passed',x=>ratio(x.regression)],['Unmutated regression suite',x=>typeof x.regression?.baseline_passed==='boolean'?(x.regression.baseline_passed?'Passed':'Not passed'):null],['Mutants killed by tests',x=>ratio(x.regression?.mutants)],['Integration checks passed',x=>ratio(x.integration)],
+ ['Failed end-to-end checks',x=>{const a=x.integration?.failed_checks;if(!Array.isArray(a))return null;return a.length?explain(a):ratio(x.integration)&&x.integration.total>0&&x.integration.passed===x.integration.total?'None':null}],
+ ['Wall time',x=>seconds(x.wall_seconds)],['Total tokens',x=>measure(x.tokens_total)],
+ ['Input tokens',x=>measure(x.tokens?.input)],['Output tokens',x=>measure(x.tokens?.output)],['Cached input tokens',x=>measure(x.tokens?.cached_input)],
+ ['Recorded cost (USD)',x=>num(x.cost_usd)?'$'+x.cost_usd.toLocaleString('en-US',{maximumFractionDigits:8}):null],
+ ['Coordination messages',x=>measure(x.coordination?.messages)],['Participant time proxy',x=>measure(x.coordination?.agent_seconds,' agent-s')],['Dispatch-observation range',x=>boundedDispatchTime(x)],
+ ['Directed handoffs',x=>Array.isArray(x.coordination?.handoffs)?measure(x.coordination.handoffs.length):null],['Merge time (observed)',x=>measure(x.coordination?.merge_seconds,' s')],['Integrator dispatch wait (range)',x=>handoffWait(x)],['Specialist-file repairs',x=>measure(x.coordination?.integration_repair_count)]
+ ];
+ const body=q('metrics');body.replaceChildren();
+ for(const [name,read] of rows){const tr=node('tr'),th=node('th',name);th.scope='row';tr.append(th);
+  for(const x of [single,team]){const v=read(x),td=node('td',v??absent);if(v==null)td.className='missing';tr.append(td)}body.append(tr)}
+ const dl=q('protocol');dl.replaceChildren();
+ for(const [n,v] of [['Task',show(data.benchmark)],['Execution',exec],['Model',show(p.model)],['Effort',show(p.effort)],['Attempts / condition',measure(p.attempts_per_condition)],['Order',explain(p.order)],['Wall cap / condition',measure(p.wall_budget_seconds,' s')||'720 s'],['Active-time cap / condition',measure(p.participant_budget_seconds,' agent-s')||'720 agent-s'],['Team split','3 workers × 150 s, plus 270 s for integration'],['Additional budget details',explain(p.resource_budget)],['Grader SHA-256',show(p.grader_sha256)]]){
+  dl.append(node('dt',n),node('dd',v??absent));
+ }
+ links(data.artifacts||{});
+}
+function accept(d,source='Run record loaded'){
+ if(!d||typeof d!=='object'||Array.isArray(d)||!d.conditions||typeof d.conditions!=='object'||!d.conditions.single||!d.conditions.team)throw Error('Expected single and team condition records.');
+ report(d);q('snapshot').textContent=source+(show(d.status)?' · '+d.status:'')+'.';
+}
+let sourceVersion=0;
+q('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const v=++sourceVersion;try{const d=JSON.parse(await f.text());if(sourceVersion===v)accept(d,'Local run record loaded')}catch{if(sourceVersion!==v)return;report();q('snapshot').textContent='This file is not a readable benchmark result. Choose the results.json from the benchmark bundle.'}});
+report();
+(async()=>{const v=sourceVersion;try{const packed=q('embedded-results');if(packed){const bytes=Uint8Array.from(atob(packed.textContent.trim()),c=>c.charCodeAt(0));accept(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)),'Archived run record loaded');return}if(location.protocol==='file:')throw Error();const r=await fetch(base+'results.json',{cache:'no-store',credentials:'same-origin'});if(!r.ok)throw Error();const d=await r.json();if(sourceVersion===v)accept(d)}
+catch{if(sourceVersion!==v)return;q('snapshot').textContent='No results loaded. Choose results.json below to view the recorded comparison.';q('source').open=true}})();
+</script></body></html>

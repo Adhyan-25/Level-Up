@@ -1,0 +1,59 @@
+{
+  "opening": [
+    {
+      "tenant": "zeta",
+      "sku": "cup",
+      "units": 2
+    },
+    {
+      "tenant": "alba",
+      "sku": "cup",
+      "units": 5
+    }
+  ],
+  "rows": [
+    {
+      "v": 1,
+      "tenant": "alba",
+      "id": "a1",
+      "sku": "cup",
+      "ref": "r",
+      "op": "hold",
+      "at": "2026-08-01T00:00:00Z",
+      "qty": 2,
+      "ttl": 60
+    },
+    {
+      "v": 2,
+      "org": "zeta",
+      "event": "a1",
+      "item": "cup",
+      "ticket": "r",
+      "action": "reserve",
+      "when": "2026-08-01T01:00:00+01:00",
+      "units": 1,
+      "seconds": 30
+    },
+    {
+      "v": 1,
+      "tenant": "alba",
+      "id": "a2",
+      "sku": "cup",
+      "ref": "r",
+      "op": "commit",
+      "at": "2026-08-01T00:00:30Z"
+    },
+    {
+      "v": 1,
+      "tenant": "alba",
+      "id": "a2",
+      "sku": "cup",
+      "ref": "r",
+      "op": "release",
+      "at": "2026-08-01T00:00:31Z"
+    },
+    {
+      "v": 3
+    }
+  ]
+}

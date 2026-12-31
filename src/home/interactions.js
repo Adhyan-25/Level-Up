@@ -130,7 +130,7 @@
   const header = document.querySelector('body > header');
   const desktop = matchMedia('(min-width:901px) and (hover:hover) and (pointer:fine)');
   const touchPointer = matchMedia('(any-pointer:coarse)');
-  let lastWheel = -Infinity, wheelDistance = 0, wheelHandled = false;
+  let lastWheel = -Infinity, wheelDistance = 0, momentumEndsAt = 0;
   let lockedUntil = 0;
 
   // Let the browser scroll normally when text zoom or a short viewport
@@ -177,25 +177,26 @@
     stop.querySelector('.next-stop').onclick = () => go((index+1)%stops.length,true);
   });
 
-  // A trackpad sends a stream of decreasing deltas after the fingers lift.
-  // Consume that tail as part of the same gesture.
   window.addEventListener('wheel',event => {
-    if (event.target?.closest?.('#coach-install-command') ||
-        event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented ||
+    const code = event.target?.closest?.('#coach-install-command');
+    if (code && (event.deltaY < 0 ? code.scrollTop > 0 :
+        code.scrollTop + code.clientHeight < code.scrollHeight - 1)) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented ||
         Math.abs(event.deltaY) <= Math.abs(event.deltaX) || !canPage()) return;
     if (event.cancelable) event.preventDefault();
     const now = performance.now();
     const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
     if (now-lastWheel > 145 || delta*wheelDistance < 0) {
       wheelDistance = 0;
-      wheelHandled = false;
+      momentumEndsAt = 0;
     }
     lastWheel = now;
-    if (now < lockedUntil || wheelHandled) return;
+    if (now < lockedUntil || now < momentumEndsAt) return;
     wheelDistance += delta;
     if (Math.abs(wheelDistance) < 16) return;
     const direction = Math.sign(wheelDistance);
-    wheelHandled = true;
+    wheelDistance = 0;
+    momentumEndsAt = now + (reduced.matches ? 180 : 420);
     go(currentStop()+direction);
   },{passive:false});
 

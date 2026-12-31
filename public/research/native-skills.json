@@ -1,0 +1,163 @@
+{
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "cli": "0.180.0",
+  "pairs": [
+    {
+      "name": "benchmark-checklist",
+      "tier": "Low",
+      "protocol": "527f79def8e9c69215cfa7658d6efabacdd979df640691931e73fb1d30dc7f7b",
+      "plain": {
+        "score": 4,
+        "maximum": 4,
+        "seconds": 7.203,
+        "tokens": 13376,
+        "cached_input": 7296,
+        "output": 81,
+        "native_load": false,
+        "receipt": "20f6b5e9d3ecd1968516628fa2c31c64097cdaa4eb9e3649fcbef97870c69aef"
+      },
+      "sha256": "ddec28406849069578fa5fcf0d341e2d4ca3eb3c58dfc08b108f7a0dd84945bb",
+      "skill": {
+        "score": 4,
+        "maximum": 4,
+        "seconds": 11.61,
+        "tokens": 14586,
+        "cached_input": 7296,
+        "output": 76,
+        "native_load": true,
+        "receipt": "7db6681f79c29878d04825de459690bdf1efe091d41af7d9bae005963745a03f"
+      }
+    },
+    {
+      "name": "benchmark-checklist",
+      "tier": "Mid",
+      "protocol": "527f79def8e9c69215cfa7658d6efabacdd979df640691931e73fb1d30dc7f7b",
+      "plain": {
+        "score": 4,
+        "maximum": 4,
+        "seconds": 8.437,
+        "tokens": 13355,
+        "cached_input": 7296,
+        "output": 64,
+        "native_load": false,
+        "receipt": "01b88c288ca6d77dd0b205e6668de553d2f5d9087decb23ff5978eb6853312d8"
+      },
+      "sha256": "ddec28406849069578fa5fcf0d341e2d4ca3eb3c58dfc08b108f7a0dd84945bb",
+      "skill": {
+        "score": 4,
+        "maximum": 4,
+        "seconds": 7.016,
+        "tokens": 14583,
+        "cached_input": 7296,
+        "output": 77,
+        "native_load": true,
+        "receipt": "26a2e7a2dcf290e3fb719affac74af531b78a91adf31eaaedc0f7133965bbb70"
+      }
+    },
+    {
+      "name": "benchmark-checklist",
+      "tier": "High",
+      "protocol": "527f79def8e9c69215cfa7658d6efabacdd979df640691931e73fb1d30dc7f7b",
+      "plain": {
+        "score": 2,
+        "maximum": 4,
+        "seconds": 7.141,
+        "tokens": 13419,
+        "cached_input": 7296,
+        "output": 92,
+        "native_load": false,
+        "receipt": "444753cd490be5c653bc5e1f3fb4f1a292a7dbb54e7bc3c4c4330de7ca9d31c4"
+      },
+      "sha256": "ddec28406849069578fa5fcf0d341e2d4ca3eb3c58dfc08b108f7a0dd84945bb",
+      "skill": {
+        "score": 4,
+        "maximum": 4,
+        "seconds": 7.203,
+        "tokens": 14640,
+        "cached_input": 7296,
+        "output": 98,
+        "native_load": true,
+        "receipt": "2b0a24b76fccac5bf95de8a44dd705c5f96204b7323ece30104f6a6a2035fddd"
+      }
+    },
+    {
+      "name": "in-your-own-words",
+      "tier": "Low",
+      "protocol": "ac504326c64ff13f4d6290603d4ddee31d44e28117bf1b15569e5954573d9c4e",
+      "plain": {
+        "score": 100.0,
+        "maximum": 100,
+        "seconds": 7.0,
+        "tokens": 13357,
+        "cached_input": 7296,
+        "output": 62,
+        "native_load": false,
+        "receipt": "39c2f33289a40567b6e5b3784d1f8eb10fd57ed7fbcb55d6b060c618b633aa39"
+      },
+      "sha256": "fa8ba74e27d7be371dc270ec78bbf816411477d0dfab185356c861ac8dd413ad",
+      "skill": {
+        "score": 100.0,
+        "maximum": 100,
+        "seconds": 10.375,
+        "tokens": 13747,
+        "cached_input": 7296,
+        "output": 232,
+        "native_load": true,
+        "receipt": "8c21793824c391e26df189d3ce8b10422dfc0919d1336e12c9bec2e8c94be5f7"
+      }
+    },
+    {
+      "name": "in-your-own-words",
+      "tier": "Mid",
+      "protocol": "ac504326c64ff13f4d6290603d4ddee31d44e28117bf1b15569e5954573d9c4e",
+      "plain": {
+        "score": 100.0,
+        "maximum": 100,
+        "seconds": 7.797,
+        "tokens": 13406,
+        "cached_input": 12800,
+        "output": 98,
+        "native_load": false,
+        "receipt": "4f636f502b80c3165102c0c1e83116a63e655110ba9f9f1776493c2557522829"
+      },
+      "sha256": "fa8ba74e27d7be371dc270ec78bbf816411477d0dfab185356c861ac8dd413ad",
+      "skill": {
+        "score": 100.0,
+        "maximum": 100,
+        "seconds": 6.672,
+        "tokens": 13592,
+        "cached_input": 7296,
+        "output": 64,
+        "native_load": true,
+        "receipt": "eaadc9735821c4db6551f40965df3ebe1748eb9c983f70902b1f12f0eb442903"
+      }
+    },
+    {
+      "name": "in-your-own-words",
+      "tier": "High",
+      "protocol": "ac504326c64ff13f4d6290603d4ddee31d44e28117bf1b15569e5954573d9c4e",
+      "plain": {
+        "score": 100.0,
+        "maximum": 100,
+        "seconds": 6.859,
+        "tokens": 13466,
+        "cached_input": 12800,
+        "output": 120,
+        "native_load": false,
+        "receipt": "7100cfe26d948b007c1c3ec4c5cf82427d48927161f4585b45e348d690d92602"
+      },
+      "sha256": "fa8ba74e27d7be371dc270ec78bbf816411477d0dfab185356c861ac8dd413ad",
+      "skill": {
+        "score": 100.0,
+        "maximum": 100,
+        "seconds": 8.047,
+        "tokens": 13671,
+        "cached_input": 7296,
+        "output": 105,
+        "native_load": true,
+        "receipt": "daea9f2ff97984c21a11f26426e65798aca0fac3dab207b31a4ffccf4e290d55"
+      }
+    }
+  ]
+}

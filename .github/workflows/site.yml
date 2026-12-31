@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -e
-          for test in hero-scale complete-test score-tradeoffs skill-guide home-coach home-scroll-eligibility store-preview return-home home-scroll focused-pages landing-spacing landing-acceptance sheet-history coach-v3-download arrival-focus arrival-motion pixel-interaction nav-pet-test home-mascot study-menu; do
+          for test in home-edges hero-scale complete-test score-tradeoffs skill-guide home-coach home-scroll-eligibility store-preview return-home home-scroll focused-pages landing-spacing landing-acceptance sheet-history coach-v3-download arrival-focus arrival-motion pixel-interaction nav-pet-test home-mascot study-menu; do
             node "tests/$test.cjs"
           done
 

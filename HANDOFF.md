@@ -24,6 +24,8 @@ Use Sonnet 5.6 for subagents wherever selectable, with effort matched to each ta
 
 ## Next: native skill trials
 
+The `principle-fix-root-causes` trial is prepared outside the repository in `../native/root-causes`: three tasks drafted in Duet, an independently written checker, a calibration script, `frozen.json` digests and `run.py`. Calibration passes only the real fix at each tier. No scored session has run. The runner needs the Claude Code command line to be signed in with the subscription (`claude auth login`). It uses `claude-sonnet-5-6` at medium effort for both arms and refuses to start if a frozen file changed. Duet runs benchmarks on other items; keep its results separate and review them before publishing.
+
 Resume unchecked native benchmarks in small batches on the existing subscription. Keep Claude Code measurements separate from earlier Codex trials and match the model and effort within each pair. Skip completed rules and unchanged proof. Do not buy credits, start trials, change accounts, bypass approvals or silently install a stack.
 
 1. Start with Pstack `principle-fix-root-causes` if still unchecked. Run `python tools/skill-lookup.py principle-fix-root-causes --source Pstack --show`. Match the pinned source to the guide. Check for overlap with earlier bugfix attempts. Use a fresh low, mid and high debugging task with observable failures and deterministic checks. Include a legitimate empty state as well as an invalid state produced upstream. A guard may be correct in one case and conceal the fault in another.
@@ -35,11 +37,11 @@ Resume unchecked native benchmarks in small batches on the existing subscription
 
 | Surface | Last verified state |
 | --- | --- |
-| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `3085055586742521f3530ffd367499e3a6958e18`, deployment `dpl_8Qk3BtrVDYGPFUELn6mLcz7TzamU`, project `level-up-lab` under the `adhyan-25` Vercel account |
+| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `9a66827afd3be8e173f344ab1734570bc8206944`, deployment `dpl_9BihvE9LQPKmmL8TH74WiSBSPiHu`, project `level-up-lab` under the `adhyan-25` Vercel account |
 | [Integration branch](https://github.com/Adhyan-25/Level-Up/tree/review/level-up-integration) | `review/level-up-integration` is the working branch. Later commits may hold documentation or trials that are not in production. |
-| This checkpoint | Released the redesigned frontend. Next are the native skill trials. |
+| This checkpoint | Released the redesigned frontend and its effects. Next are the native skill trials. |
 
-Thirteen live files matched the build byte for byte, including the page, styles, script, font, Coach and native results. Preflight, release, the archived contract, the installer mocks and all 30 browser checks passed locally. `pixel-interaction` timed out once under parallel load, then passed three reruns. Eight browser checks also ran against the public site. `focused-pages` timed out once while four ran together, then passed twice alone. `lab-test` needed to open the Coach downloads disclosure before its live-only download step. Physical phones and remote CI on this commit remain unconfirmed.
+Ten live files matched the build byte for byte, including the page, styles, scripts, scenery and Coach. Preflight, the archived contract, the installer mocks and all 31 browser checks passed locally. `redesign-access` failed once in the parallel run, then passed three reruns alone. `effects`, `focused-pages`, `home-mascot` and `redesign-access` also passed against the public site. Physical phones and remote CI on this commit remain unconfirmed.
 
 To release, push the branch and wait for its preview. Then create a Vercel deployment from that preview's ID with target `production`. The promote endpoint rejects preview builds. Do not release stale main, old PRs, recovery bundle `726ccc2` or earlier ZIPs over this tree.
 

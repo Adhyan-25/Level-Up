@@ -5,12 +5,20 @@ This is the continuation record for any coding session. Root AGENTS.md defines h
 ## Product and design
 Level Up is a beginner-friendly evidence library and one downloadable Coach skill that chooses useful skills, MCP, plugins, prompts, conventions and workflow based on the task. Show actual baseline ("Just prompt") versus guidance/optimized output; separate frontend, backend, workflow and context criteria. Use measured correctness, quality, time, usage and resource cost where available. No universal best skill, no votes, no invented metrics. Pixel name and mascot, minimal ivory/ink/lime visual identity, uncluttered viewport-sized story sections, purposeful scroll/hover, native mobile/keyboard/touch and reduced-motion. Keep fast and avoid a gratuitous animation loop. 
 
-## HoldLedger review and permanent browser coverage
+## Local viewer history follow-up from d7f5a3d
+
+- [PR #4 run 52934058976](https://github.com/Adhyan-25/Level-Up/actions/runs/52934058976/job/163883693904) passed on d7f5a3d against b81054b, including direct file, script-free evidence links and HTTP. That receipt predates this local change.
+- Reproduced on d7f5a3d: HoldLedger → Back to benchmarks → Back to Tips → Forward to benchmarks → Forward failed to restore HoldLedger. The outer URL still named the index and leaving the viewer destroyed the nested frame history.
+- `src/home/interactions.js` now records one shell entry only for ordinary activation of the exact nested HoldLedger URL from the benchmark index. Same-hash traversal updates a mismatched viewer source through the existing allowlist. `tests/holdledger-report.cjs` retains the short Back/Forward test and adds two full cycles, stable history length, URL and fresh-tab checks. No changes to evidence, iframe lifecycle, other reports or workflow.
+- All three Python suites passed. Local Chromium 156 HTTP passed the extended keyboard, ZIP/JSON and navigation checks, sheet-history, study-menu, focused-pages, return-home and Coach HTTP download. Spot checks passed for ordinary click, Ctrl-click, another report and Back, and rejecting an arbitrary demo. The five original artifacts still match source and build. Local browser policy blocked file URLs for both report and Coach. No remote run for this candidate.
+- Next: independently review this local diff before publishing anything. If approved, run full Chrome CI on the new SHA including offline tests. No merge or production release.
+
+## Earlier HoldLedger review and permanent browser coverage
 
 - The [3be8e95 preview](https://level-up-o78vbkhry-adhyan-25.vercel.app) was READY for the original review branch only. No production release. The generated `benchmarks/agent-delegation/index.html` at dc0d0a5 maps verbatim to `public/research/agent-delegation/page/index.html`. Open `dist/research/agent-delegation/page/index.html` offline with the parent files intact. The report's embedded digest is metadata. The regression test independently checks SHA-256.
 - This follow-up changes this handoff, the benchmark index wording and tests only. `tests/coach-v3-download.cjs` invokes `tests/holdledger-report.cjs` using the same Chrome and loopback server. It checks direct HTTP and file entry, static links without JavaScript, visible evidence, JSON and downloaded ZIP hashes, keyboard and 320px reduced-motion navigation from Tips. No changes to the five imported files, Coach, viewer or workflow.
 - Local Chromium HTTP checks passed. Browser policy blocked direct file navigation. All three Python suites passed and the five source/build files matched PR #1. Back and Forward within the frame work. Back to Tips restores active navigation and title. Forward from Tips recreates the index, but another Forward did not restore the nested report after iframe teardown. Reopen the row there. Review this shell limitation separately.
-- Next: check the exact draft PR head's full Chrome run and independent review before any release decision.
+- The full Chrome run passed on d7f5a3d as recorded above.
 
 ## Earlier HoldLedger candidate from b81054b
 

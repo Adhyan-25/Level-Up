@@ -52,19 +52,33 @@ module.exports = async function holdLedger(browser, dist, origin) {
     assert.equal(sha(await fs.readFile(await zip.path())), hashes['proof.zip']);
     await viewer.locator('#source summary').press('Enter');
     await viewer.locator('#file').waitFor();
-    // Exercise subframe history before leaving the viewer destroys the iframe.
+    const reportURL = page.url();
+    const length = await page.evaluate(() => history.length);
     await page.evaluate(() => history.back());
     await row.waitFor();
     await page.evaluate(() => history.forward());
     await verifyReport(viewer, url);
-    await page.evaluate(() => history.back());
-    await row.waitFor();
-    await page.evaluate(() => history.back());
-    await page.locator('#research[data-current=tips]').waitFor();
-    await page.locator('#open-tips[aria-current=page]').waitFor();
-    assert.equal(await page.title(), 'Level Up — Compare prompts');
-    await page.evaluate(() => history.forward());
-    await row.waitFor();
+    // Crossing Tips destroys the iframe. Forward must restore both viewer entries.
+    for (let cycle = 0; cycle < 2; cycle++) {
+      await page.evaluate(() => history.back());
+      await row.waitFor();
+      await page.evaluate(() => history.back());
+      await page.locator('#research[data-current=tips]').waitFor();
+      await page.locator('#open-tips[aria-current=page]').waitFor();
+      assert.equal(await page.title(), 'Level Up — Compare prompts');
+      await page.evaluate(() => history.forward());
+      await row.waitFor();
+      await page.evaluate(() => history.forward());
+      await verifyReport(viewer, url);
+      assert.equal(page.url(), reportURL);
+      assert.equal(await page.evaluate(() => history.length), length);
+    }
+    assert.equal(new URL(reportURL).searchParams.get('demo'), report);
+    const shared = await browser.newPage({reducedMotion:'reduce'});
+    try {
+      await shared.goto(reportURL);
+      await verifyReport(shared.frameLocator('#viewer iframe'), url);
+    } finally { await shared.close(); }
     console.log('HoldLedger HTTP, study viewer, embedded JSON and proof download passed');
 
     const file = pathToFileURL(path.join(dist, report)).href;

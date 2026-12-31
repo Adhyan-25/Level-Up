@@ -17,6 +17,7 @@
   "app.js": [
     "shell/bootstrap.js",
     "home/interactions.js",
+    "home/coach.js",
     "studies/design.js",
     "shell/reveal.js",
     "guide/extended-tour.js",
@@ -50,13 +51,15 @@
     "arrival/recovery.css",
     "shell/theme.css",
     "home/page.css",
+    "home/coach.css",
     "results/page.css",
     "arrival/loader.css",
     "shell/navbar.css",
     "shell/wordmark.css",
     "shell/selection.css",
     "guide/terms.css",
-    "guide/proof.css"
+    "guide/proof.css",
+    "shell/sections.css"
   ],
   "arrival.js": [
     "arrival/enter.js",

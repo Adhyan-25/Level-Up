@@ -1,0 +1,37 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path').resolve(__dirname,'../dist/index.html')).href;
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome'});
+ try{
+  for(const [width,height] of [[320,568],[390,844],[844,390],[1366,768]]){
+   const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+   p.setDefaultTimeout(12000);
+   await p.goto(base,{waitUntil:'domcontentloaded'});
+   await p.locator('#initial-loader').waitFor({state:'hidden'});
+   if(width!==844){
+    await p.locator('[data-home-coach]').click();
+    await p.waitForFunction(()=>document.activeElement.id==='coach-heading');
+    await p.locator('.coach-stop a[href="#playbook"]').click();
+    await p.locator('#playbook .guide-link').click();
+   }else await p.goto(new URL('research/skill-guide.html',base).href);
+   const guide=width===844?p:p.frameLocator('#viewer iframe');
+   const entries=guide.locator('main details');
+   await entries.first().waitFor();
+   assert.equal(await entries.count(),465);
+   for(const [name,count] of Object.entries({Pstack:63,Gstack:72,Astack:26,Mstack:228,Library:76})){
+    await guide.locator('#stack').selectOption(name);assert.equal(await entries.count(),count)
+   }
+   await guide.locator('#stack').selectOption('Pstack');
+   await guide.locator('#search').fill('in-your-own-words');
+   assert.equal(await entries.count(),1);
+   await entries.locator('summary').click();
+   await entries.locator('article a').waitFor();
+   assert.match(await entries.locator('article a').getAttribute('href'),/in-your-own-words\/SKILL.md$/);
+   assert(await guide.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+   await guide.locator('#search').fill('no-match-000');assert.equal(await entries.count(),0);
+   await guide.locator('[type=reset]').click();await entries.nth(464).waitFor({state:'attached'});
+   await p.close();console.log('Coach navigation, skill filters and reset passed',width)
+  }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

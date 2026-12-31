@@ -2,13 +2,13 @@
   <div class="intro home-stop">
     <div class="pitch">
       <h1>Vibecode <span>better</span></h1>
-      <p>Compare designs, tests passed and time taken.</p>
+      <p>See what changes with skills and <button type="button" data-home-coach>Coach</button>.</p>
       <div class="starts"><a class="play" href="#results">See results →</a><a href="#studies">All tests →</a></div>
     </div>
     <div class="lab-art" aria-label="FORMA C1 camera store comparison">
-      <div class="lab-kicker"><span>Same brief, two builds</span><span>FORMA C1</span></div>
+      <div class="lab-kicker"><span>Same prompt, two builds</span><span>FORMA C1</span></div>
       <div class="lab-display">
-        <a class="lab-monitor lab-screen-link" href="forma/plain/index.html" aria-label="Open Prompt alone store">
+        <a class="lab-monitor lab-screen-link" href="forma/plain/index.html" aria-label="Open Just Prompt store">
           <div class="lab-bezel">
             <div class="lab-screen">
               <span class="lab-wait">Opening recorded preview</span>
@@ -18,9 +18,9 @@
           </div>
           <div class="lab-stand" aria-hidden="true"></div>
           <div class="lab-keyboard" aria-hidden="true"></div>
-          <div class="lab-result"><span>Prompt alone</span><span aria-hidden="true">↗</span></div>
+          <div class="lab-result"><span>Just Prompt</span><span aria-hidden="true">↗</span></div>
         </a>
-        <a class="lab-monitor lab-with-guidance lab-screen-link" href="forma/everything/index.html" aria-label="Open Tools + guidance store">
+        <a class="lab-monitor lab-with-guidance lab-screen-link" href="forma/everything/index.html" aria-label="Open Optimized store">
           <div class="lab-bezel">
             <div class="lab-screen">
               <span class="lab-wait">Opening recorded preview</span>
@@ -30,7 +30,7 @@
           </div>
           <div class="lab-stand" aria-hidden="true"></div>
           <div class="lab-keyboard" aria-hidden="true"></div>
-          <div class="lab-result"><span>Tools + guidance</span><span aria-hidden="true">↗</span></div>
+          <div class="lab-result"><span>Optimized</span><span aria-hidden="true">↗</span></div>
         </a>
       </div>
       <div class="lab-caption">
@@ -88,6 +88,42 @@
       <div class="time-bar"><i></i></div>
       <div class="time-row">Test-first guidance <strong>29.83 s</strong></div>
       <div class="time-bar guided"><i></i></div>
+    </div>
+    <button class="next-stop" type="button">Coach <span>↓</span></button>
+  </section>
+  <section class="home-stop story coach-stop" aria-labelledby="coach-heading">
+    <div class="story-copy">
+      <span class="story-tag">04 / Coach</span>
+      <h2 id="coach-heading">Level Up Coach</h2>
+      <p>Coach turns your request into a plan, picks relevant tools and checks the result.</p>
+      <a href="downloads/level-up-coach-current/SKILL.md" download="SKILL.md">Download Coach <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="story-visual coach-kit">
+      <h3>One file for your project</h3>
+      <p>Save <code>SKILL.md</code> in <code>.agents/skills/level-up-coach/</code> and start a new Codex session with <code>$level-up-coach</code>.</p>
+      <a href="#playbook">Read the skill and setup guide →</a>
+      <details class="coach-command">
+        <summary>Install with PowerShell</summary>
+        <p>Review the command first. It verifies the download and keeps any existing Coach file.</p>
+        <button type="button" data-copy-coach hidden>Copy command</button>
+        <span class="coach-copy-status" role="status"></span>
+        <pre><code id="coach-install-command" tabindex="0" aria-label="PowerShell install command">&amp; {
+  $ErrorActionPreference = 'Stop'
+  $dir = New-Item -ItemType Directory -Force '.agents/skills/level-up-coach'
+  if (Test-Path -LiteralPath (Join-Path $dir.FullName 'SKILL.md')) { 'Existing skill left unchanged.'; return }
+  $project = $PWD.Path
+  $url = 'https://level-up-lab-red.vercel.app/downloads/level-up-coach-current/SKILL.md'
+  $tmp = New-TemporaryFile
+  try {
+    Set-Location -LiteralPath $dir.FullName
+    Invoke-WebRequest -UseBasicParsing $url -OutFile $tmp.FullName
+    if ((Get-FileHash -LiteralPath $tmp.FullName -Algorithm SHA256).Hash -ne '582b2577c745a2fc79001d6ae20f1e5217fc8bfac9b25fc65d11e563695bd610') {
+      throw 'Coach checksum mismatch.'
+    }
+    [IO.File]::Copy($tmp.FullName, (Join-Path $PWD 'SKILL.md'))
+  } finally { Set-Location -LiteralPath $project; $tmp.Delete() }
+}</code></pre>
+      </details>
     </div>
     <button class="next-stop" type="button">Back to top <span>↑</span></button>
   </section>

@@ -27,6 +27,14 @@ jobs:
         shell: bash
         run: |
           set -e
-          for test in store-preview return-home home-scroll focused-pages landing-spacing landing-acceptance sheet-history coach-v3-download arrival-focus arrival-motion pixel-interaction nav-pet-test home-mascot study-menu; do
+          for test in hero-scale complete-test score-tradeoffs skill-guide home-coach home-scroll-eligibility store-preview return-home home-scroll focused-pages landing-spacing landing-acceptance sheet-history coach-v3-download arrival-focus arrival-motion pixel-interaction nav-pet-test home-mascot study-menu; do
             node "tests/$test.cjs"
           done
+
+  installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check Coach installer against local fixtures
+        shell: powershell
+        run: ./tests/coach-installer.ps1

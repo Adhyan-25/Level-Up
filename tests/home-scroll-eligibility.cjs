@@ -10,6 +10,7 @@ function harness({desktop=true, coarse=false, touches=0, fits=true}={}) {
   const attrs = new Set(), handlers = {}, media = {};
   const home = {
     offsetHeight: 1000,
+    querySelector(){return {};},
     toggleAttribute(name, force){ if(force) attrs.add(name); else attrs.delete(name); },
     removeAttribute(name){attrs.delete(name);},
     hasAttribute(name){return attrs.has(name);}

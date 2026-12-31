@@ -302,10 +302,10 @@ html:has(#home:target),html:not(:has(main>.page:target)){scroll-padding-top:var(
 /* Center the two-line title. On wider screens the two stores flank it. */
 #home>.intro .pitch{text-align:center}
 #home>.intro .pitch h1{
-  font-size:clamp(40px,min(19cqi,10dvh),108px);
+  font-size:clamp(40px,min(22cqi,11dvh),118px);
   letter-spacing:-.055em;line-height:.97;white-space:nowrap
 }
-#home>.intro .pitch h1 span{display:block;white-space:nowrap}
+#home>.intro .pitch h1 span{display:block;width:fit-content;margin-inline:auto;white-space:nowrap}
 #home>.intro .pitch p{margin-inline:auto;text-wrap:balance}
 #home>.intro .starts{justify-content:center}
 @media(min-width:801px),(min-width:620px) and (max-height:700px){
@@ -315,7 +315,7 @@ html:has(#home:target),html:not(:has(main>.page:target)){scroll-padding-top:var(
   }
   #home>.intro .pitch,#home>.intro .lab-art{grid-area:1 / 1;justify-self:center}
   #home>.intro .pitch{width:50%;max-width:none;position:relative;z-index:1}
-  #home>.intro .pitch h1{font-size:min(20cqi,14dvh,122px);margin:0!important}
+  #home>.intro .pitch h1{font-size:min(22.5cqi,17dvh,140px);margin:0!important}
   #home>.intro .pitch p{position:absolute;top:calc(100% + 20px);width:100%;max-width:none}
   #home>.intro .pitch .starts{position:absolute;top:calc(100% + 68px);width:100%;margin:0}
   #home>.intro .lab-art{width:100%;max-width:none;pointer-events:none}
@@ -325,7 +325,7 @@ html:has(#home:target),html:not(:has(main>.page:target)){scroll-padding-top:var(
   #home>.intro .lab-result{font-size:clamp(11px,1.15vw,16px)}
 }
 @media(min-width:620px) and (max-height:650px){
-  #home>.intro .pitch h1{font-size:min(19cqi,12dvh)}
+  #home>.intro .pitch h1{font-size:min(22cqi,14dvh)}
   #home>.intro .pitch p{top:calc(100% + 10px)}
   #home>.intro .pitch .starts{top:calc(100% + 52px)}
 }
@@ -335,7 +335,7 @@ html:has(#home:target),html:not(:has(main>.page:target)){scroll-padding-top:var(
   #home>.intro .lab-caption a{font-size:12px}
 }
 @media(max-width:619px) and (max-height:640px){
-  #home>.intro .pitch h1{font-size:min(18cqi,8.1dvh)}
+  #home>.intro .pitch h1{font-size:min(21.5cqi,9.1dvh)}
   #home>.intro .pitch p{font-size:13px;line-height:1.3}
   #home>.intro .pitch .starts{margin-top:8px}
   #home>.intro .lab-caption{margin-top:0}

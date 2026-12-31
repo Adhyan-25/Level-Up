@@ -1,16 +1,28 @@
-function pairNote(rows) {
-  if (rows.some(row => row.partial)) {
-    return '* Interrupted after saving. This preview is excluded from the verdict.';
-  }
-  const skills = rows.filter(row => row.rank !== 'default');
-  if (!skills.length) return 'Two plain prompt attempts';
-  if (skills.length === 2) {
-    const labels = skills.map(row => row.name + ' · build ' + row.num + ' · ' + formatScore(row) + '/30');
-    return labels.join(' vs ') + '.';
-  }
-  const result = verdict(skills[0].rank);
-  return skills[0].name + ' · ' + result.points + ' vs ' + verdict('default').points +
-    ' across two builds each · Helped? ' + result.answer;
+function individualResourceText(receipt) {
+  const known = value => Number.isSafeInteger(value) && value >= 0 ? value : null;
+  return resourceText({ms:known(receipt?.ms),tokens:known(receipt?.tokens)});
+}
+
+function pairNote([a, b]) {
+  if (a.partial || b.partial) return '* Interrupted after saving. This preview is excluded from the verdict.';
+  const marks = a.score + '/30 vs ' + b.score + '/30';
+  if (a.rank === b.rank) return marks + ' · Two attempts with the same instructions';
+  if (a.rank !== 'default' && b.rank !== 'default') return marks + ' · Two guides, no baseline selected';
+  const [guide, base] = a.rank === 'default' ? [b, a] : [a, b];
+  if (guide.num !== base.num) return marks + ' · Different rounds · no matched verdict';
+  return marks + ' · ' + quality(guide, base);
+}
+
+function showMisses(slot, row) {
+  const block = slot.querySelector('.run-misses');
+  block.hidden = !row.failed.length;
+  block.open = false;
+  block.querySelector('summary').textContent = row.failed.length + (row.failed.length === 1 ? ' failed check' : ' failed checks');
+  block.querySelector('ul').replaceChildren(...row.failed.map(label => {
+    const item = document.createElement('li');
+    item.textContent = label;
+    return item;
+  }));
 }
 
 function setupComparison(section) {
@@ -21,23 +33,23 @@ function setupComparison(section) {
     const rows = menus.map(menu => data[menu.value]);
     rows.forEach((row, index) => {
       const slot = menus[index].closest('article');
-      slot.querySelector('.points').textContent = formatScore(row) + '/30';
-      const receipt = usage[menus[index].value];
-      const seconds = Math.round(receipt.ms / 1000);
-      slot.querySelector('.reason').textContent =
-        seconds + ' s · ' + receipt.tokens.toLocaleString('en-US') + ' tokens';
+      slot.querySelector('.points').textContent = row.score + '/30' + (row.partial ? '*' : '');
+      showMisses(slot, row);
+      slot.querySelector('.reason').textContent = individualResourceText(usage[menus[index].value]);
     });
     note.textContent = pairNote(rows);
   }
 
-  function choose(rank) {
-    menus[0].value = 'rundefault-1';
-    menus[1].value = readyEntries(rank)[0][0];
+  function choose(rank, round = 1, archived = null) {
+    menus[0].value = recordedEntries('default', round)[0][0];
+    menus[1].value = archived || recordedEntries(rank, round)[0][0];
     menus[1].dispatchEvent(new Event('change', {bubbles: true}));
     location.hash = 'results';
     requestAnimationFrame(() => {
       window.scrollTo({top:0,behavior:'instant'});
-      menus[1].focus({preventScroll: true});
+      const rect = menus[1].getBoundingClientRect();
+      const visible = rect.bottom <= innerHeight && rect.top >= document.querySelector('body > header').offsetHeight;
+      (visible ? menus[1] : note).focus({preventScroll: true});
     });
   }
 
@@ -62,6 +74,11 @@ function setupComparison(section) {
   });
 
   document.addEventListener('click', event => {
+    const archived = event.target.closest('[data-archive]')?.dataset.archive;
+    if (archived && data[archived]?.partial) {
+      choose(data[archived].rank, 1, archived);
+      return;
+    }
     const rank = event.target.closest('[data-trial]')?.dataset.trial;
     if (rank) choose(rank);
   });

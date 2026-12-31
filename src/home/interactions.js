@@ -23,7 +23,7 @@
       screen.setAttribute('aria-busy','false');
       updatePlayback();
       if(ok){ screen.setAttribute('data-ready',''); screen.removeAttribute('data-error'); }
-      else { screen.setAttribute('data-error',''); screen.removeAttribute('data-ready'); if(status) status.textContent='Preview unavailable — open store'; }
+      else { screen.setAttribute('data-error',''); screen.removeAttribute('data-ready'); if(status) status.textContent='Preview unavailable â€” open store'; }
     }
     frame.addEventListener('load',()=>settled(Boolean(frame.naturalWidth)),{once:true});
     frame.addEventListener('error',()=>settled(false),{once:true});
@@ -39,6 +39,9 @@
   function protect(doc) {
     doc.documentElement.style.userSelect = 'none';
     doc.addEventListener('copy', event => {
+      const command = doc.getElementById('coach-install-command');
+      const selection = doc.getSelection();
+      if (command && selection?.rangeCount && command.contains(selection.getRangeAt(0).commonAncestorContainer)) return;
       if (!event.target.closest('input:not([readonly]),textarea:not([readonly]),[contenteditable=true]')) event.preventDefault();
     });
   }
@@ -168,6 +171,8 @@
       heading.focus({preventScroll:true});
     }
   }
+  home.querySelector('[data-home-coach]').onclick = () =>
+    go(stops.indexOf(home.querySelector('.coach-stop')),true);
   stops.forEach((stop,index) => {
     stop.querySelector('.next-stop').onclick = () => go((index+1)%stops.length,true);
   });
@@ -175,7 +180,8 @@
   // A trackpad sends a stream of decreasing deltas after the fingers lift.
   // Consume that tail as part of the same gesture.
   window.addEventListener('wheel',event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented ||
+    if (event.target?.closest?.('#coach-install-command') ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented ||
         Math.abs(event.deltaY) <= Math.abs(event.deltaX) || !canPage()) return;
     if (event.cancelable) event.preventDefault();
     const now = performance.now();

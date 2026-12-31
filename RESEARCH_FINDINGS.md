@@ -75,3 +75,8 @@ Most conditions have small samples, sometimes one attempt per treatment. Many co
 
 ## Coach evidence edition
 The [current download](public/downloads/level-up-coach-current/SKILL.md) applies the workshop CSS comparison, Taskboard regression order, context preservation and HoldLedger coordination findings within their measured scope. Guidance is conditional on the job. A tied stack or untested pack stays optional. The [archived download](public/downloads/level-up-coach/SKILL.md) remains the subject of the v3 contract. This revision has download integrity checks only and no new native activation result.
+
+## Task-based stack review
+The [skill guide](public/research/skill-guide.html) groups 389 pinned definitions and 76 existing library records by purpose. It includes 63 Pstack definitions (three for Benny automation), 72 Gstack definitions, 26 Astack definitions and 228 Mstack definitions. Counts include host adapters and two different Mstack finders. Excludes 18 synthetic fixtures. This is a source assessment, including description-based Mstack judgments. Each proposed check needs a controlled trial before use as a performance claim.
+
+In the [paired review](public/research/stacks/results.json), four adapted instructions and plain review all found 14/14 differences. Pstack clarification and Gstack review are optional practices. No evidence supports mandatory activation of a complete stack. For a feature, check acceptance and observed behavior. For a release, verify the deployment identity, served bytes and browser journey. For delegation, account for time and token cost as well as output quality.

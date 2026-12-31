@@ -30,8 +30,8 @@ const url = process.argv[2] || pathToFileURL(path.resolve(__dirname,'../dist/ind
       await page.waitForFunction(() => Math.abs(document.querySelector('#home > .intro').getBoundingClientRect().bottom - innerHeight) < 2);
       const stops = page.locator('#home > .home-stop');
       assert.deepEqual(await stops.evaluateAll(nodes => nodes.map(n=>n.querySelector('h1,h2').id)),
-        ['', 'skills-heading', 'front-heading', 'back-heading']);
-      for (const index of [1,2,3,2,1,0]) {
+        ['', 'skills-heading', 'front-heading', 'back-heading','coach-heading']);
+      for (const index of [1,2,3,4,3,2,1,0]) {
         const stop = stops.nth(index);
         await stop.evaluate(el=>el.scrollIntoView({behavior:'instant',block:'start'}));
         const gap = await stop.evaluate(el=>el.getBoundingClientRect().top-document.querySelector('body > header').offsetHeight);

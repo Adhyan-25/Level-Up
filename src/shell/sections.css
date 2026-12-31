@@ -1,0 +1,39 @@
+/* Keep the heading centred while the comparison remains interactive. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #home .pitch h1{transform-origin:center;transition:scale .26s cubic-bezier(.2,.7,.3,1)}
+  html:not([data-paused]) body:not(.paused):not([data-paused]) #home .pitch h1:hover{scale:1.045}
+}
+main.shell > .page:is(#results,#scores,#design,#frontend,#backend,#workflow) > .intro,
+#studies .landing-lead{
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;
+  padding:clamp(24px,5vh,64px) 0;gap:14px;text-align:center;margin:0 auto;border:0
+}
+main.shell > .page:is(#results,#scores,#design,#frontend,#backend,#workflow) > .intro h1,
+#studies .landing-lead h2{
+  font:700 clamp(36px,min(6vw,10dvh),84px)/1.02 Space,system-ui;
+  letter-spacing:-.05em;margin:0;text-wrap:balance;overflow-wrap:anywhere
+}
+main.shell > .page:is(#results,#scores,#design,#frontend,#backend,#workflow) > .intro p{
+  max-width:46ch;font:500 clamp(16px,1.5vw,21px)/1.45 system-ui;
+  margin:14px auto 0;text-wrap:balance
+}
+main.shell :is(#results,#scores,#design,#frontend,#backend,#workflow)>.intro .kicker{display:none}
+main.shell :is(#results,#scores,#design,#frontend,#backend,#workflow)>.intro>.art{display:none}
+main.shell :is(#results,#scores)>.intro>a,main.shell .guide-link,#studies .landing-lead a{
+  display:inline-flex;align-items:center;min-height:44px;font:650 clamp(16px,1.35vw,20px)/1.3 Space,system-ui;
+  text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px
+}
+main.shell .guide-link{margin:0 0 20px}
+main.shell .guide-link:hover{background:var(--lime)}
+main.shell :is(#design,#frontend,#results)>.design-bar{justify-content:center;flex-wrap:wrap}
+main.shell :is(#backend,#workflow) .run-card{border-radius:0;box-shadow:none;border:0;border-top:2px solid var(--ink);background:transparent}
+main.shell :is(#backend,#workflow) .run-numbers b{font-size:clamp(21px,2.5vw,36px);letter-spacing:-.04em}
+main.shell :is(#backend,#workflow) .run-numbers{font-variant-numeric:tabular-nums}
+#studies .landing-grid .landing-card{border-radius:0;box-shadow:none;background:transparent;border:0;border-top:1px solid var(--ink)}
+#studies .landing-grid .landing-card:hover{background:var(--lime)}
+#studies .landing-grid h3{font:700 clamp(23px,2.3vw,34px)/1.1 Space,system-ui;letter-spacing:-.035em}
+@media(max-width:700px){
+  main.shell :is(#backend,#workflow) .run-card{padding-inline:0}
+  main.shell > .page:is(#results,#scores,#design,#frontend,#backend,#workflow) > .intro h1,
+  #studies .landing-lead h2{font-size:clamp(34px,10vw,56px)}
+}

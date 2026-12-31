@@ -34,16 +34,8 @@ async function openFromTips(page, entry, expected) {
   const row = viewer.locator('a[href="../agent-delegation/page/index.html"]');
   await row.waitFor();
   assert.equal(await viewer.locator('html').evaluate(el => el.scrollWidth - el.clientWidth), 0);
-  if (entry.startsWith('file:')) {
-    const readable = await page.locator('#viewer iframe').evaluate(frame => {
-      try { return Boolean(frame.contentDocument?.documentElement); }
-      catch (error) { return error.name; }
-    });
-    console.log('Offline benchmark shell', page.url(), 'parent DOM access', readable);
-  }
   await row.press('Enter');
   await verifyReport(viewer, expected);
-  if (entry.startsWith('file:')) console.log('Offline report shell', page.url());
   return {viewer, row};
 }
 
@@ -110,22 +102,58 @@ module.exports = async function holdLedger(browser, dist, origin) {
     } finally { await plain.close(); }
     console.log('HoldLedger direct file and script-free evidence links passed');
 
-    // Observe native frame history without requiring the shell to read a file-origin document.
-    const offline = await openFromTips(page, pathToFileURL(path.join(dist, 'index.html')).href, file);
-    await page.evaluate(() => history.back());
-    await offline.row.waitFor();
-    await page.evaluate(() => history.forward());
-    await verifyReport(offline.viewer, file);
-    await page.evaluate(() => history.back());
-    await offline.row.waitFor();
-    await page.evaluate(() => history.back());
-    await page.locator('#research[data-current=tips]').waitFor();
-    await page.evaluate(() => history.forward());
-    await offline.row.waitFor();
-    console.log('Offline restored benchmark shell', page.url());
-    // Probe restoration after Tips tears down the frame, without clicking the row again.
-    await page.evaluate(() => history.forward());
-    await verifyReport(offline.viewer, file);
-    console.log('HoldLedger offline viewer Back/Forward across Tips passed');
+    // A fresh file: page uses normal top-level history, not an opaque nested frame.
+    const offline = await browser.newPage({viewport:{width:320,height:568}, reducedMotion:'reduce'});
+    offline.setDefaultTimeout(8000);
+    try {
+      const entry = pathToFileURL(path.join(dist, 'index.html')).href;
+      const benchmark = new URL('research/benchmarks/index.html', entry).href;
+      const tips = new URL(entry);
+      tips.searchParams.set('lab', 'tips');
+      tips.hash = 'research';
+      const row = offline.locator('a[href="../agent-delegation/page/index.html"]');
+      const noFrame = async () => assert.equal(await offline.locator('#viewer iframe').count(), 0);
+      const verifyTips = async () => {
+        await offline.waitForURL(tips.href);
+        await offline.locator('#research[data-current=tips]').waitFor();
+        await offline.locator('#open-tips[aria-current=page]').waitFor();
+        assert.equal(await offline.title(), 'Level Up — Compare prompts');
+        await noFrame();
+      };
+      const verifyBenchmark = async () => {
+        await offline.waitForURL(benchmark);
+        await row.waitFor();
+        assert.equal(await row.evaluate(a => a.href), file);
+        assert.equal(await offline.locator('html').evaluate(el => el.scrollWidth - el.clientWidth), 0);
+        await noFrame();
+      };
+      const verifyStandalone = async () => {
+        await offline.waitForURL(file);
+        await verifyReport(offline, file);
+        await noFrame();
+      };
+      await offline.goto(entry);
+      await offline.locator('#initial-loader').waitFor({state:'hidden'});
+      await offline.locator('#open-tips').press('Enter');
+      await verifyTips();
+      await offline.getByText('Other prompt experiments',{exact:true}).press('Enter');
+      await offline.locator('#research a[href="research/benchmarks/index.html"]').press('Enter');
+      await verifyBenchmark();
+      await row.press('Enter');
+      await verifyStandalone();
+      const historyLength = await offline.evaluate(() => history.length);
+      for (let cycle = 0; cycle < 2; cycle++) {
+        await offline.goBack();
+        await verifyBenchmark();
+        await offline.goBack();
+        await verifyTips();
+        await offline.goForward();
+        await verifyBenchmark();
+        await offline.goForward();
+        await verifyStandalone();
+        assert.equal(await offline.evaluate(() => history.length), historyLength);
+      }
+      console.log('HoldLedger offline top-level Back/Forward across Tips passed');
+    } finally { await offline.close(); }
   } finally { await page.close(); }
 };

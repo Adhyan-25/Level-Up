@@ -58,6 +58,8 @@
     const path = link.getAttribute('href');
     if (!/^(forma|research|coach-holdout|coach-study)\/[a-z0-9_/-]+\.html$/i.test(path) || link.hasAttribute('download')) continue;
     demos.add(path);
+    // File-origin frames cannot reliably restore nested history after teardown.
+    if (location.protocol === 'file:' && path === 'research/benchmarks/index.html') continue;
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();

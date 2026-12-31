@@ -36,7 +36,7 @@ const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path
    await guide.locator('body > p a[href="native-skills.html"]').click();
    await guide.locator('article').first().waitFor();
    const {pairs}=require('../dist/research/native-skills.json');
-   assert.equal(pairs.length,15);
+   assert.equal(pairs.length,18);
    assert.equal(await guide.locator('article').count(),pairs.length);
    const scores=pairs.flatMap(pair=>[pair.plain,pair.skill].map(a=>a.score+'/'+a.maximum));
    assert.deepEqual(await guide.locator('article b').allTextContents(),scores);

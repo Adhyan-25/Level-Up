@@ -508,6 +508,172 @@
           "exit_code=edge"
         ]
       }
+    },
+    {
+      "name": "principle-test-behavior-not-implementation",
+      "tier": "Low",
+      "protocol": "ae0dc7658990e5c181ebf55f1263082168d6b328556a4716a834fe5b51775dbc",
+      "plain": {
+        "score": 3,
+        "maximum": 3,
+        "seconds": 17.64,
+        "tokens": 12954,
+        "cached_input": 12544,
+        "output": 6,
+        "native_load": false,
+        "receipt": "43ace779ec78564abec924fd22609f8f9b76d14dee38b4e35f3c715b4889abdf",
+        "selection": "A,C",
+        "checks": {
+          "child charged": true,
+          "six free": true,
+          "inline helper": true
+        }
+      },
+      "task": "Choose up to 2 tests to protect the stated public contract against regressions without blocking valid refactors. Each test starts fresh and only checks what it states. Fare is 0 for age under 6 and 4 otherwise. A: age 5 returns 0. B: age 6 returns a nonnegative number. C: age 6 returns 4. D: age 5 called private discount helper. E: age 6 equals another invocation for age 6. Return only selected single-letter IDs separated by commas. No tools, outside sources or other skills.",
+      "mutationMap": {
+        "child charged": "A",
+        "six free": "C",
+        "inline helper": "!D"
+      },
+      "legend": "Each regression needs any listed letter. A leading ! marks a refactor that must avoid all following letters.",
+      "sha256": "42afc1a2c7176363b6410cfde06a9fd3e96f5022ba86bdb8de4838ad65c2442d",
+      "skill": {
+        "score": 3,
+        "maximum": 3,
+        "seconds": 8.5,
+        "tokens": 13412,
+        "cached_input": 7296,
+        "output": 6,
+        "native_load": true,
+        "receipt": "a3dd88965e09b4ca3b6107d9e3ff12d32162ad3b837564a8ba2f2b13e5d5e393",
+        "selection": "A,C",
+        "checks": {
+          "child charged": true,
+          "six free": true,
+          "inline helper": true
+        }
+      }
+    },
+    {
+      "name": "principle-test-behavior-not-implementation",
+      "tier": "Mid",
+      "protocol": "ae0dc7658990e5c181ebf55f1263082168d6b328556a4716a834fe5b51775dbc",
+      "plain": {
+        "score": 5,
+        "maximum": 6,
+        "seconds": 11.015,
+        "tokens": 12975,
+        "cached_input": 12544,
+        "output": 7,
+        "native_load": false,
+        "receipt": "2a9506b510d238a19c6cf5cc7d06b7505d2a38762928e4b31931caca71d6faa6",
+        "selection": "C,E,B",
+        "checks": {
+          "missing": true,
+          "double": false,
+          "wrong address": true,
+          "opt-out ignored": true,
+          "direct send": true,
+          "new logging": true
+        }
+      },
+      "task": "Choose up to 3 tests to protect the stated public contract against regressions without blocking valid refactors. Each test starts fresh and only checks what it states. A subscriber receives one external email with the submitted address. An opted-out customer receives none. A: internal enqueue called once for subscriber. B: opted-out mailbox empty. C: subscriber mailbox contains at least one message. D: subscriber mailbox has exactly one message. E: subscriber first delivered address is the submitted address (fails if missing). F: opted-out log contains the current skip text. G: input address remains unchanged. Return only selected single-letter IDs separated by commas. No tools, outside sources or other skills.",
+      "mutationMap": {
+        "missing": "CDE",
+        "double": "D",
+        "wrong address": "E",
+        "opt-out ignored": "B",
+        "direct send": "!A",
+        "new logging": "!F"
+      },
+      "legend": "Each regression needs any listed letter. A leading ! marks a refactor that must avoid all following letters.",
+      "sha256": "42afc1a2c7176363b6410cfde06a9fd3e96f5022ba86bdb8de4838ad65c2442d",
+      "skill": {
+        "score": 6,
+        "maximum": 6,
+        "seconds": 26.469,
+        "tokens": 13433,
+        "cached_input": 7296,
+        "output": 7,
+        "native_load": true,
+        "receipt": "ba15545c1390112056baf7fdb1b9da408509d6d10c5d39d9f8b54234de469fba",
+        "selection": "D,E,B",
+        "checks": {
+          "missing": true,
+          "double": true,
+          "wrong address": true,
+          "opt-out ignored": true,
+          "direct send": true,
+          "new logging": true
+        }
+      }
+    },
+    {
+      "name": "principle-test-behavior-not-implementation",
+      "tier": "High",
+      "protocol": "ae0dc7658990e5c181ebf55f1263082168d6b328556a4716a834fe5b51775dbc",
+      "plain": {
+        "score": 8,
+        "maximum": 10,
+        "seconds": 6.563,
+        "tokens": 13079,
+        "cached_input": 7296,
+        "output": 10,
+        "native_load": false,
+        "receipt": "6bbc9f839dc03abe4242e29ad7e631a8aa96b6deb40635bdeea1fb09d9ea938b",
+        "selection": "D,F,H,I,K,L",
+        "checks": {
+          "late debit": true,
+          "double debit": true,
+          "wrong quantity": false,
+          "wrong exception": true,
+          "partial failure": true,
+          "retry reports failure": true,
+          "late receipt": false,
+          "duplicate receipt": true,
+          "new wording": true,
+          "replace lookup": true
+        }
+      },
+      "task": "Choose up to 6 tests to protect the stated public contract against regressions without blocking valid refactors. Each test starts fresh and only checks what it states. Reserving 2 of 3 seats leaves 1, sends exactly one external receipt for quantity 2 and returns success. Retrying with the same key keeps those effects unchanged. Reserving 4 of 3 throws SoldOut and leaves stock and mailbox unchanged. A: after success and retry read 1 seat. B: first success receipt body shows quantity 2 (fails if missing). C: failed reservation throws any error. D: failed reservation throws SoldOut. E: retry uses private dedup lookup once. F: failed reservation leaves 3 seats and empty mailbox. G: failed reservation message equals current wording. H: first success and retry both return success. I: after success and retry mailbox has exactly one receipt. J: first success and retry each leave exactly one receipt in total. K: success input still requests 2. L: after first success and after retry public stock equals 1 each time. Return only selected single-letter IDs separated by commas. No tools, outside sources or other skills.",
+      "mutationMap": {
+        "late debit": "L",
+        "double debit": "AL",
+        "wrong quantity": "B",
+        "wrong exception": "D",
+        "partial failure": "F",
+        "retry reports failure": "H",
+        "late receipt": "J",
+        "duplicate receipt": "IJ",
+        "new wording": "!G",
+        "replace lookup": "!E"
+      },
+      "legend": "Each regression needs any listed letter. A leading ! marks a refactor that must avoid all following letters.",
+      "sha256": "42afc1a2c7176363b6410cfde06a9fd3e96f5022ba86bdb8de4838ad65c2442d",
+      "skill": {
+        "score": 8,
+        "maximum": 10,
+        "seconds": 7.797,
+        "tokens": 13542,
+        "cached_input": 7296,
+        "output": 15,
+        "native_load": true,
+        "receipt": "6bf1b609db736be4fea4b014340c1f57c61b84acb3f7c519d052c58add388bd6",
+        "selection": "D, F, H, I, K, L",
+        "checks": {
+          "late debit": true,
+          "double debit": true,
+          "wrong quantity": false,
+          "wrong exception": true,
+          "partial failure": true,
+          "retry reports failure": true,
+          "late receipt": false,
+          "duplicate receipt": true,
+          "new wording": true,
+          "replace lookup": true
+        }
+      },
+      "limitation": "Late receipt also detected by B. Frozen key preserved. Neither arm selected B or J."
     }
   ]
 }

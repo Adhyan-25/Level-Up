@@ -1,5 +1,13 @@
 # Level Up — Research Findings
 
+## Selecting regression tests - three new native pairs
+
+[Scenarios and selections](public/research/native-skills.json) cover one pair per tier, CLI 0.180.0 configured for GPT-6 Luna medium. Six isolated local sessions showed the pinned skill body only on explicit invocation. Guided ran first on low and high. Frozen controls include full, reversed, missing, invalid, excess and zero-score selections. Each modeled bug caught or harmless refactor tolerated earns one point.
+
+Plain and guided scored 3/3 each on fares, 5/6 and 6/6 on email, and 8/10 each on retries. Elapsed including startup was 35.218 vs 42.766 seconds. Tokens including cache were 39,008 vs 40,387. Dollar cost unknown. The guided email choice required exactly one delivery, catching the duplicate that passed a nonempty check. Adopt that specific check for exactly-once contracts. One selection comparison cannot establish broad skill superiority.
+
+The scoring map represents hypothetical edits. [Synthetic observations](tests/behavior-map.cjs) expose an omission in the frozen high key. A missing first receipt fails B as well as J. Neither selection included either test. Scores stand and the original key remains visible. No application code was generated or executed in the trial.
+
 ## Boundary discipline - three new native pairs
 
 The [records](public/research/native-skills.json) include each synthetic scenario, assignments, key, source digest and protocol hash. Six fresh local Codex CLI 0.180.0 sessions used GPT-6 Luna at medium effort. Only the guided sessions contained the pinned skill body, explicitly invoked from disposable project directories. Guided ran first for low and high. Each protocol control passed before generation, including reversed order, all wrong, a duplicate and an omission. Each named assignment scores independently.

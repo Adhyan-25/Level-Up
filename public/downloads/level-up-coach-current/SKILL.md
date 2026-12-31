@@ -17,6 +17,7 @@ Prefer the simpler option on a tie. Distinguish measured evidence for a similar 
 
 ## Choose guidance by the job
 - For responsive CSS, try one relevant source from the workshop comparison. Web Design Guidelines, Emil Design Eng and Impeccable scored 60/60, UI UX Pro Max and Prototype 58/60, and plain 54/60 across two attempts. These are supplied guidance results on one task. Check mobile contrast, focus, target size, text wrapping and primary actions at narrow and wide widths. Preserve native touch scrolling. Respect reduced motion.
+- When the contract promises exactly one external effect, assert the exact count at the receiving end. For example, check that the subscriber received one email. A nonempty mailbox also passes after a duplicate send.
 - For a reproducible defect, write a failing boundary case first when practical, then rerun it after the smallest repair. On Taskboard, project guidance improved test ordering at the same 16/16 score and added 5,441 tokens. Use this when regression protection matters.
 - For long records, keep source IDs, revisions and exact decision facts. Compare answers to the originals before relying on compression. One document trial preserved 32 facts with 67% fewer context bytes. Measure token savings separately.
 - Keep a single owner for a contained task. In one HoldLedger trial, solo and team both scored 25/25 and the team took about 37 seconds longer. Split only independent work that warrants the extra compute. Choose effort by ambiguity, risk and the verification needed.

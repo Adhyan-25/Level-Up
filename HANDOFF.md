@@ -2,12 +2,12 @@
 
 This is the continuation record for any coding session. Root AGENTS.md defines how to update it. Reconcile the branch with git status before working.
 
-## Active checkpoint - five individual native skills
+## Active checkpoint - six individual native skills
 
-Confirmed production immediately before this change at d944dc9 on review/level-up-integration. Main remains behind. Check the alias commit and changed bytes after release. No schedule.
-- Added the boundary-discipline pairs to public/research/native-skills.html and native-skills.json and updated skill-guide.html. AGENTS.md records per-decision scoring. See RESEARCH_FINDINGS.md for the controls, limits and tie. No adoption or installer changes.
-- Build produced 489 files. tests/skill-guide.cjs matched the 15 displayed pairs to the records in Chrome at 320, 390, 844 and 1366. Earlier proofs reused. Local CLI ran all six cells. Dot review requested separately, no Dot execution claimed.
-- Next candidate is principle-test-behavior-not-implementation, subject to the unchecked-rule filter. Freeze distinct scenarios and controls first. Keep native results separate from the supplied comment rule.
+Previous production 82fc59f95fd7f9c042d5fd7b82f04775151a6acc was READY as dpl_GJovdHqoq25x5LsWTiLA4G9jNBWQ. Dot's six reviewers confirmed the boundary keys, controls, skill activation, receipt hashes, totals and release. The parser tolerates extra unrecognized lines, absent in those six answers. No reruns. Main was eight commits behind and no exact remote CI was established.
+- Added behavior selections to public/research/native-skills.html and native-skills.json, skill-guide.html and tests/skill-guide.cjs. See RESEARCH_FINDINGS.md for the frozen late-receipt omission. tests/behavior-map.cjs checks 19 synthetic changes including that discrepancy. Dot review of the new rows requested separately.
+- Updated AGENTS.md, public/downloads/level-up-coach-current/SKILL.md, src/home/page.html and tests/coach-installer.ps1 for exact external counts. New Coach SHA256 087631bb8ebafb32146545e77003f0c98f15e2b1d2fbf4f3478962719782dc87. Archived v3 unchanged.
+- Local map check, all seven Windows PowerShell 5.1 mock cases, 489-file build and Chrome score/navigation checks at 320, 390, 844 and 1366 passed. Check production alias SHA, landing, download and research bytes on release. Continue only unchecked tasks under subscription limits. No schedule.
 
 ## Historical checkpoint · supplied comment rule
 Last confirmed live release before this change was 69c43e4 on review/level-up-integration. Main a3abc2b trails the release branch. Earlier deployment and archive notes below describe past checkpoints. Preserve the current Coach hash a36ff145dfb09381ab0027e12e4cf43635bd525865711bb9cbdf008c6c477cf6 and archived v3. The automatic schedule was deleted at the owner’s request.

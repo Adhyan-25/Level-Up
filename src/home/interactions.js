@@ -39,7 +39,13 @@
   function protect(doc) {
     doc.documentElement.style.userSelect = 'none';
     doc.addEventListener('copy', event => {
-      if (!event.target.closest('input:not([readonly]),textarea:not([readonly]),[contenteditable=true]')) event.preventDefault();
+      const allowed = 'input:not([readonly]),textarea:not([readonly]),[contenteditable=true],#coach-install-command';
+      if (event.target.closest(allowed)) return;
+      const selection = doc.getSelection();
+      const command = doc.getElementById('coach-install-command');
+      if (!(command && selection && command.contains(selection.anchorNode) && command.contains(selection.focusNode))) {
+        event.preventDefault();
+      }
     });
   }
   protect(document);
@@ -125,6 +131,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const home = document.getElementById('home');
   const header = document.querySelector('body > header');
+  const commandDetails = home.querySelector('.coach-command');
   let lastWheel = -Infinity, wheelDistance = 0, wheelHandled = false, touchStart = null;
   let lockedUntil = 0;
 
@@ -133,10 +140,11 @@
   function measureChapters() {
     const space = document.documentElement.clientHeight - header.offsetHeight;
     const fits = home.offsetHeight > 0 && stops.every(stop => stop.offsetHeight <= space + 1);
-    home.toggleAttribute('data-paged', fits && (window.visualViewport?.scale ?? 1) <= 1);
+    home.toggleAttribute('data-paged', fits && !commandDetails.open && (window.visualViewport?.scale ?? 1) <= 1);
   }
   const resize = new ResizeObserver(measureChapters);
   for (const el of [header,...stops]) resize.observe(el);
+  commandDetails.addEventListener('toggle', measureChapters);
   window.visualViewport?.addEventListener('resize',measureChapters);
   measureChapters();
 
@@ -161,7 +169,16 @@
     }
   }
   stops.forEach((stop,index) => {
-    stop.querySelector('.next-stop').onclick = () => go((index+1)%stops.length,true);
+    stop.querySelector('.next-stop').onclick = () => {
+      if (index === stops.length - 1 && commandDetails.open) {
+        commandDetails.open = false;
+        measureChapters();
+      }
+      go((index+1)%stops.length,true);
+    };
+  });
+  window.addEventListener('hashchange', () => {
+    if (!home.offsetHeight) commandDetails.open = false;
   });
 
   // A trackpad sends a stream of decreasing deltas after the fingers lift.
@@ -213,5 +230,34 @@
       const metrics = card.querySelector('.design-metrics');
       sample.querySelector('.sample-label').replaceChildren(...[...metrics.children].map(el=>el.cloneNode(true)));
     };
+  });
+})();
+
+;(() => {
+  const command = document.getElementById('coach-install-command');
+  const kit = command.closest('.coach-kit');
+  const copy = kit.querySelector('[data-copy-coach]');
+  const status = kit.querySelector('[role="status"]');
+  const copyLabel = copy.textContent;
+  let reset;
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(command.textContent);
+      status.textContent = 'Command copied.';
+      copy.textContent = 'Copied!';
+      clearTimeout(reset);
+      reset = setTimeout(() => { copy.textContent = copyLabel; }, 1500);
+    } catch {
+      // Offline or without clipboard access, keep the same command available to select.
+      command.closest('details').open = true;
+      command.focus();
+      const range = document.createRange();
+      range.selectNodeContents(command);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Command selected. Use Copy on your device.';
+    }
   });
 })();

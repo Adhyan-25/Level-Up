@@ -13,7 +13,7 @@ if ($blocks.Count -ne 1) { throw 'Expected one Coach install command' }
 $text = [Net.WebUtility]::HtmlDecode($blocks[0].Groups[1].Value.Replace("`r`n", "`n"))
 $bytes = [Text.Encoding]::UTF8.GetBytes($text)
 $digest = (Get-FileHash -InputStream ([IO.MemoryStream]::new($bytes)) -Algorithm SHA256).Hash
-if ($digest -ne '3cdc41858525638a9370135ccd190ee436a8ff93333379c387be5e1165ffe457') {
+if ($digest -ne '39dec510dfcc06acd54bb0d7a9e4b4d61da72014995b992aeb45ca76030e5f99') {
   throw 'Review the displayed command before updating its digest'
 }
 $command = [scriptblock]::Create($text)
@@ -38,12 +38,18 @@ $origin = $PWD.Path
 $root = Join-Path ([IO.Path]::GetTempPath()) ('Coach test ' + [guid]::NewGuid().ToString())
 [void][IO.Directory]::CreateDirectory($root)
 try {
-  foreach ($caseName in 'valid','corrupt','unavailable','existing','existing [brackets]') {
+  foreach ($caseName in 'valid','corrupt','unavailable','existing','existing [brackets]','project [x]') {
     $folder = Join-Path $root $caseName
     [void][IO.Directory]::CreateDirectory($folder)
     Set-Location -LiteralPath $folder
     $before = $PWD.Path
     $dest = Join-Path $folder '.agents\skills\level-up-coach\SKILL.md'
+    if ($caseName -eq 'project [x]') {
+      # A wildcard lookup would see the sibling's file and skip the empty project.
+      $sibling = Join-Path $root 'project x\.agents\skills\level-up-coach\SKILL.md'
+      [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($sibling))
+      [IO.File]::WriteAllText($sibling, 'preserve me')
+    }
     if ($caseName.StartsWith('existing')) {
       [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dest))
       [IO.File]::WriteAllText($dest, 'preserve me')
@@ -64,6 +70,9 @@ try {
       } elseif ($caseName -eq 'corrupt') {
         if ($failure -cne 'Coach checksum mismatch.' -or [IO.File]::Exists($dest)) { throw "Mismatch guard failed. $failure" }
       } elseif ($failure -or (Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash -ne $expected) { throw "Valid copy failed. $failure" }
+    }
+    if ($caseName -eq 'project [x]' -and [IO.File]::ReadAllText($sibling) -cne 'preserve me') {
+      throw 'Sibling file changed'
     }
     Write-Output "PASS $caseName"
   }

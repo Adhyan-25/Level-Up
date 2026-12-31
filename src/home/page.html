@@ -118,7 +118,7 @@
         <pre><code id="coach-install-command" tabindex="0" aria-label="PowerShell install command">&amp; {
   $ErrorActionPreference = 'Stop'
   $dir = New-Item -ItemType Directory -Force '.agents/skills/level-up-coach'
-  if (Test-Path (Join-Path $dir.FullName 'SKILL.md')) { 'Existing skill left unchanged.'; return }
+  if (Test-Path -LiteralPath (Join-Path $dir.FullName 'SKILL.md')) { 'Existing skill left unchanged.'; return }
   $project = $PWD.Path
   $url = 'https://raw.githubusercontent.com/Adhyan-25/Level-Up/17a546a13f55f853c16c23c25250274b048bfd59/public/downloads/level-up-coach/SKILL.md'
   $tmp = New-TemporaryFile

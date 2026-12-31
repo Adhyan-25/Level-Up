@@ -2,9 +2,14 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const { pathToFileURL } = require('node:url');
 const path = require('node:path');
+const {createHash} = require('node:crypto');
+const {readFileSync} = require('node:fs');
 const url = process.argv[2] || pathToFileURL(path.resolve(__dirname,'../dist/index.html')).href;
 
 (async () => {
+  // The Windows harness pins the decoded source. Verify the browser copies those same bytes.
+  const installer = readFileSync(path.join(__dirname, 'coach-installer.ps1'), 'utf8');
+  const [, commandHash] = installer.match(/\$digest -ne '([a-f0-9]{64})'/);
   const browser = await chromium.launch({channel:'chrome'});
   try {
     const page = await browser.newPage({reducedMotion:'reduce'});
@@ -64,6 +69,7 @@ const url = process.argv[2] || pathToFileURL(path.resolve(__dirname,'../dist/ind
       const copy = coach.locator('[data-copy-coach]');
       const command = coach.locator('#coach-install-command');
       const script = await command.textContent();
+      assert.equal(createHash('sha256').update(script).digest('hex'), commandHash);
       assert.match(script, /\.agents\/skills\/level-up-coach/);
       assert.match(script, /\bcd -LiteralPath\b/);
       assert.match(script, /Invoke-WebRequest[\s\S]+Get-FileHash -LiteralPath \$tmp\.FullName -Algorithm SHA256\)\.Hash -ne '7da3bbf2bb9e45cf97108ca656b0977b79fe7e40d6355d10695a191fd62a73e2'[\s\S]+throw 'Coach checksum mismatch\.'[\s\S]+\[IO\.File\]::Copy/);

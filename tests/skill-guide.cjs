@@ -37,6 +37,8 @@ const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path
    await guide.locator('article').first().waitFor();
    assert.equal(await guide.locator('article').count(),6);
    assert(await guide.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+   assert.equal(await guide.locator('#comments .sample').count(),3);
+   assert.equal(await guide.locator('#comments .sample b').allTextContents().then(a=>a.join(',')),'24/24,24/24,28/28,28/28,63/64,63/64');
    await p.close();console.log('Coach navigation, skill filters and reset passed',width)
   }
  }finally{await browser.close()}

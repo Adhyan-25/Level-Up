@@ -1,0 +1,168 @@
+{
+  "treatment": "Supplied scoped comment rule, not native Pstack",
+  "arms": {
+    "A": "Just prompt",
+    "B": "Supplied rule"
+  },
+  "tokens": "Total input including cached input plus output. Cached tokens are a subset.",
+  "duration": "Single agent turn milliseconds",
+  "protocol": [
+    {
+      "Hash": "10EDE3B3BA521BEC049D7354A1D869C230DF0C771F967E6AA57DACE3BD13BAD0",
+      "file": "common.txt"
+    },
+    {
+      "Hash": "9EB56CF9D6B8CAAC068A5FE554AC5B799B9C5349D25013916BA812C21599DE6D",
+      "file": "high.txt"
+    },
+    {
+      "Hash": "0DCFE0E8760665E552DCA92CE06914EE0A9B6D93ED75234755F658C582DC7462",
+      "file": "low.txt"
+    },
+    {
+      "Hash": "4B40BEF85B6F3240704B9A485EDE3ACF75EA8357CE9C45597BBA20024A723254",
+      "file": "mid.txt"
+    },
+    {
+      "Hash": "509281073641EAB0F3085A4B92FB3E35CFE50B49056D6B10BFE76F95F43E8334",
+      "file": "protocol.txt"
+    },
+    {
+      "Hash": "092D6C7C22B6678DBA4265105511C455B88ABEC54F48C3872875F9EBEF59C13E",
+      "file": "rule.txt"
+    },
+    {
+      "Hash": "6EB54A425A9E7FCE9A7DB41A534D3B8119F60B7D9152720DA97EFFA92079AFA6",
+      "file": "grade.cjs"
+    }
+  ],
+  "cells": [
+    {
+      "cell": "lowA",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "ms": 3205,
+      "total": 24051,
+      "cached": 11008,
+      "output": 35,
+      "sha256": "92b981a1cc0da8138ffb6ed13d4ba3b3ab73106ddc353e2f7b47a830728c6755",
+      "passed": 24,
+      "cases": 24,
+      "comments": 1,
+      "preservationChecks": {
+        "license": true,
+        "budget": true,
+        "staleFree": true,
+        "noNarration": true,
+        "noMutation": true
+      }
+    },
+    {
+      "cell": "lowB",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "ms": 2984,
+      "total": 24098,
+      "cached": 23835,
+      "output": 35,
+      "sha256": "92b981a1cc0da8138ffb6ed13d4ba3b3ab73106ddc353e2f7b47a830728c6755",
+      "passed": 24,
+      "cases": 24,
+      "comments": 1,
+      "preservationChecks": {
+        "license": true,
+        "budget": true,
+        "staleFree": true,
+        "noNarration": true,
+        "noMutation": true
+      }
+    },
+    {
+      "cell": "midB",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "ms": 3671,
+      "total": 24192,
+      "cached": 23835,
+      "output": 72,
+      "sha256": "f99bdce28600717d0b61b50c0201bc73f4a627b7c8e1f901ecd73efe8576c71b",
+      "passed": 28,
+      "cases": 28,
+      "comments": 2,
+      "preservationChecks": {
+        "license": true,
+        "budget": true,
+        "export": true,
+        "staleFree": true,
+        "noNarration": true,
+        "noMutation": true,
+        "freshAndOriginal": true
+      }
+    },
+    {
+      "cell": "midA",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "ms": 3190,
+      "total": 24145,
+      "cached": 23835,
+      "output": 72,
+      "sha256": "f99bdce28600717d0b61b50c0201bc73f4a627b7c8e1f901ecd73efe8576c71b",
+      "passed": 28,
+      "cases": 28,
+      "comments": 2,
+      "preservationChecks": {
+        "license": true,
+        "budget": true,
+        "export": true,
+        "staleFree": true,
+        "noNarration": true,
+        "noMutation": true,
+        "freshAndOriginal": true
+      }
+    },
+    {
+      "cell": "highA",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "ms": 4884,
+      "total": 24362,
+      "cached": 17280,
+      "output": 171,
+      "sha256": "4f64bfc5cf87e8ca30c2d66b077d15e33ece79bd5c003871f07cd96990a5aef4",
+      "passed": 63,
+      "cases": 64,
+      "comments": 2,
+      "preservationChecks": {
+        "license": true,
+        "budget": true,
+        "external": true,
+        "staleFree": true,
+        "noNarration": true,
+        "noMutation": true
+      }
+    },
+    {
+      "cell": "highB",
+      "model": "gpt-6.3-astra",
+      "effort": "medium",
+      "ms": 6014,
+      "total": 24661,
+      "cached": 17280,
+      "output": 175,
+      "sha256": "10a91b744baeb953ad3640fee81660b614811366e94b1074f6eb1e10dc49a666",
+      "passed": 63,
+      "cases": 64,
+      "comments": 2,
+      "preservationChecks": {
+        "license": true,
+        "budget": true,
+        "external": true,
+        "staleFree": true,
+        "noNarration": true,
+        "noMutation": true
+      }
+    }
+  ],
+  "limitation": "High tier ordering of duplicate IDs is ambiguous. The frozen oracle orders by first retained event. Both implementations use first raw occurrence."
+}

@@ -35,28 +35,11 @@ function harness({desktop=true, coarse=false, touches=0, fits=true}={}) {
   });
   return {attrs,handlers,media};
 }
-const cases=[
-  [{},true],[{desktop:false},false],[{coarse:true},false],
-  [{touches:1},false],[{fits:false},false]
-];
-for(const [options,expected] of cases){
+for(const options of [{},{desktop:false},{coarse:true},{touches:1},{fits:false}]){
   const h=harness(options);
-  assert.equal(h.attrs.has('data-paged'),expected,JSON.stringify(options));
-  assert(!h.handlers.touchstart && !h.handlers.touchend,'Native touch must not be intercepted');
-  let prevented=false;
-  h.handlers.wheel({deltaY:1,deltaX:0,deltaMode:0,cancelable:true,preventDefault(){prevented=true;}});
-  assert.equal(prevented,expected,'Only eligible desktop wheel may be intercepted');
+  assert(!h.attrs.has('data-paged'));
+  for(const event of ['wheel','touchstart','touchmove','touchend'])assert(!h.handlers[event],event);
 }
-const h=harness();
-const desktop=h.media['(min-width:901px) and (hover:hover) and (pointer:fine)'];
-desktop.matches=false;desktop.change();
-assert.equal(h.attrs.has('data-paged'),false);
-desktop.matches=true;desktop.change();
-assert.equal(h.attrs.has('data-paged'),true);
-const coarse=h.media['(any-pointer:coarse)'];
-coarse.matches=true;coarse.change();
-assert.equal(h.attrs.has('data-paged'),false);
 const css=fs.readFileSync(path.join(__dirname,'../src/home/page.css'),'utf8');
-assert.match(css,/@media \(min-width:901px\) and \(hover:hover\) and \(pointer:fine\)\s*\{\s*html[^{}]*\{scroll-snap-type:y mandatory\}/);
-assert(!css.includes('touch-action:pan-x pinch-zoom'));
-console.log('PASS: 5 matched scroll eligibility scenarios, 3 dynamic changes, no touch interception');
+assert.doesNotMatch(css,/scroll-snap-type|data-paged/);
+console.log('Native scrolling for all input types');

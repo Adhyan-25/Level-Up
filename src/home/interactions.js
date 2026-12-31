@@ -127,80 +127,20 @@
   const stops = [...document.querySelectorAll('#home .home-stop')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const home = document.getElementById('home');
-  const header = document.querySelector('body > header');
-  const desktop = matchMedia('(min-width:901px) and (hover:hover) and (pointer:fine)');
-  const touchPointer = matchMedia('(any-pointer:coarse)');
-  let lastWheel = -Infinity, wheelDistance = 0, momentumEndsAt = 0;
-  let lockedUntil = 0;
-
-  // Let the browser scroll normally when text zoom or a short viewport
-  // makes a chapter taller than the available space.
-  function measureChapters() {
-    if (!desktop.matches || touchPointer.matches || navigator.maxTouchPoints > 0) {
-      home.removeAttribute('data-paged');
-      return;
-    }
-    const space = document.documentElement.clientHeight - header.offsetHeight;
-    const fits = home.offsetHeight > 0 && stops.every(stop => stop.offsetHeight <= space + 1);
-    home.toggleAttribute('data-paged', fits && (window.visualViewport?.scale ?? 1) <= 1);
-  }
-  const resize = new ResizeObserver(measureChapters);
-  for (const el of [header,...stops]) resize.observe(el);
-  window.visualViewport?.addEventListener('resize',measureChapters);
-  for (const state of [desktop,touchPointer]) state.addEventListener('change',measureChapters);
-  measureChapters();
-
-  document.addEventListener('scrollend',()=>{lockedUntil=0});
-  function canPage() {
-    return desktop.matches && !touchPointer.matches && !navigator.maxTouchPoints &&
-      home.hasAttribute('data-paged') && home.offsetHeight > 0 &&
-      document.getElementById('initial-loader').hidden;
-  }
-  function currentStop() {
-    const center = (innerHeight + header.offsetHeight) / 2;
-    return stops.findIndex(stop => stop.getBoundingClientRect().bottom > center);
-  }
-  function go(index,focus=false) {
+  function go(index) {
     const next = stops[index];
     if (!next) return;
-    lockedUntil = performance.now() + (reduced.matches ? 100 : 550);
     next.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
-    if (focus) {
-      const heading = next.querySelector('h1,h2');
-      heading.tabIndex = -1;
-      heading.focus({preventScroll:true});
-    }
+    const heading = next.querySelector('h1,h2');
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
   }
   home.querySelector('[data-home-coach]').onclick = () =>
-    go(stops.indexOf(home.querySelector('.coach-stop')),true);
+    go(stops.indexOf(home.querySelector('.coach-stop')));
   stops.forEach((stop,index) => {
-    stop.querySelector('.next-stop').onclick = () => go((index+1)%stops.length,true);
+    stop.querySelector('.next-stop').onclick = () => go((index+1)%stops.length);
   });
 
-  window.addEventListener('wheel',event => {
-    const code = event.target?.closest?.('#coach-install-command');
-    if (code && (event.deltaY < 0 ? code.scrollTop > 0 :
-        code.scrollTop + code.clientHeight < code.scrollHeight - 1)) return;
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented ||
-        Math.abs(event.deltaY) <= Math.abs(event.deltaX) || !canPage()) return;
-    if (event.cancelable) event.preventDefault();
-    const now = performance.now();
-    const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
-    if (now-lastWheel > 145 || delta*wheelDistance < 0) {
-      wheelDistance = 0;
-      momentumEndsAt = 0;
-    }
-    lastWheel = now;
-    if (now < lockedUntil || now < momentumEndsAt) return;
-    wheelDistance += delta;
-    if (Math.abs(wheelDistance) < 16) return;
-    const direction = Math.sign(wheelDistance);
-    wheelDistance = 0;
-    momentumEndsAt = now + (reduced.matches ? 180 : 420);
-    go(currentStop()+direction);
-  },{passive:false});
-
-  // Touch scrolling is always native; only explicit chapter buttons navigate.
   const sample = document.querySelector('.design-sample');
   const buttons = [...sample.querySelectorAll('button')];
   const images = [...sample.querySelectorAll('img')];

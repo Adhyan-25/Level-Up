@@ -29,6 +29,17 @@ async function exercise(browser, width) {
     assert.equal(await draft.inputValue(), text);
   };
 
+  const plan=page.locator('#planResult');
+  assert.equal(await plan.locator('details[open]').count(),0);
+  await plan.locator('summary').first().click();
+  assert(await plan.locator('ol').isVisible());
+  await page.selectOption('#toolSet','denied');
+  assert.match(await plan.textContent(),/require a browser/);
+  await page.selectOption('#toolSet','ready');
+  await page.click('#planForm [type=submit]');
+  assert(await plan.locator('ol').isVisible());
+  assert(await plan.evaluate(el=>document.activeElement===el));
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.click('#tryEdit');
   await draft.fill('Recieve teh package.');
   await correct();

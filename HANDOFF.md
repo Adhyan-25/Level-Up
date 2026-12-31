@@ -2,12 +2,13 @@
 
 This is the continuation record for any coding session. Root AGENTS.md defines how to update it. Reconcile the branch with git status before working.
 
-## Active checkpoint - six individual native skills
+## Active checkpoint - native scrolling, Coach planner and eight native skills
 
-Previous production 82fc59f95fd7f9c042d5fd7b82f04775151a6acc was READY as dpl_GJovdHqoq25x5LsWTiLA4G9jNBWQ. Dot's six reviewers confirmed the boundary keys, controls, skill activation, receipt hashes, totals and release. The parser tolerates extra unrecognized lines, absent in those six answers. No reruns. Main was eight commits behind and no exact remote CI was established.
-- Added behavior selections to public/research/native-skills.html and native-skills.json, skill-guide.html and tests/skill-guide.cjs. See RESEARCH_FINDINGS.md for the frozen late-receipt omission. tests/behavior-map.cjs checks 19 synthetic changes including that discrepancy. Dot review of the new rows requested separately.
-- Updated AGENTS.md, public/downloads/level-up-coach-current/SKILL.md, src/home/page.html and tests/coach-installer.ps1 for exact external counts. New Coach SHA256 087631bb8ebafb32146545e77003f0c98f15e2b1d2fbf4f3478962719782dc87. Archived v3 unchanged.
-- Local map check, all seven Windows PowerShell 5.1 mock cases, 489-file build and Chrome score/navigation checks at 320, 390, 844 and 1366 passed. Check production alias SHA, landing, download and research bytes on release. Continue only unchecked tasks under subscription limits. No schedule.
+Previous live 7873258 was verified at dpl_8ZT5kyToZ5eHDqkMaKJ5B52TaZfA on review/level-up-integration. Main trails the release branch. Dot's six-lane review confirmed the behavior-selection scores, late receipt omission, activation and exact-count scope. No scheduled job.
+- src/home, src/shell/selection.css and src/mascot/motion.js restore native scrolling and stable touch layout. Sparse 3 x 8px at 160ms failed at 0 before the fix. tests/home-edges.cjs covers 78 positions across five sections, reversals and nested code. tests/home-scroll*.cjs cover touch, keyboard and wheel. The 320 drag test failed twice before improving constrained sprite placement. Original home-mascot passed at four widths after the fix. Chrome touch emulation only, physical frame pacing unmeasured.
+- src/lab page, catalog styles and coach-plan now present details on demand. tests/coach-transition.cjs passed 1280 and 320, visual review at 1366, 390 and 320. Workflow includes planner and behavior-map checks.
+- public/research native-skills HTML and JSON, skill-guide, tests/skill-guide.cjs, AGENTS.md and current Coach updated. Dot confirmed sharing and migration records. See RESEARCH_FINDINGS.md. Current Coach b3ba0f927b99b6b3f99756a7e3a6c3619b59bc66ff31d8fe8fe3552e7726a3a0 pinned in Home and tests/coach-installer.ps1. Seven mocked cases passed. Archived v3 unchanged.
+- Confirm alias and deployment bytes after push. Skip existing trials. Continue with an unchecked skill and a non-ceiling task. Never pool complete stacks with individual skills.
 
 ## Historical checkpoint · supplied comment rule
 Last confirmed live release before this change was 69c43e4 on review/level-up-integration. Main a3abc2b trails the release branch. Earlier deployment and archive notes below describe past checkpoints. Preserve the current Coach hash a36ff145dfb09381ab0027e12e4cf43635bd525865711bb9cbdf008c6c477cf6 and archived v3. The automatic schedule was deleted at the owner’s request.

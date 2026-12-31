@@ -39,7 +39,7 @@
       // Return to the header as soon as Home moves.
       const heroActive=home && home.bottom>Math.max(head.bottom+height+8,bottom*.29)
         && scrollY<2;
-      if(home && home.bottom>head.bottom){
+      if(home && home.bottom>head.bottom && (heroActive || mode==='hero' || handoff)){
         // Full art, every button and each actual text line remain unobstructed.
         const blockHero=rect=>{
           const top=Math.max(head.bottom,rect.top);
@@ -305,7 +305,7 @@
       },
       tick(dt){
         geometryTime-=dt;
-        const changed=lastScroll!==scrollY||lastW!==innerWidth||lastH!==innerHeight||hash!==location.hash;
+        const changed=(lastScroll<2)!==(scrollY<2)||handoff&&lastScroll!==scrollY||lastW!==innerWidth||lastH!==innerHeight||hash!==location.hash;
         if(changed&&tap)blur();
         if(!g||changed||geometryTime<=0){
           // A nearly finished route can leave the actor idle at the old lane's
@@ -355,6 +355,15 @@
         if(!point&&scale>1.2){scale=1.2;point=g.fit(wanted,scale,inHero)}
         if(!point){scale=1;point=g.fit(wanted,1,inHero)}
         if(!point){grip.hidden=true;actor.node.style.opacity='0';return}
+        if(held && inHero && distance(point,wanted)>height*2){
+          for(const size of [1.2,1]){
+            const closer=g.fit(wanted,size,true);
+            if(closer && distance(closer,wanted)+height<distance(point,wanted)){
+              scale=size;
+              point=closer;
+            }
+          }
+        }
         if(held)position=point;
         actor.x=point.x;actor.y=point.y;actor.face=face;
         actor.sx=actor.sy=scale;

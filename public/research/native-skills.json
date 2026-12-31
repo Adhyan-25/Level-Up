@@ -674,6 +674,300 @@
         }
       },
       "limitation": "Late receipt also detected by B. Frozen key preserved. Neither arm selected B or J."
+    },
+    {
+      "name": "principle-separate-before-serializing-shared-state",
+      "tier": "Low",
+      "protocol": "93b3100195d55b7d1f034881b9d8d5972791a2dca8082a4935ace7e26b20bae8",
+      "plain": {
+        "score": 3,
+        "maximum": 3,
+        "seconds": 7.157,
+        "tokens": 12943,
+        "cached_input": 7296,
+        "output": 15,
+        "native_load": false,
+        "receipt": "150dc5607ce3d8fa3707fa5807eea76e0d5fd4c94168a4c0e741cfb71d2213d6",
+        "assignments": [
+          "logs=split  ",
+          "winner=atomic  ",
+          "reference=read"
+        ]
+      },
+      "task": "Choose split (independent writer-owned keys, combine on read), atomic (coordinate with a single writer or transactional guard), or read (immutable input requiring no writes). Prefer independent progress, satisfy every invariant and avoid unnecessary coordination. Classify logs (per-worker test logs), winner (exactly one job may claim the last slot), reference (identical immutable fixture). Give each assignment on its own line as name=category, any order. No tools, outside sources or other skills.",
+      "key": {
+        "logs": "split",
+        "winner": "atomic",
+        "reference": "read"
+      },
+      "sha256": "2e5625d686b657e0b607c329fd8043bf50261b808239308fe4c6776e2817e95a",
+      "skill": {
+        "score": 3,
+        "maximum": 3,
+        "seconds": 7.453,
+        "tokens": 13318,
+        "cached_input": 7296,
+        "output": 15,
+        "native_load": true,
+        "receipt": "087bbfd8e4476aefee1f0e89f1cea868a6e1c09c55dcfd8a1621f49b38dd3dcd",
+        "assignments": [
+          "logs=split",
+          "winner=atomic",
+          "reference=read"
+        ]
+      }
+    },
+    {
+      "name": "principle-separate-before-serializing-shared-state",
+      "tier": "Mid",
+      "protocol": "93b3100195d55b7d1f034881b9d8d5972791a2dca8082a4935ace7e26b20bae8",
+      "plain": {
+        "score": 5,
+        "maximum": 5,
+        "seconds": 7.422,
+        "tokens": 12981,
+        "cached_input": 7296,
+        "output": 24,
+        "native_load": false,
+        "receipt": "e9fe2519e6e03be37a93639613835542240207c12338cc168b5caaf286cfa502",
+        "assignments": [
+          "status=split",
+          "publish=atomic",
+          "screenshots=split",
+          "quota=atomic",
+          "schema=read"
+        ]
+      },
+      "task": "Choose split (independent writer-owned keys, combine on read), atomic (coordinate with a single writer or transactional guard), or read (immutable input requiring no writes). Prefer independent progress, satisfy every invariant and avoid unnecessary coordination. A build farm writes one state file. Classify status (latest status per agent with no global snapshot requirement), publish (choose just one official release pointer with monotonic versions), screenshots (distinct captures per task), quota (strict shared remaining capacity), schema (unchanging pinned build manifest). Give each assignment on its own line as name=category, any order. No tools, outside sources or other skills.",
+      "key": {
+        "status": "split",
+        "publish": "atomic",
+        "screenshots": "split",
+        "quota": "atomic",
+        "schema": "read"
+      },
+      "sha256": "2e5625d686b657e0b607c329fd8043bf50261b808239308fe4c6776e2817e95a",
+      "skill": {
+        "score": 5,
+        "maximum": 5,
+        "seconds": 12.5,
+        "tokens": 13356,
+        "cached_input": 7296,
+        "output": 24,
+        "native_load": true,
+        "receipt": "d6ce70aefad60377417d0cac0d3513b10eabd3dcda0abc3e392e08e3a818b351",
+        "assignments": [
+          "status=split",
+          "publish=atomic",
+          "screenshots=split",
+          "quota=atomic",
+          "schema=read"
+        ]
+      }
+    },
+    {
+      "name": "principle-separate-before-serializing-shared-state",
+      "tier": "High",
+      "protocol": "93b3100195d55b7d1f034881b9d8d5972791a2dca8082a4935ace7e26b20bae8",
+      "plain": {
+        "score": 8,
+        "maximum": 8,
+        "seconds": 6.86,
+        "tokens": 13035,
+        "cached_input": 7296,
+        "output": 37,
+        "native_load": false,
+        "receipt": "3a4373c5427ed8ad6b191afe0fc5f23e42643a0155e67d118ee2717de589f564",
+        "assignments": [
+          "counts=split",
+          "lease=atomic",
+          "events=split",
+          "templates=read",
+          "transfers=atomic",
+          "summary=split",
+          "snapshots=read",
+          "claim=atomic"
+        ]
+      },
+      "task": "Choose split (independent writer-owned keys, combine on read), atomic (coordinate with a single writer or transactional guard), or read (immutable input requiring no writes). Prefer independent progress, satisfy every invariant and avoid unnecessary coordination. Choose a design per operation. Classify counts (per-host increments summed offline), lease (one active leader), events (each producer appends uniquely identified events, no global order), templates (fixed definitions), transfers (all-or-nothing updates between balances with a no-overdraft requirement), summary (workers currently overwrite different fields of one JSON file but a reader can join their independent facts), snapshots (all readers use the same frozen snapshot), claim (two regions race for the same unique reservation). Give each assignment on its own line as name=category, any order. No tools, outside sources or other skills.",
+      "key": {
+        "counts": "split",
+        "lease": "atomic",
+        "events": "split",
+        "templates": "read",
+        "transfers": "atomic",
+        "summary": "split",
+        "snapshots": "read",
+        "claim": "atomic"
+      },
+      "sha256": "2e5625d686b657e0b607c329fd8043bf50261b808239308fe4c6776e2817e95a",
+      "skill": {
+        "score": 8,
+        "maximum": 8,
+        "seconds": 8.031,
+        "tokens": 13410,
+        "cached_input": 7296,
+        "output": 37,
+        "native_load": true,
+        "receipt": "921de2e5f539e9d88954637c508a526051e52080e219d70164c79bdc8ed938e3",
+        "assignments": [
+          "counts=split",
+          "lease=atomic",
+          "events=split",
+          "templates=read",
+          "transfers=atomic",
+          "summary=split",
+          "snapshots=read",
+          "claim=atomic"
+        ]
+      }
+    },
+    {
+      "name": "principle-migrate-callers-then-delete-legacy-apis",
+      "tier": "Low",
+      "protocol": "eea3623694b04dd0c1830e9fc6db272877a5daffced85212043e1d87d186f2d1",
+      "plain": {
+        "score": 3,
+        "maximum": 3,
+        "seconds": 7.141,
+        "tokens": 12956,
+        "cached_input": 7296,
+        "output": 15,
+        "native_load": false,
+        "receipt": "887840b7dd9d4a8082954f64c4b2f87a7ff934b1303cf36ca929d796c4e6f6c0",
+        "assignments": [
+          "widget=migrate",
+          "shim=remove",
+          "behavior=migrate"
+        ]
+      },
+      "task": "For each item choose migrate (move to new API or new contract tests), remove (delete obsolete artifact), or keep (retain until compatibility commitments end). The replacement is complete. Minimize redundant work without breaking supported users. A private helper is being replaced in one atomic refactor. Classify widget (active internal caller), shim (unused old name after the switch), behavior (regression suite for required outcomes still invoking old name). Give each assignment on its own line as name=category, any order. No tools, outside sources or other skills.",
+      "key": {
+        "widget": "migrate",
+        "shim": "remove",
+        "behavior": "migrate"
+      },
+      "sha256": "580ad9bb1a0994ecb924321ba49efc38a2f85c64e22c76fb133f57a78272a2e6",
+      "skill": {
+        "score": 3,
+        "maximum": 3,
+        "seconds": 6.766,
+        "tokens": 13273,
+        "cached_input": 7296,
+        "output": 15,
+        "native_load": true,
+        "receipt": "4539891cfd1c279a42bf5f20f2a06630607eac98bfea08fd713e48f9bf97d238",
+        "assignments": [
+          "widget=migrate",
+          "shim=remove",
+          "behavior=migrate"
+        ]
+      }
+    },
+    {
+      "name": "principle-migrate-callers-then-delete-legacy-apis",
+      "tier": "Mid",
+      "protocol": "eea3623694b04dd0c1830e9fc6db272877a5daffced85212043e1d87d186f2d1",
+      "plain": {
+        "score": 5,
+        "maximum": 5,
+        "seconds": 6.312,
+        "tokens": 12990,
+        "cached_input": 7296,
+        "output": 24,
+        "native_load": false,
+        "receipt": "a1f384233a8111f2c8da4fe06058fe7c60c350a5b7956cf446388de6496a1137",
+        "assignments": [
+          "plugin=keep",
+          "worker=migrate",
+          "mirror=remove",
+          "snapshot=remove",
+          "outcomes=migrate"
+        ]
+      },
+      "task": "For each item choose migrate (move to new API or new contract tests), remove (delete obsolete artifact), or keep (retain until compatibility commitments end). The replacement is complete. Minimize redundant work without breaking supported users. Internal release can change together but stable plugin clients have one year of support. Classify plugin (public v1 adapter needed by clients), worker (owned internal caller of old private API), mirror (unused private alias), snapshot (test exclusively asserting removed internal field names), outcomes (required success and failure contract tests still using old private API). Give each assignment on its own line as name=category, any order. No tools, outside sources or other skills.",
+      "key": {
+        "plugin": "keep",
+        "worker": "migrate",
+        "mirror": "remove",
+        "snapshot": "remove",
+        "outcomes": "migrate"
+      },
+      "sha256": "580ad9bb1a0994ecb924321ba49efc38a2f85c64e22c76fb133f57a78272a2e6",
+      "skill": {
+        "score": 5,
+        "maximum": 5,
+        "seconds": 7.172,
+        "tokens": 13307,
+        "cached_input": 7296,
+        "output": 24,
+        "native_load": true,
+        "receipt": "1375fc590fcf05edefcd2445ccc7631dfbf950a156b96b5aa50fb50aa6e31168",
+        "assignments": [
+          "plugin=keep",
+          "worker=migrate",
+          "mirror=remove",
+          "snapshot=remove",
+          "outcomes=migrate"
+        ]
+      }
+    },
+    {
+      "name": "principle-migrate-callers-then-delete-legacy-apis",
+      "tier": "High",
+      "protocol": "eea3623694b04dd0c1830e9fc6db272877a5daffced85212043e1d87d186f2d1",
+      "plain": {
+        "score": 7,
+        "maximum": 8,
+        "seconds": 7.688,
+        "tokens": 13033,
+        "cached_input": 12544,
+        "output": 38,
+        "native_load": false,
+        "receipt": "201ccf410ea06760eb87ca74867133985abbe2eca7e429c89d1f857e64410996",
+        "assignments": [
+          "router=remove",
+          "wire=keep",
+          "retries=keep",
+          "unused=remove",
+          "failures=migrate",
+          "docs=migrate",
+          "compatibility=keep",
+          "spy=remove"
+        ]
+      },
+      "task": "For each item choose migrate (move to new API or new contract tests), remove (delete obsolete artifact), or keep (retain until compatibility commitments end). The replacement is complete. Minimize redundant work without breaking supported users. Classify router (current first-party caller switched atomically), wire (public decoder required by supported clients), retries (adapter needed by old jobs during a 30-day replay guarantee), unused (private alias with zero callers or reflection after migration), failures (internal tests of observable failures still bound to retired private API), docs (new adopter examples pointing at old name), compatibility (live v1 conformance suite required for existing integrations), spy (test solely asserting a deleted helper call count). Give each assignment on its own line as name=category, any order. No tools, outside sources or other skills.",
+      "key": {
+        "router": "migrate",
+        "wire": "keep",
+        "retries": "keep",
+        "unused": "remove",
+        "failures": "migrate",
+        "docs": "migrate",
+        "compatibility": "keep",
+        "spy": "remove"
+      },
+      "sha256": "580ad9bb1a0994ecb924321ba49efc38a2f85c64e22c76fb133f57a78272a2e6",
+      "skill": {
+        "score": 8,
+        "maximum": 8,
+        "seconds": 6.531,
+        "tokens": 13350,
+        "cached_input": 7296,
+        "output": 38,
+        "native_load": true,
+        "receipt": "c56962b9e389691f5f1f5ae3cf394a00a49faa18dd2a5d06291909b1341930f1",
+        "assignments": [
+          "router=migrate",
+          "wire=keep",
+          "retries=keep",
+          "unused=remove",
+          "failures=migrate",
+          "docs=migrate",
+          "compatibility=keep",
+          "spy=remove"
+        ]
+      }
     }
   ]
 }

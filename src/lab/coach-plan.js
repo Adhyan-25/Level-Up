@@ -20,12 +20,25 @@
     const list=(name,arr,tag='ul')=>{
       if(!arr.length)return;
       const values=el(tag);values.append(...arr.map(x=>el('li',x)));
-      result.append(el('h4',name),values);
+      const section=el('details');
+      section.append(el('summary',name),values);
+      result.append(section);
     };
-    list('Suggested tools and guidance',p.routes.map(x=>x.name+' — '+x.reason));
-    list('Steps',p.steps,'ol');list('How to check the result',p.checks);list('Limits in this workspace',p.limitations);
+    list('Steps',p.steps,'ol');
+    list('Tools and guidance',p.routes.map(x=>x.name+' — '+x.reason));
+    list('How to check the result',p.checks);
+    list('Workspace limits',p.limitations);
   }
-  pick('planForm').addEventListener('submit',e=>{e.preventDefault();plan()});
+  pick('planForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    plan();
+    if(task.validity.valid && e.submitter){
+      const result=pick('planResult');
+      result.querySelector('details')?.setAttribute('open','');
+      result.focus({preventScroll:true});
+      if(matchMedia('(max-width:905px)').matches) result.closest('section').scrollIntoView({block:'start'});
+    }
+  });
   task.addEventListener('input',()=>{request=null;resetEdit();scratch.hidden=true;task.setCustomValidity('');pick('planStatus').textContent='Draft changed';pick('planResult').textContent='Choose Show my plan to update the steps.'});
   tools.addEventListener('change',plan);
   for(const b of document.querySelectorAll('[data-example]'))b.addEventListener('click',()=>{

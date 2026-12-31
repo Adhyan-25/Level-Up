@@ -1,5 +1,14 @@
 # Level Up — Research Findings
 
+## Shared writes and API changes
+
+[Six new pairs](public/research/native-skills.json) used isolated local Codex sessions configured for GPT-6 Luna medium, one pair per tier. Only the explicit guided sessions received each pinned Pstack skill body. Both protocols calibrated reversed, incorrect, missing and duplicate assignments before generation. Guided ran first on low and high. Scoring covers classification of design choices only.
+
+- Shared writes tied at 3/3, 5/5 and 8/8. Plain used 38,959 tokens and 21.439 seconds. Guided used 40,084 tokens and 27.984 seconds. No adoption.
+- API migration tied at 3/3 and 5/5. High scored 7/8 vs 8/8. Plain used 38,979 tokens and 21.141 seconds. Guided used 39,930 tokens and 20.469 seconds. The key treats a current first-party router switching atomically as an active caller. The guided answer migrated it. Plain removed it. Coach now advises migrating active callers before removing obsolete aliases and respecting compatibility windows.
+
+Totals include cached input and CLI startup. Cache use varied. Price and independently attested served model are unknown. Neither trial tested a working migration or concurrency implementation. Dot independently reviewed the new evidence. Prior comparisons were preserved.
+
 ## Selecting regression tests - three new native pairs
 
 [Scenarios and selections](public/research/native-skills.json) cover one pair per tier, CLI 0.180.0 configured for GPT-6 Luna medium. Six isolated local sessions showed the pinned skill body only on explicit invocation. Guided ran first on low and high. Frozen controls include full, reversed, missing, invalid, excess and zero-score selections. Each modeled bug caught or harmless refactor tolerated earns one point.

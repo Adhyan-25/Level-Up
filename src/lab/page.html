@@ -93,14 +93,12 @@
   </div>
 
   <div data-sheet="coach" hidden>
-    <div class="labLinks"><a class="labPrimary" href="downloads/level-up-coach-current/SKILL.md" download="SKILL.md"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Download Coach skill</a><a href="#playbook">Read instructions and setup →</a></div>
-    <p class="fine">One self-contained SKILL.md. No extra skill or tool is required. Automatic skill activation is untested.</p>
     <div class="labSplit">
-      <div><h2>What do you want to change?</h2>
+      <div><h2><label for="planTask">What do you want to change?</label></h2>
       <form id="planForm" autocomplete="off">
-        <label>Task<textarea id="planTask" required maxlength="4096" rows="4">Redesign my workshop page so the filters work well on mobile.</textarea></label>
+        <textarea id="planTask" required maxlength="4096" rows="3">Redesign my workshop page so the filters work well on mobile.</textarea>
         <div class="exampleLine"><span>Try</span><button type="button" data-example="Fix a booking API that charges twice when a request is retried.">Booking bug</button><button type="button" data-example="Fix a typo in the title.">Typo</button><button type="button" data-example="Extract a table from my PDF and include citations.">PDF table</button></div>
-        <label>Example workspace<select id="toolSet"><option value="ready">Reviewed guides and test tools</option><option value="native">Local files only</option><option value="denied">Browser access denied</option></select></label>
+        <label>Workspace<select id="toolSet"><option value="ready">Reviewed guides and test tools</option><option value="native">Local files only</option><option value="denied">Browser access denied</option></select></label>
         <div class="planActions"><button type="submit" class="labPrimary">Show my plan →</button>
         <button type="button" id="tryEdit">Try a typo fix</button></div>
       </form>
@@ -114,9 +112,10 @@
         <div class="planActions"><button type="button" id="editUndo" disabled>Undo</button><button type="button" id="editDownload" disabled>Download text ↓</button></div>
       </div>
       </div>
-      <div class="labCard"><div id="planStatus" role="status" class="eyeline"></div><div id="planResult"></div></div>
+      <section class="planOutput" aria-label="Your plan"><h2>Your plan</h2><div id="planStatus" role="status"></div><div id="planResult" tabindex="-1"></div></section>
     </div>
-    <p class="fine">This planner simulates tool choices. It does not run a model or install tools. <a href="research/coach-stretch/index.html">See how Coach performed on test design.</a></p>
+    <div class="labLinks"><a href="downloads/level-up-coach-current/SKILL.md" download="SKILL.md"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Download Coach skill</a><a href="#playbook">Read instructions and setup →</a></div>
+    <p class="fine">The planner runs locally without a model. Coach needs only SKILL.md. Automatic activation is untested. <a href="research/coach-stretch/index.html">See how Coach performed on test design.</a></p>
     <details class="more-evidence"><summary>Coach results and downloads</summary>
     <div class="coach-kit-grid"><div class="kit">
       <div class="eyeline">Browser planner 3.1 / Routing study</div>

@@ -54,7 +54,27 @@
 .exampleLine{margin:4px 0 15px;gap:2px 10px;font-weight:550;font-size:14px}
 #research .labPrimary{justify-content:center;min-height:45px;border:1.5px solid var(--ink);width:fit-content;padding:10px 15px;box-shadow:2px 3px 0 var(--ink);color:var(--ink);background:var(--lime);font-size:15px;font-weight:670;text-decoration:none}
 #research .labPrimary:hover{background:#d6fe82}
-#planForm,#planForm .labPrimary{margin-top:20px}
+#research [data-sheet=coach] .labSplit{padding-block:clamp(12px,3vw,48px);gap:clamp(36px,6vw,92px)}
+#research [data-sheet=coach] .labSplit h2{font-size:clamp(34px,4vw,62px);letter-spacing:-.04em;line-height:1.04;text-wrap:balance;margin:0 0 24px}
+#research .labSplit h2 label{display:block;font:inherit;letter-spacing:inherit}
+#research #planTask{display:block;border-radius:8px;padding:14px 16px;font-size:clamp(17px,1.4vw,21px);line-height:1.45}
+#research #planForm .labPrimary{box-shadow:none;border:0;min-height:48px;padding-inline:22px;font-size:17px}
+#research .exampleLine button{min-height:44px}
+.planOutput{scroll-margin-top:16px}
+#planStatus{font-size:15px;color:var(--soft)}
+#planStatus::first-letter{text-transform:uppercase}
+#research [data-sheet=coach]>.labLinks a{display:inline-flex;align-items:center;min-height:44px;gap:8px}
+#planResult{overflow-wrap:anywhere}
+#planResult h3{font-size:clamp(20px,1.8vw,28px);line-height:1.25;margin:10px 0 24px;text-wrap:balance}
+#planResult summary{font-size:17px;padding:16px 4px}
+#planResult details :is(ul,ol){margin:0 0 20px}
+#planResult:focus-visible{outline-offset:5px}
+@media(max-width:540px){
+  #research .exampleLine{column-gap:12px}
+  #research .exampleLine button{padding-inline:0}
+  #planForm .planActions{column-gap:14px}
+  #research #planForm .labPrimary{padding-inline:14px;font-size:16px}
+}
 #planResult ul,#planResult ol{padding-left:20px;margin:8px 0 0}
 #planResult li{margin-top:6px;font-size:15px}
 .kit{padding-block:16px;border-top:1px solid var(--line);margin-top:30px}

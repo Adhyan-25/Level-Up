@@ -117,7 +117,7 @@
   try {
     Set-Location -LiteralPath $dir.FullName
     Invoke-WebRequest -UseBasicParsing $url -OutFile $tmp.FullName
-    if ((Get-FileHash -LiteralPath $tmp.FullName -Algorithm SHA256).Hash -ne '087631bb8ebafb32146545e77003f0c98f15e2b1d2fbf4f3478962719782dc87') {
+    if ((Get-FileHash -LiteralPath $tmp.FullName -Algorithm SHA256).Hash -ne 'b3ba0f927b99b6b3f99756a7e3a6c3619b59bc66ff31d8fe8fe3552e7726a3a0') {
       throw 'Coach checksum mismatch.'
     }
     [IO.File]::Copy($tmp.FullName, (Join-Path $PWD 'SKILL.md'))

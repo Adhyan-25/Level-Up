@@ -13,7 +13,7 @@
 #home .coach-copy-status{font:500 14px/1.4 system-ui}
 #home .coach-command pre{white-space:pre-wrap;border:0;background:none;padding:0;margin:10px 0 0}
 #home #coach-install-command{
-  display:block;max-height:clamp(112px,23dvh,240px);overflow:auto;
+  display:block;max-height:clamp(112px,23svh,240px);overflow:auto;
   padding:12px;font-size:13px;color:var(--ink);background:#eef0e6;
   white-space:pre-wrap;user-select:text
 }

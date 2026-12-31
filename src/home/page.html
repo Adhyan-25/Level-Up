@@ -89,6 +89,48 @@
       <div class="time-row">Test-first guidance <strong>29.83 s</strong></div>
       <div class="time-bar guided"><i></i></div>
     </div>
+    <button class="next-stop" type="button">Coach <span>↓</span></button>
+  </section>
+  <section class="home-stop story coach-stop" aria-labelledby="coach-heading">
+    <div class="story-copy">
+      <span class="story-tag">04 / Coach</span>
+      <h2 id="coach-heading">Level Up Coach</h2>
+      <p>Coach picks relevant tools and defines what to check.</p>
+      <a class="coach-proof-link" href="research/coach-local/index.html">
+        <span>Ticket calculator · completed runs <span aria-hidden="true">↗</span></span>
+        <span class="coach-scores">
+          <span><strong>8/8</strong> Prompt alone · 1 run</span>
+          <span><strong>8/8</strong> Coach v2 · 2 runs</span>
+        </span>
+        <small>Checks passed. This study did not test v3.</small>
+      </a>
+    </div>
+    <div class="story-visual coach-kit">
+      <span class="coach-kit-label">Install v3 / PowerShell</span>
+      <p>From your project folder.</p>
+      <div class="coach-actions">
+        <button type="button" data-copy-coach hidden>Copy command</button>
+        <a href="#playbook">Read skill <span aria-hidden="true">→</span></a>
+      </div>
+      <details class="coach-command">
+        <summary>View command</summary>
+        <pre><code id="coach-install-command" tabindex="0" aria-label="PowerShell install command">&amp; {
+  $ErrorActionPreference = 'Stop'
+  $dir = New-Item -ItemType Directory -Force '.agents/skills/level-up-coach'
+  if (Test-Path (Join-Path $dir.FullName 'SKILL.md')) { 'Existing skill left unchanged.'; return }
+  $project = $PWD.Path
+  $url = 'https://raw.githubusercontent.com/Adhyan-25/Level-Up/17a546a13f55f853c16c23c25250274b048bfd59/public/downloads/level-up-coach/SKILL.md'
+  $tmp = New-TemporaryFile
+  try {
+    cd -LiteralPath $dir.FullName
+    Invoke-WebRequest -UseBasicParsing $url -OutFile $tmp.FullName
+    [IO.File]::Copy($tmp.FullName, (Join-Path $PWD 'SKILL.md'))
+  } finally { cd -LiteralPath $project; $tmp.Delete() }
+}</code></pre>
+      </details>
+      <p class="coach-invoke">New Codex session: <code>$level-up-coach</code>.</p>
+      <p class="coach-copy-status" role="status"></p>
+    </div>
     <button class="next-stop" type="button">Back to top <span>↑</span></button>
   </section>
 </section>

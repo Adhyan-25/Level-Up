@@ -8,7 +8,6 @@
 <header><div><small>LEVEL UP / SKILL GUIDE</small><h1>Find a skill by task</h1></div><svg aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#20251c" d="M4 1h8v2h2v2h2v8h-3v2h-3v-2H6v2H3v-2H0V5h2V3h2z"/><path fill="#c6fa50" d="M4 4h8v2h2v5H2V6h2z"/><path fill="#20251c" d="M5 6h2v3H5zm5 0h2v3h-2z"/></svg></header>
 <p>Compare 389 definitions across four stacks alongside 76 library entries. Open a skill for its purpose, a proposed check and a limitation. The counts include host variants. No complete stack has demonstrated a win here.</p>
 <p><a href="native-skills.html">Native skill trials and engineering notes →</a></p>
-<p><a href="native-skills.html">Native skill trials and engineering notes →</a></p>
 <div id="stacks"><details><summary><b>Which stack fits?</b></summary>
 <p><strong>Pstack · 63</strong> &nbsp; Clarify a complex request and decide how to verify it. Try <code>in-your-own-words</code> when the goal is ambiguous and <code>principle-prove-it-works</code> for user-facing checks. Extra planning can slow a small fix. Supplied sharpening guidance tied at 55/55.</p>
 <p><strong>Gstack · 72</strong> &nbsp; Connect code review, browser QA and release verification when regressions would be expensive. Skip rollout steps for a read-only review. Its supplied review checklist tied at 11/11.</p>
@@ -40,7 +39,6 @@ function render(){
   entry.addEventListener('toggle',()=>{
    if(!entry.open||entry.querySelector('article'))return;
    const info=add(entry,'article');add(info,'p',r.purpose);add(info,'mark',r.evidence);
-   if(r.evidence.startsWith('Native Codex'))add(add(info,'p'),'a','See all three results →').href='native-skills.html';
    if(r.evidence.startsWith('Native Codex'))add(add(info,'p'),'a','See all three results →').href='native-skills.html';
    for(const [key,value] of [[r.stack==='Library'?'Example or earlier record':'Proposed check',r.check],['Limit',r.limit]]){
     const line=add(info,'p');add(line,'strong',key+' · ');line.append(value)

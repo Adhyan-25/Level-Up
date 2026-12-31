@@ -18,6 +18,7 @@ const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path
    const guide=width===844?p:p.frameLocator('#viewer iframe');
    const entries=guide.locator('main details');
    await entries.first().waitFor();
+   assert.equal(await guide.locator('body > p a[href="native-skills.html"]').count(),1);
    assert.equal(await entries.count(),465);
    for(const [name,count] of Object.entries({Pstack:63,Gstack:72,Astack:26,Mstack:228,Library:76})){
     await guide.locator('#stack').selectOption(name);assert.equal(await entries.count(),count)
@@ -26,11 +27,16 @@ const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path
    await guide.locator('#search').fill('in-your-own-words');
    assert.equal(await entries.count(),1);
    await entries.locator('summary').click();
-   await entries.locator('article a').waitFor();
-   assert.match(await entries.locator('article a').getAttribute('href'),/in-your-own-words\/SKILL.md$/);
+   await entries.locator('article a[href^="https://github.com/"]').waitFor();
+   assert.match(await entries.locator('article a[href^="https://github.com/"]').getAttribute('href'),/in-your-own-words\/SKILL.md$/);
+   assert.equal(await entries.locator('a[href="native-skills.html"]').count(),1);
    assert(await guide.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
    await guide.locator('#search').fill('no-match-000');assert.equal(await entries.count(),0);
    await guide.locator('[type=reset]').click();await entries.nth(464).waitFor({state:'attached'});
+   await guide.locator('body > p a[href="native-skills.html"]').click();
+   await guide.locator('article').first().waitFor();
+   assert.equal(await guide.locator('article').count(),6);
+   assert(await guide.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
    await p.close();console.log('Coach navigation, skill filters and reset passed',width)
   }
  }finally{await browser.close()}

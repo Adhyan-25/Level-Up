@@ -5,6 +5,13 @@ This is the continuation record for any coding session. Root AGENTS.md defines h
 ## Product and design
 Level Up is a beginner-friendly evidence library and one downloadable Coach skill that chooses useful skills, MCP, plugins, prompts, conventions and workflow based on the task. Show actual baseline ("Just prompt") versus guidance/optimized output; separate frontend, backend, workflow and context criteria. Use measured correctness, quality, time, usage and resource cost where available. No universal best skill, no votes, no invented metrics. Pixel name and mascot, minimal ivory/ink/lime visual identity, uncluttered viewport-sized story sections, purposeful scroll/hover, native mobile/keyboard/touch and reduced-motion. Keep fast and avoid a gratuitous animation loop. 
 
+## Offline HoldLedger regression candidate
+
+- Codex integrator on `local/offline-history` from fc76ab4 read both root files. Admission reported GPT-6.3 Astra Low. Served variant and effort unknown. [PR #4 run 52938558050](https://github.com/Adhyan-25/Level-Up/actions/runs/52938558050) passed Windows and Linux on merge 89e0d98, tree identical to fc76ab4.
+- Only `tests/holdledger-report.cjs` and this handoff changed. The existing Chrome suite now probes keyboard entry from file index through Tips and benchmarks, Back/Forward within the viewer and both directions across Tips. Read-only reviewers flagged that a visible child report need not expose its DOM to the shell. The test logs parent document access and shell URLs separately from visible frame checks. Without document access the shell skips click interception. Forward restoration after frame removal is unproven.
+- Local preflight, release, v3 contract, Node syntax and Chromium 156 HTTP report checks passed with unchanged build output. Browser policy blocked both file entry and direct report before load (ERR_BLOCKED_BY_ADMINISTRATOR). Prior CI verified the standalone report and script-free links, not an offline ZIP download. Open `dist/research/agent-delegation/page/index.html` directly to read the embedded results.
+- Next, review and run the normal Chrome job with default file security. If traversal fails, identify the failing step before considering native top-level navigation only for the offline benchmark link. No product change or reproduced product failure yet.
+
 ## PR #4 verified at 8e8e275fbafcf650894069028e4a3bdb7f989f02
 
 Codex integrator on `local/shared-handoff` updated only AGENTS.md and HANDOFF.md from this head. Admission reported GPT-6.3 Astra Low. Exact served variant and effort unknown. All six Dot reviewers (reported GPT-6.2 Astra Ultra) read both root files at this ref and submitted the following findings.
@@ -16,9 +23,7 @@ Codex integrator on `local/shared-handoff` updated only AGENTS.md and HANDOFF.md
 - Replay — All five HoldLedger files matched dc0d0a5. Both stored submissions scored 15+5+5 in one Dot fallback pair. File and HTTP checks at d7f5a3d and two HTTP history cycles plus a fresh share URL at fe8322c passed again. Nested offline shell history remains unverified.
 - Archive — 475 public files plus 14 generated files yielded 489 outputs with 22 research ZIPs. V17/V17.1 remains unrecovered. This checkout offers archived Coach v3 only.
 
-Local docs checks passed for build preflight, release, Coach v3 contract and whitespace. Built output matched 8e8e275 byte for byte. Hosted CI has not run on this docs change.
-
-Next, independently review this local docs diff and run both CI jobs on the reviewed follow-up after approval.
+Local docs checks passed for build preflight, release, Coach v3 contract and whitespace. Built output matched 8e8e275 byte for byte. Hosted results are recorded above.
 
 ## Literal-path fix from 4b56bbe
 

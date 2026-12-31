@@ -24,6 +24,29 @@ async function verifyReport(view, url) {
   assert.equal(await view.locator('html').evaluate(el => el.scrollWidth - el.clientWidth), 0);
 }
 
+async function openFromTips(page, entry, expected) {
+  await page.goto(entry);
+  await page.locator('#initial-loader').waitFor({state:'hidden'});
+  await page.locator('#open-tips').press('Enter');
+  await page.getByText('Other prompt experiments',{exact:true}).press('Enter');
+  await page.locator('#research a[href="research/benchmarks/index.html"]').press('Enter');
+  const viewer = page.frameLocator('#viewer iframe');
+  const row = viewer.locator('a[href="../agent-delegation/page/index.html"]');
+  await row.waitFor();
+  assert.equal(await viewer.locator('html').evaluate(el => el.scrollWidth - el.clientWidth), 0);
+  if (entry.startsWith('file:')) {
+    const readable = await page.locator('#viewer iframe').evaluate(frame => {
+      try { return Boolean(frame.contentDocument?.documentElement); }
+      catch (error) { return error.name; }
+    });
+    console.log('Offline benchmark shell', page.url(), 'parent DOM access', readable);
+  }
+  await row.press('Enter');
+  await verifyReport(viewer, expected);
+  if (entry.startsWith('file:')) console.log('Offline report shell', page.url());
+  return {viewer, row};
+}
+
 // Share the download suite's browser and temporary loopback server.
 module.exports = async function holdLedger(browser, dist, origin) {
   const url = new URL(report, origin).href;
@@ -32,17 +55,7 @@ module.exports = async function holdLedger(browser, dist, origin) {
   try {
     await page.goto(url);
     await verifyReport(page, url);
-    await page.goto(new URL('index.html', origin).href);
-    await page.locator('#initial-loader').waitFor({state:'hidden'});
-    await page.locator('#open-tips').press('Enter');
-    await page.getByText('Other prompt experiments',{exact:true}).press('Enter');
-    await page.locator('#research a[href="research/benchmarks/index.html"]').press('Enter');
-    const viewer = page.frameLocator('#viewer iframe');
-    const row = viewer.locator('a[href="../agent-delegation/page/index.html"]');
-    await row.waitFor();
-    assert.equal(await viewer.locator('html').evaluate(el => el.scrollWidth - el.clientWidth), 0);
-    await row.press('Enter');
-    await verifyReport(viewer, url);
+    const {viewer, row} = await openFromTips(page, new URL('index.html', origin).href, url);
     const json = await page.request.get(await viewer.locator('a[href="../results.json"]').evaluate(a => a.href));
     assert.equal(json.status(), 200);
     assert.equal(sha(await json.body()), hashes['results.json']);
@@ -96,5 +109,23 @@ module.exports = async function holdLedger(browser, dist, origin) {
       }
     } finally { await plain.close(); }
     console.log('HoldLedger direct file and script-free evidence links passed');
+
+    // Observe native frame history without requiring the shell to read a file-origin document.
+    const offline = await openFromTips(page, pathToFileURL(path.join(dist, 'index.html')).href, file);
+    await page.evaluate(() => history.back());
+    await offline.row.waitFor();
+    await page.evaluate(() => history.forward());
+    await verifyReport(offline.viewer, file);
+    await page.evaluate(() => history.back());
+    await offline.row.waitFor();
+    await page.evaluate(() => history.back());
+    await page.locator('#research[data-current=tips]').waitFor();
+    await page.evaluate(() => history.forward());
+    await offline.row.waitFor();
+    console.log('Offline restored benchmark shell', page.url());
+    // Probe restoration after Tips tears down the frame, without clicking the row again.
+    await page.evaluate(() => history.forward());
+    await verifyReport(offline.viewer, file);
+    console.log('HoldLedger offline viewer Back/Forward across Tips passed');
   } finally { await page.close(); }
 };

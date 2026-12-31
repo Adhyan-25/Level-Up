@@ -73,3 +73,5 @@ These source paths identify human-readable summaries, not raw proof locations or
 ## Limitations
 Most conditions have small samples, sometimes one attempt per treatment. Many comparisons reach a correctness ceiling. Supplied instructions do not establish native plugin or skill behavior. Model and effort labels distinguish requested from actually observed settings. Time measurements may include waiting and coordination. The study's strength lies in explicit matched comparisons and honest reporting of ties and missing measurements, not in claims of universal superiority.
 
+## Coach evidence edition
+The [current download](public/downloads/level-up-coach-current/SKILL.md) applies the workshop CSS comparison, Taskboard regression order, context preservation and HoldLedger coordination findings within their measured scope. Guidance is conditional on the job. A tied stack or untested pack stays optional. The [archived download](public/downloads/level-up-coach/SKILL.md) remains the subject of the v3 contract. This revision has download integrity checks only and no new native activation result.

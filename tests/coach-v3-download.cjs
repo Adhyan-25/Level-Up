@@ -10,7 +10,7 @@ const {chromium} = require('playwright');
 
 const root = path.resolve(__dirname, '..');
 const dist = path.join(root, 'dist');
-const skill = 'downloads/level-up-coach/SKILL.md';
+const skill = 'downloads/level-up-coach-current/SKILL.md';
 const preview = '#playbook pre[data-sha256]';
 const coachLink = '[data-sheet="coach"] a[download="SKILL.md"]';
 const playbookLink = '#playbook a[download="SKILL.md"]';
@@ -103,7 +103,7 @@ async function exercise(browser, base, canonical, digest, width) {
     if (!await embedded.isVisible()) await page.locator('#playbook details.proof summary').click();
     await embedded.waitFor({state:'visible'});
     assert.equal(downloadCount, 2, 'one download from each Coach link');
-    console.log('Coach v3 bytes, checksum, preview and history passed:', new URL(base).protocol, width);
+    console.log('Current Coach bytes, checksum, preview and history passed:', new URL(base).protocol, width);
   } finally {
     await page.close();
   }

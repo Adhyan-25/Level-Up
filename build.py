@@ -31,7 +31,7 @@ def render(name, stack=()):
         return text
     text = PART.sub(lambda match: render(match[1], (*stack, path)), text)
     if name == 'coach/playbook.html':
-        skill = (ROOT / 'public/downloads/level-up-coach/SKILL.md').read_bytes()
+        skill = (ROOT / 'public/downloads/level-up-coach-current/SKILL.md').read_bytes()
         text = text.replace('{{COACH_SIZE}}', f'{len(skill):,}')
         text = text.replace('{{COACH_SHA256}}', hashlib.sha256(skill).hexdigest())
         # Character references preserve literal CR bytes through HTML parsing.

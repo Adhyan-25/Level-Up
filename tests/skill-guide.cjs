@@ -36,7 +36,14 @@ const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path
    await guide.locator('body > p a[href="native-skills.html"]').click();
    await guide.locator('article').first().waitFor();
    const {pairs}=require('../dist/research/native-skills.json');
-   assert.equal(pairs.length,33);
+   assert.equal(pairs.length,39);
+   const differences=pairs.map(row=>row.skill.score-row.plain.score);
+   const wins=differences.filter(n=>n>0).length;
+   const ties=differences.filter(n=>n===0).length;
+   const losses=pairs.length-wins-ties;
+   const summary=await guide.locator('h1 + p').innerText();
+   assert(summary.includes('across '+pairs.length+' matched tasks'));
+   assert(summary.includes('higher on '+wins+', tied on '+ties+' and scored lower on '+losses));
    assert.equal(await guide.locator('article').count(),pairs.length);
    const scores=pairs.flatMap(pair=>[pair.plain,pair.skill].map(a=>a.score+'/'+a.maximum));
    assert.deepEqual(await guide.locator('article b').allTextContents(),scores);

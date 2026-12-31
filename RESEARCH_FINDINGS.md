@@ -142,3 +142,9 @@ Whole-turn durations were 117.184 and 133.737 seconds. Session token totals were
 
 ## Comment policy · supplied instruction trial
 [Three paired repairs](public/research/native-skills.html#comments) tied on behavior, stale-phrase checks and protected comments. The instruction added 47, 47 and 299 total session tokens respectively. Low and mid submissions matched byte for byte within each pair. The high task had ambiguous ordering of rejected duplicates. Both submissions scored 63/64 under the frozen interpretation. No native Pstack reviewer was invoked. No new default was earned. Preserve this result and do not repeat these tasks when testing unrelated rules.
+
+## Native domain modeling and safeguards
+
+Six matched classification tasks, one run per arm per tier, configured GPT-6 Luna medium. The model-the-domain skill tied 3/3, 5/5 and 8/8. Encode-lessons-in-structure tied 3/3 and 5/5, then scored 7/8 against 8/8. The brief began with 'Review checkout'. The guided answer gave review=runtime, leaving checkout missing. The exporter was adjusted to preserve that response, with the frozen grader and scores unchanged. This could reflect field naming alone. Neither skill earned adoption.
+
+Prompt 40.471 s and 77,175 tokens. Guided 43.719 s and 79,101 tokens. Includes launch time and cached input. Cost unknown. Checked transcript markers, hashes, usage and individual answers. See public/research/native-skills.json for prompts and per-tier records. No implementation or full-stack inference.

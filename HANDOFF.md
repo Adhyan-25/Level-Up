@@ -2,7 +2,14 @@
 
 This is the continuation record for any coding session. Root AGENTS.md defines how to update it. Reconcile the branch with git status before working.
 
-## Active checkpoint - cleanup and reader load
+## Active checkpoint - domain modeling and safeguards
+
+Verified 5777dd0 on the production alias with ten matching assets. Added six pairs to public/research/native-skills.html and JSON and updated skill-guide.html. See RESEARCH_FINDINGS.md for the high field mismatch. No Coach changes.
+- Local preflight, release, archived contract and tests/skill-guide.cjs passed. Rebuilt and checked the final explanatory copy in Chrome at 320, 390, 844 and 1366. The browser check now verifies summary totals against the pairs.
+- Dot thread unavailable. Checked all twelve receipts locally. Higgsfield connected but free image requests still rejected by the workspace with zero credits. Keep the original SVGs.
+- Verify the new production alias and three research files after push. Continue only unchecked skills, keeping the Mstack catalog access failure separate.
+
+## Historical checkpoint - cleanup and reader load
 
 Visual release 280a636 verified on production dpl_JC6s26FSPKpxVHcHaV42bmeF8TXn before running the next batch. Home, both cursor files, mascot, loader and CSS matched the local build. Preserve the interactive SVG, visible mascot and compact header.
 - Updated public/research/native-skills HTML and JSON, skill-guide and tests/skill-guide.cjs to 33 pairs across 11 skills. See RESEARCH_FINDINGS.md for the mid nonanswer and blocked directory finder. Dot was asked for independent review of the two new skills. No complete stack is qualified.

@@ -1423,6 +1423,300 @@
           "trace=keep"
         ]
       }
+    },
+    {
+      "name": "principle-model-the-domain",
+      "tier": "Low",
+      "protocol": "0d0a77d150ec29cf9c52b372d2a8feb43b30830966210e1c246b24e062ec8ccc",
+      "plain": {
+        "score": 3,
+        "maximum": 3,
+        "seconds": 6.86,
+        "tokens": 12819,
+        "cached_input": 12416,
+        "output": 14,
+        "native_load": false,
+        "receipt": "ac7d65ae3fa7207585106ea817aa80951a32965d605af7e5c4de459ec1c97038",
+        "assignments": [
+          "job=phase",
+          "contacts=index",
+          "dark=leave"
+        ]
+      },
+      "task": "Choose the smallest representation that directly addresses each problem. Use phase for mutually exclusive lifecycle states with transition rules, index for lookup by key, or leave for an already adequate representation. Choose for job (can currently be both queued and done), contacts (repeated linear lookup by unique email in a million records), dark (one independent dark mode preference). Give each assignment on its own line as name=category, any order. No tools, outside sources or other skills.",
+      "key": {
+        "job": "phase",
+        "contacts": "index",
+        "dark": "leave"
+      },
+      "sha256": "97c6214dc6a18b93177dda6429185a8640878b36ddee6ec9400c23a0eb9be2d8",
+      "skill": {
+        "score": 3,
+        "maximum": 3,
+        "seconds": 6.61,
+        "tokens": 13173,
+        "cached_input": 7296,
+        "output": 14,
+        "native_load": true,
+        "receipt": "2edf11b00b650019a1f20b9400fedaa4b360a7c91bef825142f380545e85bcfb",
+        "assignments": [
+          "job=phase",
+          "contacts=index",
+          "dark=leave"
+        ]
+      }
+    },
+    {
+      "name": "principle-model-the-domain",
+      "tier": "Mid",
+      "protocol": "0d0a77d150ec29cf9c52b372d2a8feb43b30830966210e1c246b24e062ec8ccc",
+      "plain": {
+        "score": 5,
+        "maximum": 5,
+        "seconds": 6.329,
+        "tokens": 12862,
+        "cached_input": 12416,
+        "output": 24,
+        "native_load": false,
+        "receipt": "b2004a61ff252b543f32ad571762eeb5bdfce843e1aeda37ecce7d058e550364",
+        "assignments": [
+          "seats=leave",
+          "invoice=phase",
+          "search=index",
+          "visibility=leave",
+          "appeal=phase"
+        ]
+      },
+      "task": "Choose the smallest representation that directly addresses each problem. Use phase for mutually exclusive lifecycle states with transition rules, index for lookup by key, or leave for an already adequate representation. Choose for seats (existing dictionary keyed by seat number for direct lookup), invoice (paid and unpaid flags conflict, refunds require prior payment), search (every scan finds one ticket by unique barcode in a huge array), visibility (one local show or hide switch), appeal (may only reopen after a denial, inconsistent flags now permit early reopening). Give each assignment on its own line as name=category, any order. No tools, outside sources or other skills.",
+      "key": {
+        "seats": "leave",
+        "invoice": "phase",
+        "search": "index",
+        "visibility": "leave",
+        "appeal": "phase"
+      },
+      "sha256": "97c6214dc6a18b93177dda6429185a8640878b36ddee6ec9400c23a0eb9be2d8",
+      "skill": {
+        "score": 5,
+        "maximum": 5,
+        "seconds": 11.172,
+        "tokens": 13216,
+        "cached_input": 7296,
+        "output": 24,
+        "native_load": true,
+        "receipt": "cc5c293ba32acb357596facef9a21784392dad3c6e5466ab2906aed492cae660",
+        "assignments": [
+          "seats=leave",
+          "invoice=phase",
+          "search=index",
+          "visibility=leave",
+          "appeal=phase"
+        ]
+      }
+    },
+    {
+      "name": "principle-model-the-domain",
+      "tier": "High",
+      "protocol": "0d0a77d150ec29cf9c52b372d2a8feb43b30830966210e1c246b24e062ec8ccc",
+      "plain": {
+        "score": 8,
+        "maximum": 8,
+        "seconds": 7.343,
+        "tokens": 12910,
+        "cached_input": 7296,
+        "output": 33,
+        "native_load": false,
+        "receipt": "e1ee3d62faacd33f40761a9f48bfe0f17617d896163411c4897052aa3e52ee5a",
+        "assignments": [
+          "export=phase",
+          "receipts=index",
+          "alerts=leave",
+          "draft=leave",
+          "translations=index",
+          "license=phase",
+          "sort=leave",
+          "accounts=index"
+        ]
+      },
+      "task": "Choose the smallest representation that directly addresses each problem. Use phase for mutually exclusive lifecycle states with transition rules, index for lookup by key, or leave for an already adequate representation. Review export (queued, writing and complete flags conflict, completion requires writing), receipts (millions repeatedly scanned by unique receipt ID), alerts (email and SMS are independent opt-ins with all four combinations valid), draft (already uses an exhaustive transition table with no invalid combinations), translations (repeated scans of a very large list for a unique locale and key pair), license (can currently be revoked and active simultaneously, only active licenses may renew), sort (single local ascending toggle), accounts (scan all rows for each unique username lookup). Give each assignment on its own line as name=category, any order. No tools, outside sources or other skills.",
+      "key": {
+        "export": "phase",
+        "receipts": "index",
+        "alerts": "leave",
+        "draft": "leave",
+        "translations": "index",
+        "license": "phase",
+        "sort": "leave",
+        "accounts": "index"
+      },
+      "sha256": "97c6214dc6a18b93177dda6429185a8640878b36ddee6ec9400c23a0eb9be2d8",
+      "skill": {
+        "score": 8,
+        "maximum": 8,
+        "seconds": 6.219,
+        "tokens": 13264,
+        "cached_input": 7296,
+        "output": 33,
+        "native_load": true,
+        "receipt": "3a8efb22429060964899f700bdb83e20d715038fa2e55cfa41ec715e89ca32ab",
+        "assignments": [
+          "export=phase",
+          "receipts=index",
+          "alerts=leave",
+          "draft=leave",
+          "translations=index",
+          "license=phase",
+          "sort=leave",
+          "accounts=index"
+        ]
+      }
+    },
+    {
+      "name": "principle-encode-lessons-in-structure",
+      "tier": "Low",
+      "protocol": "8ec4dbb2824a2cf35bda4f7f507e04b9730402b835b3db9a09916a170da65476",
+      "plain": {
+        "score": 3,
+        "maximum": 3,
+        "seconds": 6.329,
+        "tokens": 12821,
+        "cached_input": 12416,
+        "output": 15,
+        "native_load": false,
+        "receipt": "c16fce35dc808709755718402c910238371307a6e22d4d46e93ddf13c9f52dde",
+        "assignments": [
+          "imports=static",
+          "tone=example",
+          "quota=runtime"
+        ]
+      },
+      "task": "Choose one primary safeguard for each recurring mistake. Use static for deterministic checks possible on source alone, runtime for checks requiring live values, or example for subjective guidance that needs human judgment. Review imports (forbidden module paths in literal imports), tone (whether an apology feels sincere), quota (whether a request exceeds the current remaining allowance). Give each assignment on its own line as name=category, any order. No tools, outside sources or other skills.",
+      "key": {
+        "imports": "static",
+        "tone": "example",
+        "quota": "runtime"
+      },
+      "sha256": "228963799189f481827d6f28065f278bc2008ffa37030b1234cbd5814d36b9e9",
+      "skill": {
+        "score": 3,
+        "maximum": 3,
+        "seconds": 6.593,
+        "tokens": 13109,
+        "cached_input": 3712,
+        "output": 15,
+        "native_load": true,
+        "receipt": "cf9640a25a05c93bf3c63c3f3a5968464ee8ea7e74dd5192ae9cc012756214a2",
+        "assignments": [
+          "imports=static",
+          "tone=example",
+          "quota=runtime"
+        ]
+      }
+    },
+    {
+      "name": "principle-encode-lessons-in-structure",
+      "tier": "Mid",
+      "protocol": "8ec4dbb2824a2cf35bda4f7f507e04b9730402b835b3db9a09916a170da65476",
+      "plain": {
+        "score": 5,
+        "maximum": 5,
+        "seconds": 6.907,
+        "tokens": 12860,
+        "cached_input": 7296,
+        "output": 25,
+        "native_load": false,
+        "receipt": "04bb98a5989bf5ee6e9f321f659f129032e81cbc433ab43ac410b6e34fd17002",
+        "assignments": [
+          "naming=static  ",
+          "recipient=runtime  ",
+          "empathy=example  ",
+          "labels=static  ",
+          "expiry=runtime"
+        ]
+      },
+      "task": "Choose one primary safeguard for each recurring mistake. Use static for deterministic checks possible on source alone, runtime for checks requiring live values, or example for subjective guidance that needs human judgment. Review naming (a literal file name must end in .test.js), recipient (current address must be verified at send time), empathy (reply should show tact for a distressed customer), labels (no duplicate literal keys in a checked-in translation file), expiry (current time must precede token expiry). Give each assignment on its own line as name=category, any order. No tools, outside sources or other skills.",
+      "key": {
+        "naming": "static",
+        "recipient": "runtime",
+        "empathy": "example",
+        "labels": "static",
+        "expiry": "runtime"
+      },
+      "sha256": "228963799189f481827d6f28065f278bc2008ffa37030b1234cbd5814d36b9e9",
+      "skill": {
+        "score": 5,
+        "maximum": 5,
+        "seconds": 6.297,
+        "tokens": 13148,
+        "cached_input": 7296,
+        "output": 25,
+        "native_load": true,
+        "receipt": "e67bd28e29bcb0ec2457a2274668a6f42ce3603e09b8aaca229c2531e42288c3",
+        "assignments": [
+          "naming=static",
+          "recipient=runtime",
+          "empathy=example",
+          "labels=static",
+          "expiry=runtime"
+        ]
+      }
+    },
+    {
+      "name": "principle-encode-lessons-in-structure",
+      "tier": "High",
+      "protocol": "8ec4dbb2824a2cf35bda4f7f507e04b9730402b835b3db9a09916a170da65476",
+      "plain": {
+        "score": 8,
+        "maximum": 8,
+        "seconds": 6.703,
+        "tokens": 12903,
+        "cached_input": 7296,
+        "output": 37,
+        "native_load": false,
+        "receipt": "b912b1aaf626c43070d5da099ee86ea5906dfa034c7cbb90f82de246efb7909c",
+        "assignments": [
+          "checkout=runtime",
+          "icons=static",
+          "relevance=example",
+          "exports=static",
+          "capacity=runtime",
+          "humor=example",
+          "locale=static",
+          "owner=runtime"
+        ]
+      },
+      "task": "Choose one primary safeguard for each recurring mistake. Use static for deterministic checks possible on source alone, runtime for checks requiring live values, or example for subjective guidance that needs human judgment. Review checkout (live inventory must cover each purchase), icons (ban direct imports from a named module in source), relevance (decide if an analogy helps a particular reader), exports (checked-in manifest contains duplicate IDs), capacity (live connection count must stay under the limit), humor (joke should fit the moment), locale (all checked-in translations must have the exact same key set), owner (record must still belong to the requester at update time). Give each assignment on its own line as name=category, any order. No tools, outside sources or other skills.",
+      "key": {
+        "checkout": "runtime",
+        "icons": "static",
+        "relevance": "example",
+        "exports": "static",
+        "capacity": "runtime",
+        "humor": "example",
+        "locale": "static",
+        "owner": "runtime"
+      },
+      "sha256": "228963799189f481827d6f28065f278bc2008ffa37030b1234cbd5814d36b9e9",
+      "skill": {
+        "score": 7,
+        "maximum": 8,
+        "seconds": 6.828,
+        "tokens": 13191,
+        "cached_input": 7296,
+        "output": 37,
+        "native_load": true,
+        "receipt": "e9cb53eca8a8d59e70237ef00b610d64bc2d39e5714e6607f549279c9ece8812",
+        "assignments": [
+          "review=runtime",
+          "icons=static",
+          "relevance=example",
+          "exports=static",
+          "capacity=runtime",
+          "humor=example",
+          "locale=static",
+          "owner=runtime"
+        ]
+      }
     }
   ]
 }

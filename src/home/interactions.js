@@ -3,27 +3,22 @@
   if (!home) return;
   const frames = [...home.querySelectorAll('.store-preview')];
   const display = home.querySelector('.lab-display');
-  const loader = document.getElementById('initial-loader');
-  let visible = false;
-  function updatePlayback() {
-    const ready = frames.every(img => img.complete);
-    display.toggleAttribute('data-playing', ready && visible && loader.hidden && !document.hidden);
+  const wipe = display.querySelector('.lab-wipe');
+  // The slider position is the seam: Just Prompt to its left, Optimized to its right.
+  function cut() {
+    display.style.setProperty('--cut', wipe.value + '%');
+    wipe.setAttribute('aria-valuetext', wipe.value + '% Just Prompt, ' + (100 - wipe.value) + '% Optimized');
   }
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    updatePlayback();
-  }).observe(display);
-  new MutationObserver(updatePlayback).observe(loader,{attributeFilter:['hidden']});
-  document.addEventListener('visibilitychange',updatePlayback);
+  wipe.addEventListener('input', cut);
+  cut();
   for(const frame of frames){
     const screen=frame.parentElement, status=screen.querySelector('.lab-wait');
     screen.setAttribute('aria-busy','true');
     status?.setAttribute('role','status');
     function settled(ok){
       screen.setAttribute('aria-busy','false');
-      updatePlayback();
       if(ok){ screen.setAttribute('data-ready',''); screen.removeAttribute('data-error'); }
-      else { screen.setAttribute('data-error',''); screen.removeAttribute('data-ready'); if(status) status.textContent='Preview unavailable â€” open store'; }
+      else { screen.setAttribute('data-error',''); screen.removeAttribute('data-ready'); if(status) status.textContent='Preview unavailable. Open the store below.'; }
     }
     frame.addEventListener('load',()=>settled(Boolean(frame.naturalWidth)),{once:true});
     frame.addEventListener('error',()=>settled(false),{once:true});
@@ -103,12 +98,6 @@
         history.replaceState(history.state, '', url);
       }
     }
-    const route = location.hash;
-    const group = ['#scores','#design','#frontend'].includes(route) ? '#results' : route;
-    for (const link of document.querySelectorAll('.study-switch a')) {
-      if (link.hash === group) link.setAttribute('aria-current','page');
-      else link.removeAttribute('aria-current');
-    }
   }
   // History traversal across query strings fires popstate without hashchange.
   // Let native fragment changes finish before reconciling the shell.
@@ -137,10 +126,6 @@
   }
   home.querySelector('[data-home-coach]').onclick = () =>
     go(stops.indexOf(home.querySelector('.coach-stop')));
-  stops.forEach((stop,index) => {
-    stop.querySelector('.next-stop').onclick = () => go((index+1)%stops.length);
-  });
-
   const sample = document.querySelector('.design-sample');
   const buttons = [...sample.querySelectorAll('button')];
   const images = [...sample.querySelectorAll('img')];

@@ -2,17 +2,23 @@
 
 Read [AGENTS.md](AGENTS.md) and check the branch and working tree before editing. This replaces the old action lists. The [previous handoff](https://github.com/Adhyan-25/Level-Up/blob/1c7d0255c6b3fcadd02270c78ea722028ba71d8e/HANDOFF.md) preserves the release history and recovery notes. Keep [RESEARCH_FINDINGS.md](RESEARCH_FINDINGS.md) as the detailed evidence log.
 
-## First priority for Claude Code
+## Current frontend
 
-Fix and redesign the entire frontend before further benchmarking. The existing tone is the only visual requirement. Earlier prescriptions about color, layout, typography, spacing and components are background for this redesign. The live features below describe the current release. Preserve functionality, accessibility and evidence integrity while using creative judgment throughout.
+The redesign is complete on the integration branch. The idea is a small pixel world: original display type and terrain, one large monitor with a wipe slider, a dark score table, and one block per recorded second on the race bars. The person asked only that the tone stays. Layout, color and type remain open to improvement.
 
-Inspect the live and local experience, repair problems across the main journeys, implement the redesign, test on mobile and desktop, deploy to the existing Vercel project and verify the public alias and commit. Update obsolete visual assertions without weakening functional coverage.
+- **Styles.** `src/shell/chrome.css` holds the tokens, header, phone tab bar and shared buttons. `src/shell/pages.css` holds the inner pages, `src/home/page.css` Home and `src/studies/index.css` All tests. Load order is in `entries.json`. These replaced `shell/navbar.css`, `shell/sections.css`, `shell/selection.css` and `guide/proof.css`. Remove an old rule before outranking it.
+- **Reports.** Every standalone report links `public/report.css` after its own layout styles. Six reports with their own content policy now allow same-origin styles and fonts.
+- **Original artwork.** Rebuild `level-pixel.woff2` and `terrain.svg` with the scripts in `tools/art`. The font covers basic Latin and the symbols the site uses. Add a glyph there before using a new one in a heading.
+- **Behavior.** Results tabs stay visible on every results page. Phones up to 760px use a bottom tab bar, and `--tabbar` reserves its space. The comparison moves only when someone moves the slider. Global wheel cancellation and mandatory snap stay out.
+- **Checks.** `tests/redesign-access.cjs` covers contrast, control size, names, headings and focus on 12 pages at three sizes. `store-preview`, `study-menu`, `hero-scale`, `landing-spacing`, `focused-pages` and `landing-acceptance` were updated for the new layout and keep their behavior checks.
+
+## Working rules
 
 **Conserve my Claude Code allowance.** Check whether Claude Duet and its subagents are available and how their usage counts against my limits. Whenever doing so saves Claude Code usage, use Duet directly for self-contained work and Duet subagents for independent tasks such as mobile QA, accessibility review, isolated fixes and benchmark preparation. Give each worker distinct scope and ask for a short result with evidence. Keep one integration owner and avoid repeating completed work. If limits are shared or unclear, choose the lowest-overhead approach and do not assume savings.
 
 Use Sonnet 5.6 for subagents wherever selectable, with effort matched to each task. Reserve Opus 5.6 at medium effort for genuinely difficult work that needs it. Verify model availability and disclose missing options before substituting models. Keep the runtime, model and effort fixed within each scored benchmark pair. Record Duet runs separately from Claude Code and Codex runs.
 
-## After the redesigned frontend is live
+## Next: native skill trials
 
 Resume unchecked native benchmarks in small batches on the existing subscription. Keep Claude Code measurements separate from earlier Codex trials and match the model and effort within each pair. Skip completed rules and unchanged proof. Do not buy credits, start trials, change accounts, bypass approvals or silently install a stack.
 
@@ -33,7 +39,7 @@ The last release matched ten live files against the build, including the updated
 
 ## What is already live
 
-- **Home and navigation.** Minimal ivory, ink and lime design, large centered heading, fine-pointer hover, side monitors and Coach entry. Browser-native touch and wheel scrolling across edges, header, cards and nested controls. Preserve explicit navigation, focus, pause, reduced motion and loader Skip. Keep global wheel cancellation and mandatory snap out.
+- **Home and navigation.** Browser-native touch and wheel scrolling across edges, header, cards and nested controls. Preserve explicit navigation, focus, reduced motion and loader Skip.
 - **Mascot and scenery.** Original layered SVG terrain, five reactive platforms and grounded jumps in `src/arrival`. Aligned header and visible mascot beside the wordmark across routes. Compact phone layout, green open and held hands, constrained drag and resize fixes in `src/mascot`, `src/shell` and `public/hand-*.svg`. Higgsfield rejected free generations from the workspace with zero credits. No provider asset was generated. Revisit only if access changes.
 - **[Coach](https://level-up-lab-red.vercel.app/?lab=coach#research).** The planner and typo form were removed. Nine task disclosures show relevant skills, MCP options and rules. The Task guide table in [current Coach](public/downloads/level-up-coach-current/SKILL.md) drives the page via `build.py`. Suggestions do not imply a connected tool or automatic skill activation.
 - **Downloads.** Current SHA-256 `c5a942cd3b1ba74a12f9d26adcc2f8ecdeaf6edfcdc53a7e763d97e9fef8af2e`. If changed, update `src/home/page.html` and `tests/coach-installer.ps1` together. Preserve [archived v3](public/downloads/level-up-coach/SKILL.md) at `7da3bbf2bb9e45cf97108ca656b0977b79fe7e40d6355d10695a191fd62a73e2` and its frozen evidence.

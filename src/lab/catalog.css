@@ -59,12 +59,10 @@
 #readingList a{font-size:18px;letter-spacing:-.02em;font-weight:630}
 .labJump{display:block;font-weight:600;font-size:15px;padding:12px 0;width:fit-content}
 @media(max-width:1180px){
- .head:has(> #demo-tour) nav,.head nav{gap:clamp(9px,1.45vw,16px)}
  .catalogFilters{grid-template-columns:repeat(4,minmax(0,1fr))}.catalogFilters label:first-child{grid-column:1/-1}
 }
 @media(max-width:905px){
  .labSplit{grid-template-columns:minmax(0,1fr)}
- .head nav{gap:7px}
 }
 @media(max-width:690px){
  .catalogFilters,#readingList{grid-template-columns:1fr 1fr}
@@ -78,12 +76,8 @@
  #research summary{padding:12px 4px}
  .catalogDetails{padding-inline:10px}
  .labLinks{gap:6px 10px}
- .head nav a{font-size:clamp(12px,3.25vw,14px)}
- .head nav{gap:3px}
 }
 @media(max-width:375px){
- .head nav{display:grid;grid-template-columns:repeat(3,1fr);gap:1px}
- .head nav a{justify-content:center;min-height:36px}
  .orderForm{grid-template-columns:minmax(0,1fr)}
  .catalogFilters{grid-template-columns:minmax(0,1fr)}
 }

@@ -27,7 +27,13 @@ const url = process.argv[2] || pathToFileURL(path.resolve(__dirname,'../dist/ind
       await page.waitForFunction(() =>
         parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-height')) === document.querySelector('body > header').offsetHeight &&
         window.scrollY === 0);
-      await page.waitForFunction(() => Math.abs(document.querySelector('#home > .intro').getBoundingClientRect().bottom - innerHeight) < 2);
+      // The first screen fills the space between the header and the phone tab bar, with the comparison fully visible.
+      const first = await page.evaluate(() => {
+        const nav = document.querySelector('header nav');
+        const floor = getComputedStyle(nav).position === 'fixed' ? nav.getBoundingClientRect().top : innerHeight;
+        return {floor, hero:document.querySelector('#home > .intro').getBoundingClientRect().bottom, links:document.querySelector('.lab-caption').getBoundingClientRect().bottom};
+      });
+      assert(first.hero >= first.floor - 2 && first.links <= first.floor, JSON.stringify({width,...first}));
       const stops = page.locator('#home > .home-stop');
       assert.deepEqual(await stops.evaluateAll(nodes => nodes.map(n=>n.querySelector('h1,h2').id)),
         ['', 'skills-heading', 'front-heading', 'back-heading','coach-heading']);
@@ -35,7 +41,9 @@ const url = process.argv[2] || pathToFileURL(path.resolve(__dirname,'../dist/ind
         const stop = stops.nth(index);
         await stop.evaluate(el=>el.scrollIntoView({behavior:'instant',block:'start'}));
         const gap = await stop.evaluate(el=>el.getBoundingClientRect().top-document.querySelector('body > header').offsetHeight);
-        assert(Math.abs(gap)<2, 'Header obscures chapter ' + index + ' at ' + width + ' gap ' + gap);
+        // A short last chapter stops at the end of the page, below the header.
+        const end = await page.evaluate(() => innerHeight + scrollY >= document.documentElement.scrollHeight - 1);
+        assert(Math.abs(gap)<2 || (index===4 && end && gap>0), 'Header obscures chapter ' + index + ' at ' + width + ' gap ' + gap);
         if(index===2) {
           await stop.locator('.preview-choices button').first().click();
           assert.match(await stop.locator('.sample-label').innerText(), /17\/18/);
@@ -52,7 +60,7 @@ const url = process.argv[2] || pathToFileURL(path.resolve(__dirname,'../dist/ind
       }
     }
     await page.evaluate(() => location.hash = 'home');
-    await page.locator('.lab-actions a').click();
+    await page.locator('.lab-compare').click();
     await route('viewer');
     const back = page.frameLocator('#viewer iframe').locator('a[href="../index.html#home"]');
     await back.waitFor();

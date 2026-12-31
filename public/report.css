@@ -1,0 +1,24 @@
+/* Shared look for every standalone report. Linked after each report's own layout styles. */
+@font-face{font-family:Space;src:url(vendor/space-grotesk.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Pixel;src:url(vendor/level-pixel.woff2) format("woff2");font-display:swap}
+:root{
+  color-scheme:light;accent-color:#3f5f12;
+  --paper:#f8f9ef;--ink:#1e231a;--soft:#4f584a;--muted:#4f584a;--line:#d3d8c3;--rule:#d3d8c3;--box:#e6f0cf;
+  --lime:#c1f44d;--green:#c1f44d;--violet:#3f5f12;--mono:ui-monospace,Consolas,monospace;
+  background:#f8f9ef;color:#1e231a
+}
+html body{background:#f8f9ef;color:#1e231a}
+body h1:not(#_){font-family:Pixel,Space,system-ui;font-weight:400;font-size:clamp(32px,5.4vw,66px);line-height:1.04;letter-spacing:0;text-wrap:balance;overflow-wrap:break-word}
+body :is(h2,h3){font-family:Space,system-ui;font-weight:700;letter-spacing:-.025em}
+body h2{font-size:clamp(23px,3vw,34px);line-height:1.14}
+body a{color:inherit;text-decoration-thickness:2px;text-decoration-color:#8fbc28;text-underline-offset:5px}
+body a:hover{color:#3f5f12;background:none;text-decoration-color:currentColor}
+body :is(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #3f5f12;outline-offset:3px}
+body mark{padding:0 .14em;background:#c1f44d;color:#1e231a}
+body>header,main>header:first-child,body>nav{border-color:#1e231a;font-family:Space,system-ui;font-weight:700;font-size:15px;letter-spacing:0;text-transform:none}
+body .kicker{font-family:Space,system-ui;font-weight:700;letter-spacing:0;text-transform:none;color:#4f584a}
+body :is(aside,details,pre,blockquote,input,select,button,.download,.row,article,section){border-radius:0}
+body summary{min-height:44px;font-family:Space,system-ui;font-weight:700}
+body thead{color:#1e231a}
+body :is(td,th){border-color:#d3d8c3}
+@media print{body{background:#fff}}

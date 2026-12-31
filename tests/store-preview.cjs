@@ -2,47 +2,50 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const url=process.argv[2]||require('node:url').pathToFileURL(require('node:path').resolve(__dirname,'../dist/index.html')).href;
 
+// One monitor holds both stores. The slider moves the seam between them.
 (async()=>{
   const browser=await chromium.launch({channel:'chrome'});
   try {
-    for(const width of [1366,390]){
-      const page=await browser.newPage({viewport:{width,height:844},isMobile:width===390,hasTouch:width===390});
+    await Promise.all([1366,390].map(async width=>{
+      const touch=width===390;
+      const page=await browser.newPage({viewport:{width,height:844},isMobile:touch,hasTouch:touch});
+      page.setDefaultTimeout(8000);
       await page.goto(url);
       await page.waitForSelector('#initial-loader',{state:'hidden'});
-      await page.waitForSelector('#home .lab-display[data-playing]');
-      const images=page.locator('#home .store-preview');
-      const inspect=()=>images.evaluateAll(nodes=>nodes.map(img=>{
-        const preview=img.getBoundingClientRect();
-        const screen=img.parentElement;
-        const distance=preview.height-screen.clientHeight;
-        const shift=screen.getBoundingClientRect().top+screen.clientTop-preview.top;
-        return {distance,shift,progress:shift/distance,state:getComputedStyle(img).animationPlayState};
-      }));
-      const start=await inspect();
-      await page.waitForTimeout(1850);
-      const moving=await inspect();
-      assert.equal(moving.length,2);
-      for(const [i,item] of moving.entries()){
-        assert(item.distance>50 && item.shift>start[i].shift+2);
-        assert.equal(item.state,'running');
-      }
-      assert(Math.abs(moving[0].progress-moving[1].progress)<.01);
-      for(const [ms,progress] of [[8000,1],[16000,0],[20000,.5]]){
-        await images.evaluateAll((nodes,ms)=>nodes.forEach(img=>{
-          img.getAnimations()[0].currentTime=ms;
-        }),ms);
-        for(const item of await inspect())assert(Math.abs(item.progress-progress)<.05);
-      }
-      await page.locator('#home .story').first().evaluate(el=>el.scrollIntoView({behavior:'instant'}));
-      await page.waitForFunction(()=>!document.querySelector('.lab-display').hasAttribute('data-playing'));
-      for(const item of await inspect())assert.equal(item.state,'paused');
+      const wipe=page.getByRole('slider',{name:'Wipe between Just Prompt and Optimized'});
+      const box=await wipe.boundingBox();
+      const seam=()=>page.evaluate(()=>{
+        const screens=[...document.querySelectorAll('#home .lab-screen')],d=document.querySelector('.lab-display').getBoundingClientRect();
+        const at=x=>document.elementsFromPoint(d.left+d.width*x,d.top+d.height/2).map(e=>e.closest('.lab-screen')).find(Boolean);
+        return {left:screens.indexOf(at(.1)),right:screens.indexOf(at(.9)),handle:(document.querySelector('.lab-handle').getBoundingClientRect().left+document.querySelector('.lab-handle').getBoundingClientRect().right)/2-d.left,width:d.width};
+      });
+      let s=await seam();
+      assert.equal(await wipe.inputValue(),'50');
+      assert.deepEqual([s.left,s.right],[0,1],'Just Prompt sits left of the seam, Optimized right');
+      assert(Math.abs(s.handle-s.width/2)<4,JSON.stringify(s));
+      await wipe.focus();
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await wipe.inputValue(),'51');
+      await page.keyboard.press('End');
+      s=await seam();assert.deepEqual([s.left,s.right],[0,0]);
+      assert.equal(await wipe.getAttribute('aria-valuetext'),'100% Just Prompt, 0% Optimized');
       await page.keyboard.press('Home');
-      await page.waitForSelector('#home .lab-display[data-playing]');
-      for(const item of await inspect())assert.equal(item.state,'running');
-      await page.emulateMedia({reducedMotion:'reduce'});
-      for(const item of await inspect())assert(Math.abs(item.shift)<1);
-      console.log(width,'both previews move, reverse, loop, pause, resume and respect reduced motion');
+      s=await seam();assert.deepEqual([s.left,s.right],[1,1]);
+      if(touch){
+        await page.touchscreen.tap(box.x+box.width*.7,box.y+box.height/2);
+      }else{
+        await page.mouse.move(box.x+4,box.y+box.height/2);await page.mouse.down();
+        await page.mouse.move(box.x+box.width*.7,box.y+box.height/2,{steps:5});await page.mouse.up();
+      }
+      const value=Number(await wipe.inputValue());
+      assert(value>63&&value<77,'pointer moved the seam to '+value);
+      s=await seam();assert.deepEqual([s.left,s.right],[0,1]);
+      assert.equal(await wipe.evaluate(el=>getComputedStyle(el).touchAction),'pan-y','vertical swipes keep scrolling the page');
+      assert.equal(await page.locator('#home .store-preview').evaluateAll(n=>n.flatMap(i=>i.getAnimations()).length),0,'previews hold still');
+      const links=page.locator('#home .lab-caption a');
+      assert.equal(await links.count(),3);
+      console.log(width,'wipe works by keyboard and '+(touch?'touch':'mouse')+', labels match sides');
       await page.close();
-    }
+    }));
   } finally {await browser.close()}
-})();
+})().catch(e=>{console.error(e);process.exitCode=1});

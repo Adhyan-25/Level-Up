@@ -79,7 +79,7 @@ async function browserPage(b,{width=1280,reducedMotion='no-preference',gate,abor
   return {p,c};
 }
 async function landing(p,name){
-  const labels=await p.locator('#home .lab-result > span:first-child').allTextContents();
+  const labels=await p.locator('#home .lab-result').allTextContents();
   const links=await p.locator('#home .lab-screen-link').evaluateAll(nodes=>nodes.map(n=>[n.getAttribute('href'),n.getAttribute('aria-label')]));
   const kicker=await p.locator('#home .lab-kicker span').first().textContent();
   check(name+' monitor labels',()=>assert.deepEqual(labels.map(s=>s.trim()),['Just Prompt','Optimized']));

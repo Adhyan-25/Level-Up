@@ -3,65 +3,52 @@
     <div class="pitch">
       <h1>Vibecode <span>better</span></h1>
       <p>See what changes with skills and <button type="button" data-home-coach>Coach</button>.</p>
-      <div class="starts"><a class="play" href="#results">See results →</a><a href="#studies">All tests →</a></div>
+      <div class="starts"><a class="play" href="#results">See results</a><a href="#studies">All tests</a></div>
     </div>
-    <div class="lab-art" aria-label="FORMA C1 camera store comparison">
-      <div class="lab-kicker"><span>Same prompt, two builds</span><span>FORMA C1</span></div>
-      <div class="lab-display">
-        <a class="lab-monitor lab-screen-link" href="forma/plain/index.html" aria-label="Open Just Prompt store">
-          <div class="lab-bezel">
-            <div class="lab-screen">
-              <span class="lab-wait">Opening recorded preview</span>
-              <img class="store-preview" src="forma/plain.webp" alt="Prompt alone camera store preview">
-            </div>
-            <div class="lab-monitor-buttons" aria-hidden="true"><i></i><b></b><b></b></div>
+    <div class="lab-art" role="group" aria-label="FORMA C1 camera store comparison">
+      <div class="lab-kicker"><span>Same prompt, two builds</span></div>
+      <div class="lab-bezel">
+        <div class="lab-display">
+          <div class="lab-screen">
+            <span class="lab-wait">Opening recorded preview</span>
+            <img class="store-preview" src="forma/plain.webp" width="700" height="1220" alt="Prompt alone camera store preview">
           </div>
-          <div class="lab-stand" aria-hidden="true"></div>
-          <div class="lab-keyboard" aria-hidden="true"></div>
-          <div class="lab-result"><span>Just Prompt</span><span aria-hidden="true">↗</span></div>
-        </a>
-        <a class="lab-monitor lab-with-guidance lab-screen-link" href="forma/everything/index.html" aria-label="Open Optimized store">
-          <div class="lab-bezel">
-            <div class="lab-screen">
-              <span class="lab-wait">Opening recorded preview</span>
-              <img class="store-preview" src="forma/everything.webp" alt="Tools + guidance camera store preview">
-            </div>
-            <div class="lab-monitor-buttons" aria-hidden="true"><i></i><b></b><b></b></div>
+          <div class="lab-screen lab-guided">
+            <span class="lab-wait">Opening recorded preview</span>
+            <img class="store-preview" src="forma/everything.webp" width="700" height="1031" alt="Tools + guidance camera store preview">
           </div>
-          <div class="lab-stand" aria-hidden="true"></div>
-          <div class="lab-keyboard" aria-hidden="true"></div>
-          <div class="lab-result"><span>Optimized</span><span aria-hidden="true">↗</span></div>
-        </a>
+          <span class="lab-handle" aria-hidden="true"></span>
+          <input class="lab-wipe" type="range" min="0" max="100" value="50" aria-label="Wipe between Just Prompt and Optimized">
+        </div>
       </div>
+      <div class="lab-stand" aria-hidden="true"></div>
       <div class="lab-caption">
-        <div class="lab-actions"><a href="forma/index.html">Slide to compare <svg class="home-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+        <a class="lab-screen-link" href="forma/plain/index.html" aria-label="Open Just Prompt store"><span class="lab-result">Just Prompt</span></a>
+        <a class="lab-compare" href="forma/index.html">Full comparison</a>
+        <a class="lab-screen-link lab-with-guidance" href="forma/everything/index.html" aria-label="Open Optimized store"><span class="lab-result">Optimized</span></a>
       </div>
     </div>
-    <button class="next-stop" type="button">Explore skills <span>↓</span></button>
   </div>
-  <section class="home-stop story" aria-labelledby="skills-heading">
+  <section class="home-stop story skills-stop" aria-labelledby="skills-heading">
     <div class="story-copy">
-      <span class="story-tag">01 / Skills</span>
       <h2 id="skills-heading">Give your AI a skill.</h2>
       <p>A skill is a set of instructions your AI can reuse. Five of eight improved the score here.</p>
-      <a href="#research" data-goto="catalog">Browse skills →</a>
+      <a href="#research" data-goto="catalog">Browse skills</a>
     </div>
     <div class="story-visual skill-sample">
-      <div class="sample-label">Design checks passed <span>Two runs</span></div>
-      <div class="plain-score">Prompt alone <strong>54/60</strong></div>
-      <button data-trial="127">Impeccable <strong>60/60</strong></button>
-      <button data-trial="100">UI UX Pro Max <strong>58/60</strong></button>
-      <button data-trial="12">Frontend Design <strong>53/60</strong></button>
-      <a href="#scores">All eight scores →</a>
+      <div class="sample-label"><span>Design checks passed</span><span>Two runs</span></div>
+      <button data-trial="127"><span>Impeccable</span><strong>60/60</strong></button>
+      <button data-trial="100"><span>UI UX Pro Max</span><strong>58/60</strong></button>
+      <div class="plain-score"><span>Prompt alone</span><strong>54/60</strong></div>
+      <button data-trial="12"><span>Frontend Design</span><strong>53/60</strong></button>
+      <a href="#scores">All eight scores</a>
     </div>
-    <button class="next-stop" type="button">Frontend <span>↓</span></button>
   </section>
-  <section class="home-stop story" aria-labelledby="front-heading">
+  <section class="home-stop story front-stop" aria-labelledby="front-heading">
     <div class="story-copy">
-      <span class="story-tag">02 / Frontend</span>
       <h2 id="front-heading">See the redesign.</h2>
       <p>In one test, Impeccable passed one more check in 8 fewer seconds, using 3,332 extra tokens.</p>
-      <a href="#design">Try both designs →</a>
+      <a href="#design">Try both designs</a>
     </div>
     <div class="story-visual design-sample">
       <div class="preview-choices" role="group" aria-label="Workshop design">
@@ -73,35 +60,32 @@
       </div>
       <div class="sample-label" aria-live="polite"><strong>18/18 checks</strong><span>46.94 s</span><span>10,698 tokens</span></div>
     </div>
-    <button class="next-stop" type="button">Backend <span>↓</span></button>
   </section>
-  <section class="home-stop story" aria-labelledby="back-heading">
+  <section class="home-stop story back-stop" aria-labelledby="back-heading">
     <div class="story-copy">
-      <span class="story-tag">03 / Backend</span>
       <h2 id="back-heading">Same fix. Less time.</h2>
       <p>Both booking fixes passed 35/35 checks. Writing tests first used 931 more tokens.</p>
-      <a href="#backend">See the code →</a>
+      <a href="#backend">See the code</a>
     </div>
     <div class="story-visual time-sample">
-      <div class="sample-label">Time without review waits <span>One run</span></div>
-      <div class="time-row">Prompt alone <strong>55.25 s</strong></div>
+      <div class="sample-label"><span>Time without review waits</span><span>One run</span></div>
+      <div class="time-row"><span>Prompt alone</span><strong>55.25 s</strong></div>
       <div class="time-bar"><i></i></div>
-      <div class="time-row">Test-first guidance <strong>29.83 s</strong></div>
+      <div class="time-row"><span>Test-first guidance</span><strong>29.83 s</strong></div>
       <div class="time-bar guided"><i></i></div>
+      <p class="time-key">One block is one second.</p>
     </div>
-    <button class="next-stop" type="button">Coach <span>↓</span></button>
   </section>
   <section class="home-stop story coach-stop" aria-labelledby="coach-heading">
     <div class="story-copy">
-      <span class="story-tag">04 / Coach</span>
       <h2 id="coach-heading">Level Up Coach</h2>
       <p>Coach turns your request into a plan, picks relevant tools and checks the result.</p>
-      <a href="downloads/level-up-coach-current/SKILL.md" download="SKILL.md">Download Coach <span aria-hidden="true">↓</span></a>
+      <a href="downloads/level-up-coach-current/SKILL.md" download="SKILL.md">Download Coach</a>
     </div>
     <div class="story-visual coach-kit">
       <h3>One file for your project</h3>
       <p>Save <code>SKILL.md</code> in <code>.agents/skills/level-up-coach/</code> and start a new Codex session with <code>$level-up-coach</code>.</p>
-      <a href="#playbook">Read the skill and setup guide →</a>
+      <a href="#playbook">Read the skill and setup guide</a>
       <details class="coach-command">
         <summary>Install with PowerShell</summary>
         <p>Review the command first. It verifies the download and keeps any existing Coach file.</p>
@@ -125,32 +109,36 @@
 }</code></pre>
       </details>
     </div>
-    <button class="next-stop" type="button">Back to top <span>↑</span></button>
   </section>
 </section>
 <section class="page" id="studies" aria-label="All tests">
-  <section class="landing-band" aria-labelledby="studies-title">
-    <div class="landing-lead">
-      <h2 id="studies-title">All tests</h2>
-      <a href="research/skill-checks.zip" download>Download test results (ZIP)</a>
-    </div>
+  <div class="intro"><div><h1 id="studies-title">All tests</h1><p>Open any study to try it and read its limits.</p></div>
+    <a href="research/skill-checks.zip" download>Download test results (ZIP)</a></div>
+  <section class="landing-band" aria-labelledby="group-design"><h2 id="group-design">Design</h2>
     <div class="landing-grid">
-      <a class="landing-card" href="research/benchmarks/index.html"><span class="eyeline">BENCHMARKS</span><h3>Prompts and coding stacks</h3><span class="landing-arrow" aria-hidden="true"><svg class="home-arrow" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
-      <a class="landing-card" href="#backend"><span class="eyeline">CODE</span><h3>Fix a booking bug</h3><span class="landing-arrow">→</span></a>
-      <a class="landing-card" href="#workflow"><span class="eyeline">TIME</span><h3>Fix a broken filter</h3><span class="landing-arrow">→</span></a>
-      <a class="landing-card" href="#design"><span class="eyeline">DESIGN</span><h3>Compare five designs</h3><span class="landing-arrow">→</span></a>
-      <a class="landing-card" href="#frontend"><span class="eyeline">DESIGN</span><h3>Apple Design</h3><span class="landing-arrow">→</span></a>
-      <a class="landing-card" href="#scores"><span class="eyeline">SCORES</span><h3>All eight skills</h3><span class="landing-arrow">→</span></a>
-
-      <a class="landing-card" href="#results"><span class="eyeline">FRONTEND</span><h3>8 skills, 2 designs each</h3><span class="landing-arrow" aria-hidden="true"><svg class="home-arrow" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
-      <a class="landing-card" href="research/hard-backend-study/index.html"><span class="eyeline">BACKEND</span><h3>Backend reliability</h3><span class="landing-arrow" aria-hidden="true"><svg class="home-arrow" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
-      <a class="landing-card" href="research/workflow-matrix-study/index.html"><span class="eyeline">WORKFLOW</span><h3>Compare agent workflows</h3><span class="landing-arrow" aria-hidden="true"><svg class="home-arrow" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
-      <a class="landing-card" href="research/coach-local/index.html"><span class="eyeline">COACH</span><h3>Theatre tickets</h3><span class="landing-arrow" aria-hidden="true"><svg class="home-arrow" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
-      <a class="landing-card" href="research/runtime-local/index.html"><span class="eyeline">PERFORMANCE</span><h3>Speed and memory</h3><span class="landing-arrow" aria-hidden="true"><svg class="home-arrow" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
-      <a class="landing-card" href="research/compression-local/index.html"><span class="eyeline">CONTEXT</span><h3>Shorter build logs</h3><span class="landing-arrow" aria-hidden="true"><svg class="home-arrow" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
-      <a class="landing-card" href="research/review-local/index.html"><span class="eyeline">CODE REVIEW</span><h3>Spot the mistakes</h3><span class="landing-arrow" aria-hidden="true"><svg class="home-arrow" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
-      <a class="landing-card" href="research/motion-local/index.html"><span class="eyeline">MOTION</span><h3>Test the gestures</h3><span class="landing-arrow" aria-hidden="true"><svg class="home-arrow" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
-      <a class="landing-card" href="research/upstream/index.html"><span class="eyeline">CATALOG</span><h3>13 more projects</h3><span class="landing-arrow" aria-hidden="true"><svg class="home-arrow" focusable="false" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+      <a class="landing-card" href="#results"><h3>8 skills, 2 designs each</h3><span class="eyeline">Frontend</span></a>
+      <a class="landing-card" href="#scores"><h3>All eight skills</h3><span class="eyeline">Scores</span></a>
+      <a class="landing-card" href="#design"><h3>Compare five designs</h3><span class="eyeline">Design</span></a>
+      <a class="landing-card" href="#frontend"><h3>Apple Design</h3><span class="eyeline">Design</span></a>
+      <a class="landing-card" href="research/motion-local/index.html"><h3>Test the gestures</h3><span class="eyeline">Motion</span></a>
+    </div>
+  </section>
+  <section class="landing-band" aria-labelledby="group-code"><h2 id="group-code">Code</h2>
+    <div class="landing-grid">
+      <a class="landing-card" href="#backend"><h3>Fix a booking bug</h3><span class="eyeline">Code</span></a>
+      <a class="landing-card" href="#workflow"><h3>Fix a broken filter</h3><span class="eyeline">Time</span></a>
+      <a class="landing-card" href="research/hard-backend-study/index.html"><h3>Backend reliability</h3><span class="eyeline">Backend</span></a>
+      <a class="landing-card" href="research/review-local/index.html"><h3>Spot the mistakes</h3><span class="eyeline">Code review</span></a>
+      <a class="landing-card" href="research/runtime-local/index.html"><h3>Speed and memory</h3><span class="eyeline">Performance</span></a>
+    </div>
+  </section>
+  <section class="landing-band" aria-labelledby="group-agents"><h2 id="group-agents">Agents and prompts</h2>
+    <div class="landing-grid">
+      <a class="landing-card" href="research/benchmarks/index.html"><h3>Prompts and coding stacks</h3><span class="eyeline">Benchmarks</span></a>
+      <a class="landing-card" href="research/workflow-matrix-study/index.html"><h3>Compare agent workflows</h3><span class="eyeline">Workflow</span></a>
+      <a class="landing-card" href="research/coach-local/index.html"><h3>Theatre tickets</h3><span class="eyeline">Coach</span></a>
+      <a class="landing-card" href="research/compression-local/index.html"><h3>Shorter build logs</h3><span class="eyeline">Context</span></a>
+      <a class="landing-card" href="research/upstream/index.html"><h3>13 more projects</h3><span class="eyeline">Catalog</span></a>
     </div>
   </section>
 <nav class="more-tests" aria-label="More comparisons"><strong>More tests</strong><a href="research/async-workshops.html">Async workshop study</a><a href="research/keywords.html">Prompt field guide</a><a href="research/context-migration.html">Context migration</a><button type="button" data-open="shipping">Shipping rules</button><button type="button" data-open="pdf">PDF search</button><button type="button" data-open="reading">Sources</button></nav>

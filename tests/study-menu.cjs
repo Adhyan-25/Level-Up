@@ -14,19 +14,28 @@ const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path
   const results=p.locator('header nav a[href="#results"]');
   await results.click();
   await p.waitForSelector('#results h1');
-  const menu=p.locator('#study-menu');
-  assert(await menu.isHidden());
-  await results.click();
+  // Every results page keeps the same tabs, and exactly one tab marks where you are.
+  const menu=p.locator('#study-menu'),current=menu.locator('[aria-current=page]');
   await menu.waitFor();
-  await menu.locator('[href="#backend"]').click();
-  await p.waitForSelector('#backend h1');
-  assert(await menu.isHidden());
-  await results.press('Enter');
-  await menu.waitFor();
-  await p.keyboard.press('Escape');
-  assert(await menu.isHidden());
+  assert.equal(await current.getAttribute('href'),'#results');
+  for(const [tab,page] of [['#backend','#backend'],['#workflow','#workflow'],['#scores','#scores'],['#studies','#studies']]){
+    await menu.locator('[href="'+tab+'"]').click();
+    await p.waitForSelector(page+' h1');
+    assert(await menu.isVisible());
+    assert.equal(await current.count(),1);
+    assert.equal(await current.getAttribute('href'),tab);
+  }
+  await p.evaluate(()=>location.hash='design');
+  await p.waitForSelector('#design h1');
+  assert.equal(await current.getAttribute('href'),'#studies');
+  await menu.locator('[href="#results"]').focus();
+  await p.keyboard.press('Enter');
+  await p.waitForSelector('#results h1');
+  const boxes=await menu.locator('a').evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return [r.left,r.right,r.height]}));
+  assert(boxes.every(([l,r,h])=>l>=0&&r<=width&&h>=44),'tabs fit and stay tappable '+JSON.stringify(boxes));
   await p.click('#open-tips');
   await p.waitForSelector('#research[data-current=tips]');
+  assert(await menu.isHidden());
   assert.equal(await p.locator('.labTabs,#prompt-task,#send-plan,#stack-list').count(),0);
   assert.deepEqual(await p.locator('#prompt-comparison h2 strong').allTextContents(),['5/10','10/10']);
   await p.click('#prompt-comparison summary');
@@ -38,11 +47,13 @@ const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path
   assert.equal(await p.locator('#catalogList details').count(),8);
   await p.click('#open-coach');
   await p.waitForSelector('#research[data-current=coach]');
-  const gap=await p.evaluate(()=>{
-    const r=document.querySelector('#research .intro>div').getBoundingClientRect();
-    return r.bottom+r.top-innerHeight-document.querySelector('header').getBoundingClientRect().bottom;
+  const coach=await p.evaluate(()=>{
+    const header=document.querySelector('header').getBoundingClientRect().bottom,nav=document.querySelector('header nav');
+    const floor=getComputedStyle(nav).position==='fixed'?nav.getBoundingClientRect().top:innerHeight;
+    const h=document.querySelector('#research h1').getBoundingClientRect(),a=document.querySelector('.coachLinks a').getBoundingClientRect();
+    return {header,floor,h:h.top,a:a.bottom};
   });
-  assert(Math.abs(gap)<5,'vertical centering '+gap);
+  assert(coach.h>=coach.header&&coach.a<=coach.floor,'heading and download on the first screen '+JSON.stringify(coach));
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
   assert.deepEqual(errors,[]);
   console.log('Study menu and evidence controls passed',width);

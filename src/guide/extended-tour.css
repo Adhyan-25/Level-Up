@@ -9,8 +9,6 @@
   content:"";width:0;height:0;border:6px solid transparent;
   border-right:0;border-left:9px solid currentColor
 }
-.head:has(> #demo-tour) nav {margin-inline:auto;gap:clamp(16px,2.1vw,32px)}
-.head:has(> #demo-tour) {gap:14px}
 #design .intro #demo-tour {margin-top:14px}
 .tour-running #demo-tour {visibility:hidden}
 .tour-running {padding-bottom:175px}

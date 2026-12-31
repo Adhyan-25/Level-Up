@@ -3,7 +3,7 @@
       caption:['Evidence','Entries'],
       rows:Array.from(by('catEvidence').options).slice(1).map(o=>[
         o.textContent, String(o.dataset.count),false,o.value
-      ]),action:'Search the library',focus:'catSearch'
+      ]),focus:'catSearch'
     },
     shipping:{
       caption:['Shipping rules','Orders correct'],
@@ -48,6 +48,7 @@
       }
       board.append(row);
     }
+    if(!panel.action)return;
     const action=node('button',panel.action+' ↓','proof-action');
     action.type='button';
     action.addEventListener('click',()=>showTool(active));

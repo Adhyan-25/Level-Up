@@ -50,16 +50,15 @@
     "mascot/sprite.css",
     "arrival/recovery.css",
     "shell/theme.css",
-    "home/page.css",
-    "home/coach.css",
     "results/page.css",
     "arrival/loader.css",
-    "shell/navbar.css",
     "shell/wordmark.css",
-    "shell/selection.css",
     "guide/terms.css",
-    "guide/proof.css",
-    "shell/sections.css"
+    "shell/chrome.css",
+    "shell/pages.css",
+    "home/page.css",
+    "home/coach.css",
+    "studies/index.css"
   ],
   "arrival.js": [
     "arrival/enter.js",

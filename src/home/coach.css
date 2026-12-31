@@ -1,33 +1,26 @@
 #home .coach-kit{min-width:0;max-width:32rem;justify-self:center;letter-spacing:normal}
 #home .coach-kit h3{font:700 clamp(24px,3vw,42px)/1.1 Space,system-ui;letter-spacing:-.045em;margin:0}
-#home .coach-kit p{margin:12px 0;color:var(--soft);font:400 clamp(16px,1.4vw,20px)/1.5 system-ui}
+#home .coach-kit p{margin:12px 0;color:var(--ink);font:400 clamp(16px,1.4vw,20px)/1.5 system-ui}
 #home .coach-kit code{font:500 .9em/1.5 var(--mono);overflow-wrap:anywhere}
 #home .coach-stop a[download]{gap:12px}
 #home .coach-kit :is(a,button,summary){font:650 16px/1.35 system-ui;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
 #home .coach-kit :is(a,button,summary):hover{color:#34580a}
-#home .coach-command{border:0;margin:8px 0 0;border-top:1px solid var(--line);padding:0}
+#home .coach-command{border:0;margin:8px 0 0;border-top:2px solid var(--ink);padding:0}
 #home .coach-command summary{display:list-item;line-height:44px;width:fit-content;scroll-margin-block:10px;padding:0;background:none}
 #home .coach-command p{font-size:15px;margin:0 0 8px}
-#home .coach-command button{border:2px solid var(--ink);border-radius:6px;padding:6px 12px;background:var(--lime)}
+#home .coach-command button{min-height:44px;margin:6px 3px 12px}
 #home .coach-command button[hidden]{display:none}
 #home .coach-copy-status{font:500 14px/1.4 system-ui}
 #home .coach-command pre{white-space:pre-wrap;border:0;background:none;padding:0;margin:10px 0 0}
 #home #coach-install-command{
   display:block;max-height:clamp(112px,23svh,240px);overflow:auto;
-  padding:12px;font-size:13px;color:var(--ink);background:#eef0e6;
+  padding:12px;font-size:13px;color:var(--ink);background:#fff;
   white-space:pre-wrap;user-select:text
 }
 #home #coach-install-command:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-#home .coach-stop:has(.coach-command[open]) :is(.story-copy,.story-visual){animation:none}
 @media(max-height:600px),(max-width:460px){
   #home .coach-kit h3{font-size:22px}
   #home .coach-kit p{font-size:15px;margin-block:6px}
   #home .coach-kit :is(a,button,summary){font-size:14px}
   #home .coach-command{margin-top:0}
 }
-
-#home .pitch [data-home-coach]{
-  color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;
-  padding:0;border:0;background:transparent;cursor:pointer
-}
-#home .pitch [data-home-coach]:hover{background:var(--lime)}

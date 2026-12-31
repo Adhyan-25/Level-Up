@@ -24,7 +24,7 @@
     };
     function geometry(){
       const lane=track.getBoundingClientRect(),head=bar.getBoundingClientRect();
-      const width=document.documentElement.clientWidth, bottom=innerHeight;
+      const width=document.documentElement.clientWidth, bottom=innerHeight-(getComputedStyle(nav).position==='fixed'?nav.offsetHeight:0);
       const bounds={left:hw+2,right:width-hw-2,top:height+2,bottom:bottom-2};
       const blocked=[];
       // Work in feet coordinates. A full actor may not touch an expanded content box.
@@ -50,7 +50,7 @@
         range.selectNodeContents(title.firstChild);
         const word=range.getBoundingClientRect(),box=title.getBoundingClientRect();
         blockHero({left:word.left,right:word.right,width:word.width,top:box.top,bottom:box.bottom});
-        hero.querySelectorAll('.pitch p,.pitch a,.lab-screen-link,.lab-kicker span,.lab-caption a,.next-stop').forEach(el=>{
+        hero.querySelectorAll('.pitch p,.pitch a,.lab-kicker span,.lab-bezel,.lab-caption').forEach(el=>{
           if(visible(el))blockHero(el.getBoundingClientRect());
         });
       }

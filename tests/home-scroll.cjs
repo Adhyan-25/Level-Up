@@ -14,8 +14,9 @@ async function verify(browser,width,height,mobile) {
   await page.waitForSelector('#initial-loader',{state:'hidden'});
   const client = await page.context().newCDPSession(page);
   async function swipe(direction) {
+    // Start on the chapter, not the draggable mascot in short landscape view.
     const send = (type,y) => client.send('Input.dispatchTouchEvent',{
-      type,touchPoints:y == null ? [] : [{x:width*.68,y}]
+      type,touchPoints:y == null ? [] : [{x:width/2,y}]
     });
     const start = height*(direction>0?.76:.38);
     await send('touchStart',start);
@@ -26,7 +27,7 @@ async function verify(browser,width,height,mobile) {
     await page.waitForFunction(expected => {
       const top = document.querySelector('body > header').getBoundingClientRect().bottom;
       const stops = [...document.querySelectorAll('#home .home-stop')];
-      return stops.length === 4 && stops.every((stop,i) => {
+      return stops.length === 5 && stops.every((stop,i) => {
         const r = stop.getBoundingClientRect();
         const visible = Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,top));
         return i === expected ? Math.abs(visible-(innerHeight-top))<1 &&
@@ -44,7 +45,7 @@ async function verify(browser,width,height,mobile) {
   }
   await settled(0);
   let previous=0;
-  for(const i of [1,2,3,2,1,0]){
+  for(const i of [1,2,3,4,3,2,1,0]){
     const direction = i-previous;
     previous=i;
     if (mobile) await swipe(direction);
@@ -65,7 +66,7 @@ async function verify(browser,width,height,mobile) {
   await page.waitForSelector('#results h1');
   assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollSnapType),'none');
   assert.deepEqual(errors,[]);
-  console.log(width,height,mobile?'swipe':'wheel','forward, reverse, keyboard and route exit passed');
+  console.log(width,height,mobile?'swipe':'wheel','all five chapters forward/reverse, keyboard and route exit passed');
   await page.close();
 }
 

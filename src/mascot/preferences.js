@@ -7,7 +7,7 @@
   function appear(){
     if(motion.matches||!loader.hidden){host.remove();return}
     if(!host.isConnected){
-      header.querySelector('nav').prepend(host)
+      header.append(host)
       host.append(pal)
     }
   }

@@ -29,7 +29,49 @@
   const bounce=document.createElementNS('http://www.w3.org/2000/svg','g')
   climber.insertBefore(bounce,sprite);bounce.append(sprite)
   bounce.style.transformBox='fill-box'
-  bounce.style.transformOrigin='center'
+  bounce.style.transformOrigin='center bottom'
+  const steps=[...art.querySelectorAll('.step')]
+  const stride=340,rest=90,duration=(steps.length-1)*stride+140
+  let scene=[]
+  function climb(){
+    if(reduced.matches||!climber.animate)return
+    const points=steps.map(step=>{
+      const {e:x,f:y}=step.transform.baseVal.getItem(0).matrix
+      return {x,y}
+    })
+    const path=[]
+    function pose(ms,x,y,sx=1,sy=1){
+      path.push({offset:ms/duration,transform:'translate('+x+'px,'+y+'px) scale('+sx+','+sy+')'})
+    }
+    steps.forEach((step,i)=>{
+      const t=i*stride,{x,y}=points[i],next=points[i+1]
+      const turf=step.querySelector('.turf')
+      const effect={delay:t,duration:rest,fill:'both'}
+      pose(t,x,y)
+      if(i){
+        pose(t+30,x,y+3,1.17,.8)
+        scene.push(turf.animate([{transform:'translateY(0)'},{transform:'translateY(3px)',offset:1/3},{transform:'translateY(0)'}],effect))
+        scene.push(step.querySelector('.spray').animate([
+          {opacity:0,transform:'none'},
+          {opacity:1,transform:'translateY(-4px) scaleX(1.1)',offset:.24},
+          {opacity:0,transform:'translateY(-11px) scaleX(1.6)'}
+        ],{...effect,duration:170}))
+      }
+      scene.push(step.querySelector('.footprint').animate([
+        {opacity:i?0:1},{opacity:1,offset:.28},{opacity:1,offset:.77},{opacity:next?0:1}
+      ],{...effect,delay:t-20,duration:140}))
+      pose(t+rest,x,y)
+      if(!next)return
+      for(let j=1;j<16;j++){
+        const u=j/16
+        pose(t+rest+u*(stride-rest),x+(next.x-x)*u,y+(next.y-y)*u-112*u*(1-u))
+      }
+    })
+    pose(duration,points.at(-1).x,points.at(-1).y)
+    const run=climber.animate(path,{duration,fill:'both'})
+    scene.push(run)
+    run.onfinish=land
+  }
   let moving=false,timer,flight,reaction,replayTrigger
   let touch=null,tapReady=false
   function clearPress(){
@@ -98,6 +140,8 @@
     flight?.cancel()
     flight=null
     reaction?.cancel();reaction=null
+    for(const effect of scene)effect.cancel()
+    scene=[]
     moving=false
     resetHome()
     loader.hidden=true
@@ -134,7 +178,8 @@
     replayTrigger=trigger
     document.addEventListener('keydown',splashKey,true)
     window.addEventListener('resize',resized)
-    timer=setTimeout(land,reduced.matches?300:1630)
+    timer=setTimeout(land,reduced.matches?300:duration+130)
+    climb()
   }
   // Keep mouse presses from selecting or focusing the logo during its flight.
   title.addEventListener('mousedown',event=>event.preventDefault())
@@ -147,7 +192,6 @@
   play.addEventListener('click',hop)
   skip.addEventListener('click',finish)
   loader.addEventListener('click',e=>{if(e.target===loader)finish()})
-  art.addEventListener('animationend',e=>{if(e.animationName==='level-up-hop')land()})
   reduced.addEventListener('change',()=>{if(reduced.matches&&!loader.hidden)finish()})
   brand.addEventListener('click',e=>{
     if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||!loader.hidden)return

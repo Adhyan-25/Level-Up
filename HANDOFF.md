@@ -2,7 +2,14 @@
 
 This is the continuation record for any coding session. Root AGENTS.md defines how to update it. Reconcile the branch with git status before working.
 
-## Active checkpoint - sequencing and header resize
+## Active checkpoint - interactive scenery and navigation
+
+Verified prior production 2b04faa on review/level-up-integration. Main trails the integration branch. Keep the nine-task Coach guide, original movement thresholds and prior benchmarks.
+- src/arrival and src/shell/theme.css replace the decorative climb with original layered pixel SVG, a trajectory from actual platform coordinates, synchronized landing and footprint effects. src/shell/base.css preserves static SVG transforms for reduced motion. Higgsfield connected, but the image connector rejected free generation in this workspace and standard cost exceeded the zero balance. No job, purchase or trial. No provider asset included.
+- src/shell/navbar and src/mascot move the track beside the wordmark and above the opaque fixed header. Previously the layer was 16 under header 30 and link centers were 15px low. Mobile header 125 to 99px, star retains its accessible name. Open and held cursors use public/hand-open.svg and hand-held.svg.
+- Chrome tested header visibility and alignment at six widths, green drag cursors, five grounded landings and static summit at 320/1366. Added tests/header-lane.cjs and tests/terrain.cjs to site.yml. Passed nav-pet, home-mascot, pixel-interaction, hero-scale, arrival focus and motion, native swipe and sustained wheel checks. Physical phones untested. Confirm production alias and exact assets before resuming subscription trials.
+
+## Historical checkpoint - sequencing and header resize
 
 Verified previous live 1d60d67 at dpl_BEfbfrttrW5ap9LXP1dXNNjbzsMQ including the nine task guide, matching assets and 404 for both obsolete scripts. Main remains behind the integration branch.
 - Three native sequence pairs added to public/research/native-skills.html, native-skills.json and skill-guide.html. See RESEARCH_FINDINGS.md for the edge scoring limitation, independent Dot review and sole loss. tests/skill-guide.cjs passed four widths with 27 pairs. Coach unchanged.

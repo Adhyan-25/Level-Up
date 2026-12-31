@@ -3,7 +3,7 @@
     actor.pinned=true;
     actor.cv.style.pointerEvents='none';
     actor.node.classList.add('ghost');
-    const nav=track.closest('nav'),bar=nav.closest('header');
+    const bar=track.closest('header'),nav=bar.querySelector('nav');
     const hero=document.querySelector('#home > .intro');
     const grip=document.createElement('div');
     grip.id='mascot-grip';
@@ -78,9 +78,7 @@
         {x:r.left-1,y:r.bottom+1},{x:r.right+1,y:r.bottom+1}
       ]).filter(clear);
       const navSpots=[];
-      const labelTops=labels.flatMap(textRects).map(r=>r.top);
-      const navTop=Math.min(lane.top+3,...labelTops.map(t=>t-pad-1));
-      const y=clamp(navTop,bounds.top,bounds.bottom);
+      const y=clamp(lane.top+1,bounds.top,bounds.bottom);
       for(let i=0;i<7;i++){
         const point={x:clamp(lane.left+hw+i*Math.max(0,lane.width-2*hw)/6,bounds.left,bounds.right),y};
         if(clear(point))navSpots.push(point);
@@ -186,7 +184,7 @@
     }
     function choose(away){
       if(!g.spots.length){path=[];return}
-      let candidates=g.spots.filter(p=>distance(p,position)>34);
+      let candidates=g.spots.filter(p=>distance(p,position)>(mode==='nav'?12:34));
       if(away){
         const escapes=candidates.filter(p=>distance(p,away)>distance(position,away)+35);
         if(escapes.length)candidates=escapes;
@@ -222,6 +220,7 @@
       if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
       if(e.target!==grip&&e.isTrusted)return;
       if(e.isTrusted)grip.setPointerCapture(e.pointerId);
+      grip.toggleAttribute('data-held',true);
       tap={id:e.pointerId,x:e.clientX,y:e.clientY,dx:actor.x-e.clientX,dy:actor.y-e.clientY};
       drag={x:actor.x,y:actor.y};
       path=[];flight=null;handoff=false;hop=speed=0;
@@ -239,6 +238,7 @@
       if(!tap||tap.id!==e.pointerId)return;
       if(tap.retryHaptic&&e.type==='pointerup')navigator.vibrate?.(45);
       const moved=Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>6;
+      grip.removeAttribute('data-held');
       tap=drag=null;
       release=performance.now();
       wait=1.1;untilHop=4;idle='look';
@@ -246,6 +246,7 @@
     }
     function blur(){
       if(tap&&grip.hasPointerCapture(tap.id))grip.releasePointerCapture(tap.id);
+      grip.removeAttribute('data-held');
       tap=drag=null;pulseStart=release=-Infinity;
     }
     window.addEventListener('blur',blur);

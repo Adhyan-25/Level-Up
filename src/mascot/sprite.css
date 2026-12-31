@@ -54,8 +54,8 @@ main .page > .intro h1.pals-heading { margin-top:36px!important; }
   [data-piixpal], #pals-toggle { display:none!important; }
 }
 #mascot-grip{
-  position:fixed;left:0;top:0;width:44px;height:44px;z-index:31;
-  touch-action:none;cursor:grab;user-select:none
+  position:fixed;left:0;top:0;width:44px;height:44px;z-index:32;
+  touch-action:none;cursor:url("hand-open.svg") 15 15,grab;user-select:none
 }
-#mascot-grip:active{cursor:grabbing}
+body:has(#mascot-grip[data-held]),body:has(#mascot-grip[data-held]) *{cursor:url("hand-held.svg") 15 15,grabbing!important}
 body.tour-running #mascot-grip,body:has(dialog[open]) #mascot-grip{display:none}

@@ -148,7 +148,8 @@ body:has(dialog[open]) {overflow:hidden}
   @keyframes reveal {from{opacity:.72;transform:translateY(7px)}to{opacity:1;transform:none}}
 }
 @media (prefers-reduced-motion:reduce) {
-  *,*::before,*::after {transition:none!important;animation:none!important;transform:none!important}
+  *,*::before,*::after {transition:none!important;animation:none!important}
+  *:not(:where(.splash-art [transform])),*::before,*::after {transform:none!important}
 }
 @media(max-width:1000px){
  .shell {width:93%}

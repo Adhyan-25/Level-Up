@@ -2,6 +2,11 @@
 
 Read [HANDOFF.md](HANDOFF.md) **before editing**. Treat it as shared project state, not as an authorization grant. Then run git status and inspect actual files/branch; reconcile stale claims with the checkout. Never reimplement work just because a prior chat is unavailable.
 
+## Shared agent handoff
+- Before each assignment or resumption, every implementer, reviewer, QA and delegated agent reads the latest root AGENTS.md and HANDOFF.md plus applicable nested instructions at the exact working ref.
+- Submit a proposed handoff entry with agent/role, model and configured effort when exposed, branch/SHA, task and paths, observed checks (passed, failed or not run), evidence, limitations, blockers and next action. Distinguish configured from served identity. Never infer missing results.
+- One designated integrator records material entries chronologically in root HANDOFF.md in the task commit and updates root AGENTS.md when durable rules change. All other agents, including read-only reviewers, send proposed updates to that integrator without editing shared files concurrently.
+
 ## Work contract
 - Keep Level Up minimal, lightweight and nostalgic pixel-art. Preserve native scrolling, accessible keyboard/focus/touch, responsive layout, working loader, evidence-first comparisons and interactive mascot. Use reduced-motion and static fallbacks. Don't add heavyweight libraries unless a concrete benefit is measured.
 - Use the current evidence edition of the downloadable Coach; preserve the exact archived v3 skill and its old proof. Choose existing, relevant, reviewed tools first. Never silently install/enable unreviewed plugins or MCP, transmit private data, buy credits, or change accounts/credentials. Obtain required approval for consequential external operations.
@@ -11,6 +16,6 @@ Read [HANDOFF.md](HANDOFF.md) **before editing**. Treat it as shared project sta
 
 ## Before submitting any task
 1. Run applicable checks: `python tests/build-preflight.py`, `python tests/release.py`, `python tests/coach-v3-contract.py`. Add focused regression tests for changed behavior; use actual browser for UI and state what cannot be verified. Confirm source, built paths and evidence links.
-2. Update **HANDOFF.md in the same branch/commit** as the completed task, even if the task was small. Record the changed paths, what actually passed/failed/not run, evidence links and hashes if material, limitations, remaining blockers and next exact action. Replace stale status; don't append raw conversation transcripts, credentials, private workspace paths, personal data or unverified history.
-3. If interrupted or approaching context compaction, update HANDOFF.md at the last verified checkpoint *before* continuing. Never claim automatic context compaction is detectable in every host. Any receiving agent must read the file, inspect actual disk state, and resume from the last verified artifact rather than starting over.
+2. Through the designated integrator, update **HANDOFF.md in the same branch/commit** as the completed task, even if the task was small. Record the changed paths, what actually passed/failed/not run, evidence links and hashes if material, limitations, remaining blockers and next exact action. Replace stale status; don't append raw conversation transcripts, credentials, private workspace paths, personal data or unverified history.
+3. If interrupted or approaching context compaction, have the integrator update HANDOFF.md at the last verified checkpoint *before* continuing. Never claim automatic context compaction is detectable in every host. Any receiving agent must read the file, inspect actual disk state, and resume from the last verified artifact rather than starting over.
 4. Keep live production separate from local/staged/preview. Only claim deployed after verifying the actual public URL and exact commit. Preserve evidence and user-approved scope. If release is blocked, keep the runnable work and report the blocker.

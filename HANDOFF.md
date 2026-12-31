@@ -5,12 +5,26 @@ This is the continuation record for any coding session. Root AGENTS.md defines h
 ## Product and design
 Level Up is a beginner-friendly evidence library and one downloadable Coach skill that chooses useful skills, MCP, plugins, prompts, conventions and workflow based on the task. Show actual baseline ("Just prompt") versus guidance/optimized output; separate frontend, backend, workflow and context criteria. Use measured correctness, quality, time, usage and resource cost where available. No universal best skill, no votes, no invented metrics. Pixel name and mascot, minimal ivory/ink/lime visual identity, uncluttered viewport-sized story sections, purposeful scroll/hover, native mobile/keyboard/touch and reduced-motion. Keep fast and avoid a gratuitous animation loop. 
 
-## Local literal-path fix from 4b56bbe
+## PR #4 verified at 8e8e275fbafcf650894069028e4a3bdb7f989f02
+
+Codex integrator on `local/shared-handoff` updated only AGENTS.md and HANDOFF.md from this head. Admission reported GPT-6.3 Astra Low. Exact served variant and effort unknown. All six Dot reviewers (reported GPT-6.2 Astra Ultra) read both root files at this ref and submitted the following findings.
+
+- Release — [Run 52937483612](https://github.com/Adhyan-25/Level-Up/actions/runs/52937483612) passed both jobs. Integrator verified merge checkout 3cc40d05267846ea929380a9bdd588b7efbbc560 over b81054b matched head tree 30243cc72478168f786034dd558974046a340946. `review/holdledger-report` has a [ready preview](https://level-up-nqwzz60lf-adhyan-25.vercel.app). No merge or production deployment.
+- Installer — [Windows Server 2025 job](https://github.com/Adhyan-25/Level-Up/actions/runs/52937483612/job/163895133986) passed valid, corrupt, unavailable, existing, existing [brackets] and project [x] on Desktop 5.1.26100.34029. Neither existing file triggered a request. The sibling sentinel survived. Transport was mocked. Core, live download and native activation remain untested.
+- Scroll — [Linux job](https://github.com/Adhyan-25/Level-Up/actions/runs/52937483612/job/163895133609) passed three Python and 14 Chrome suites including all four five-stop viewports, compact 320×568, keyboard, mascot and route checks. No physical-device test or proven cause for the old landscape timeout.
+- Evidence — 845-byte decoded installer matched the browser pin below. Archived Coach v3 retained its 10,450 bytes and digest. Chrome covered tampered downloads.
+- Replay — All five HoldLedger files matched dc0d0a5. Both stored submissions scored 15+5+5 in one Dot fallback pair. File and HTTP checks at d7f5a3d and two HTTP history cycles plus a fresh share URL at fe8322c passed again. Nested offline shell history remains unverified.
+- Archive — 475 public files plus 14 generated files yielded 489 outputs with 22 research ZIPs. V17/V17.1 remains unrecovered. This checkout offers archived Coach v3 only.
+
+Local docs checks passed for build preflight, release, Coach v3 contract and whitespace. Built output matched 8e8e275 byte for byte. Hosted CI has not run on this docs change.
+
+Next, independently review this local docs diff and run both CI jobs on the reviewed follow-up after approval.
+
+## Literal-path fix from 4b56bbe
 
 - [Run 52936443901, Windows job 163891677723](https://github.com/Adhyan-25/Level-Up/actions/runs/52936443901/job/163891677723) on 4b56bbe used Windows Server 2025 and PowerShell Desktop 5.1.26100.34029. The valid, corrupt, unavailable and existing cases passed. In `existing [brackets]`, wildcard matching missed the existing file, the mock received an unexpected download request, and Copy refused to overwrite the intact sentinel. [Linux job 163891678003](https://github.com/Adhyan-25/Level-Up/actions/runs/52936443901/job/163891678003) passed all three Python and 14 Chrome suites.
 - Only the displayed existence check in `src/home/page.html` changed to Test-Path -LiteralPath. `tests/coach-installer.ps1` pins decoded command SHA-256 39dec510dfcc06acd54bb0d7a9e4b4d61da72014995b992aeb45ca76030e5f99. It retains the five cases and adds an empty literal project [x] beside project x with a sentinel. `tests/focused-pages.cjs` checks the built DOM against that same pin before checking clipboard output.
-- Local Python preflight, release and Coach v3 contract passed. Chromium over loopback HTTP passed focused-pages at 320, 390 and 1366px, including copy and fallback selection. Decoded source and build agreed and archived v3 bytes stayed unchanged. Windows results for this fix are pending. Transport is mocked. No live installation or native activation verified.
-- Next: independently review the local diff before publishing. Require all six Windows cases and the Linux suite on the reviewed SHA.
+- Local Python preflight, release and Coach v3 contract passed. Chromium over loopback HTTP passed focused-pages at 320, 390 and 1366px, including copy and fallback selection. Decoded source and build agreed and archived v3 bytes stayed unchanged.
 
 ## Previous Windows installer verification candidate from fe8322c
 

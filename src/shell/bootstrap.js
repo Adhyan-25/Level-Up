@@ -103,7 +103,8 @@
     }
     // The guide names the active sheet, including repeat clicks on Skills.
     if (location.hash !== '#research' || !one('#research')?.dataset.current) {
-      document.title = 'Level Up — ' + (current === one('.brand') ? 'The AI skills lab' : current.textContent.trim());
+      document.title = 'Level Up — ' + (page?.matches('#scores,#backend,#workflow,#design,#frontend,#studies,#playbook')&&one('h1',page)?.textContent.trim()||
+        (current === one('.brand') ? 'The AI skills lab' : current.textContent.trim()));
     }
     window.scrollTo({top:0,behavior:'instant'});
     // Do not programmatically focus a navigation control on load or pointer navigation.
@@ -291,7 +292,7 @@
 })();
 
 
-// Keep the optional mascot off the splash and reduced-motion load paths.
+// Keep the effects and the optional mascot off the splash and reduced-motion load paths.
 ;(() => {
   const loader = document.querySelector('#initial-loader');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -300,7 +301,7 @@
     if (!loader.hidden || motion.matches) return;
     observer.disconnect();
     motion.removeEventListener('change', start);
-    for (const src of ['vendor/piixpal.min.js', 'pals.js']) {
+    for (const src of ['effects.js', 'vendor/piixpal.min.js', 'pals.js']) {
       const script = document.createElement('script');
       script.async = false;
       script.src = src;

@@ -11,7 +11,7 @@
     for(const category of areas){
       const members=list.filter(i=>i.category===category);if(!members.length)continue;
       const area=el('section',null,'catalog-area');area.dataset.category=category;
-      const heading=el('h3',null,'catalog-area-title');heading.append(el('span',category),el('small',String(members.length).padStart(2,'0')+' entries'));area.append(heading);
+      const heading=el('h3',null,'catalog-area-title');heading.append(el('span',category),el('small',members.length+(members.length===1?' entry':' entries')));area.append(heading);
       const kinds=new Set(['Skill','Workflow','Library','MCP operation','Plugin','Native tool',...members.map(i=>i.kind)]);
       for(const kind of kinds){
         const subset=members.filter(i=>i.kind===kind);if(!subset.length)continue;

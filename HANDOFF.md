@@ -12,6 +12,10 @@ The redesign is complete on the integration branch. The idea is a small pixel wo
 - **Behavior.** Results tabs stay visible on every results page. Phones up to 760px use a bottom tab bar, and `--tabbar` reserves its space. The comparison moves only when someone moves the slider. Global wheel cancellation and mandatory snap stay out.
 - **Checks.** `tests/redesign-access.cjs` covers contrast, control size, names, headings and focus on 12 pages at three sizes. `store-preview`, `study-menu`, `hero-scale`, `landing-spacing`, `focused-pages` and `landing-acceptance` were updated for the new layout and keep their behavior checks.
 
+## Effects
+
+`src/shell/effects.js` and `effects.css` hold the motion. They load after the intro, never with reduced motion, and Home's Pause motion button stops them and the mascot. Scenery tiles are small PNGs from `tools/art/terrain.py`. Keep entrance effects off the scroll position: scroll-linked headings and score lines caused a half-second stall on a 4x slowed processor. The sunset is the one scroll-linked effect. `tests/effects.cjs` covers planting, page dissolves, pausing, reduced motion and returning from a study. Run `arrival-test` and `redesign-access` alone if they fail in a parallel run, because both measure timing.
+
 ## Working rules
 
 **Conserve my Claude Code allowance.** Check whether Claude Duet and its subagents are available and how their usage counts against my limits. Whenever doing so saves Claude Code usage, use Duet directly for self-contained work and Duet subagents for independent tasks such as mobile QA, accessibility review, isolated fixes and benchmark preparation. Give each worker distinct scope and ask for a short result with evidence. Keep one integration owner and avoid repeating completed work. If limits are shared or unclear, choose the lowest-overhead approach and do not assume savings.

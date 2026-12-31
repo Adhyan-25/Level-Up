@@ -32,6 +32,9 @@
     "preview/expand.js",
     "preview/controls.js"
   ],
+  "effects.js": [
+    "shell/effects.js"
+  ],
   "pals.js": [
     "mascot/sprite.js",
     "mascot/motion.js",
@@ -57,6 +60,7 @@
     "shell/chrome.css",
     "shell/pages.css",
     "home/page.css",
+    "shell/effects.css",
     "home/coach.css",
     "studies/index.css"
   ],

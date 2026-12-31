@@ -23,7 +23,9 @@
     const panel=panels[active];
     const sheet=q('[data-sheet="'+active+'"]');
     if(active==='catalog'&&key){
+      const query=by('catSearch').value;
       by('catReset').click();
+      by('catSearch').value=query;
       by('catEvidence').closest('details').open=true;
       by('catEvidence').value=key;
       by('catEvidence').dispatchEvent(new Event('input'));
@@ -32,6 +34,10 @@
     target.focus({preventScroll:true});
     sheet.scrollIntoView({block:'start'});
   }
+  const syncProof=()=>board.querySelectorAll('[data-evidence]').forEach(row=>
+    row.setAttribute('aria-pressed',String(by('catEvidence').value===row.dataset.evidence)));
+  by('catEvidence').addEventListener('input',syncProof);
+  by('catReset').addEventListener('click',()=>queueMicrotask(syncProof));
   function paintProof(active){
     board.replaceChildren();
     const panel=panels[active];
@@ -43,7 +49,8 @@
       const row=node(key?'button':'div',null,'proof-row');
       row.append(node('span',name),node('strong',value,mark?'highlight':''));
       if(key){
-        row.type='button';
+        row.type='button';row.dataset.evidence=key;
+        row.setAttribute('aria-pressed',String(by('catEvidence').value===key));
         row.addEventListener('click',()=>showTool(active,key));
       }
       board.append(row);

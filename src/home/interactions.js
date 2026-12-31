@@ -45,14 +45,16 @@
   // Keep local demonstrations inside the same navigation shell. Only load
   // HTML files linked by this page, never an arbitrary URL from a query.
   const viewer = document.getElementById('viewer');
-  const demos = new Set();
+  const demos = new Map();
+  let opener;
   for (const link of document.querySelectorAll('main a[href$=".html"]:not([href*=":"]):not([href^="/"])')) {
     const path = link.getAttribute('href');
     if (!/^(forma|research|coach-holdout|coach-study)\/[a-z0-9_/-]+\.html$/i.test(path) || link.hasAttribute('download')) continue;
-    demos.add(path);
+    if (!demos.has(path)) demos.set(path, (link.querySelector('h3,strong') || link).textContent.replace(/[→↗←]/g, '').trim());
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      opener = {link, hash:location.hash, y:scrollY};
       const url = new URL(location.href);
       url.searchParams.set('demo', path);
       url.hash = 'viewer';
@@ -61,10 +63,16 @@
       history.replaceState(history.state, '', url);
     });
   }
+  function name(frame, title) {
+    frame.title = title;
+    viewer.setAttribute('aria-label', title);
+    if (location.hash === '#viewer') document.title = 'Level Up — ' + title;
+  }
   function onDemoLoad({target:frame}) {
     const doc = frame.contentDocument;
     if (!doc) return;
     protect(doc);
+    if (doc.title) name(frame, doc.title);
     doc.addEventListener('click', event => {
       const anchor = event.target.closest('a[href]');
       if (!anchor) return;
@@ -85,7 +93,7 @@
       if (!demos.has(path)) {location.replace('#studies');return}
       if (viewer.firstElementChild?.getAttribute('src') !== path) {
         const frame = document.createElement('iframe');
-        frame.title = viewer.getAttribute('aria-label');
+        name(frame, demos.get(path));
         frame.addEventListener('load', onDemoLoad);
         frame.src = path;
         viewer.replaceChildren(frame);
@@ -93,6 +101,16 @@
       }
     } else {
       viewer.replaceChildren();
+      // Leaving a study returns to the card that opened it. Home always starts at its top.
+      if (opener?.hash === url.hash && url.hash.length > 1 && url.hash !== '#home') {
+        const {link, y} = opener;
+        requestAnimationFrame(() => {
+          if (location.hash !== url.hash) return;
+          window.scrollTo({top:y,behavior:'instant'});
+          link.focus({preventScroll:true});
+        });
+      }
+      opener = null;
       if (path) {
         url.searchParams.delete('demo');
         history.replaceState(history.state, '', url);

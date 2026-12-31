@@ -52,7 +52,7 @@ const path=require('node:path');
       const {x,y,width:rest}=await size();
       const title=page.locator('.pitch h1');
       const h=await title.boundingBox();
-      assert.equal(await title.locator('i').count(),0);
+      assert.equal(await page.getByRole('heading',{level:1,name:'Vibecode better',exact:true}).count(),1);
       const lines=await title.evaluate(el=>Math.round(el.offsetHeight/parseFloat(getComputedStyle(el).lineHeight)));
       assert.equal(lines,2);
       await dispatch('touchStart',{x,y});

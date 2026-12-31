@@ -2,6 +2,7 @@
 (() => {
   const one = (s, el = document) => el.querySelector(s);
   const all = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const offlineHelp = 'From the project folder, run python build.py. Keep the entire dist folder and open dist/index.html, or run python build.py --serve and open http://127.0.0.1:4173/.';
 
   const fail = (reason='This comparison could not be opened.', el=one('#error')) => {
     const retry=document.createElement('button'),dismiss=document.createElement('button');
@@ -10,7 +11,7 @@
     retry.onclick=()=>location.reload();
     dismiss.textContent='Dismiss notice';
     dismiss.onclick=()=>{el.hidden=true};
-    const tip=location.protocol==='file:'?' If this continues, extract the full ZIP and open viewer/index.html.':'';
+    const tip=location.protocol==='file:'?' '+offlineHelp:'';
     el.replaceChildren(reason+tip+' ',retry,dismiss);
     el.hidden=false;
   };
@@ -35,7 +36,7 @@
     if(!bad)return;
     const text=document.createElement('span');
     text.className='capture-notice';
-    text.textContent=location.protocol==='file:'?'Screenshot unavailable. Extract the full ZIP to restore it.':'Screenshot unavailable. Reload the page to try again.';
+    text.textContent=location.protocol==='file:'?'Screenshot unavailable. '+offlineHelp:'Screenshot unavailable. Reload the page to try again.';
     img.after(text);
   }
   for(const event of ['load','error'])document.addEventListener(event,e=>captureState(e.target),true);

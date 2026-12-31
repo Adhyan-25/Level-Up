@@ -19,7 +19,7 @@
   document.addEventListener('DOMContentLoaded',()=>{
     if(!one('#design .live-controls'))fail('Live previews could not start. The saved screenshots are available below.');
     const lab=one('#research');
-    if(lab&&(!one('#catalogList > *',lab)||!one('#planResult > *',lab))){
+    if(lab&&(!one('#catalogList > *',lab)||!one('#coachTasks > details',lab))){
       const notice=document.createElement('p');
       notice.className='section-notice';notice.setAttribute('role','status');
       lab.prepend(notice);

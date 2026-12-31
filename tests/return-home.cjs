@@ -40,7 +40,7 @@ const url=process.argv[2]||require('node:url').pathToFileURL(require('node:path'
       await p.reload();
       await home();
       await activate('#open-coach');
-      await p.locator('#planTask').waitFor();
+      await p.locator('#coachTasks').waitFor();
       await p.reload();
       await home();
       assert.equal(new URL(p.url()).searchParams.has('lab'),false);

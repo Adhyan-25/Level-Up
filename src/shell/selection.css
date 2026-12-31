@@ -67,7 +67,7 @@ main.shell>#results .live-reset{margin-left:auto}
 #results .design-head .design-choice{min-width:0;flex:1}
 #research .more-evidence{margin-top:16px}
 #research .more-evidence>summary{font-size:17px}
-#research [data-sheet=coach] .labSplit h2{margin-top:0}
+
 body.tour-running .study-switch{display:none}
 @media(max-width:650px){
   main.shell>#results .live-controls{gap:4px 10px}

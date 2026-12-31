@@ -117,7 +117,7 @@ function deferred(){let resolve;const promise=new Promise(r=>resolve=r);return {
         await group(width+' ordinary route clicks render without artificial wait',async()=>{
           await visibleAfterNav(p,'header nav [href="#research"]','#catSearch','#research','catalog');
           await visibleAfterNav(p,'#open-tips','#prompt-comparison','#research','tips');
-          await visibleAfterNav(p,'#open-coach','#planTask','#research','coach');
+          await visibleAfterNav(p,'#open-coach','#coachTasks','#research','coach');
           await visibleAfterNav(p,'header nav [href="#results"]','#results h1','#results');
         });
       }finally{await c.close()}
@@ -126,7 +126,7 @@ function deferred(){let resolve;const promise=new Promise(r=>resolve=r);return {
       const {p,c}=await browserPage(b,{reducedMotion:'reduce'});
       try{
         await ready(p);
-        const state=await visibleAfterNav(p,'#open-coach','#planTask','#research','coach');
+        const state=await visibleAfterNav(p,'#open-coach','#coachTasks','#research','coach');
         assert.equal(state.animation,'none');
         await visibleAfterNav(p,'header nav [href="#results"]','#results h1','#results');
       }finally{await c.close()}
@@ -142,11 +142,11 @@ function deferred(){let resolve;const promise=new Promise(r=>resolve=r);return {
         assert.equal(await img.evaluate(i=>i.complete),false,'held actual image unexpectedly completed');
         const placeholder=await screen.locator('.lab-wait').isVisible()||await screen.getAttribute('aria-busy')==='true';
         assert(placeholder,'pending asset has no local loading state');
-        await visibleAfterNav(p,'#open-coach','#planTask','#research','coach');
+        await visibleAfterNav(p,'#open-coach','#coachTasks','#research','coach');
         pending.resolve();
         await p.waitForFunction(()=>document.querySelector('#home .store-preview')?.complete);
         assert.equal(await p.evaluate(()=>location.hash),'#research');
-        assert(await p.locator('#planTask').isVisible());
+        assert(await p.locator('#coachTasks').isVisible());
       }finally{pending.resolve();await c.close()}
     });
     await group('failed real preview stops reporting loading; controls still work',async()=>{
@@ -157,7 +157,7 @@ function deferred(){let resolve;const promise=new Promise(r=>resolve=r);return {
         await p.waitForFunction(()=>{const i=document.querySelector('#home .store-preview');return i?.complete&&!i.naturalWidth});
         const waiting=await screen.locator('.lab-wait').isVisible();
         const text=await screen.innerText();
-        await visibleAfterNav(p,'#open-coach','#planTask','#research','coach');
+        await visibleAfterNav(p,'#open-coach','#coachTasks','#research','coach');
         assert(!waiting||!/opening|loading/i.test(text),'Failed preview still reports loading: '+text);
         assert.notEqual(await screen.getAttribute('aria-busy'),'true');
       }finally{await c.close()}

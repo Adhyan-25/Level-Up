@@ -39,11 +39,10 @@ const calls=[],issues=[];
  await p.click('nav [href="#research"]');await p.click('#catReset');await p.fill('#catSearch','<img src=x>');
  assert.equal(await p.locator('#catalogList details').count(),0);assert.equal(await p.locator('#catalogList img').count(),0);
  await p.click('#open-coach');await verify('coach');
- assert.match(await p.textContent('#planResult'),/Impeccable/);
+ assert.match(await p.textContent('#coachTasks'),/Impeccable/);
  const count=calls.length;
- await p.selectOption('#toolSet','denied');assert.match(await p.textContent('#planResult'),/require a browser/);
- await p.click('[data-example*="typo"]');assert.match(await p.textContent('#planStatus'),/trivial/);
- await p.fill('#planTask','Fix the website and API for my booking page');await p.click('#planForm [type=submit]');assert.match(await p.textContent('#planStatus'),/mixed/);
+ await p.locator('#coachTasks summary').nth(1).click();
+ assert(await p.locator('#coachTasks details').nth(1).locator('dl').isVisible());
  assert.equal(count,calls.length);
  if(online){
  const [d]=await Promise.all([p.waitForEvent('download'),p.click('a[download][href$="coach-kit.zip"]')]);
@@ -53,7 +52,7 @@ const calls=[],issues=[];
  await p.goto(base+'#studies');await p.click('[data-open=pdf]');await verify('pdf');
  await p.click('a[href="research/context.html"]');await p.waitForSelector('a[href$="#research"]');await p.locator('a[href$="#research"]').first().click();
  await p.waitForSelector('#research:visible');
- await p.click('#open-coach');await p.waitForSelector('#planTask:visible');
+ await p.click('#open-coach');await p.waitForSelector('#coachTasks:visible');
  console.log('Lab passed',width);
  await c.close();
  }

@@ -65,12 +65,6 @@
     "arrival/enter.js",
     "shell/wordmark.js"
   ],
-  "correction.js": [
-    "coach/correction.js"
-  ],
-  "router.js": [
-    "coach/router.js"
-  ],
   "catalog.js": [
     "data/catalog.js"
   ],

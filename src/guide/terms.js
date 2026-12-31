@@ -123,7 +123,7 @@
   }
   // Only user-facing dynamic text is rescanned; exact evidence, prompts and tables stay intact.
   const observer=new MutationObserver(rescan);
-  document.querySelectorAll('#planResult,#catalogList,#method-answer').forEach(el=>observer.observe(el,{childList:true,subtree:true,characterData:true}));
+  document.querySelectorAll('#catalogList,#method-answer').forEach(el=>observer.observe(el,{childList:true,subtree:true,characterData:true}));
   document.addEventListener('toggle',e=>{
     if(e.target.matches?.('details[open]'))rescan();
     else if(current&&e.target.contains?.(current.button))hide();

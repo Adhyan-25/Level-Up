@@ -13,6 +13,28 @@ OUTPUT = ROOT / 'dist'
 PART = re.compile(r'/\* INCLUDE ([\w./-]+) \*/')
 
 
+COACH = ROOT / 'public/downloads/level-up-coach-current/SKILL.md'
+
+
+def coach_tasks():
+    section = COACH.read_text(encoding='utf8').split('## Task guide\n', 1)[1].split('\n## ', 1)[0]
+    rows = [line for line in section.splitlines() if line.startswith('|')]
+    if rows[:2] != ['| Task | Skill | MCP | Rule |', '| --- | --- | --- | --- |']:
+        raise ValueError('Missing Coach task table')
+    tasks = []
+    for row in rows[2:]:
+        task, skill, mcp, rule = (html.escape(cell.strip()) for cell in row.strip('|').split('|'))
+        if not all((task, skill, mcp, rule)):
+            raise ValueError('Incomplete Coach task')
+        opened = '' if tasks else ' open'
+        tasks.append(f'<details{opened}><summary>{task}</summary><dl>'
+                     f'<dt>Skill</dt><dd>{skill}</dd><dt>MCP</dt><dd>{mcp}</dd>'
+                     f'<dt>Rule</dt><dd>{rule}</dd></dl></details>')
+    if not tasks:
+        raise ValueError('Empty Coach task guide')
+    return '\n'.join(tasks)
+
+
 def render(name, stack=()):
     if name == 'data/usage.json':
         runs = json.loads((ROOT / 'public/research/skill-checks.json').read_bytes())['runs']
@@ -30,8 +52,10 @@ def render(name, stack=()):
         json.loads(text)
         return text
     text = PART.sub(lambda match: render(match[1], (*stack, path)), text)
+    if name == 'lab/page.html':
+        text = text.replace('{{COACH_TASKS}}', coach_tasks())
     if name == 'coach/playbook.html':
-        skill = (ROOT / 'public/downloads/level-up-coach-current/SKILL.md').read_bytes()
+        skill = COACH.read_bytes()
         text = text.replace('{{COACH_SIZE}}', f'{len(skill):,}')
         text = text.replace('{{COACH_SHA256}}', hashlib.sha256(skill).hexdigest())
         # Character references preserve literal CR bytes through HTML parsing.

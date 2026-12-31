@@ -1,9 +1,4 @@
   const panels={
-    coach:{
-      caption:['Browser planner','Correct categories'],
-      rows:[['Previous rules','19/28'],['Updated rules','22/28',true]],
-      action:'Try the planner',focus:'planTask'
-    },
     catalog:{
       caption:['Evidence','Entries'],
       rows:Array.from(by('catEvidence').options).slice(1).map(o=>[

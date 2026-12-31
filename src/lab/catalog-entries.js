@@ -28,15 +28,9 @@
     if(trial){const view=el('button','Try the new comparison','start-trial');view.dataset.trial=trial;details.prepend(view)}
     if(popular){
       const demo=el('blockquote',popular.example,'practice');
-      const tryIt=el('button','Plan this example');
+      const tryIt=el('button','See what Coach uses');
       tryIt.type='button';
-      tryIt.addEventListener('click',()=>{
-        pick('open-coach').click();
-        pick('planTask').value=popular.example;
-        pick('planTask').dispatchEvent(new Event('input'));
-        pick('planForm').requestSubmit();
-        pick('planForm').scrollIntoView({block:'center'});
-      });
+      tryIt.addEventListener('click',()=>pick('open-coach').click());
       const links=el('div',null,'labLinks');
       links.append(tryIt,link('Skill instructions ↗',popular.source),link('Install counts ↗',popular.board));
       const note=popular.rank?'Rank '+popular.rank+' on '+popular.asOf+'. ':'';

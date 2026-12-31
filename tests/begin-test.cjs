@@ -32,7 +32,7 @@ const base=process.argv[2]||require('url').pathToFileURL(path.resolve(__dirname,
       assert.equal(await p.locator('.request-pair blockquote').count(),2);
       assert.equal(await p.locator('[data-sheet=tips] textarea,.labTabs').count(),0);
       assert.equal(await p.locator('#prompt-scores tbody tr').count()>=5,true);
-      await p.click('#open-coach');await p.waitForSelector('#planTask:visible');await shot('coach');
+      await p.click('#open-coach');await p.waitForSelector('#coachTasks:visible');await shot('coach');
       await p.click('header nav [href="#results"]');
       await p.waitForSelector('#results iframe');await p.goto(base);await p.waitForSelector('#initial-loader',{state:'hidden'});
       assert.equal(await p.locator('.walk-controls').count(),0);

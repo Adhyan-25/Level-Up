@@ -21,6 +21,9 @@ When order is irrelevant, use separately named answers and score each decision i
 ## Evidence adoption
 Apply the task-specific guidance in [current Coach](public/downloads/level-up-coach-current/SKILL.md) when relevant. For regression fixes capture a failing case, then verify the repair. For interface changes check narrow and desktop contrast, focus, controls and native scrolling. For releases compare the live alias, commit and download bytes. Keep solo ownership for contained tasks. Record matched improvements and tradeoffs in RESEARCH_FINDINGS.md and update both Coach and these instructions when a practice earns adoption. Keep tied or untested bundles optional.
 
+## Coach task guide
+Maintain the task, skill, MCP and rule table in the current Coach download. The site renders it at build time. Distinguish recommendations from observed use and measured results. Preserve local alternatives and scope each connection to the requested task.
+
 ## Engineering practice
 For an API change, migrate active callers you control before deleting a private alias. Keep adapters required by supported clients and replayable jobs until their compatibility window closes.
 Keep the main action clear, match Home typography and spacing, and place optional detail behind accessible disclosures. Preserve native touch and wheel movement at every viewport.

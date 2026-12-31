@@ -2,7 +2,14 @@
 
 This is the continuation record for any coding session. Root AGENTS.md defines how to update it. Reconcile the branch with git status before working.
 
-## Active checkpoint - native scrolling, Coach planner and eight native skills
+## Active checkpoint - Coach task guide
+
+Previous production a4ab8dc on review/level-up-integration had verified native scrolling and eight individual native skill comparisons. Preserve the scrolling fix. Main trails this release branch.
+- The owner removed the browser planner and typo editor. The Coach route, catalog and playbook now lead to nine task disclosures, built from the current Coach SKILL.md by build.py. Edit its Task guide table to keep the site and download aligned. Keep the earlier evidence and local kit distinct. No MCP server is connected by browsing this page. Recommendations are conditional on availability and permission, not measured rankings.
+- Removed the two planner UI modules and stopped publishing router.js and correction.js via entries.json. Updated src/lab, guide, shell, coach/playbook.html and Home command pin. Current Coach SHA256 f1c320d77e0064f0b44edae2e5cdd4beeed6a84d4e80c51f0ed424a0813f302c. No change to archived v3.
+- Build 487 files, preflight, historical contract, seven PowerShell mock cases, tests/coach-transition.cjs and home-coach at 320/390/844/1366, return-home and landing-acceptance passed. No new model comparison for this content change. Verify production alias, removed bundles and exact live bytes on release. Continue only unchecked native skill comparisons in subscription batches.
+
+## Historical checkpoint - native scrolling, Coach planner and eight native skills
 
 Previous live 7873258 was verified at dpl_8ZT5kyToZ5eHDqkMaKJ5B52TaZfA on review/level-up-integration. Main trails the release branch. Dot's six-lane review confirmed the behavior-selection scores, late receipt omission, activation and exact-count scope. No scheduled job.
 - src/home, src/shell/selection.css and src/mascot/motion.js restore native scrolling and stable touch layout. Sparse 3 x 8px at 160ms failed at 0 before the fix. tests/home-edges.cjs covers 78 positions across five sections, reversals and nested code. tests/home-scroll*.cjs cover touch, keyboard and wheel. The 320 drag test failed twice before improving constrained sprite placement. Original home-mascot passed at four widths after the fix. Chrome touch emulation only, physical frame pacing unmeasured.

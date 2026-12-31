@@ -93,3 +93,38 @@ main.shell > #research.page[data-current=tips] > .intro{
   #research .request-pair h2{display:flex;align-items:center;justify-content:space-between}
   #research .request-pair blockquote{font-size:16px}
 }
+
+main.shell > #research.page[data-current=coach] > .intro{
+  min-height:0;padding:clamp(32px,7svh,76px) 0 0
+}
+#research [data-sheet=coach]{max-width:840px;margin:auto;padding:0 0 64px}
+#research .coachLinks{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:6px 24px;margin:22px auto clamp(28px,6svh,60px)
+}
+#research .coachLinks a{
+  display:inline-flex;align-items:center;min-height:46px;color:var(--ink);
+  font:650 16px/1.2 Space,system-ui;text-decoration:none
+}
+#research .coachLinks a:first-child{padding:12px 20px;background:var(--lime);border-radius:6px}
+#research .coachLinks a:hover{text-decoration:underline;text-underline-offset:4px}
+#research #coachTasks summary{
+  font:650 clamp(21px,2.2vw,32px)/1.18 Space,system-ui;
+  padding:clamp(18px,2.5vw,25px) 0;letter-spacing:-.028em;background:transparent
+}
+#research #coachTasks summary:hover{text-decoration:underline;text-underline-offset:5px}
+#research #coachTasks summary:after{font:500 26px/1 Space,system-ui}
+#coachTasks dl{
+  margin:0 0 30px;padding-top:18px;display:grid;grid-template-columns:88px minmax(0,1fr);
+  gap:14px 22px;font-size:clamp(16px,1.3vw,18px);line-height:1.5
+}
+#coachTasks dt{font-weight:700}
+#coachTasks dd{margin:0;max-width:65ch;text-wrap:pretty}
+#research [data-sheet=coach]>.fine{margin-top:30px}
+@media(max-width:560px){
+  #coachTasks dl{grid-template-columns:1fr;gap:2px}
+  #coachTasks dd+dt{margin-top:12px}
+  #research .coachLinks{column-gap:14px}
+  #research .coachLinks a{font-size:15px}
+  #research .coachLinks a:first-child{padding-inline:12px}
+}

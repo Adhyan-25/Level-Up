@@ -22,7 +22,4 @@
 /* INCLUDE lab/catalog-entries.js */
 /* INCLUDE lab/catalog-filters.js */
 /* INCLUDE lab/reading-list.js */
-  const task=pick('planTask'),tools=pick('toolSet');
-/* INCLUDE lab/edit-preview.js */
-/* INCLUDE lab/coach-plan.js */
 })();

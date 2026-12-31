@@ -1,4 +1,4 @@
-.labLinks,.labSpread,.exampleLine,.labPrimary{display:flex;align-items:center;flex-wrap:wrap}
+.labLinks,.labSpread,.labPrimary{display:flex;align-items:center;flex-wrap:wrap}
 #research [data-sheet]{padding-block:var(--pad);max-width:100%}
 .labSplit{display:grid;grid-template-columns:1.18fr 1fr;gap:clamp(24px,4.5vw,70px);align-items:start}
 .labSplit>*{min-width:0}
@@ -28,7 +28,7 @@
 .labTable table{min-width:825px;white-space:nowrap}
 .labTable td a+a{margin-left:12px}
 .labTable td a{display:inline-block;padding:6px 0}
-#research summary:hover,#catReset:hover,.exampleLine button:hover{background:#e9f3c9}
+#research summary:hover,#catReset:hover{background:#e9f3c9}
 #research details{border-block:1px solid var(--line)}
 #research details+details{border-top:0}
 #research summary{font-weight:640;padding:13px 9px;line-height:1.4;gap:8px}
@@ -46,37 +46,13 @@
 #catalogList .kind0{background:#dff5a9}
 #catalogList .kind1{background:#f7dfbf}
 #catalogList .kind2{background:#e4e9f7}
-#catReset,.exampleLine button{min-height:40px;padding-inline:6px;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+#catReset{min-height:40px;padding-inline:6px;text-decoration:underline;text-underline-offset:4px;font-size:14px}
 .catalogDetails{padding:8px 17px 18px;background:var(--milk)}
 .catalogDetails dl{display:grid;grid-template-columns:minmax(120px,18%) 1fr;gap:9px 20px;max-width:95ch;font-size:15px}
 .catalogDetails dt{font-weight:630}
 .catalogDetails dd{margin:0}
-.exampleLine{margin:4px 0 15px;gap:2px 10px;font-weight:550;font-size:14px}
 #research .labPrimary{justify-content:center;min-height:45px;border:1.5px solid var(--ink);width:fit-content;padding:10px 15px;box-shadow:2px 3px 0 var(--ink);color:var(--ink);background:var(--lime);font-size:15px;font-weight:670;text-decoration:none}
 #research .labPrimary:hover{background:#d6fe82}
-#research [data-sheet=coach] .labSplit{padding-block:clamp(12px,3vw,48px);gap:clamp(36px,6vw,92px)}
-#research [data-sheet=coach] .labSplit h2{font-size:clamp(34px,4vw,62px);letter-spacing:-.04em;line-height:1.04;text-wrap:balance;margin:0 0 24px}
-#research .labSplit h2 label{display:block;font:inherit;letter-spacing:inherit}
-#research #planTask{display:block;border-radius:8px;padding:14px 16px;font-size:clamp(17px,1.4vw,21px);line-height:1.45}
-#research #planForm .labPrimary{box-shadow:none;border:0;min-height:48px;padding-inline:22px;font-size:17px}
-#research .exampleLine button{min-height:44px}
-.planOutput{scroll-margin-top:16px}
-#planStatus{font-size:15px;color:var(--soft)}
-#planStatus::first-letter{text-transform:uppercase}
-#research [data-sheet=coach]>.labLinks a{display:inline-flex;align-items:center;min-height:44px;gap:8px}
-#planResult{overflow-wrap:anywhere}
-#planResult h3{font-size:clamp(20px,1.8vw,28px);line-height:1.25;margin:10px 0 24px;text-wrap:balance}
-#planResult summary{font-size:17px;padding:16px 4px}
-#planResult details :is(ul,ol){margin:0 0 20px}
-#planResult:focus-visible{outline-offset:5px}
-@media(max-width:540px){
-  #research .exampleLine{column-gap:12px}
-  #research .exampleLine button{padding-inline:0}
-  #planForm .planActions{column-gap:14px}
-  #research #planForm .labPrimary{padding-inline:14px;font-size:16px}
-}
-#planResult ul,#planResult ol{padding-left:20px;margin:8px 0 0}
-#planResult li{margin-top:6px;font-size:15px}
 .kit{padding-block:16px;border-top:1px solid var(--line);margin-top:30px}
 #readingList{display:grid;grid-template-columns:1fr 1fr;column-gap:4vw}
 #readingList article{border-top:1px solid var(--line);padding-block:20px}
@@ -111,15 +87,6 @@
  .orderForm{grid-template-columns:minmax(0,1fr)}
  .catalogFilters{grid-template-columns:minmax(0,1fr)}
 }
-.planActions{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin:16px 0 6px}
-#research .planActions button{min-height:44px;font-weight:650;font-size:15px;margin:0}
-.planActions button:not(.labPrimary){text-decoration:underline;text-underline-offset:4px}
-#research .planActions button:disabled{background:none;color:#67695e;box-shadow:none;border-color:var(--line);cursor:default;text-decoration:none}
-#scratch{border-block:1px solid var(--line);margin:22px 0 12px;padding:8px 0 12px}
-#editDiff{background:#fffef8;border:1px solid var(--line);padding:14px;font-size:17px;white-space:pre-wrap;margin-top:12px}
-#editDiff del{background:#fce0ce;color:#692b0f}
-#editDiff ins{background:#ddf6a0;color:#244003}
-#editStatus{font:14px/1.5 var(--mono);margin-top:15px}
 #research .kit code{overflow-wrap:anywhere;white-space:normal}
 
 

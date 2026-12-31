@@ -23,7 +23,7 @@
   const sheets={
     catalog:['Find a skill for your task','Browse 76 skills, tools and guides by evidence.'],
     tips:['Compare prompts','Both stopped double clicks. Only one let you retry.'],
-    coach:['Get a plan from Coach','The updated planner matched three more requests. It still missed six.'],
+    coach:['What Coach uses','Choose a task to see the skills, MCP tools and rules Coach recommends.'],
     shipping:['Does test-first guidance help?','Four approaches fixed the same bug in both rounds.'],
     pdf:['Search a PDF','Both methods answered 12/12 questions correctly.'],
     reading:['Check the sources','13 sources behind the experiments.']

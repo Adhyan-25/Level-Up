@@ -1,76 +1,55 @@
 'use strict';
 const assert = require('node:assert/strict');
-const fs = require('node:fs/promises');
-const path = require('node:path');
-const {pathToFileURL} = require('node:url');
 const {chromium} = require('playwright');
-
-const base = process.argv[2] || pathToFileURL(path.resolve(__dirname, '../dist/index.html')).href;
-
-async function exercise(browser, width) {
-  const page = await browser.newPage({viewport: {width, height: 860}, reducedMotion: 'reduce'});
-  page.setDefaultTimeout(8500);
-  await page.goto(base + '?lab=coach#research');
-  const draft = page.locator('#editText');
-  const task = page.locator('#planTask');
-  const undo = page.locator('#editUndo');
-  const download = page.locator('#editDownload');
-  const apply = page.locator('#editApply');
-  const correct = async () => {
-    await page.click('#editPreview');
-    await apply.click();
-    assert.ok(await undo.isEnabled() && await download.isEnabled());
-  };
-  const reset = async (text) => {
-    assert.ok(await undo.isDisabled(), 'previous correction must not be undoable');
-    assert.ok(await download.isDisabled(), 'previous correction must not be downloadable');
-    assert.ok(await apply.isDisabled());
-    assert.ok(await page.locator('#editDiff').isHidden());
-    assert.equal(await draft.inputValue(), text);
-  };
-
-  const plan=page.locator('#planResult');
-  assert.equal(await plan.locator('details[open]').count(),0);
-  await plan.locator('summary').first().click();
-  assert(await plan.locator('ol').isVisible());
-  await page.selectOption('#toolSet','denied');
-  assert.match(await plan.textContent(),/require a browser/);
-  await page.selectOption('#toolSet','ready');
-  await page.click('#planForm [type=submit]');
-  assert(await plan.locator('ol').isVisible());
-  assert(await plan.evaluate(el=>document.activeElement===el));
-  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  await page.click('#tryEdit');
-  await draft.fill('Recieve teh package.');
-  await correct();
-  const first = 'Receive teh package.';
-  assert.equal(await draft.inputValue(), first);
-  await task.fill("Fix the typo 'teh' to 'the' in introduction.txt");
-  await page.click('#planForm [type=submit]');
-  await page.locator('#scratch').waitFor();
-  await reset(first);
-
-  await correct();
-  const second = 'Receive the package.';
-  assert.equal(await draft.inputValue(), second);
-  await page.selectOption('#toolSet', 'native');
-  const [file] = await Promise.all([page.waitForEvent('download'), download.click()]);
-  assert.equal(await fs.readFile(await file.path(), 'utf8'), second);
-  await undo.click();
-  await reset(first);
-
-  await correct();
-  await page.click('#tryEdit');
-  await reset(second);
-  await page.close();
-  console.log('Coach prompt transition passed at', width);
-}
-
-(async () => {
-  const browser = await chromium.launch({channel: 'chrome', chromiumSandbox: true});
+const {pathToFileURL} = require('node:url');
+const path = require('node:path');
+const fs = require('node:fs');
+const base = process.argv[2] || pathToFileURL(path.resolve(__dirname,'../dist/index.html')).href;
+const source=fs.readFileSync(path.resolve(__dirname,'../public/downloads/level-up-coach-current/SKILL.md'),'utf8');
+const rows=source.split('## Task guide')[1].split('\n## ')[0].split(/\r?\n/).filter(line=>line.startsWith('|')).slice(2);
+assert.equal(rows.length,9);
+(async()=>{
+  const browser=await chromium.launch({channel:'chrome'});
   try {
-    for (const width of [1280, 320]) await exercise(browser, width);
-  } finally {
-    await browser.close();
-  }
-})().catch(error => { console.error(error); process.exitCode = 1; });
+    for(const width of [1366,390,320,844]){
+      const page=await browser.newPage({viewport:{width,height:width===844?390:844},reducedMotion:'reduce',hasTouch:width<900,isMobile:width<900});
+      const errors=[];
+      page.on('pageerror',err=>errors.push(err.message));
+      await page.goto(base+'?lab=coach#research');
+      await page.locator('#initial-loader').waitFor({state:'hidden'});
+      const guide=page.locator('#coachTasks');
+      await guide.waitFor();
+      assert.equal(await page.locator('#planTask,#planForm,#planResult,#scratch,#tryEdit,[data-sheet=coach] textarea').count(),0);
+      assert.equal(await page.locator('#research h1').first().innerText(),'What Coach uses');
+      assert.equal(await guide.locator('details').count(),rows.length);
+      if(process.env.COACH_CAPTURE)await page.screenshot({path:path.join(process.env.COACH_CAPTURE,'plan'+width+'.png')});
+      for(const [index,row] of rows.entries()){
+        const details=guide.locator('details').nth(index);
+        const [task,...values]=row.slice(1,-1).split('|').map(cell=>cell.trim());
+        const summary=details.locator('summary');
+        assert.equal(await summary.textContent(),task);
+        if(!await details.evaluate(el=>el.open)){
+          await summary.focus();
+          await page.keyboard.press('Enter');
+        }
+        assert(await details.locator('dl').isVisible());
+        assert.deepEqual(await details.locator('dt').allTextContents(),['Skill','MCP','Rule']);
+        assert.deepEqual(await details.locator('dd').allTextContents(),values);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        await summary.click();
+        assert(await details.locator('dl').isHidden());
+      }
+      await page.locator('.coachLinks [href="#playbook"]').click();
+      await page.locator('#playbook h1').waitFor();
+      await page.locator('#playbook [data-goto=coach]').click();
+      await guide.waitFor();
+      await page.locator('header nav a[href="#research"]').click();
+      await page.locator('#catSearch').waitFor();
+      await page.locator('#open-coach').click();
+      await guide.waitFor();
+      assert.deepEqual(errors,[]);
+      console.log('Coach guidance, keyboard, navigation and layout passed',width);
+      await page.close();
+    }
+  } finally {await browser.close()}
+})().catch(error=>{console.error(error);process.exitCode=1});

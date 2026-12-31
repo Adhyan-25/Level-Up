@@ -1,5 +1,15 @@
 # Level Up — Research Findings
 
+## Native Pstack follow-up · six new pairs
+
+[Measurements](public/research/native-skills.json) include the frozen protocol and source digests, answer codes, keys, CLI output digests and per-session usage. Each of two new individual skills ran once per tier against the same task without invocation. The local subscription CLI 0.180.0 recorded GPT-6 Luna at medium effort. Separate disposable repositories contained the pinned skill only for guided runs. Session messages confirmed the body only in those runs. Skill went first on low and high. Both protocols checked positive and negative controls before generation.
+
+- Question the premise scored 3 vs 0, 0 vs 3 and 0 vs 0 in plain then guided order. The first response pair identified the same diagnosis in prose. The guided answer encoded it out of order.
+- Make operations idempotent scored 3 vs 0, 7 vs 0 and 0 vs 0. Both guided lower tiers returned the wrong number of actions. High had an oversized plain array and invalid guided JSON.
+- Across the six new pairs, plain used 79,577 tokens and 76.266 seconds. Guided used 81,129 and 66.171 seconds. Tokens include cached input. Elapsed includes launch and shutdown. The mid recovery plain run alone took 26.375 seconds. Timing varies and the aggregate does not establish acceleration. Dollar cost unknown.
+
+The graders measure constrained answer selection, including format. Neither tests running software. A wrong-length sequence can lose every point despite a useful explanation. Keep both optional and separate reasoning from serialization on future unseen tasks. No prior rule was rerun.
+
 ## Scope
 Level Up compares coding-agent techniques under matched tasks, then uses the evidence to improve Coach. This document records aggregate results and methodological limitations. Raw fixture contents, hidden graders, private run artifacts, replay archives, personal data, and exact execution transcripts are intentionally not included. The website presents findings and selected sample screenshots; an omitted artifact is not evidence of a failed benchmark.
 

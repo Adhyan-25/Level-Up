@@ -2,7 +2,14 @@
 
 This is the continuation record for any coding session. Root AGENTS.md defines how to update it. Reconcile the branch with git status before working.
 
-## Active checkpoint · supplied comment rule
+## Active checkpoint · four individual native skills
+
+Last verified production before this checkpoint was 8ce0103 on review/level-up-integration. Main remains behind. Confirm the new Vercel alias SHA and changed research bytes after pushing. No scheduled job.
+- Added six new pairs to public/research/native-skills.html and native-skills.json, linked both entries in skill-guide.html and extended tests/skill-guide.cjs. See RESEARCH_FINDINGS.md for format limitations. Local subscription CLI resumed. Dot outbound thread lookup failed, so these are local runs only.
+- Build produced 489 files. Chrome passed at 320, 390, 844 and 1366 including new scores. Prior no-comments and unrelated evidence reused. No change to Coach or archive.
+- Continue with another unchecked skill using separate answer fields to avoid confounding answer order and reasoning. Preserve all prior trial scores. No complete stack has qualified yet.
+
+## Historical checkpoint · supplied comment rule
 Last confirmed live release before this change was 69c43e4 on review/level-up-integration. Main a3abc2b trails the release branch. Earlier deployment and archive notes below describe past checkpoints. Preserve the current Coach hash a36ff145dfb09381ab0027e12e4cf43635bd525865711bb9cbdf008c6c477cf6 and archived v3. The automatic schedule was deleted at the owner’s request.
 - public/research/native-skills.html, comment-rule.json and skill-guide.html add a separate supplied-rule result. Six fresh local submissions across three tiers tied. Dot's six reviewers inspected evidence and scope, including the retained-event ordering ambiguity. No Dot-native solver run or native Pstack activation is claimed.
 - 465 guide entries include 389 stack definitions and 76 library entries. The separate 452-condition matrix counts 389 definitions, 59 library skills and four whole stacks, before deduplication. Preserve existing evidence and test only unchecked rules. Resume other qualifying native pairs when subscription capacity is available. Do not purchase credits or change accounts.

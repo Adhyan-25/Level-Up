@@ -393,3 +393,13 @@ html:has(#home[data-paged]):not(:has(main > .page:target:not(#home))){
 #home .coach-kit:has(.coach-command:not([open])) .coach-copy-status{
   position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
 }
+/* Leave room for wider system fonts while the install guide is closed. */
+@media(max-width:380px) and (max-height:600px){
+  #home .coach-stop:has(.coach-command:not([open])){
+    padding-block:4px;gap:6px;
+    & .coach-kit{padding-block:3px}
+    & .coach-scores{margin-block:2px}
+    & .coach-proof-link{margin-top:4px}
+    & h2{margin-block:4px}
+  }
+}

@@ -2,12 +2,12 @@
 
 This is the continuation record for any coding session. Root AGENTS.md defines how to update it. Reconcile the branch with git status before working.
 
-## Active checkpoint · four individual native skills
+## Active checkpoint - five individual native skills
 
-Last verified production before this checkpoint was 8ce0103 on review/level-up-integration. Main remains behind. Confirm the new Vercel alias SHA and changed research bytes after pushing. No scheduled job.
-- Added six new pairs to public/research/native-skills.html and native-skills.json, linked both entries in skill-guide.html and extended tests/skill-guide.cjs. See RESEARCH_FINDINGS.md for format limitations. Local subscription CLI resumed. Dot outbound thread lookup failed, so these are local runs only.
-- Build produced 489 files. Chrome passed at 320, 390, 844 and 1366 including new scores. Prior no-comments and unrelated evidence reused. No change to Coach or archive.
-- Continue with another unchecked skill using separate answer fields to avoid confounding answer order and reasoning. Preserve all prior trial scores. No complete stack has qualified yet.
+Confirmed production immediately before this change at d944dc9 on review/level-up-integration. Main remains behind. Check the alias commit and changed bytes after release. No schedule.
+- Added the boundary-discipline pairs to public/research/native-skills.html and native-skills.json and updated skill-guide.html. AGENTS.md records per-decision scoring. See RESEARCH_FINDINGS.md for the controls, limits and tie. No adoption or installer changes.
+- Build produced 489 files. tests/skill-guide.cjs matched the 15 displayed pairs to the records in Chrome at 320, 390, 844 and 1366. Earlier proofs reused. Local CLI ran all six cells. Dot review requested separately, no Dot execution claimed.
+- Next candidate is principle-test-behavior-not-implementation, subject to the unchecked-rule filter. Freeze distinct scenarios and controls first. Keep native results separate from the supplied comment rule.
 
 ## Historical checkpoint · supplied comment rule
 Last confirmed live release before this change was 69c43e4 on review/level-up-integration. Main a3abc2b trails the release branch. Earlier deployment and archive notes below describe past checkpoints. Preserve the current Coach hash a36ff145dfb09381ab0027e12e4cf43635bd525865711bb9cbdf008c6c477cf6 and archived v3. The automatic schedule was deleted at the owner’s request.

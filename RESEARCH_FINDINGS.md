@@ -1,5 +1,11 @@
 # Level Up — Research Findings
 
+## Boundary discipline - three new native pairs
+
+The [records](public/research/native-skills.json) include each synthetic scenario, assignments, key, source digest and protocol hash. Six fresh local Codex CLI 0.180.0 sessions used GPT-6 Luna at medium effort. Only the guided sessions contained the pinned skill body, explicitly invoked from disposable project directories. Guided ran first for low and high. Each protocol control passed before generation, including reversed order, all wrong, a duplicate and an omission. Each named assignment scores independently.
+
+Both arms scored 4/4 on CLI pricing, 6/6 on seat reservations and 9/9 on the quote engine. Plain took 28.233 seconds and 39,108 tokens. Guided took 29.187 seconds and 38,461 tokens. Totals include CLI startup and cached input respectively. The token difference comes from the high tier and does not establish savings. Dollar cost unknown. These classification tasks reached the ceiling in both conditions and do not measure implementing adapters. No change to Coach.
+
 ## Native Pstack follow-up · six new pairs
 
 [Measurements](public/research/native-skills.json) include the frozen protocol and source digests, answer codes, keys, CLI output digests and per-session usage. Each of two new individual skills ran once per tier against the same task without invocation. The local subscription CLI 0.180.0 recorded GPT-6 Luna at medium effort. Separate disposable repositories contained the pinned skill only for guided runs. Session messages confirmed the body only in those runs. Skill went first on low and high. Both protocols checked positive and negative controls before generation.

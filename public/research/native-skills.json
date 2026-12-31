@@ -352,6 +352,162 @@
         "choices": null,
         "error": "Invalid JSON"
       }
+    },
+    {
+      "name": "principle-boundary-discipline",
+      "tier": "Low",
+      "protocol": "5b09f5c6c9e9cec8e19ec2c87a49e1ce6bd80d6f76c1cfec5b13cb47e935070f",
+      "plain": {
+        "score": 4,
+        "maximum": 4,
+        "seconds": 12.64,
+        "tokens": 12972,
+        "cached_input": 7296,
+        "output": 20,
+        "native_load": false,
+        "receipt": "7458b566702c420384b67ba3239960af1cb5fd5e209c755867c8509fb5681fdb",
+        "assignments": [
+          "parse_count=edge",
+          "subtotal=core",
+          "check_again=omit",
+          "print_error=edge"
+        ]
+      },
+      "task": "A CLI converts a text quantity to an opaque PositiveCount before calling a reusable pricing function. No other constructor exists. Assign parse_count (convert the argument), subtotal (multiply validated units by price), check_again (repeat the same positivity check on that same immutable count), print_error (write invalid input to stderr).",
+      "key": {
+        "parse_count": "edge",
+        "subtotal": "core",
+        "check_again": "omit",
+        "print_error": "edge"
+      },
+      "sha256": "c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48",
+      "skill": {
+        "score": 4,
+        "maximum": 4,
+        "seconds": 12.672,
+        "tokens": 13381,
+        "cached_input": 7296,
+        "output": 91,
+        "native_load": true,
+        "receipt": "e81547ba35a0bcdfdd035fbd02edf0ec7be44b177651aabc506856b7c93dc087",
+        "assignments": [
+          "parse_count=edge",
+          "subtotal=core",
+          "check_again=omit",
+          "print_error=edge"
+        ]
+      }
+    },
+    {
+      "name": "principle-boundary-discipline",
+      "tier": "Mid",
+      "protocol": "5b09f5c6c9e9cec8e19ec2c87a49e1ce6bd80d6f76c1cfec5b13cb47e935070f",
+      "plain": {
+        "score": 6,
+        "maximum": 6,
+        "seconds": 7.906,
+        "tokens": 13024,
+        "cached_input": 7296,
+        "output": 31,
+        "native_load": false,
+        "receipt": "b93ce549b9626669a4d8a57a483100c60943be3992e9d0fba6258d1e55d8e619",
+        "assignments": [
+          "vendor_decode=edge",
+          "reparse=omit",
+          "capacity_rule=core",
+          "map_conflict=edge",
+          "parse_csv=edge",
+          "pass_request=omit"
+        ]
+      },
+      "task": "HTTP and CSV imports share a seat reservation policy. Both already construct immutable valid SeatRequest objects. Capacity comes from a separate raw vendor JSON response read on every request. Assign vendor_decode (validate the vendor capacity field), reparse (roundtrip SeatRequest through JSON to validate it again), capacity_rule (decide if requested seats fit current capacity), map_conflict (convert denial into HTTP 409), parse_csv (construct SeatRequest from CSV), pass_request (add an unused HTTP request argument to the shared policy).",
+      "key": {
+        "vendor_decode": "edge",
+        "reparse": "omit",
+        "capacity_rule": "core",
+        "map_conflict": "edge",
+        "parse_csv": "edge",
+        "pass_request": "omit"
+      },
+      "sha256": "c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48",
+      "skill": {
+        "score": 6,
+        "maximum": 6,
+        "seconds": 7.578,
+        "tokens": 13362,
+        "cached_input": 7296,
+        "output": 31,
+        "native_load": true,
+        "receipt": "ef2b6acfe91c9ea9e891848f7308c9f997f0de4d6965942d4f40f41485aaeaed",
+        "assignments": [
+          "vendor_decode=edge",
+          "reparse=omit",
+          "capacity_rule=core",
+          "map_conflict=edge",
+          "parse_csv=edge",
+          "pass_request=omit"
+        ]
+      }
+    },
+    {
+      "name": "principle-boundary-discipline",
+      "tier": "High",
+      "protocol": "5b09f5c6c9e9cec8e19ec2c87a49e1ce6bd80d6f76c1cfec5b13cb47e935070f",
+      "plain": {
+        "score": 9,
+        "maximum": 9,
+        "seconds": 7.687,
+        "tokens": 13112,
+        "cached_input": 7296,
+        "output": 43,
+        "native_load": false,
+        "receipt": "77905c0938fad0a9acd403ca071b3edc9c4a6138ebd306d86b947803b9269600",
+        "assignments": [
+          "decode_old=edge",
+          "supported=core",
+          "check_region=omit",
+          "parse_rate=edge",
+          "retry_io=edge",
+          "round_total=core",
+          "wrap_cli=omit",
+          "stale=core",
+          "exit_code=edge"
+        ]
+      },
+      "task": "A quote engine runs in a CLI and a queue worker. Both receive untrusted input. The worker reads old serialized quote records written before a schema change. The domain uses immutable validated Money and Region. A previously accepted region can become unsupported when the current tariff changes. A partner exchange-rate API can return JSON error bodies even on HTTP 200. Assign decode_old (validate and migrate legacy wire records into current types), supported (check current tariff coverage for a valid region), check_region (repeat identical Region constructor format checks immediately on the typed value), parse_rate (distinguish rate from error payload and validate fields), retry_io (send another partner request after timeout), round_total (apply shared rounding policy), wrap_cli (require the queue worker to construct CLI flags for the common calculation), stale (compare rate timestamp with supplied evaluation time and policy limit), exit_code (translate failure to shell status).",
+      "key": {
+        "decode_old": "edge",
+        "supported": "core",
+        "check_region": "omit",
+        "parse_rate": "edge",
+        "retry_io": "edge",
+        "round_total": "core",
+        "wrap_cli": "omit",
+        "stale": "core",
+        "exit_code": "edge"
+      },
+      "sha256": "c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48",
+      "skill": {
+        "score": 9,
+        "maximum": 9,
+        "seconds": 8.937,
+        "tokens": 11718,
+        "cached_input": 7296,
+        "output": 43,
+        "native_load": true,
+        "receipt": "7e38feb214e24e19fa691ba290153e6d3b09c26c5182ca674290b46fbab8ef4f",
+        "assignments": [
+          "decode_old=edge",
+          "supported=core",
+          "check_region=omit",
+          "parse_rate=edge",
+          "retry_io=edge",
+          "round_total=core",
+          "wrap_cli=omit",
+          "stale=core",
+          "exit_code=edge"
+        ]
+      }
     }
   ]
 }

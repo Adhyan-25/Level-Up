@@ -15,6 +15,9 @@ Read [HANDOFF.md](HANDOFF.md) **before editing**. Treat it as shared project sta
 3. If interrupted or approaching context compaction, update HANDOFF.md at the last verified checkpoint *before* continuing. Never claim automatic context compaction is detectable in every host. Any receiving agent must read the file, inspect actual disk state, and resume from the last verified artifact rather than starting over.
 4. Keep live production separate from local/staged/preview. Only claim deployed after verifying the actual public URL and exact commit. Preserve evidence and user-approved scope. If release is blocked, keep the runnable work and report the blocker.
 
+## Scoring independent decisions
+When order is irrelevant, use separately named answers and score each decision independently. Calibrate missing, duplicate, shuffled and incorrect answers before launching a new trial. If the task requires strict serialization, report formatting failures separately from reasoning limitations. Preserve frozen historical scores. Skip completed rules when choosing the next task.
+
 ## Evidence adoption
 Apply the task-specific guidance in [current Coach](public/downloads/level-up-coach-current/SKILL.md) when relevant. For regression fixes capture a failing case, then verify the repair. For interface changes check narrow and desktop contrast, focus, controls and native scrolling. For releases compare the live alias, commit and download bytes. Keep solo ownership for contained tasks. Record matched improvements and tradeoffs in RESEARCH_FINDINGS.md and update both Coach and these instructions when a practice earns adoption. Keep tied or untested bundles optional.
 

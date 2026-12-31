@@ -35,8 +35,11 @@ const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path
    await guide.locator('[type=reset]').click();await entries.nth(464).waitFor({state:'attached'});
    await guide.locator('body > p a[href="native-skills.html"]').click();
    await guide.locator('article').first().waitFor();
-   assert.equal(await guide.locator('article').count(),12);
-   assert.equal((await guide.locator('article b').allTextContents()).slice(12).join(','),'3/3,0/3,0/3,3/3,0/3,0/3,3/8,0/8,7/10,0/10,0/16,0/16');
+   const {pairs}=require('../dist/research/native-skills.json');
+   assert.equal(pairs.length,15);
+   assert.equal(await guide.locator('article').count(),pairs.length);
+   const scores=pairs.flatMap(pair=>[pair.plain,pair.skill].map(a=>a.score+'/'+a.maximum));
+   assert.deepEqual(await guide.locator('article b').allTextContents(),scores);
    assert(await guide.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
    assert.equal(await guide.locator('#comments .sample').count(),3);
    assert.equal(await guide.locator('#comments .sample b').allTextContents().then(a=>a.join(',')),'24/24,24/24,28/28,28/28,63/64,63/64');

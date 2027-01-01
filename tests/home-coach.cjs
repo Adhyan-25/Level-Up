@@ -41,6 +41,8 @@ async function check(browser, width, height, canonical) {
   assert.equal(await page.evaluate(()=>window.copied),text);
   const host = chapter.getByRole('combobox',{name:'Install for'});
   const folder = chapter.locator('#coach-folder');
+  const rule = chapter.locator('#coach-rule-path');
+  assert.equal(await rule.textContent(),'AGENTS.md');
   const invoke = chapter.locator('#coach-invoke');
   assert.equal(await host.inputValue(),'codex');
   assert(text.includes("'.agents/skills/level-up-coach'"));
@@ -50,6 +52,8 @@ async function check(browser, width, height, canonical) {
   assert.equal(await folder.textContent(),'.claude/skills/level-up-coach/');
   assert.equal(await invoke.textContent(),'/level-up-coach');
   assert.equal(await code.textContent(),claude);
+  assert.equal(await rule.textContent(),'.claude/rules/level-up-coach.md');
+  assert(claude.includes("$path = '.claude/skills/level-up-coach'") && claude.includes("if ($claude) { '.claude/rules/level-up-coach.md' }"));
   await copy.click();
   assert.equal(await page.evaluate(()=>window.copied),claude);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -58,6 +62,7 @@ async function check(browser, width, height, canonical) {
   assert.equal(await page.evaluate(()=>window.getSelection().toString()),claude);
   assert(await page.evaluate(()=>document.activeElement.dispatchEvent(new Event('copy',{bubbles:true,cancelable:true}))), 'Manual command copy must stay available');
   await host.selectOption('codex');
+  assert.equal(await rule.textContent(),'AGENTS.md');
   assert.equal(await code.textContent(),text);
   assert.equal(await folder.textContent(),'.agents/skills/level-up-coach/');
   assert.equal(await invoke.textContent(),'$level-up-coach');

@@ -81,7 +81,7 @@
   <section class="home-stop story coach-stop" aria-labelledby="coach-heading">
     <div class="story-copy">
       <h2 id="coach-heading">Level Up Coach</h2>
-      <p>Coach turns your request into a plan, picks relevant tools and checks the result.</p>
+      <p>Describe the job. Coach picks a workflow, checks the tools and verifies the result.</p>
       <a href="downloads/level-up-coach-current/SKILL.md" download="SKILL.md">Download Coach</a>
     </div>
     <div class="story-visual coach-kit">
@@ -89,28 +89,75 @@
       <label class="coach-host" hidden>Install for
         <select id="coach-host"><option value="codex">Codex</option><option value="claude">Claude Code</option></select>
       </label>
-      <p aria-live="polite">Save <code>SKILL.md</code> in <code id="coach-folder">.agents/skills/level-up-coach/</code>. In a new session, start your prompt with <code id="coach-invoke">$level-up-coach</code>.</p>
+      <p aria-live="polite">Install below, then start a new project chat and ask normally. For manual use, save SKILL.md in <code id="coach-folder">.agents/skills/level-up-coach/</code> and use <code id="coach-invoke">$level-up-coach</code>.</p>
       <a href="#playbook">Read the skill and setup guide</a>
       <details class="coach-command">
         <summary>Install with PowerShell</summary>
-        <p>Review and run this from your project root. It checks the download and leaves existing files alone.</p>
+        <p>Run from the project root. This verifies Coach and adds a short rule to <code id="coach-rule-path">AGENTS.md</code>. It preserves existing instructions. Other tools may require approval.</p>
         <button type="button" data-copy-coach hidden>Copy command</button>
         <span class="coach-copy-status" role="status"></span>
         <pre><code id="coach-install-command" tabindex="0" aria-label="PowerShell install command">&amp; {
   $ErrorActionPreference = 'Stop'
-  $dir = New-Item -ItemType Directory -Force '.agents/skills/level-up-coach'
-  if (Test-Path -LiteralPath (Join-Path $dir.FullName 'SKILL.md')) { 'Existing skill left unchanged.'; return }
+  $path = '.agents/skills/level-up-coach'
   $project = $PWD.Path
-  $url = 'https://level-up-lab-red.vercel.app/downloads/level-up-coach-current/SKILL.md'
-  $tmp = New-TemporaryFile
-  try {
-    Set-Location -LiteralPath $dir.FullName
-    Invoke-WebRequest -UseBasicParsing $url -OutFile $tmp.FullName
-    if ((Get-FileHash -LiteralPath $tmp.FullName -Algorithm SHA256).Hash -ne 'e5960eb2cb0e9b4f3da87c0e7ed711bc448da4f4200d312f3a0977f7497bffd2') {
-      throw 'Coach checksum mismatch.'
+  $claude = $path.StartsWith('.claude')
+  $rule = if ($claude) { '.claude/rules/level-up-coach.md' } else { 'AGENTS.md' }
+  $file = Join-Path $project $rule
+  $dest = Join-Path $project "$path/SKILL.md"
+  $expected = 'bfc28824f09f1d8be1dd3ef8672d5a2f3a90e35b4037e1a26cd17c5dbc9de389'
+  $line = "Level Up Coach ($($path.Split('/')[0])): For ordinary tasks, use the README, relevant code and nearest check together. Handle tiny edits directly. Before other project work or tool setup, read $path/SKILL.md and apply Level Up Coach to choose tools, model effort and verification. Respect host permissions and project limits."
+  $utf8 = [Text.UTF8Encoding]::new($false,$true)
+  foreach ($target in "$path/SKILL.md",$rule) {
+    $part = $project
+    foreach ($name in $target.Split('/')) {
+      $part = Join-Path $part $name
+      $node = Get-Item -LiteralPath $part -Force -ErrorAction SilentlyContinue
+      if ($node -and ($node.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw "Review linked path: $part" }
     }
-    [IO.File]::Copy($tmp.FullName, (Join-Path $PWD 'SKILL.md'))
-  } finally { Set-Location -LiteralPath $project; $tmp.Delete() }
+  }
+  if (!$claude -and (Test-Path -LiteralPath (Join-Path $project 'AGENTS.override.md'))) {
+    throw 'Review AGENTS.override.md and merge the Coach rule manually.'
+  }
+  $exists = Test-Path -LiteralPath $dest
+  if ($exists -and (Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash -ne $expected) {
+    'Existing skill left unchanged. Review and move it aside before upgrading.'; return
+  }
+  $hasRule = Test-Path -LiteralPath $file
+  $before = if ($hasRule) { $utf8.GetString([IO.File]::ReadAllBytes($file)) } else { '' }
+  if ($before.Contains([char]0)) { throw 'Project rules must be UTF-8 text without NUL characters.' }
+  $installed = ($before -split '\r?\n') -ccontains $line
+  if (!$installed -and ($before.Contains('Level Up Coach (') -or ($claude -and $hasRule))) {
+    throw 'Existing Coach rule differs. Review it before merging.'
+  }
+  if (!$installed -and !$claude -and $utf8.GetByteCount($before + $line) -gt 32760) {
+    throw 'Project instructions too long. Merge a short Coach pointer manually.'
+  }
+  if (!$exists) {
+    $url = 'https://level-up-lab-red.vercel.app/downloads/level-up-coach-current/SKILL.md'
+    $tmp = New-TemporaryFile
+    try {
+      [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dest))
+      Set-Location -LiteralPath ([IO.Path]::GetDirectoryName($dest))
+      Invoke-WebRequest -UseBasicParsing $url -OutFile $tmp.FullName
+      if ((Get-FileHash -LiteralPath $tmp.FullName -Algorithm SHA256).Hash -ne $expected) {
+        throw 'Coach checksum mismatch.'
+      }
+      [IO.File]::Copy($tmp.FullName,$dest)
+    } finally { Set-Location -LiteralPath $project; $tmp.Delete() }
+  }
+  if (!$installed) {
+    [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($file))
+    $mode = if ($hasRule) { 'Open' } else { 'CreateNew' }
+    $stream = [IO.File]::Open($file,$mode,'ReadWrite','None')
+    try {
+      $old = [byte[]]::new($stream.Length)
+      if ($stream.Read($old,0,$old.Length) -ne $old.Length -or $utf8.GetString($old) -cne $before) { throw 'Project rules changed. Retry.' }
+      $prefix = if ($before.Length) { "`r`n`r`n" } else { '' }
+      $bytes = $utf8.GetBytes($prefix + $line + "`r`n")
+      $stream.Write($bytes,0,$bytes.Length)
+    } finally { $stream.Dispose() }
+  }
+  "Coach ready. Review $rule and start a new project chat."
 }</code></pre>
       </details>
     </div>

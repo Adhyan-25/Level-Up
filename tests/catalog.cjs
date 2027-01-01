@@ -9,6 +9,16 @@ const catalog = require('../public/research/catalog.json');
 const {items} = catalog;
 const entries = new Map(items.map(i=>[i.id,i]));
 assert.equal(entries.size, items.length);
+for(const id of ['coach-project','karpathy-guidelines','100x-engineer','pstack-bank','agent-practices']){
+  assert.equal(entries.get(id).evidence,'Reference');
+  assert(!entries.get(id).comparison);
+}
+for(const id of ['coach-current','coach-project']){
+  const row = entries.get(id);
+  const bytes = fs.readFileSync(path.join(dist,new URL(row.source).pathname));
+  assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'),row.pin);
+}
+assert.notEqual(entries.get('coach-current').pin,entries.get('coach-project').pin);
 const guide = fs.readFileSync(path.join(dist,'research/skill-guide.html'),'utf8');
 const definitions = JSON.parse(guide.split('id="records">')[1].split('</script>')[0]);
 for (const item of items) {
@@ -29,7 +39,10 @@ for (const item of items) {
     assert.equal(matches[0].source,item.source);
   }
   for (const {href} of item.reports||[]) {
-    if(href.startsWith('https://github.com/'))continue;
+    if(href.startsWith('https://')){
+      assert(['github.com','learn.chatgpt.com','developers.openai.com','code.claude.com','www.anthropic.com','orcabot.com','www.phenx.ai','plainreckoner.com'].includes(new URL(href).hostname),href);
+      continue;
+    }
     const [file,anchor] = href.split('#');
     const data = fs.readFileSync(path.join(dist,file),'utf8');
     if (anchor) assert(data.includes('id="'+anchor+'"'),href);

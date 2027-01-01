@@ -14,6 +14,7 @@
     const claude = host.value === 'claude';
     folder.textContent = claude ? codexFolder.replace('.agents/', '.claude/') : codexFolder;
     invoke.textContent = claude ? '/level-up-coach' : '$level-up-coach';
+    document.getElementById('coach-rule-path').textContent = claude ? '.claude/rules/level-up-coach.md' : 'AGENTS.md';
     command.textContent = claude ? codexCommand.replace('.agents/', '.claude/') : codexCommand;
     command.scrollTop = 0;
     status.textContent = '';

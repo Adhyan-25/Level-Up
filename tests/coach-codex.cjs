@@ -46,7 +46,7 @@ for (const task of tasks) {
 const native = [...installed.pilots, ...installed.runs];
 assert.equal(installed.skillSha256, 'e5960eb2cb0e9b4f3da87c0e7ed711bc448da4f4200d312f3a0977f7497bffd2');
 assert.equal(installed.skillSha256, createHash('sha256').update(
-  readFileSync(path.join(__dirname, '../public/downloads/level-up-coach-current/SKILL.md'))).digest('hex'));
+  readFileSync(path.join(__dirname, '../public/research/coach-installed-skill.md'))).digest('hex'));
 assert.equal(installed.pilots.length, 9);
 assert.equal(installed.runs.length, 24);
 assert.equal(new Set([...native, ...all].map(r => r.receipt)).size, 58);

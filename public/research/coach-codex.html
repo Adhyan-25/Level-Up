@@ -22,7 +22,7 @@ li+li{margin-top:8px}ul{padding-left:20px}
 <main>
 <h1>Coach on Codex</h1>
 <p class="lead">Coach passed <mark>67 of 76 checks</mark> against 66 for the plain prompt. It used 2.3% more tokens. The extra point came from one retry fix.</p>
-<p>These scores are for experimental draft 2 supplied in AGENTS.md. We also tested the current download in a separate <a href="#installed">installed Coach trial</a>.</p>
+<p>These scores are for experimental draft 2 supplied in AGENTS.md. We tested an earlier download in a separate <a href="#installed">installed Coach trial</a>.</p>
 <h2>Two runs per task</h2>
 <div class="grid">
 <table>
@@ -76,9 +76,10 @@ li+li{margin-top:8px}ul{padding-left:20px}
 <a href="coach-codex.json" download>Download scores and checksums (JSON)</a>
 <section id="installed">
 <h2>Does installed Coach load on its own?</h2>
+<p>This study tested the <a href="coach-installed-skill.md">January 1 evidence edition</a>. The new project installer and routing instructions have no measured result here.</p>
 <p><strong>Codex saw Coach in all six projects with the skill installed alone. It opened the file in none of them.</strong> Plain and installed-only runs each passed 50/60 checks. Installation alone used 15.2% more tokens in this sample.</p>
 <p>Starting the request with <code>$level-up-coach</code> delivered the complete file before the first edit in all six runs. Those runs passed 58/60 checks and used 67.2% more tokens than plain runs. Seven of the eight extra passes came from the calendar task.</p>
-<p>A separate rule in AGENTS.md told Codex to consult Coach for hard work. Codex opened it for both refund runs. It received the full text once and a shortened copy once. This setup scored 44/60. The installer adds no such rule.</p>
+<p>A separate rule in AGENTS.md told Codex to consult Coach for hard work. Codex opened it for both refund runs. It received the full text once and a shortened copy once. This setup scored 44/60. The installer at the time added no rule.</p>
 <h2>Which fixes worked?</h2>
 <p>Each table adds two runs per task. The badge had to show zero and cap large counts. The calendar had to find free time around overlapping bookings. Refunds had to split cents correctly and handle repeated returns.</p>
 <div class="grid">

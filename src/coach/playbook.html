@@ -1,15 +1,17 @@
 <section class="page" id="playbook" aria-label="Playbook">
  <div class="intro"><div><h1>Level Up Coach</h1>
- <p>The evidence edition helps your AI choose tools and check its work.</p>
- <a class="labJump" data-goto="coach" href="#research">See what Coach uses →</a></div></div>
+ <p>Describe the task. Coach helps your assistant choose tools, set model effort where supported and check the result.</p>
+ <a class="labJump" data-goto="coach" href="?lab=coach#research">See what Coach uses →</a></div></div>
  <div class="article"><div class="downloadline"><a class="cta" href="downloads/level-up-coach-current/SKILL.md" download="SKILL.md"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Download Coach</a><code>SKILL.md · {{COACH_SIZE}} bytes</code></div>
  <h2 class="coach-start-title">Start with three steps</h2>
  <ol class="coach-start">
-  <li><strong>Review the download.</strong> The file contains instructions. You can read them below.</li>
-  <li><strong>Save SKILL.md in your project.</strong> For <a href="https://developers.openai.com/codex/skills/">Codex</a>, use <code>.agents/skills/level-up-coach/</code>. For <a href="https://code.claude.com/docs/en/skills">Claude Code</a>, use <code>.claude/skills/level-up-coach/</code>.</li>
-  <li><strong>Open a new session in the project.</strong> When you want Coach, start with <code>$level-up-coach</code> in Codex or <code>/level-up-coach</code> in Claude Code. Try “Make my dashboard work on phones and verify the result.”</li>
+  <li><strong>Choose your assistant.</strong> On <a href="#home">Home</a>, open Coach, then Project setup. Review the PowerShell command and run it in your project root. Review and move aside any older Coach file first.
+   <p>For manual use, save SKILL.md in <code>.agents/skills/level-up-coach/</code> for <a href="https://developers.openai.com/codex/skills/">Codex</a> or <code>.claude/skills/level-up-coach/</code> for <a href="https://code.claude.com/docs/en/skills">Claude Code</a>. The download alone adds no rule. Call it by name.</p></li>
+  <li><strong>Check the project rule.</strong> Setup installs Coach and adds a short instruction to <code>AGENTS.md</code> for Codex or <code>.claude/rules/level-up-coach.md</code> for Claude Code. It asks the assistant to read Coach for larger jobs and handle tiny edits directly.</li>
+  <li><strong>Start a new project chat.</strong> Try “Make my dashboard work on phones and verify the result.” If the guide stays closed, start with <code>$level-up-coach</code> in Codex or <code>/level-up-coach</code> in Claude Code.</li>
  </ol>
- <p class="coach-caution">Start plain for small fixes. Codex loaded Coach in 0 of 6 runs with installation alone and 6 of 6 when named. The installer leaves your project rules alone.</p>
+ <p class="coach-caution">To uninstall, remove the Coach instruction and its skill folder.</p>
+ <p class="coach-caution">An earlier edition opened in 0 of 6 Codex runs when installed alone and 6 of 6 when named. We haven’t measured this edition’s activation or results yet.</p>
  <details class="coach-validation" id="coach-auto"><summary>Try the README rule or Coach Auto in Codex</summary>
  <p>Start with the README rule. The newer Check guide helped on a printer retry task but also opened for simple labels. Focus missed four fixes that the rule solved. The <a href="research/coach-trials.html">Coach trials</a> include both experimental kits.</p>
  <p>Merge the <a href="downloads/level-up-coach-auto/readme-rule.md" download>README rule</a> into your project’s <code>AGENTS.md</code>. It scored 43/45 against Auto’s 38/45. Auto loaded on three of four intended runs, including one that stopped early. It skipped both simple fixes.</p>

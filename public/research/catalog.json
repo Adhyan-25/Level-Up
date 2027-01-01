@@ -3901,13 +3901,13 @@
     },
     {
       "id": "coach-current",
-      "name": "Level Up Coach",
+      "name": "Level Up Coach (earlier edition)",
       "kind": "Skill",
       "category": "Workflow",
-      "source": "https://level-up-lab-red.vercel.app/downloads/level-up-coach-current/SKILL.md",
+      "source": "https://level-up-lab-red.vercel.app/research/coach-installed-skill.md",
       "role": "Choose a method and verify a saved change in a coding project.",
       "evidence": "Measured",
-      "review": "Codex passed 50/60 with plain prompts and 50/60 with installation alone. Automatic reads were 0/6. Explicit calls loaded 6/6 and passed 58/60, using 67% more total tokens.",
+      "review": "Earlier edition. Codex passed 50/60 with plain prompts and 50/60 with installation alone. Automatic reads were 0/6. Explicit calls loaded 6/6 and passed 58/60, using 67% more total tokens.",
       "availability": "Installed Codex trial",
       "date": "2027-01-01",
       "reports": [
@@ -3922,7 +3922,7 @@
       ],
       "pin": "e5960eb2cb0e9b4f3da87c0e7ed711bc448da4f4200d312f3a0977f7497bffd2",
       "comparison": {
-        "metric": "Codex checks",
+        "metric": "Earlier Codex checks",
         "results": {
           "Just prompt": "50/60",
           "Coach installed": "50/60",
@@ -4012,7 +4012,7 @@
           "Just prompt": "32/45",
           "With Coach Auto": "38/45"
         },
-        "note": "Codex read the guide in 2 of 5 runs. The README rule scored 43/45.",
+        "note": "Auto read the guide in 2 of 5 runs. Uncached input plus output rose 1.9% despite fewer total tokens. README scored 43/45.",
         "usage": {
           "model": "GPT-6 Luna",
           "effort": "Low",
@@ -4736,6 +4736,117 @@
           ]
         }
       }
+    },
+    {
+      "id": "coach-project",
+      "name": "Level Up Coach (project edition)",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://level-up-lab-red.vercel.app/downloads/level-up-coach-current/SKILL.md",
+      "role": "Choose a workflow and verify a saved change.",
+      "evidence": "Reference",
+      "review": "Home project setup adds a rule for normal prompts. Coach can choose available models, set up authorized skills, plugins and MCP tools, and update useful project notes. The host controls access. Activation and gains remain unmeasured.",
+      "availability": "Project instructions",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Codex project rules",
+          "href": "https://developers.openai.com/codex/guides/agents-md/"
+        },
+        {
+          "label": "Claude Code project rules",
+          "href": "https://code.claude.com/docs/en/memory"
+        }
+      ],
+      "pin": "bfc28824f09f1d8be1dd3ef8672d5a2f3a90e35b4037e1a26cd17c5dbc9de389"
+    },
+    {
+      "id": "karpathy-guidelines",
+      "name": "Karpathy guidelines (community)",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "role": "State key assumptions, simplify the change and verify the outcome.",
+      "evidence": "Reference",
+      "review": "Mixed results. OrcaBot reported 55.56% plain vs 56.52% guided on 729 common SWE-bench Pro cases with Codex, one seed. Phenx reported 47% vs 41% on 100 Lite tasks with Qwen across three runs. Different models and suites.",
+      "availability": "Published reference",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "OrcaBot study",
+          "href": "https://orcabot.com/benchmarks/agent-skills"
+        },
+        {
+          "label": "Phenx study",
+          "href": "https://www.phenx.ai/research/karpathy-discipline-rules"
+        }
+      ]
+    },
+    {
+      "id": "100x-engineer",
+      "name": "100x Engineer",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+      "role": "Write explicit rules for important states and try to break them.",
+      "evidence": "Reference",
+      "review": "Plain Reckoner tested an order example. Its checks caught 85/92 planted faults, then 92/92 after revision on the same faults. This measures the example checker only. Full agent performance is unknown.",
+      "availability": "Published reference",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Independent fault test",
+          "href": "https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/"
+        }
+      ]
+    },
+    {
+      "id": "pstack-bank",
+      "name": "Pstack banking review",
+      "kind": "Workflow",
+      "category": "Workflow",
+      "source": "https://github.com/tristaZero/pstack-bank-demo",
+      "role": "Track release decisions back to evidence.",
+      "evidence": "Reference",
+      "review": "One external demo with a lead and three helpers. Plain and Pstack both found 10/10 planted bugs. Release decisions scored 20/20 plain and 19/20 with Pstack. The authors reported better traceability with Pstack.",
+      "availability": "Published reference",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Bank demo",
+          "href": "https://github.com/tristaZero/pstack-bank-demo"
+        }
+      ]
+    },
+    {
+      "id": "agent-practices",
+      "name": "OpenAI and Anthropic agent practices",
+      "kind": "Workflow",
+      "category": "Workflow",
+      "source": "https://learn.chatgpt.com/guides/best-practices",
+      "role": "Give a concrete goal, select relevant context and verify the saved result.",
+      "evidence": "Reference",
+      "review": "Keep project rules short. Give independent workers separate jobs. Use representative tasks, inspect failures and repeat comparisons before changing defaults. These are vendor recommendations with no shared performance score.",
+      "availability": "Published reference",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Codex practices",
+          "href": "https://learn.chatgpt.com/guides/best-practices"
+        },
+        {
+          "label": "Claude Code practices",
+          "href": "https://code.claude.com/docs/en/best-practices"
+        },
+        {
+          "label": "OpenAI evaluations",
+          "href": "https://developers.openai.com/api/docs/guides/evaluation-best-practices/"
+        },
+        {
+          "label": "Anthropic evaluations",
+          "href": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents"
+        }
+      ]
     }
   ],
   "research": [

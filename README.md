@@ -25,34 +25,19 @@ The file order in `entries.json` defines each browser bundle. A source file can 
 
 Vercel builds pushes to main with `python3 tests/release.py`. The build stops if a generated JavaScript bundle fails to parse or the booking, workshop or design evidence checks fail. GitHub Actions separately runs browser checks on pull requests and pushes to main. The browser job does not delay Vercel production deployments.
 
-To reproduce locally, install Python 3.10+, Node 22 and Google Chrome, then run these commands from the repository root.
+## Verify
+
+Install Python 3.10+, Node 22 and Google Chrome, then run these from the repository root.
 
     python tests/build-preflight.py
     python tests/release.py
-    npm install --no-save --no-package-lock --ignore-scripts playwright@1.66.0
-    node tests/landing-spacing.cjs
-    node tests/landing-acceptance.cjs
-    node tests/sheet-history.cjs
-    node tests/arrival-focus.cjs
-    node tests/arrival-motion.cjs
-    node tests/pixel-interaction.cjs
-    node tests/nav-pet-test.cjs
-
-## Verify
-
+    python tests/coach-v3-contract.py
     python tests/verify-arena.py dist/research --require-complete
+    npm install --no-save --no-package-lock --ignore-scripts playwright@1.66.0
 
-For browser checks, use Node with Playwright and Google Chrome installed. Build first.
-
-    node tests/complete-test.cjs
-    node tests/nav-pet-test.cjs
-    node tests/arrival-test.cjs
-    node tests/begin-test.cjs
-    node tests/result-test.cjs
-    node tests/lab-test.cjs
+Every `tests/*.cjs` file is a separate browser check. Run one with `node tests/NAME.cjs` after a build. Most also accept a site address, which checks the live site instead. Run `arrival-test`, `pixel-interaction` and `redesign-access` alone, because they measure timing.
 
 The tests use local snapshots of the published results. They never send prompts to a model. The two interrupted design-arena sessions are available for inspection and excluded from all verdicts.
-
 
 ## Camera comparison and local studies
 
@@ -60,4 +45,4 @@ Open `forma/index.html` in the built site for the two camera stores. The origina
 
 The five local experiments live under `public/research` in `coach-local`, `compression-local`, `motion-local`, `review-local` and `runtime-local`. Each includes a report and downloadable evidence. The upstream catalog is a new selection of untested projects. These are local studies prepared when the original cloud fixtures were unavailable.
 
-The build validates the planned files and renders the bundles before writing to dist. To check this behavior, run `python tests/build-preflight.py`. To check keyboard replay and Coach edits after a build, run `node tests/arrival-focus.cjs` and `node tests/coach-transition.cjs` with Playwright and Chrome installed.
+The build validates the planned files and renders the bundles before writing to dist.

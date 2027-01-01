@@ -13,13 +13,13 @@ if ($blocks.Count -ne 1) { throw 'Expected one Coach install command' }
 $text = [Net.WebUtility]::HtmlDecode($blocks[0].Groups[1].Value.Replace("`r`n", "`n"))
 $bytes = [Text.Encoding]::UTF8.GetBytes($text)
 $digest = (Get-FileHash -InputStream ([IO.MemoryStream]::new($bytes)) -Algorithm SHA256).Hash
-if ($digest -ne 'def15c74eac38f867fcffb4e2a47f4191f08a0c7f005bb6d8131df6c3c31e7b2') {
+if ($digest -ne '6cfab7d694f95eaf62f057a064b5c6df5a0913a7ddcf50f3e45aab7172350ee7') {
   throw 'Review the displayed command before updating its digest'
 }
 $command = [scriptblock]::Create($text)
 $fixture = Join-Path $repo 'public/downloads/level-up-coach-current/SKILL.md'
 $archivedFixture = Join-Path $repo 'public/downloads/level-up-coach/SKILL.md'
-$expected = 'c5a942cd3b1ba74a12f9d26adcc2f8ecdeaf6edfcdc53a7e763d97e9fef8af2e'
+$expected = '48bc49295da6490d69104320c9075b81ab63a0733fc4e39c317f87e868d20ac4'
 if ((Get-FileHash -LiteralPath $fixture -Algorithm SHA256).Hash -ne $expected) { throw 'Invalid fixture' }
 if ((Get-FileHash -LiteralPath $archivedFixture -Algorithm SHA256).Hash -ne '7da3bbf2bb9e45cf97108ca656b0977b79fe7e40d6355d10695a191fd62a73e2') { throw 'Invalid archived fixture' }
 

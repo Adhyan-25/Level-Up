@@ -22,7 +22,9 @@ The redesign is complete on the integration branch. The idea is a small pixel wo
 
 Use Sonnet 5.6 for subagents wherever selectable, with effort matched to each task. Reserve Opus 5.6 at medium effort for genuinely difficult work that needs it. Verify model availability and disclose missing options before substituting models. Keep the runtime, model and effort fixed within each scored benchmark pair. Record Duet runs separately from Claude Code and Codex runs.
 
-## Next: native skill trials
+## Next: skill trials
+
+The person asked on 1 January to keep adding reviewed tests and benchmarks to both Coach and the site, use the findings, and keep these MD files clean and current. Follow "Keep the docs tidy" in AGENTS.md.
 
 The `principle-fix-root-causes` trial is complete and published. Its tasks, checker, `frozen.json` and `run.py` are outside the repository in `../native/root-causes`, and the runner is the template for the next trial. It uses the signed-in Claude Code command line with `claude-sonnet-5-6` at medium effort for both arms and refuses to start if a frozen file changed. Duet runs benchmarks on other items. Keep its results separate and check its numbers against its docs before publishing.
 
@@ -30,7 +32,7 @@ Resume unchecked native benchmarks in small batches on the existing subscription
 
 1. Repeat the root-causes High pair and the laziness-protocol pairs before adopting either as Coach advice. Use new frozen tasks with limits that do not come from the author's own answer.
 2. Next consider `principle-type-system-discipline`. Use compiler checks in an isolated evaluator if available. Verify companion requirements. Reassess a different stack in parallel where a genuine native entry point exists. These suggestions have no scores yet.
-3. Use the delegation guidance above for independent reviews. Avoid duplicate generations. The earlier Dot thread was unreachable. The last 12 Codex receipts were checked locally.
+3. Use the delegation guidance above for independent reviews. Avoid duplicate generations.
 4. If a task is blocked, log the attempted usage and reason separately and move to another eligible task. No timer or unattended schedule requested. A genuine subscription limit still applies.
 
 ## Release checkpoint
@@ -50,19 +52,20 @@ To release, push the branch and wait for its preview. Then create a Vercel deplo
 - **Home and navigation.** Browser-native touch and wheel scrolling across edges, header, cards and nested controls. Preserve explicit navigation, focus, reduced motion and loader Skip.
 - **Mascot and scenery.** Original layered SVG terrain, five reactive platforms and grounded jumps in `src/arrival`. Aligned header and visible mascot beside the wordmark across routes. Compact phone layout, green open and held hands, constrained drag and resize fixes in `src/mascot`, `src/shell` and `public/hand-*.svg`. Higgsfield rejected free generations from the workspace with zero credits. No provider asset was generated. Revisit only if access changes.
 - **[Coach](https://level-up-lab-red.vercel.app/?lab=coach#research).** The planner and typo form were removed. Nine task disclosures show relevant skills, MCP options and rules. The Task guide table in [current Coach](public/downloads/level-up-coach-current/SKILL.md) drives the page via `build.py`. Suggestions do not imply a connected tool or automatic skill activation.
-- **Downloads.** Current SHA-256 `c5a942cd3b1ba74a12f9d26adcc2f8ecdeaf6edfcdc53a7e763d97e9fef8af2e`. If changed, update `src/home/page.html` and `tests/coach-installer.ps1` together. Preserve [archived v3](public/downloads/level-up-coach/SKILL.md) at `7da3bbf2bb9e45cf97108ca656b0977b79fe7e40d6355d10695a191fd62a73e2` and its frozen evidence.
+- **Downloads.** Current SHA-256 `48bc49295da6490d69104320c9075b81ab63a0733fc4e39c317f87e868d20ac4`. If changed, update `src/home/page.html` and `tests/coach-installer.ps1` together. Preserve [archived v3](public/downloads/level-up-coach/SKILL.md) at `7da3bbf2bb9e45cf97108ca656b0977b79fe7e40d6355d10695a191fd62a73e2` and its frozen evidence.
 
 ## Evidence and limits
 
 [Native results](public/research/native-skills.html) and [sanitized records](public/research/native-skills.json) contain **39 paired tasks across 13 individual Pstack skills**. Guided scored higher on 5, tied on 29 and lower on 5. One pair per tier. The latest domain-modeling pairs all tied. The safeguards skill lost one field on High by writing `review` for `checkout`. Neither earned adoption. Preserve the original answer and score.
 
-- [Claude trials](public/research/claude-trials.html) are a separate completed set with [records](public/research/claude-trials.json). Claude Code ran `principle-fix-root-causes` natively. Claude Duet ran tdd, prove-it-works, laziness-protocol, explain-the-number, blast-radius, diagnosing-bugs, careful and two Coach rules as supplied text. Repeat root-causes High and laziness-protocol before adopting either. Next native trial: `principle-type-system-discipline`. Check with `tests/claude-trials.cjs`.
+- [Claude trials](public/research/claude-trials.html) are a separate completed set with [records](public/research/claude-trials.json). Claude Code ran `principle-fix-root-causes` natively. Claude Duet ran tdd, prove-it-works, laziness-protocol, explain-the-number, blast-radius, diagnosing-bugs, careful and two Coach rules as supplied text. Coach gained scoped habits from them, and no skill became a default. Check with `tests/claude-trials.cjs`.
 - Use the JSON names, tiers and protocol hashes as the completed set. The [guide](public/research/skill-guide.html) lists 389 definitions across Pstack, Gstack, Astack and Mstack plus 76 library records. These include adapters. No full native stack comparison is complete. Establish compatible invocation, dependencies, permissions and lifecycle receipts before scoring a stack.
 - The Mstack finder loaded but its local catalog read failed at the CLI approval boundary. No pair was scored. Establish authorized read access before retrying. TDD shell and quota failures also remain unscored.
 - Keep supplied guidance, source reviews, native skills and full stacks separate. Do not repeat Lauren Tan's supplied comment trial, the frontend pilot, CSS arena, adapted stack studies, HoldLedger or historical proofs. Preserve legal, tooling and external contract comments. Keep MCPFS as a discovery lesson only. No local savings were established.
-- Maintain scoped practices already in Coach and AGENTS, including checking exact recipient counts, caller compatibility, dynamic references in manifests, and bounds on performance claims. Add a practice to both and apply it in the project only where supported. Keep ties, regressions and caveats visible.
 
 ## Run and ship
+
+Report back links return to their card through `src/home/interactions.js`, covered by `tests/return-path.cjs`.
 
 Freeze task, starter, grader, controls, budget, model, effort and treatment before solving. Use fresh sessions and identical inputs except explicit activation. Verify the skill body appears only in guided transcripts. Record correctness, timing and observed token breakdown by arm and tier. Keep cost unknown without a receipt. Preserve failures. Never alter frozen scoring or publish private traces. Distinguish proposed edits from tested implementations.
 

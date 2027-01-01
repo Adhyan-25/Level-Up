@@ -1,69 +1,7 @@
 # Level Up — Research Findings
 
-## Claude Code and Claude Duet trials
-
-[The page](public/research/claude-trials.html) and [records](public/research/claude-trials.json) hold 30 paired tasks, one run per arm and tier. They stay separate from the 39 Codex pairs and from each other.
-
-**Claude Code, native.** Pstack `principle-fix-root-causes` ran in CLI 2.1.231 with Sonnet 5.6 at medium effort. Six fresh sessions, skill installed in both arms, body present only in the guided transcripts. Scores were 8/8 each, 9/9 each, then 6/10 plain versus 10/10 guided. Plain took 45.5 s and 192,441 tokens. Guided took 61.6 s and 326,254, mostly cached input. On high, plain found the related price corruption and asked before fixing it. Guided fixed it unasked. The gap therefore measures scope of action, not detection. Repeat before adopting. One earlier attempt never reached a model because the CLI was signed out. Each plain session also made an uncounted Haiku helper call of about 600 tokens. Guided mid and high each had one command denied for writing outside the project.
-
-**Claude Duet, supplied text.** Nine skills and rules ran as Duet subagents on Opus 5.5, effort not shown, isolated by instruction only. Duet graded with checkers frozen and calibrated before its runs. Scores were not regraded here. Tokens include starting context with no split.
-
-- Ties at full marks: tdd 16/16, diagnosing-bugs 14/14, prove-it-works 14/14, explain-the-number 13/13, careful 16/16, and the Coach maintenance and performance-claim rules at 23/23 each.
-- Laziness protocol scored 15/16 guided and 10/16 plain. Both passed every behavior test. The gap is change size and structure, against limits set from Duet's own reference answers. One check also counted docstrings. Repeat before adopting.
-- Blast radius scored 16/16 guided and 13/16 plain. Plain lost three points to a missing findings file after naming the same breaks. Treat as a tie.
-
-No Coach change. Ceiling ties show the tasks were too easy, not that a skill is useless.
-
-## Cleanup decisions and reader load
-
-[Six new native pairs](public/research/native-skills.json) used isolated Codex sessions configured for GPT-6 Luna medium. One run per condition and tier, guided first for low and high. Only guided transcripts included the explicitly invoked body. Both frozen graders checked incorrect, reversed, duplicate and missing fields. Totals include startup and cached input. Cost unknown.
-
-- Subtract before adding scored 3/3 each, 0/5 plain versus 4/5 guided, then 8/8 each. Plain took 20.625 s and 38,619 tokens. Guided took 31.936 s and 39,990 tokens. The plain mid answer requested the already supplied details. The exporter initially rejected that prose. It was preserved and scored with the unchanged grader, without a rerun. Guided missed a redundant guard but distinguished the unexamined plugin manifest from a confirmed dead placeholder. Use the manifest check for uncertain dynamic references. One nonanswer cannot establish general superiority.
-- Minimize reader load tied 3/3, 5/5 and 8/8. Plain took 19.547 s and 36,953 tokens. Guided took 24.156 s and 39,796 tokens. These are proposed changes, with no reading-time measurement. No rule adopted from this trial.
-- The separate Mstack directory finder pilot used the pinned 227-entry reference catalog. Its first guided session loaded the definition but local file reads failed at the CLI approval boundary. Stopped without a pair or score. This attempt consumed 74,093 tokens including 57,541 cached and took 20.485 s, excluded from matched totals. Protocol e0ebf016f3e674eec59ca3117d4ca31b25bbf17d3fe3128663aa5c68574781cf. No whole-stack activation.
-
-## Sequencing verifiable changes
-
-[Three new pairs](public/research/native-skills.json) used six isolated CLI sessions configured for GPT-6 Luna medium. Only the explicitly invoked sessions received the pinned skill. Low and high ran guided first. Plain used 38,371 tokens over 25.656 seconds and guided used 39,441 over 24.906 seconds including cached input and startup. Cost and independently attested served model remain unknown.
-
-Low tied 3/3 and mid tied 7/7. High plain met 10/10 prerequisites. Guided met 9/10 by proposing the candidate measurement before applying the patch. No adoption. This was sequence planning only, one pair per tier.
-
-The frozen scorer counts prerequisite pairs. Reversed, missing, duplicate and alternate legal sequence controls ran before launch. The scorer accepts all 70 valid high orderings among 362,880 permutations. It does not enforce the full output grammar and can ignore an extraneous ID or digit. Dot independently confirmed that all six recorded responses used the requested format, all receipt hashes matched and only the BA edge failed.
-
-## Shared writes and API changes
-
-[Six new pairs](public/research/native-skills.json) used isolated local Codex sessions configured for GPT-6 Luna medium, one pair per tier. Only the explicit guided sessions received each pinned Pstack skill body. Both protocols calibrated reversed, incorrect, missing and duplicate assignments before generation. Guided ran first on low and high. Scoring covers classification of design choices only.
-
-- Shared writes tied at 3/3, 5/5 and 8/8. Plain used 38,959 tokens and 21.439 seconds. Guided used 40,084 tokens and 27.984 seconds. No adoption.
-- API migration tied at 3/3 and 5/5. High scored 7/8 vs 8/8. Plain used 38,979 tokens and 21.141 seconds. Guided used 39,930 tokens and 20.469 seconds. The key treats a current first-party router switching atomically as an active caller. The guided answer migrated it. Plain removed it. Coach now advises migrating active callers before removing obsolete aliases and respecting compatibility windows.
-
-Totals include cached input and CLI startup. Cache use varied. Price and independently attested served model are unknown. Neither trial tested a working migration or concurrency implementation. Dot independently reviewed the new evidence. Prior comparisons were preserved.
-
-## Selecting regression tests - three new native pairs
-
-[Scenarios and selections](public/research/native-skills.json) cover one pair per tier, CLI 0.180.0 configured for GPT-6 Luna medium. Six isolated local sessions showed the pinned skill body only on explicit invocation. Guided ran first on low and high. Frozen controls include full, reversed, missing, invalid, excess and zero-score selections. Each modeled bug caught or harmless refactor tolerated earns one point.
-
-Plain and guided scored 3/3 each on fares, 5/6 and 6/6 on email, and 8/10 each on retries. Elapsed including startup was 35.218 vs 42.766 seconds. Tokens including cache were 39,008 vs 40,387. Dollar cost unknown. The guided email choice required exactly one delivery, catching the duplicate that passed a nonempty check. Adopt that specific check for exactly-once contracts. One selection comparison cannot establish broad skill superiority.
-
-The scoring map represents hypothetical edits. [Synthetic observations](tests/behavior-map.cjs) expose an omission in the frozen high key. A missing first receipt fails B as well as J. Neither selection included either test. Scores stand and the original key remains visible. No application code was generated or executed in the trial.
-
-## Boundary discipline - three new native pairs
-
-The [records](public/research/native-skills.json) include each synthetic scenario, assignments, key, source digest and protocol hash. Six fresh local Codex CLI 0.180.0 sessions used GPT-6 Luna at medium effort. Only the guided sessions contained the pinned skill body, explicitly invoked from disposable project directories. Guided ran first for low and high. Each protocol control passed before generation, including reversed order, all wrong, a duplicate and an omission. Each named assignment scores independently.
-
-Both arms scored 4/4 on CLI pricing, 6/6 on seat reservations and 9/9 on the quote engine. Plain took 28.233 seconds and 39,108 tokens. Guided took 29.187 seconds and 38,461 tokens. Totals include CLI startup and cached input respectively. The token difference comes from the high tier and does not establish savings. Dollar cost unknown. These classification tasks reached the ceiling in both conditions and do not measure implementing adapters. No change to Coach.
-
-## Native Pstack follow-up · six new pairs
-
-[Measurements](public/research/native-skills.json) include the frozen protocol and source digests, answer codes, keys, CLI output digests and per-session usage. Each of two new individual skills ran once per tier against the same task without invocation. The local subscription CLI 0.180.0 recorded GPT-6 Luna at medium effort. Separate disposable repositories contained the pinned skill only for guided runs. Session messages confirmed the body only in those runs. Skill went first on low and high. Both protocols checked positive and negative controls before generation.
-
-- Question the premise scored 3 vs 0, 0 vs 3 and 0 vs 0 in plain then guided order. The first response pair identified the same diagnosis in prose. The guided answer encoded it out of order.
-- Make operations idempotent scored 3 vs 0, 7 vs 0 and 0 vs 0. Both guided lower tiers returned the wrong number of actions. High had an oversized plain array and invalid guided JSON.
-- Across the six new pairs, plain used 79,577 tokens and 76.266 seconds. Guided used 81,129 and 66.171 seconds. Tokens include cached input. Elapsed includes launch and shutdown. The mid recovery plain run alone took 26.375 seconds. Timing varies and the aggregate does not establish acceleration. Dollar cost unknown.
-
-The graders measure constrained answer selection, including format. Neither tests running software. A wrong-length sequence can lose every point despite a useful explanation. Keep both optional and separate reasoning from serialization on future unseen tasks. No prior rule was rerun.
-
 ## Scope
+
 Level Up compares coding-agent techniques under matched tasks, then uses the evidence to improve Coach. This document records aggregate results and methodological limitations. Raw fixture contents, hidden graders, private run artifacts, replay archives, personal data, and exact execution transcripts are intentionally not included. The website presents findings and selected sample screenshots; an omitted artifact is not evidence of a failed benchmark.
 
 ## Current findings
@@ -83,9 +21,90 @@ Level Up compares coding-agent techniques under matched tasks, then uses the evi
 
 These measurements were obtained in different studies with different protocols. They should not be pooled or used as a cross-study leaderboard. A full-score tie is reported rather than turned into an invented ranking. Unless shown, token, time and cost figures are unknown; elapsed orchestration time, file bytes and test counts are not substitutes.
 
+## Claude Code and Claude Duet trials
+
+[The page](public/research/claude-trials.html) and [records](public/research/claude-trials.json) hold 30 paired tasks, one run per arm and tier. They stay separate from the 39 Codex pairs and from each other.
+
+**Claude Code, native.** Pstack `principle-fix-root-causes` ran in CLI 2.1.231 with Sonnet 5.6 at medium effort. Six fresh sessions, skill installed in both arms, body present only in the guided transcripts. Scores were 8/8 each, 9/9 each, then 6/10 plain versus 10/10 guided. Plain took 45.5 s and 192,441 tokens. Guided took 61.6 s and 326,254, mostly cached input. On high, plain found the related price corruption and asked before fixing it. Guided fixed it unasked. The gap therefore measures scope of action, not detection. Repeat before adopting. One earlier attempt never reached a model because the CLI was signed out. Each plain session also made an uncounted Haiku helper call of about 600 tokens. Guided mid and high each had one command denied for writing outside the project.
+
+**Claude Duet, supplied text.** Nine skills and rules ran as Duet subagents on Opus 5.5, effort not shown, isolated by instruction only. Duet graded with checkers frozen and calibrated before its runs. Scores were not regraded here. Tokens include starting context with no split.
+
+- Ties at full marks: tdd 16/16, diagnosing-bugs 14/14, prove-it-works 14/14, explain-the-number 13/13, careful 16/16, and the Coach maintenance and performance-claim rules at 23/23 each.
+- Laziness protocol scored 15/16 guided and 10/16 plain. Both passed every behavior test. The gap is change size and structure, against limits set from Duet's own reference answers. One check also counted docstrings. Repeat before adopting.
+- Blast radius scored 16/16 guided and 13/16 plain. Plain lost three points to a missing findings file after naming the same breaks. Treat as a tie.
+
+No skill became a default. Coach gained scoped habits only. Ceiling ties show the tasks were too easy, not that a skill is useless.
+
+## Native Codex trials
+
+### Native Codex skill pilot
+
+[Six paired measurements](public/research/native-skills.html) compare explicit Codex loads with the same plain request at three tiers. The checklist tied on two label audits and gained two rubric points on the third for identifying the impossible bound. Both high-tier answers rejected the claim. The intent skill tied across three goal-set F1 checks. Each guided session used more total tokens. Treat timing as single observations only. One initial pair with no retained native activation receipt, four blocked shell sessions and a quota-blocked attempt are excluded. The [sanitized records](public/research/native-skills.json) retain protocol hashes, individual receipt digests and token counts. The two native files do not establish a full-stack gain.
+
+[OpenAI MCPFS](https://github.com/openai/mcpfs) motivated the local source-specific skill lookup. The [macOS prototype study](https://huggingface.co/datasets/austindixson/mcpfs-flash-ab) used a different runtime and changed prompts across conditions. Its results do not imply local cost savings. The engineering notes adapt Lauren Tan's [scoped comment review](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/agents/comment-sicko.md), [Simon Willison's interaction testing](https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/) and [Martin Fowler's refactoring workflow](https://martinfowler.com/articles/workflowsOfRefactoring/fallback.html). No separate uplift is attributed to these practices.
+
+### Comment policy · supplied instruction trial
+
+[Three paired repairs](public/research/native-skills.html#comments) tied on behavior, stale-phrase checks and protected comments. The instruction added 47, 47 and 299 total session tokens respectively. Low and mid submissions matched byte for byte within each pair. The high task had ambiguous ordering of rejected duplicates. Both submissions scored 63/64 under the frozen interpretation. No native Pstack reviewer was invoked. No new default was earned. Preserve this result and do not repeat these tasks when testing unrelated rules.
+
+### Native Pstack follow-up
+
+[Measurements](public/research/native-skills.json) include the frozen protocol and source digests, answer codes, keys, CLI output digests and per-session usage. Each of two new individual skills ran once per tier against the same task without invocation. The local subscription CLI 0.180.0 recorded GPT-6 Luna at medium effort. Separate disposable repositories contained the pinned skill only for guided runs. Session messages confirmed the body only in those runs. Skill went first on low and high. Both protocols checked positive and negative controls before generation.
+
+- Question the premise scored 3 vs 0, 0 vs 3 and 0 vs 0 in plain then guided order. The first response pair identified the same diagnosis in prose. The guided answer encoded it out of order.
+- Make operations idempotent scored 3 vs 0, 7 vs 0 and 0 vs 0. Both guided lower tiers returned the wrong number of actions. High had an oversized plain array and invalid guided JSON.
+- Across the six new pairs, plain used 79,577 tokens and 76.266 seconds. Guided used 81,129 and 66.171 seconds. Tokens include cached input. Elapsed includes launch and shutdown. The mid recovery plain run alone took 26.375 seconds. Timing varies and the aggregate does not establish acceleration. Dollar cost unknown.
+
+The graders measure constrained answer selection, including format. Neither tests running software. A wrong-length sequence can lose every point despite a useful explanation. Keep both optional and separate reasoning from serialization on future unseen tasks. No prior rule was rerun.
+
+### Boundary discipline
+
+The [records](public/research/native-skills.json) include each synthetic scenario, assignments, key, source digest and protocol hash. Six fresh local Codex CLI 0.180.0 sessions used GPT-6 Luna at medium effort. Only the guided sessions contained the pinned skill body, explicitly invoked from disposable project directories. Guided ran first for low and high. Each protocol control passed before generation, including reversed order, all wrong, a duplicate and an omission. Each named assignment scores independently.
+
+Both arms scored 4/4 on CLI pricing, 6/6 on seat reservations and 9/9 on the quote engine. Plain took 28.233 seconds and 39,108 tokens. Guided took 29.187 seconds and 38,461 tokens. Totals include CLI startup and cached input respectively. The token difference comes from the high tier and does not establish savings. Dollar cost unknown. These classification tasks reached the ceiling in both conditions and do not measure implementing adapters. No change to Coach.
+
+### Selecting regression tests
+
+[Scenarios and selections](public/research/native-skills.json) cover one pair per tier, CLI 0.180.0 configured for GPT-6 Luna medium. Six isolated local sessions showed the pinned skill body only on explicit invocation. Guided ran first on low and high. Frozen controls include full, reversed, missing, invalid, excess and zero-score selections. Each modeled bug caught or harmless refactor tolerated earns one point.
+
+Plain and guided scored 3/3 each on fares, 5/6 and 6/6 on email, and 8/10 each on retries. Elapsed including startup was 35.218 vs 42.766 seconds. Tokens including cache were 39,008 vs 40,387. Dollar cost unknown. The guided email choice required exactly one delivery, catching the duplicate that passed a nonempty check. Adopt that specific check for exactly-once contracts. One selection comparison cannot establish broad skill superiority.
+
+The scoring map represents hypothetical edits. [Synthetic observations](tests/behavior-map.cjs) expose an omission in the frozen high key. A missing first receipt fails B as well as J. Neither selection included either test. Scores stand and the original key remains visible. No application code was generated or executed in the trial.
+
+### Shared writes and API changes
+
+[Six new pairs](public/research/native-skills.json) used isolated local Codex sessions configured for GPT-6 Luna medium, one pair per tier. Only the explicit guided sessions received each pinned Pstack skill body. Both protocols calibrated reversed, incorrect, missing and duplicate assignments before generation. Guided ran first on low and high. Scoring covers classification of design choices only.
+
+- Shared writes tied at 3/3, 5/5 and 8/8. Plain used 38,959 tokens and 21.439 seconds. Guided used 40,084 tokens and 27.984 seconds. No adoption.
+- API migration tied at 3/3 and 5/5. High scored 7/8 vs 8/8. Plain used 38,979 tokens and 21.141 seconds. Guided used 39,930 tokens and 20.469 seconds. The key treats a current first-party router switching atomically as an active caller. The guided answer migrated it. Plain removed it. Coach now advises migrating active callers before removing obsolete aliases and respecting compatibility windows.
+
+Totals include cached input and CLI startup. Cache use varied. Price and independently attested served model are unknown. Neither trial tested a working migration or concurrency implementation. Dot independently reviewed the new evidence. Prior comparisons were preserved.
+
+### Sequencing verifiable changes
+
+[Three new pairs](public/research/native-skills.json) used six isolated CLI sessions configured for GPT-6 Luna medium. Only the explicitly invoked sessions received the pinned skill. Low and high ran guided first. Plain used 38,371 tokens over 25.656 seconds and guided used 39,441 over 24.906 seconds including cached input and startup. Cost and independently attested served model remain unknown.
+
+Low tied 3/3 and mid tied 7/7. High plain met 10/10 prerequisites. Guided met 9/10 by proposing the candidate measurement before applying the patch. No adoption. This was sequence planning only, one pair per tier.
+
+The frozen scorer counts prerequisite pairs. Reversed, missing, duplicate and alternate legal sequence controls ran before launch. The scorer accepts all 70 valid high orderings among 362,880 permutations. It does not enforce the full output grammar and can ignore an extraneous ID or digit. Dot independently confirmed that all six recorded responses used the requested format, all receipt hashes matched and only the BA edge failed.
+
+### Cleanup decisions and reader load
+
+[Six new native pairs](public/research/native-skills.json) used isolated Codex sessions configured for GPT-6 Luna medium. One run per condition and tier, guided first for low and high. Only guided transcripts included the explicitly invoked body. Both frozen graders checked incorrect, reversed, duplicate and missing fields. Totals include startup and cached input. Cost unknown.
+
+- Subtract before adding scored 3/3 each, 0/5 plain versus 4/5 guided, then 8/8 each. Plain took 20.625 s and 38,619 tokens. Guided took 31.936 s and 39,990 tokens. The plain mid answer requested the already supplied details. The exporter initially rejected that prose. It was preserved and scored with the unchanged grader, without a rerun. Guided missed a redundant guard but distinguished the unexamined plugin manifest from a confirmed dead placeholder. Use the manifest check for uncertain dynamic references. One nonanswer cannot establish general superiority.
+- Minimize reader load tied 3/3, 5/5 and 8/8. Plain took 19.547 s and 36,953 tokens. Guided took 24.156 s and 39,796 tokens. These are proposed changes, with no reading-time measurement. No rule adopted from this trial.
+- The separate Mstack directory finder pilot used the pinned 227-entry reference catalog. Its first guided session loaded the definition but local file reads failed at the CLI approval boundary. Stopped without a pair or score. This attempt consumed 74,093 tokens including 57,541 cached and took 20.485 s, excluded from matched totals. Protocol e0ebf016f3e674eec59ca3117d4ca31b25bbf17d3fe3128663aa5c68574781cf. No whole-stack activation.
+
+### Native domain modeling and safeguards
+
+Six matched classification tasks, one run per arm per tier, configured GPT-6 Luna medium. The model-the-domain skill tied 3/3, 5/5 and 8/8. Encode-lessons-in-structure tied 3/3 and 5/5, then scored 7/8 against 8/8. The brief began with 'Review checkout'. The guided answer gave review=runtime, leaving checkout missing. The exporter was adjusted to preserve that response, with the frozen grader and scores unchanged. This could reflect field naming alone. Neither skill earned adoption.
+
+Prompt 40.471 s and 77,175 tokens. Guided 43.719 s and 79,101 tokens. Includes launch time and cached input. Cost unknown. Checked transcript markers, hashes, usage and individual answers. See public/research/native-skills.json for prompts and per-tier records. No implementation or full-stack inference.
+
 ## Catalog and frontend results
 
-The current catalog has **91 entries**: 61 skills, 4 plugins, 5 MCP operations, 9 workflows, 6 native tools and 6 libraries. Of the skills, 12 have measured supplied-guidance trials, two have single supplied-guidance runs, two are partial, one is a reference and 44 are unverified candidates. Of four plugins, one has a measured supplied-guidance trial (Pstack `/sharpen`, not a native installation). Of five MCP operations, one has actual connector measurements (Context7); one is a reference and three are unverified. These are catalog and evidence counts, not a claim that all entries have been installed, audited for security, or fully benchmarked.
+The [current catalog](public/research/catalog.json) has **76 entries**: 59 skills, 4 workflows, 4 libraries, 3 plugins, 3 MCP operations and 3 native tools. By evidence, 8 are measured, 2 have one run, 2 are partial, 5 are references and 59 are unverified. These labels cover the library's own studies. The separate skill guide labels the native and Claude trials. The counts do not claim that entries were installed, audited for security or fully benchmarked.
 
 | Frontend guidance | Two completed arena runs (out of 60) |
 | --- | ---: |
@@ -102,6 +121,22 @@ The current catalog has **91 entries**: 61 skills, 4 plugins, 5 MCP operations, 
 These were supplied-guidance CSS comparisons, not demonstrations of the complete native skills. Incomplete runs were excluded; Web Design Guidelines' selected first run was tied at 30/30, and its later historical aggregate was 60/60 against 54/60. Do not infer an aesthetics, animation, or universal performance winner from these checks alone.
 
 Other measured results: Context7's two actual documentation-lookup studies tied 15/15 for HTTPX and 44/44 for Pydantic across three conditions. Full native Pstack and Gstack remain untested; their narrow guidance comparisons are not substitutes. LiftLedger's four correct implementations measured 24.13x (plain), 28.52x (technical wording), 23.94x (stretch), and 30.05x (combined) speed relative to the simple baseline; variation prevents a reliable winner. ParcelSync's four correct implementations all processed 6,604 events and 3,487 database calls; the simple prompt had the lowest observed work proxy, not a general cost guarantee.
+
+## Local frontend difficulty pilot · 31 December
+
+Two independent Astra 6.3 medium sessions each produced three offline pages from the same brief. The second also received adapted Impeccable touch and typography instructions. Both passed 30/30 browser assertions on the ticket and 51/51 on the dispatch board. On the recording library the baseline scored 30/33 and guidance 33/33. One stale reset state repeated at three widths. A masked visual reviewer tied the pairs at 10, 10 and 9 out of 10. Check reset behavior after an empty filtered state when testing search interfaces. This pilot does not isolate a causal benefit or justify mandatory skill activation.
+
+Whole-turn durations were 117.184 and 133.737 seconds. Session token totals were 137,671 and 147,221 including 117,725 and 132,272 cached input tokens. Per-task usage and price are unknown. Chrome ran at 320, 390 and 1366 with reduced motion. Both calibration controls separated at each tier and width. No native skill activation, isolation enforcement or repeated model sampling. The record is separate from the CSS workshop.
+
+## Task-based stack review
+
+The [skill guide](public/research/skill-guide.html) groups 389 pinned definitions and 76 existing library records by purpose. It includes 63 Pstack definitions (three for Benny automation), 72 Gstack definitions, 26 Astack definitions and 228 Mstack definitions. Counts include host adapters and two different Mstack finders. Excludes 18 synthetic fixtures. This is a source assessment, including description-based Mstack judgments. Each proposed check needs a controlled trial before use as a performance claim.
+
+In the [paired review](public/research/stacks/results.json), four adapted instructions and plain review all found 14/14 differences. Pstack clarification and Gstack review are optional practices. No evidence supports mandatory activation of a complete stack. For a feature, check acceptance and observed behavior. For a release, verify the deployment identity, served bytes and browser journey. For delegation, account for time and token cost as well as output quality.
+
+## Coach evidence edition
+
+The [current download](public/downloads/level-up-coach-current/SKILL.md) applies the workshop CSS comparison, Taskboard regression order, context preservation and HoldLedger coordination findings within their measured scope. Guidance is conditional on the job. A tied stack or untested pack stays optional. The [archived download](public/downloads/level-up-coach/SKILL.md) remains the subject of the v3 contract. On 1 January it gained five working habits from the Claude trials, each labeled as a single observation. Two of its rules tied with a plain prompt at 23/23. The edition as a whole has download integrity checks only and no native activation result.
 
 ## Next required matched studies
 
@@ -120,6 +155,7 @@ Other measured results: Context7's two actual documentation-lookup studies tied 
 7. Promote a practice into Coach only when evidence and safety justify it for the intended task. Use single-agent or multi-agent execution based on task separability and demonstrated tradeoffs, not simply agent count. User approval and least-privilege tool access remain independent constraints.
 
 ## Public report locations in the Level Up project
+
 These source paths identify human-readable summaries, not raw proof locations or a promise that an updated file has been published.
 
 - `research/hard-backend-study/index.html`
@@ -134,31 +170,5 @@ These source paths identify human-readable summaries, not raw proof locations or
 - `index.html` (booking comparison and project overview)
 
 ## Limitations
+
 Most conditions have small samples, sometimes one attempt per treatment. Many comparisons reach a correctness ceiling. Supplied instructions do not establish native plugin or skill behavior. Model and effort labels distinguish requested from actually observed settings. Time measurements may include waiting and coordination. The study's strength lies in explicit matched comparisons and honest reporting of ties and missing measurements, not in claims of universal superiority.
-
-## Coach evidence edition
-The [current download](public/downloads/level-up-coach-current/SKILL.md) applies the workshop CSS comparison, Taskboard regression order, context preservation and HoldLedger coordination findings within their measured scope. Guidance is conditional on the job. A tied stack or untested pack stays optional. The [archived download](public/downloads/level-up-coach/SKILL.md) remains the subject of the v3 contract. This revision has download integrity checks only and no new native activation result.
-
-## Task-based stack review
-The [skill guide](public/research/skill-guide.html) groups 389 pinned definitions and 76 existing library records by purpose. It includes 63 Pstack definitions (three for Benny automation), 72 Gstack definitions, 26 Astack definitions and 228 Mstack definitions. Counts include host adapters and two different Mstack finders. Excludes 18 synthetic fixtures. This is a source assessment, including description-based Mstack judgments. Each proposed check needs a controlled trial before use as a performance claim.
-
-In the [paired review](public/research/stacks/results.json), four adapted instructions and plain review all found 14/14 differences. Pstack clarification and Gstack review are optional practices. No evidence supports mandatory activation of a complete stack. For a feature, check acceptance and observed behavior. For a release, verify the deployment identity, served bytes and browser journey. For delegation, account for time and token cost as well as output quality.
-
-## Local frontend difficulty pilot · 31 December
-Two independent Astra 6.3 medium sessions each produced three offline pages from the same brief. The second also received adapted Impeccable touch and typography instructions. Both passed 30/30 browser assertions on the ticket and 51/51 on the dispatch board. On the recording library the baseline scored 30/33 and guidance 33/33. One stale reset state repeated at three widths. A masked visual reviewer tied the pairs at 10, 10 and 9 out of 10. Check reset behavior after an empty filtered state when testing search interfaces. This pilot does not isolate a causal benefit or justify mandatory skill activation.
-
-Whole-turn durations were 117.184 and 133.737 seconds. Session token totals were 137,671 and 147,221 including 117,725 and 132,272 cached input tokens. Per-task usage and price are unknown. Chrome ran at 320, 390 and 1366 with reduced motion. Both calibration controls separated at each tier and width. No native skill activation, isolation enforcement or repeated model sampling. The record is separate from the CSS workshop.
-
-## Native Codex skill pilot
-[Six paired measurements](public/research/native-skills.html) compare explicit Codex loads with the same plain request at three tiers. The checklist tied on two label audits and gained two rubric points on the third for identifying the impossible bound. Both high-tier answers rejected the claim. The intent skill tied across three goal-set F1 checks. Each guided session used more total tokens. Treat timing as single observations only. One initial pair with no retained native activation receipt, four blocked shell sessions and a quota-blocked attempt are excluded. The [sanitized records](public/research/native-skills.json) retain protocol hashes, individual receipt digests and token counts. The two native files do not establish a full-stack gain.
-
-[OpenAI MCPFS](https://github.com/openai/mcpfs) motivated the local source-specific skill lookup. The [macOS prototype study](https://huggingface.co/datasets/austindixson/mcpfs-flash-ab) used a different runtime and changed prompts across conditions. Its results do not imply local cost savings. The engineering notes adapt Lauren Tan's [scoped comment review](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/agents/comment-sicko.md), [Simon Willison's interaction testing](https://simonwillison.net/guides/agentic-engineering-patterns/agentic-manual-testing/) and [Martin Fowler's refactoring workflow](https://martinfowler.com/articles/workflowsOfRefactoring/fallback.html). No separate uplift is attributed to these practices.
-
-## Comment policy · supplied instruction trial
-[Three paired repairs](public/research/native-skills.html#comments) tied on behavior, stale-phrase checks and protected comments. The instruction added 47, 47 and 299 total session tokens respectively. Low and mid submissions matched byte for byte within each pair. The high task had ambiguous ordering of rejected duplicates. Both submissions scored 63/64 under the frozen interpretation. No native Pstack reviewer was invoked. No new default was earned. Preserve this result and do not repeat these tasks when testing unrelated rules.
-
-## Native domain modeling and safeguards
-
-Six matched classification tasks, one run per arm per tier, configured GPT-6 Luna medium. The model-the-domain skill tied 3/3, 5/5 and 8/8. Encode-lessons-in-structure tied 3/3 and 5/5, then scored 7/8 against 8/8. The brief began with 'Review checkout'. The guided answer gave review=runtime, leaving checkout missing. The exporter was adjusted to preserve that response, with the frozen grader and scores unchanged. This could reflect field naming alone. Neither skill earned adoption.
-
-Prompt 40.471 s and 77,175 tokens. Guided 43.719 s and 79,101 tokens. Includes launch time and cached input. Cost unknown. Checked transcript markers, hashes, usage and individual answers. See public/research/native-skills.json for prompts and per-tier records. No implementation or full-stack inference.

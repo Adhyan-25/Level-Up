@@ -34,7 +34,9 @@ Update "In progress": move finished steps to **Done** with the numbers and file 
 
 ## In progress
 
-**Current priority, 1 January.** The user asked for Codex and its subagents to continue Coach now, separately from Claude and Duet. Codex prepared five private tasks under `../native/codex-coach-2`. Three subagents independently wrote the hard tasks. The Windows CLI smoke could see the skill listing but could not read or write the local project, so it is excluded. This new series supplies draft 2 and its conditional pointer in AGENTS.md and tests returned code locally. It measures supplied guidance only. Native activation remains open.
+**Current priority, 1 January.** The user requested real installed Coach activation and quality checks, separate from earlier experiments, followed by a live report with the existing design. Codex verified production `0881ab2` and 12 exact files including the current Coach SHA-256 `e5960eb2cb0e9b4f3da87c0e7ed711bc448da4f4200d312f3a0977f7497bffd2` before testing. The first launcher configuration was incompatible and two Windows provisioning attempts failed. A disposable CLI project with the supported prefer_mxc option, workspace-write and automatic approval review passed a real read, write and Node check. The explicit invocation delivered the entire skill and an independent rerun confirmed the new value and unique test output. No smoke check scores.
+
+**Previous supplied-text series.** Codex and three subagents prepared five private tasks under `../native/codex-coach-2`. Its original Windows smoke failed. That series supplied draft 2 and a conditional pointer in AGENTS.md and tested returned code locally.
 
 Frozen inputs SHA-256 `31fbe434b240c0e524ecece701a326c049276f130468142fe7e4a9f23e2fc333`. The private `run.py` and `audit.py` beside the fixtures hold the protocol and receipt checks. All 25 sessions are complete and regraded. Do not regenerate these rows. Keep private code, prompts and transcripts outside the repository.
 
@@ -56,10 +58,10 @@ Frozen inputs SHA-256 `31fbe434b240c0e524ecece701a326c049276f130468142fe7e4a9f23
 - Codex added [draft 2 preparation](tools/coach-next/draft2.py). Four offline tests passed with disposable synthetic controls (`python -B tests/coach-draft2.py -v`). They cover isolated folders, pilot selection and reversed order, frozen inputs and rejecting a symptom-only pass. These are infrastructure checks only.
 
 **Half done**
-- The supplied prompt series qualifies for a fresh native follow-up only. We did not observe autonomous skill selection or interactive project editing. Claude Code and Duet have separate pending work. Keep their results distinct.
+- Independent installed series under `../native/installed-coach-1`, CLI 0.180.0, GPT-6 Luna low. Codex and three subagents prepared five fresh tasks. All starters and partial fixes failed at least one check and the five references passed. Protocol SHA-256 `9b858107ade4d0493b6c7c3da1f6724e5f86f6f4e264261332c5988bdcfe4bbc`. Nine plain pilots started. No results from this series are live yet.
 
 **Next**
-1. Verify actual project reads, edits and test execution in a disposable Codex project before attempting a native series. If available, create new tasks and predeclare the treatment, pilot filter, time and token bounds and release criteria. Compare plain projects with only the guided projects containing the pointer in AGENTS.md and the skill in `.agents/skills/level-up-coach/SKILL.md`. Inspect transcripts for activation and preserve non-activation. Never count a blocked smoke check as a measured failure.
+1. Inspect existing runs before continuing. Verify the CLI receipts and file changes, score the nine pilots and apply the frozen selection rule. Only then run the two counterbalanced blocks with plain, installed alone, installed with a conditional pointer, and explicit invocation. Distinguish discovery from verified pre-edit reads. Preserve failures, never replace missing runs. Publish only sanitized findings and update this handoff.
 2. In future graders, check exact public queue records after a failed send and repeated nested flushes. For saved projects, check empty edits and unrelated state. Treat these as new controls. Do not change frozen scores. Keep the experimental draft unpublished until gains repeat.
 3. Review any new Duet records when available. For Claude Code only, the offline `tools/coach-next/draft2.py` helper uses CLAUDE.md and .claude/skills. Keep each runtime’s preparations and counts separate.
 

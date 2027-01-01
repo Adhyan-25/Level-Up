@@ -11,6 +11,8 @@ Read [AGENTS.md](AGENTS.md) and check the branch and working tree before editing
 - Draft 1 (`tools/coach-next/draft-1.md`, 1,108 words against 3,053) was tried on four known tasks with plain prompts. Installed as a skill it started 0 of 4 times. With one CLAUDE.md line it started 4 of 4 times. Both arms scored 26/30, with 3 of 5 prevention checks. Reading it took 662,690 tokens against 378,121, and 118.4 s against 85.9 s. **Do not ship draft 1.** Records are in `tools/coach-next/results-1.json`.
 - Root-causes High scored 6/10 in both arms. Draft 1 told the agent to report a related fault instead of fixing it.
 
+- The person's own Claude Code setup gained a short user-level `CLAUDE.md` with five rules: plain first, run a real check, type habit, subagent limits and a handoff. There was no such file before, so deleting it undoes the change. Settings, skills and the gateway were left alone. Its effect is not benchmarked.
+
 **Half done**
 - Draft 2 and its pointer line (`draft-2.md`, `pointer-2.md`) are written but untested. The line keeps easy tasks plain and loads Coach only for hard ones. The installer would need to add the line to CLAUDE.md or AGENTS.md, with the change shown to the user first.
 

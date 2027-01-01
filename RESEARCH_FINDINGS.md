@@ -350,3 +350,7 @@ Run on 2 January in Claude Code 2.1.231, Sonnet 5.6 medium, one run per side. [R
 - Plain: 13/13 page checks, 5/6 booking journeys, 37,322 new tokens, 53 s. Coach with Impeccable: 12/13 and 6/6, 68,511 new tokens, 136 s.
 - Coach opened its skill and Impeccable, took screenshots, ran the detector and edited from them. No MCP or plugin.
 - Plain tried to test its page and was blocked by the test permissions. This favours Coach. No clear winner, no default change.
+
+## NIGHTSHIFT festival planner
+
+The barber and shop examples do not test a poster-scale interactive timetable, cross-midnight routing or live cancellation recovery. The user's decision is what to show and try on Home. This high-difficulty pair compares visible behavior and local request times for one product. The [protocol](public/research/nightshift/protocol.txt), [brief](public/research/nightshift/prompt.txt), lineup and grader were fixed before generation. Reference and defective controls passed. One example cannot establish a default tool choice.

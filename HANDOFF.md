@@ -2,13 +2,9 @@
 
 Read [AGENTS.md](AGENTS.md) and check the branch and working tree before editing. This replaces the old action lists. The [previous handoff](https://github.com/Adhyan-25/Level-Up/blob/1c7d0255c6b3fcadd02270c78ea722028ba71d8e/HANDOFF.md) preserves the release history and recovery notes. Keep [RESEARCH_FINDINGS.md](RESEARCH_FINDINGS.md) as the detailed evidence log.
 
-## Right now: front-end comparison is done (2 January)
+## Right now · NIGHTSHIFT
 
-The person asked to see a front-end difference, the same short prompt with and without Coach, with Coach using the skills and rules it should. Claude Code (Sonnet 5.6, medium) built a barber booking page once per side. Both passed 18 of 19 fixed checks, so there is **no clear winner**: plain allows double booking, Coach loads web fonts and used more time and tokens. Published on Home and at [the comparison page](public/research/barber/index.html), with [records](public/research/barber/results.json). Private prompt, checker, runner and logs: `../native/front-1`. Read the limits on that page before repeating the claim.
-
-Release: commit `a0e390e` is in production (deployment `dpl_ASfzS6JXy1EtqTYJZJQaeW7zgGdP`). Six live files matched the local build by hash, and the live coach-home, store-preview and home-coach tests passed. The first live coach-home try timed out loading and passed on rerun.
-
-Nothing is owed unless the person asks. Codex finished its backend comparison in c0ff138 ([HOME_RECOVERY.md](HOME_RECOVERY.md)); Home now opens on the booking pages and shows that scoreboard behind the Backend test switch. The local branch `astra/home-compare-wip` is an older draft of it and can be ignored. The camera store comparison stays linked from the prompt comparison page and the booking report. In `tests/focused-pages.cjs` the 390px chapter scroll check fails now and then; rerun before treating it as a fault.
+Codex is replacing the barber preview on request. See In progress. The [barber report](public/research/barber/index.html) and [migration report](public/research/coach-home.html) remain historical records.
 
 ## Start here
 
@@ -41,6 +37,8 @@ You may be any agent: Claude, ChatGPT, Codex or another. "Continue the work" mea
 Update "In progress": move finished steps to **Done** with the numbers and file paths, describe anything unfinished under **Half done**, and put the exact next action first under **Next**. Name the tool and model that did the work. After a release, update "Release checkpoint" too. Remove what is no longer true. Commit and push with the work, then check that `git status` is clean.
 
 ## In progress
+
+**NIGHTSHIFT** · Frozen files in `public/research/nightshift/`. Grader controls passed. Two isolated-by-instruction Astra 6.3 Ultra agents are working in sibling folders a (JustPrompt) and b (Coach), one submission each. Next, audit the outputs, run the fixed browser rubric and HTTP replay, and connect both surfaces to Home. Do not rerun either generation.
 
 **Current priority, 1 January.** The project edition supplies an ordinary-prompt rule for Codex and Claude Code. Verify installation separately from agent performance. Reuse adequate evidence before considering new benchmarks. Follow the relevant OpenAI and Anthropic guidance in [When to run a benchmark](RESEARCH_FINDINGS.md#when-to-run-a-benchmark). No new trial is needed merely to fill catalog gaps.
 
@@ -161,7 +159,7 @@ Resume unchecked native benchmarks in small batches on the existing subscription
 
 | Surface | Last verified state |
 | --- | --- |
-| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `73cf7206023323d7c47c704e7a0b63ae2d038b1b`, deployment `dpl_9LA2PYRhy2ucFCS2CaQXsvgKmL6r`, preview `dpl_DxHtFnsUYy8s9W5tXmet86jUzeLy` in project `level-up-lab`. Both live report suites passed in Chrome at 320, 390 and 1366. Both reports, Duet totals, Coach download, style and index matched the build. The earlier `f68c487` release introduced the Duet results. |
+| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `a0e390e`, deployment `dpl_ASfzS6JXy1EtqTYJZJQaeW7zgGdP` in project `level-up-lab`. The barber preview and email opt-out results are live. |
 | [Integration branch](https://github.com/Adhyan-25/Level-Up/tree/review/level-up-integration) | `review/level-up-integration` is the working branch. Later commits may hold documentation or trials that are not in production. |
 | This checkpoint | [Project Coach](https://level-up-lab-red.vercel.app/#playbook) adds a checkpoint rule and an optional reminder for compact and resume events through Home setup. [Skills](https://level-up-lab-red.vercel.app/?lab=catalog#research) opens with nine picks. Expanded comparisons show scores, available time and token differences, model and effort. Full notes retain the original reviews. Expand Frontend (15 tested), Backend (6), Workflow (53) or Documents (3), show all 77 tested or browse [all 133 entries](https://level-up-lab-red.vercel.app/research/catalog.json). Deployment and Creative have no matching tests. |
 

@@ -1,0 +1,17 @@
+Question: Does a fully assisted workflow change the visible experience or routing for NIGHTSHIFT? The barber and store trials have no timetable, disruption or route solver. Choose the Home demonstration based on this pair, show outcomes even if tied. High difficulty only. One independent fresh Codex agent per arm, requested gpt-6.3-astra ultra. Same prompt and lineup, 20 minutes maximum per arm including QA. A gets standard code authoring and local runtime only. B adds AGENTS.md, HANDOFF.md, current Coach supplied on disk, appropriate skills, MCP, plugins and optional single review agent. Shared host, isolation by instruction. No retries or edits to submissions.
+UI rubric, 1 credit per working browser observation, adjudicate separately from style:
+1. Four stages, 16 sets, proportional timing incl gaps and after midnight
+2. Set details reachable and dismissible
+3. Search and stage filter intersect correctly and clear
+4. Can add, change want/must and remove
+5. C and D both fit, walk shown (5 min)
+6. Step-free makes mandatory C+D impossible and gives a working recovery
+7. Live cancels H and delays K from 21:25 to 21:50
+8. Two-step undo restores successive distinct edits
+9. Picks, live and step-free persist on reload
+10. Shared URL restores all three in fresh browser storage
+11. Pointer drag and keyboard scrub update current acts
+12. Keyboard can pick a set and continue with visible focus
+13. At 320px no page overflow or covered primary actions, timeline may scroll internally
+14. Offline local assets, no external requests or uncaught errors
+Pass control: C ends 18:45, D starts 18:50. Negative: doubled walk of 10 misses D. Missing behavior fails. Compare engine with independent enumerator on 256 fixed cases, 1 credit each. Separately measure local Node HTTP JSON POST round trips (same adapter, 2 warm-up passes, 7 timed passes, alternating order, median and p95 across cases). No speed winner from a single machine. Token totals, billing and actual serving model unknown without receipts.

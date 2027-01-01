@@ -338,3 +338,7 @@ Reviewed on 1 January from two Duet documents. Opus 5.5, default effort, two run
 
 - Rough one-line requests: plain 76/86, README rule 78/86, Duet's own rule 82/86. The own-rule gain came from a miss already known when it was written. App checks read files only. No new default.
 - Laziness repeat on new tasks: plain 28/30, supplied skill 30/30. The gain was on the high task only. Low and mid hit the ceiling.
+
+## Personal instructions leaked into the Claude Code rough-prompt runs
+
+Found on 1 January. `--setting-sources project` does not stop Claude Code 2.1.231 from loading `~/.claude/CLAUDE.md`. A personal file written at 11:25 loaded in all 20 rough-prompt sessions (from 15:02), in every setup. The type and root-cause trials ran before it existed. For isolated runs, also pass `--settings` with `claudeMdExcludes` naming that file, and check with a marker prompt.

@@ -125,6 +125,15 @@ async function verifyRoughPrompts(report, page) {
     assert(copy.includes(Math.min(...pct)+'–'+Math.max(...pct)+'%'));
   }
   assert.equal(await report.locator('#duet-planning a[download][href="duet-planning.json"]').count(),1);
+  const {rough_prompts: duetRough} = require('../public/research/duet-rough.json');
+  assert.equal(await report.locator('a[href="#duet-rough"]').count(),1);
+  assert.equal(await report.locator('#duet-rough a[download][href="duet-rough.json"]').count(),1);
+  assert.deepEqual(await report.locator('#duet-rough tbody tr').evaluateAll(rows =>
+    rows.map(row => [...row.cells].map(cell => cell.textContent))),
+    [['plain','Plain'],['readme','README'],['duet_own','Duet rule']].map(([key,label]) => {
+      const run = duetRough.totals[key];
+      return [label,run.score+'/'+duetRough.maximum,run.tokens.toLocaleString('en-US'),run.seconds+' s'];
+    }));
 }
 async function verifyComparisons(report, page) {
   const seen = new Set(all.map(r => r.receipt));

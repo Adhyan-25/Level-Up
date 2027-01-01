@@ -37,6 +37,13 @@ const shown=(row,maximum)=>[`${row.score}/${maximum}`,...(row.guard_maximum?[`Pr
     duet.token_saving.arms.map((a,i)=>[a.name,`${a.score}/${a.maximum}`,a.total_tokens.toLocaleString('en-US'),i?`${((plain-a.total_tokens)/plain*100).toFixed(1)}% fewer`:'–',`${a.seconds} s`]));
    assert.match(await p.locator('#claude-code').innerText(),/Claude Code with Sonnet 5\.6/);
    assert.match(await p.locator('#duet').innerText(),/Claude Duet with Opus 5\.5/);
+   const {laziness_repeat: repeat}=require('../public/research/duet-rough.json');
+   const note=p.locator('#laziness-repeat + p');
+   const text=await note.innerText();
+   const a=repeat.plain,b=repeat.guided;
+   assert(text.includes(`Just prompt passed ${a.score}/${repeat.maximum} checks and the supplied skill ${b.score}/${repeat.maximum}`));
+   assert(text.includes(`${a.tokens.toLocaleString('en-US')} and ${b.tokens.toLocaleString('en-US')} tokens and ${a.seconds} and ${b.seconds} seconds`));
+   assert.equal(await note.locator('a[download][href="duet-rough.json"]').count(),1);
    assert.equal(code.model,'claude-sonnet-5-6');assert.equal(duet.model,'claude-opus-5-5');
    assert(await p.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
    await p.goto(new URL('research/skill-guide.html',base).href);

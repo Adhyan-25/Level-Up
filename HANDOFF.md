@@ -45,6 +45,7 @@ Frozen inputs SHA-256 `31fbe434b240c0e524ecece701a326c049276f130468142fe7e4a9f23
 **Goal from the person, 1 January:** install Coach, type a normal prompt, get the best output for the fewest tokens. Easy tasks should stay close to a plain prompt. Coach adds a method only on hard tasks where it earns its tokens. Test on tasks hard enough that plain often falls short. Cite published Anthropic and OpenAI findings instead of retesting them, and label engineers' advice as advice. Apply what is proven to the person's own Claude setup. Use Duet and its subagents where possible.
 
 **Done**
+- Added the missing jump to Duet's one-line trial in `public/research/coach-trials.html`, clarified reported model and summed time in both trial pages and checked the displayed scores, usage and download links against `duet-rough.json`. Build preflight, release and v3 passed. The updated `coach-auto.cjs` and `claude-trials.cjs` checks passed locally at 320, 390 and 1366. No new model runs or score changes.
 - Project continuity update in the current SKILL.md, Home command and Playbook. Keep verified progress in HANDOFF.md or the repository equivalent and durable conventions in the active host instructions. Setup can register a fixed SessionStart reminder after compaction or resume. Preserve existing hook files and merge manually. Codex needs hook trust. Standalone downloads do not configure hooks. User approval controls apply.
 - Both Windows installer commands passed 24 cases total including prior rules, unchanged handoff, conflicting settings, repeat installation and matcher/output checks. Tested upgrade from both previous project installs using local new bytes with the old file preserved as SKILL.md.previous. Build preflight, release and v3 checks passed. No agent trial, forced compaction or trust changes. Check [research notes](RESEARCH_FINDINGS.md#coach-project-edition) for limits.
 - Project Coach uses a short project rule, keeps small edits direct and guides authorized, host-supported setup, model effort and durable notes. Windows PowerShell 5.1 passed 20 mocked cases across Codex and Claude Code, including repeat setup, recovery and conflicting files. This is installation evidence only. No new native model trial ran. The subagent workspace reached its credit limit.
@@ -90,7 +91,8 @@ Frozen inputs SHA-256 `31fbe434b240c0e524ecece701a326c049276f130468142fe7e4a9f23
   - [Claude Code results](public/research/claude-rough.json) and [three Duet report tables](public/research/duet-planning.json) appear together in [Coach](public/research/coach-trials.html#claude-rough). Duet reported full scores for all methods on three billing tasks. The comparison used supplied planning text and a stakes prompt, with shared plain scores. No raw Duet replay. No model launches for this review.
 
 **Half done**
-- The earlier Auto seat run interrupted by a credit limit remains unscored. Both later Codex comparisons shipped in `146f018`. Claude Code showed 100% usage and Duet showed a pause until 7:40 PM local time on 1 January. Duet confirmed the rough-prompt request was queued behind the hard-task write-up. Its hard-task document still held placeholders. Do not score the chat preview.
+- Verify the Duet report links and summary tables on the production alias.
+- The earlier Auto quota interruption remains unscored. Both later Codex comparisons shipped in `146f018`. The separate Duet hard-task document is complete. Only independent validation of its artifacts remains open.
 
 **Next**
 - When capacity is available, only consider a trial for the project edition if comparable evidence is still missing. Check actual pre-edit reads, simple skips, authorization, saved outcomes, time and uncached input plus output against the README baseline. For a future authorized continuity check distinguish hook firing, note updates, verified recovery and correct next action. Keep all assigned runs and distinguish a host block from a failed task.
@@ -101,14 +103,14 @@ Frozen inputs SHA-256 `31fbe434b240c0e524ecece701a326c049276f130468142fe7e4a9f23
 
 ### Requests waiting with Duet
 
-**"Rough prompts" is finished** and recorded above. Do not request it again. Items 2 and 4 below are also done.
+**Completed Duet work.** Rough prompts, the hard-task pilot, planning comparisons and the laziness repeat have reports. Do not request them again.
 
-Duet is a separate Claude agent. Its 1 January handoff lists the tasks below as pending. Claude Code reported 100% of the five-hour limit and Duet also showed a usage pause. No model calls were made for this checkpoint. Check current status before running anything. Leave existing account settings alone.
+Check for existing reports before considering any outstanding item. Keep account settings and usage limits unchanged.
 
-1. **"Level Up / Hard tasks for Coach"**: one easy, one medium and three hard coding tasks. Each has a prompt, starter, symptom-only patch and full solution. Run plain at least three times on each hard task and keep only those where plain usually misses something that matters. Write prompts as a normal user would, without hinting at the hidden requirement. Good sources are a repeated retry, old and new versions running together, a race, or a cause several files from the symptom. Write them before reading the Coach drafts.
+1. **Hard tasks for Coach, completed.** The saved Duet document reports 33 plain Opus 5.5 runs at default effort across five candidates. It reports full required checks on 27 runs. Only release migration clearly qualified, with 11/15 in each of three vague-prompt runs. Read the original report on 1 January. No independent artifact replay or public per-run dataset. Treat these tasks as exposed, especially the migration failure used to draft Duet's rule.
 2. **Market map follow-up**: Superpowers plan-and-execute, Spec Kit and stakes/tip summaries reviewed on 1 January. No completed lightweight BMAD record verified.
 3. **"Level Up / Type discipline fixtures 2"** and **"Level Up / Root causes fixtures 2"**: new low, mid and high tasks for those two skills, with the same four parts.
-4. **"Level Up / Duet benchmarks / laziness-protocol repeat"**: new tasks, two runs per side, with size limits that do not come from the author's own solution.
+4. **[Laziness repeat](public/research/claude-trials.html#laziness-repeat), completed.** Three tasks with two runs per side. The high task accounted for both added checks. No default change.
 5. **"Level Up / Duet benchmarks / Token saving repeat"**: plain, folder map, output filtering and short replies, two runs each. The folder map must leave out filtering advice and hints about legacy files.
 
 The Claude desktop app’s Duet conversation links to both reviewed documents. The hard task set was still in progress at the last check.
@@ -143,7 +145,7 @@ The `principle-fix-root-causes` trial is complete and published. Its tasks, chec
 
 Resume unchecked native benchmarks in small batches on the existing subscription. Keep Claude Code measurements separate from earlier Codex trials and match the model and effort within each pair. Skip completed rules and unchanged proof. Do not buy credits, start trials, change accounts, bypass approvals or silently install a stack.
 
-1. Root-causes High is repeated and tied, so do not adopt it. Type-discipline prevention held over two rounds on the same tasks. Confirm it on new tasks, and repeat laziness-protocol, before making either a default. See "Requests waiting with Duet". Use new frozen tasks with limits that do not come from the author's own answer.
+1. Root-causes High repeated and tied. Type-discipline prevention held over two rounds on the same tasks. Check for new independent type fixtures before proposing another trial. The Duet laziness repeat is complete. Keep it optional.
 2. Token saving and ICM are reviewed and published from Duet, all ties on quality with small unrepeated savings. Repeat the folder map, filtering and short replies with separate instructions and at least two runs each before claiming a saving. rtk-ai ICM and RTK need the person's approval to install. The type-discipline tasks, checker and runner are in `../native/types`. Use `repeat.py` there as the runner template. It gives the skill only to the guided arm, because one plain session read the installed file.
 3. Use the delegation guidance above for independent reviews. Avoid duplicate generations.
 4. If a task is blocked, log the attempted usage and reason separately and move to another eligible task. No timer or unattended schedule requested. A genuine subscription limit still applies.

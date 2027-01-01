@@ -37,31 +37,33 @@ Update "In progress": move finished steps to **Done** with the numbers and file 
 **Goal from the person, 1 January:** install Coach, type a normal prompt, get the best output for the fewest tokens. Easy tasks should stay close to a plain prompt. Coach adds a method only on hard tasks where it earns its tokens. Test on tasks hard enough that plain often falls short. Cite published Anthropic and OpenAI findings instead of retesting them, and label engineers' advice as advice. Apply what is proven to the person's own Claude setup. Use Duet and its subagents where possible.
 
 **Done**
-- The published Coach does not load in Claude Code. The Home installer writes to `.agents/skills`, and Claude Code reads `.claude/skills`. Not fixed yet.
+- Codex (GPT-6.3 Astra) added a project selector to Home and both setup paths to the playbook. The current evidence edition supports explicit installation for Codex and Claude Code. The installer changes no project rules. The website reads its nine tasks from `src/coach/task-guide.md`. The current download still includes the same table. The archived v3 file is unchanged.
+- Reviewed Duet’s 38-item Market map and Duet handoff. Checked primary sources for three pieces of engineering advice and two published practices. See [findings](RESEARCH_FINDINGS.md) and the [report](public/research/claude-trials.html#advice). No new trial scores.
 - Draft 1 (`tools/coach-next/draft-1.md`, 1,108 words against 3,053) was tried on four known tasks with plain prompts. Installed as a skill it started 0 of 4 times. With one CLAUDE.md line it started 4 of 4 times. Both arms scored 26/30, with 3 of 5 prevention checks. Reading it took 662,690 tokens against 378,121, and 118.4 s against 85.9 s. **Do not ship draft 1.** Records are in `tools/coach-next/results-1.json`.
-- Six published findings are in Coach, on the Claude trials page and in RESEARCH_FINDINGS.md, cited and not retested. Keep them when Coach is shortened.
+- Keep the published guidance on the site when shortening Coach. Preserve relevant practices and links without claiming guaranteed savings.
 - Root-causes High scored 6/10 in both arms. Draft 1 told the agent to report a related fault instead of fixing it.
 - The person's own Claude Code setup gained a short user-level `CLAUDE.md` with five rules: plain first, run a real check, type habit, subagent limits and a handoff. There was no such file before, so deleting it undoes the change. Settings, skills and the gateway were left alone. Its effect is not benchmarked.
 
 **Half done**
+- The host selector and advice update passed build preflight, release, archived Coach contract, 14 PowerShell 5.1 mock cases and Chrome checks (`home-coach`, `coach-transition`, `claude-trials`, `coach-v3-download`, `home-edges`, `redesign-access`, `skill-guide`). Verify the preview before releasing. No live Claude invocation was tested.
 - Draft 2 and its pointer line (`draft-2.md`, `pointer-2.md`) are written but untested. The line keeps easy tasks plain and loads Coach only for hard ones. The installer would need to add the line to CLAUDE.md or AGENTS.md, with the change shown to the user first.
 
 **Next**
 1. Get hard tasks from Duet and confirm in a pilot that plain often falls short. Then compare plain with draft 2 plus its line on new easy, medium and hard tasks, at least two runs each. `tools/coach-next/runner-example.py` is a copy of the runner. It needs a folder with tasks, `checker.py` and `frozen.json`, as in `../native/types`. Write the checker yourself, freeze it before any scored run, and confirm it passes the solution and fails the starter and the symptom-only patch. Ship only if easy tasks cost about the same as plain and hard tasks score higher.
-2. Review "Level Up / Market map" and "Level Up / Duet handoff" in Claude Docs, then copy what matters into RESEARCH_FINDINGS.md.
-3. Release the new Coach with the installer, both checksums, the site page and its tests. `build.py` and `coach-transition.cjs` read the nine-row Task guide table from Coach, so move the table to its own source file before shortening Coach.
+2. Review any new results from Duet. Check supporting records before changing the published scores.
+3. Only if draft 2 meets the release criteria, update the download and the installation flow with explicit review of any project rule changes. Refresh the file checksum and both command digests. The site’s task table is already independent.
 
 ### Requests waiting with Duet
 
-Duet is a separate Claude agent that the person uses. None of these had been received by 1 January 2027, 05:56 UTC. Results arrive as Claude Docs with the titles shown. If you cannot open them, ask the person to paste them, or do the item yourself.
+Duet is a separate Claude agent. Its 1 January handoff lists the tasks below as pending. Claude Code reported 100% of the five-hour limit and Duet also showed a usage pause. No model calls were made for this checkpoint. Check current status before running anything. Leave existing account settings alone.
 
 1. **"Level Up / Hard tasks for Coach"**: one easy, one medium and three hard coding tasks. Each has a prompt, starter, symptom-only patch and full solution. Run plain at least three times on each hard task and keep only those where plain usually misses something that matters. Write prompts as a normal user would, without hinting at the hidden requirement. Good sources are a repeated retry, old and new versions running together, a race, or a cause several files from the symptom. Write them before reading the Coach drafts.
-2. **"Level Up / Market map"**: popular skills, prompting styles, rule files, stacks, MCP servers and plugins, sorted into proven, promising and hype. Include advice from respected engineers, linked to the original source and labeled as advice. The person named "Lauren" and "Dugarpati", read as Lauren Tan (poteto) and Andrej Karpathy, which they have not confirmed.
+2. **Market map follow-up**: plan-first, Spec Kit, tip and stakes prompts, and lightweight BMAD trials are pending. Treat supplied text separately from native runs.
 3. **"Level Up / Type discipline fixtures 2"** and **"Level Up / Root causes fixtures 2"**: new low, mid and high tasks for those two skills, with the same four parts.
 4. **"Level Up / Duet benchmarks / laziness-protocol repeat"**: new tasks, two runs per side, with size limits that do not come from the author's own solution.
 5. **"Level Up / Duet benchmarks / Token saving repeat"**: plain, folder map, output filtering and short replies, two runs each. The folder map must leave out filtering advice and hints about legacy files.
 
-Duet's own notes are in "Level Up / Duet handoff".
+The Claude desktop app’s Duet conversation links to both reviewed documents. The hard task set was still in progress at the last check.
 
 ## Current frontend
 

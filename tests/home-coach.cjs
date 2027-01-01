@@ -39,12 +39,33 @@ async function check(browser, width, height, canonical) {
   const copy = chapter.locator('[data-copy-coach]');
   await copy.click();
   assert.equal(await page.evaluate(()=>window.copied),text);
+  const host = chapter.getByRole('combobox',{name:'Install for'});
+  const folder = chapter.locator('#coach-folder');
+  const invoke = chapter.locator('#coach-invoke');
+  assert.equal(await host.inputValue(),'codex');
+  assert(text.includes("'.agents/skills/level-up-coach'"));
+  await host.selectOption('claude');
+  assert.equal(await chapter.getByRole('status').textContent(),'');
+  const claude = text.replace('.agents/','.claude/');
+  assert.equal(await folder.textContent(),'.claude/skills/level-up-coach/');
+  assert.equal(await invoke.textContent(),'/level-up-coach');
+  assert.equal(await code.textContent(),claude);
+  await copy.click();
+  assert.equal(await page.evaluate(()=>window.copied),claude);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.evaluate(()=>{navigator.clipboard.writeText=async()=>{throw Error('denied')}});
   await copy.click();
-  assert.equal(await page.evaluate(()=>window.getSelection().toString()),text);
+  assert.equal(await page.evaluate(()=>window.getSelection().toString()),claude);
   assert(await page.evaluate(()=>document.activeElement.dispatchEvent(new Event('copy',{bubbles:true,cancelable:true}))), 'Manual command copy must stay available');
+  await host.selectOption('codex');
+  assert.equal(await code.textContent(),text);
+  assert.equal(await folder.textContent(),'.agents/skills/level-up-coach/');
+  assert.equal(await invoke.textContent(),'$level-up-coach');
   await chapter.locator('a[href="#playbook"]').click();
   await page.locator('#playbook h1').waitFor({state:'visible'});
+  for (const path of ['.agents/', '.claude/']) {
+    assert((await page.locator('#playbook .coach-start').innerText()).includes(path+'skills/level-up-coach/'));
+  }
   await page.close();
   console.log('Home Coach download, disclosure focus, copy, fallback and setup passed',width);
 }

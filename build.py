@@ -17,7 +17,7 @@ COACH = ROOT / 'public/downloads/level-up-coach-current/SKILL.md'
 
 
 def coach_tasks():
-    section = COACH.read_text(encoding='utf8').split('## Task guide\n', 1)[1].split('\n## ', 1)[0]
+    section = (SOURCE / 'coach/task-guide.md').read_text(encoding='utf8')
     rows = [line for line in section.splitlines() if line.startswith('|')]
     if rows[:2] != ['| Task | Skill | MCP | Rule |', '| --- | --- | --- | --- |']:
         raise ValueError('Missing Coach task table')
@@ -30,8 +30,8 @@ def coach_tasks():
         tasks.append(f'<details{opened}><summary>{task}</summary><dl>'
                      f'<dt>Skill</dt><dd>{skill}</dd><dt>MCP</dt><dd>{mcp}</dd>'
                      f'<dt>Rule</dt><dd>{rule}</dd></dl></details>')
-    if not tasks:
-        raise ValueError('Empty Coach task guide')
+    if len(tasks) != 9:
+        raise ValueError('Expected nine Coach tasks')
     return '\n'.join(tasks)
 
 

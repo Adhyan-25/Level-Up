@@ -24,6 +24,8 @@ const shown=(row,maximum)=>[`${row.score}/${maximum}`,...(row.guard_maximum?[`Pr
   for(const width of [320,390,1366]){
    const p=await browser.newPage({viewport:{width,height:800},reducedMotion:'reduce'});
    await p.goto(new URL('research/claude-trials.html',base).href);
+   assert.equal(await p.locator('#advice ~ ul a').count(),3);
+   assert.equal(await p.locator('#published + p + ul a[href*="hooks-guide"]').count(),1);
    const cards=await p.locator('article').evaluateAll(nodes=>nodes.map(n=>[...n.querySelectorAll('b,small')].map(x=>x.textContent)));
    assert.deepEqual(cards,expected);
    const tally=r=>`${r.score}/${r.maximum}`+(r.guard_maximum?`, prevention ${r.guard}/${r.guard_maximum}`:'');

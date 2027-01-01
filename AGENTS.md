@@ -31,7 +31,7 @@ Apply the task-specific guidance in [current Coach](public/downloads/level-up-co
 Findings published by a verified source, such as Anthropic, OpenAI or a controlled study, go straight into Coach and the site with a link and no benchmark of their own. Read the source first and keep its limits. Engineers' opinions are labeled as advice.
 
 ## Coach task guide
-Maintain the task, skill, MCP and rule table in the current Coach download. The site renders it at build time. Distinguish recommendations from observed use and measured results. Preserve local alternatives and scope each connection to the requested task. A Coach change also needs its checksum updated in `src/home/page.html` and `tests/coach-installer.ps1`. That also changes the displayed install command, so review it and then update its pinned digest in the same test.
+Maintain the task, skill, MCP and rule table in `src/coach/task-guide.md`. The site renders it at build time. Keep any copy in the current Coach download in sync. Distinguish recommendations from observed use and measured results. Preserve local alternatives and scope each connection to the requested task. A Coach change needs the file checksum updated in `src/home/page.html` and `tests/coach-installer.ps1`. Review the Codex and Claude Code commands, update both command digests in the same test and run it in Windows PowerShell 5.1.
 
 ## Engineering practice
 - Keep the main action clear, match Home typography and spacing, and place optional detail behind accessible disclosures. Preserve native touch and wheel movement at every viewport.

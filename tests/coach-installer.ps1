@@ -11,15 +11,13 @@ $html = [IO.File]::ReadAllText((Join-Path $repo 'src/home/page.html'))
 $blocks = [regex]::Matches($html, '<code id="coach-install-command"[^>]*>([^<]*)</code>')
 if ($blocks.Count -ne 1) { throw 'Expected one Coach install command' }
 $text = [Net.WebUtility]::HtmlDecode($blocks[0].Groups[1].Value.Replace("`r`n", "`n"))
-$bytes = [Text.Encoding]::UTF8.GetBytes($text)
-$digest = (Get-FileHash -InputStream ([IO.MemoryStream]::new($bytes)) -Algorithm SHA256).Hash
-if ($digest -ne '739b832fe93e5e08ba03b30972ea3a0a06c8f2a4d666c0715aee594d19aac175') {
-  throw 'Review the displayed command before updating its digest'
+$pins = @{
+  '.agents' = '6dc40452662a6e06831a4291c256dd3d593eb5d4961a5acd803f40a37f68563c'
+  '.claude' = '0e7495b7dd233560af1e6cc85fc0f245e2498ed767de5d86bb0e79facc6d0c14'
 }
-$command = [scriptblock]::Create($text)
 $fixture = Join-Path $repo 'public/downloads/level-up-coach-current/SKILL.md'
 $archivedFixture = Join-Path $repo 'public/downloads/level-up-coach/SKILL.md'
-$expected = 'd33b53ab94ea4a512029213d4238bcdb35320e42a47e4fbad153c800a76a5cea'
+$expected = '25e185f188f9fcfa5582f9dc287bd23833996326bf951dee5eb88b95380afed0'
 if ((Get-FileHash -LiteralPath $fixture -Algorithm SHA256).Hash -ne $expected) { throw 'Invalid fixture' }
 if ((Get-FileHash -LiteralPath $archivedFixture -Algorithm SHA256).Hash -ne '7da3bbf2bb9e45cf97108ca656b0977b79fe7e40d6355d10695a191fd62a73e2') { throw 'Invalid archived fixture' }
 
@@ -36,6 +34,12 @@ function Invoke-WebRequest {
   if ($caseName -eq 'corrupt') { [IO.File]::AppendAllText($OutFile, 'corrupt') }
 }
 if ((Get-Command Invoke-WebRequest).CommandType -ne 'Function') { throw 'Download mock unavailable' }
+function Test-CoachInstaller([string]$baseFolder) {
+$displayed = $text.Replace('.agents/', "$baseFolder/")
+$bytes = [Text.Encoding]::UTF8.GetBytes($displayed)
+$digest = (Get-FileHash -InputStream ([IO.MemoryStream]::new($bytes)) -Algorithm SHA256).Hash
+if ($digest -ne $pins[$baseFolder]) { throw "Review the displayed $baseFolder command before updating its digest" }
+$command = [scriptblock]::Create($displayed)
 $origin = $PWD.Path
 $root = Join-Path ([IO.Path]::GetTempPath()) ('Coach test ' + [guid]::NewGuid().ToString())
 [void][IO.Directory]::CreateDirectory($root)
@@ -45,10 +49,10 @@ try {
     [void][IO.Directory]::CreateDirectory($folder)
     Set-Location -LiteralPath $folder
     $before = $PWD.Path
-    $dest = Join-Path $folder '.agents\skills\level-up-coach\SKILL.md'
+    $dest = Join-Path $folder "$baseFolder\skills\level-up-coach\SKILL.md"
     if ($caseName -eq 'project [x]') {
       # A wildcard lookup would see the sibling's file and skip the empty project.
-      $sibling = Join-Path $root 'project x\.agents\skills\level-up-coach\SKILL.md'
+      $sibling = Join-Path $root "project x\$baseFolder\skills\level-up-coach\SKILL.md"
       [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($sibling))
       [IO.File]::WriteAllText($sibling, 'preserve me')
     }
@@ -79,7 +83,7 @@ try {
     if ($caseName -eq 'project [x]' -and [IO.File]::ReadAllText($sibling) -cne 'preserve me') {
       throw 'Sibling file changed'
     }
-    Write-Output "PASS $caseName"
+    Write-Output "PASS $baseFolder $caseName"
   }
 } finally {
   Set-Location -LiteralPath $origin
@@ -91,3 +95,5 @@ try {
   }
   Remove-Item -LiteralPath $resolved -Recurse -Force
 }
+}
+foreach ($baseFolder in $pins.Keys) { Test-CoachInstaller $baseFolder }

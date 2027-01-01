@@ -188,3 +188,11 @@ Read on 1 January 2027 and not retested here. Models and tasks differ from ours.
 - **Skills need a trigger.** [Vercel](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals) found a documentation skill was not used in 56% of cases and gave no gain over 53%. An explicit instruction raised use above 95% and passes to 79%. A short index in AGENTS.md reached 100%. This was for framework facts newer than the model.
 - **Short skills.** [SkillsBench](https://arxiv.org/abs/2602.12670) covers 87 tasks and 18 setups. Curated skills raised passes from 33.9% to 50.5%, and focused skills of up to three modules beat larger bundles.
 - **Folders.** No controlled comparison was found. The ICM authors say they have not run one.
+- **Resume work.** Anthropic’s [long-running coding experiment](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) used a progress file and descriptive commits together. Keep a short handoff and check it against the code. The experiment does not isolate the effect of the file.
+- **Enforce a check.** Claude Code [hooks](https://code.claude.com/docs/en/hooks-guide) run commands at defined events. This documents a capability. It provides no estimate of quality or savings. Coach requires review and approval before configuring one.
+
+## Engineering advice and open questions
+
+Duet’s 38-item market map supplied leads. The [advice section](public/research/claude-trials.html#advice) draws on three original sources. Lauren Tan’s [Pstack introduction](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/README.md) favors understanding the problem before adding code. Andrej Karpathy’s [MenuGen account](https://karpathy.bearblog.dev/vibe-coding-menugen/) illustrates why version-sensitive API calls need checking. Simon Willison’s [red/green workflow](https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/) checks that a test exposes the original failure. These are practitioner perspectives. No score or default follows from them.
+
+Duet’s handoff lists plan-first workflows, Spec Kit, prompts promising a tip or describing high stakes, and a lightweight BMAD workflow as pending. Require the actual instructions and run records before reporting results. A supplied extract cannot establish how an installed stack performs.

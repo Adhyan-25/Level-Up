@@ -5,8 +5,10 @@ const {pathToFileURL} = require('node:url');
 const path = require('node:path');
 const fs = require('node:fs');
 const base = process.argv[2] || pathToFileURL(path.resolve(__dirname,'../dist/index.html')).href;
-const source=fs.readFileSync(path.resolve(__dirname,'../public/downloads/level-up-coach-current/SKILL.md'),'utf8');
-const rows=source.split('## Task guide')[1].split('\n## ')[0].split(/\r?\n/).filter(line=>line.startsWith('|')).slice(2);
+const source=fs.readFileSync(path.resolve(__dirname,'../src/coach/task-guide.md'),'utf8');
+const rows=source.split(/\r?\n/).filter(line=>line.startsWith('|')).slice(2);
+const download=fs.readFileSync(path.resolve(__dirname,'../public/downloads/level-up-coach-current/SKILL.md'),'utf8');
+if(download.includes('## Task guide')) assert(download.replaceAll('\r\n','\n').includes(source.trim().replaceAll('\r\n','\n')), 'Published task table differs from the site');
 assert.equal(rows.length,9);
 (async()=>{
   const browser=await chromium.launch({channel:'chrome'});

@@ -85,12 +85,15 @@
       <a href="downloads/level-up-coach-current/SKILL.md" download="SKILL.md">Download Coach</a>
     </div>
     <div class="story-visual coach-kit">
-      <h3>One file for your project</h3>
-      <p>Save <code>SKILL.md</code> in <code>.agents/skills/level-up-coach/</code> and start a new Codex session with <code>$level-up-coach</code>.</p>
+      <h3>Project setup</h3>
+      <label class="coach-host" hidden>Install for
+        <select id="coach-host"><option value="codex">Codex</option><option value="claude">Claude Code</option></select>
+      </label>
+      <p aria-live="polite">Save <code>SKILL.md</code> in <code id="coach-folder">.agents/skills/level-up-coach/</code>. In a new session, start your prompt with <code id="coach-invoke">$level-up-coach</code>.</p>
       <a href="#playbook">Read the skill and setup guide</a>
       <details class="coach-command">
         <summary>Install with PowerShell</summary>
-        <p>Review the command first. It verifies the download and keeps any existing Coach file.</p>
+        <p>Review and run this from your project root. It checks the download and leaves existing files alone.</p>
         <button type="button" data-copy-coach hidden>Copy command</button>
         <span class="coach-copy-status" role="status"></span>
         <pre><code id="coach-install-command" tabindex="0" aria-label="PowerShell install command">&amp; {
@@ -103,7 +106,7 @@
   try {
     Set-Location -LiteralPath $dir.FullName
     Invoke-WebRequest -UseBasicParsing $url -OutFile $tmp.FullName
-    if ((Get-FileHash -LiteralPath $tmp.FullName -Algorithm SHA256).Hash -ne 'd33b53ab94ea4a512029213d4238bcdb35320e42a47e4fbad153c800a76a5cea') {
+    if ((Get-FileHash -LiteralPath $tmp.FullName -Algorithm SHA256).Hash -ne '25e185f188f9fcfa5582f9dc287bd23833996326bf951dee5eb88b95380afed0') {
       throw 'Coach checksum mismatch.'
     }
     [IO.File]::Copy($tmp.FullName, (Join-Path $PWD 'SKILL.md'))

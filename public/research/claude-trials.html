@@ -99,6 +99,15 @@
 <li><strong>Keep rule files short.</strong> In <a href="https://arxiv.org/abs/2602.11988">one study</a>, context files did not generally raise success and added over 20% to cost.</li>
 <li><strong>Tell the agent when to use a skill.</strong> <a href="https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals">Vercel</a> found a documentation skill went unused in 56% of cases. With a clear instruction, use rose above 95%.</li>
 <li><strong>Choose focused skills.</strong> Across 87 tasks, <a href="https://arxiv.org/abs/2602.12670">chosen skills</a> raised passes from 33.9% to 50.5%. Focused ones beat large bundles.</li>
+<li><strong>Leave a handoff.</strong> In <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Anthropic’s long-running coding experiments</a>, a progress file and descriptive commits helped the next session pick up the work.</li>
+<li><strong>Automate checks that must run every time.</strong> Claude Code can run <a href="https://code.claude.com/docs/en/hooks-guide">hooks</a> at specific events. Review the commands first. Coach installs none.</li>
 </ul>
 <h2>What changed in Coach?</h2><p>Coach now says to check what else uses the same data after a fix, and to ask before repairing anything outside the request. It also says to open a file before reporting it, reread the diff when a small change matters, ask before deleting data, and let the compiler catch a repeat when the code has types.</p><p>For long jobs, Coach suggests filtering noisy output, listing which files matter and keeping replies short. It makes no promise about how much that saves.</p><p>These are working habits, and most come from single runs. No skill became a default. The root-cause skill lost its lead when repeated. The type skill kept a smaller lead. Smaller changes still need repeat runs.</p>
+<h2 id="advice">What do engineers recommend?</h2>
+<p>These are suggestions from practitioners. We haven’t measured a gain from following them together.</p>
+<ul>
+<li><a href="https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/README.md">Lauren Tan’s Pstack</a> puts understanding the problem ahead of writing more code. Trace the failing path before expanding the fix.</li>
+<li><a href="https://karpathy.bearblog.dev/vibe-coding-menugen/">Andrej Karpathy</a> ran into outdated API calls while building MenuGen. Check the installed version and try a small request against a safe test endpoint.</li>
+<li><a href="https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/">Simon Willison</a> recommends watching a regression test fail before the fix and pass afterward.</li>
+</ul>
 <footer><a href="claude-trials.json">All measurements and checksums</a></footer></html>

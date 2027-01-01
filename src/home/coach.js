@@ -5,6 +5,23 @@
   const copy = panel.querySelector('[data-copy-coach]');
   const status = panel.querySelector('[role="status"]');
   const header = document.querySelector('body > header');
+  const host = document.getElementById('coach-host');
+  const folder = document.getElementById('coach-folder');
+  const invoke = document.getElementById('coach-invoke');
+  const codexCommand = command.textContent;
+  const codexFolder = folder.textContent;
+  function showSetup() {
+    const claude = host.value === 'claude';
+    folder.textContent = claude ? codexFolder.replace('.agents/', '.claude/') : codexFolder;
+    invoke.textContent = claude ? '/level-up-coach' : '$level-up-coach';
+    command.textContent = claude ? codexCommand.replace('.agents/', '.claude/') : codexCommand;
+    command.scrollTop = 0;
+    status.textContent = '';
+  }
+  host.addEventListener('change', showSetup);
+  window.addEventListener('pageshow', showSetup);
+  showSetup();
+  host.closest('label').hidden = false;
   panel.addEventListener('toggle', () => {
     status.textContent = '';
     if (document.activeElement !== summary) return;
@@ -16,10 +33,13 @@
   });
   copy.hidden = false;
   copy.addEventListener('click', async () => {
+    const text = command.textContent;
     try {
-      await navigator.clipboard.writeText(command.textContent);
+      await navigator.clipboard.writeText(text);
+      if (text !== command.textContent) return;
       status.textContent = 'Command copied.';
     } catch {
+      if (text !== command.textContent) return;
       command.focus();
       const range = document.createRange();
       range.selectNodeContents(command);

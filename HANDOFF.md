@@ -39,11 +39,11 @@ Resume unchecked native benchmarks in small batches on the existing subscription
 
 | Surface | Last verified state |
 | --- | --- |
-| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `b79c46356073408df82d58cb81bf177195b8233e`, deployment `dpl_Fg4uA7693p8wahcjHV4FjVLDPVfj`, project `level-up-lab` under the `adhyan-25` Vercel account |
+| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `36b07c079f9f0053af8966d261d12acea1e16512`, deployment `dpl_FVFe5nFFnMZhqM33VBo7khByRXXk`, project `level-up-lab` under the `adhyan-25` Vercel account |
 | [Integration branch](https://github.com/Adhyan-25/Level-Up/tree/review/level-up-integration) | `review/level-up-integration` is the working branch. Later commits may hold documentation or trials that are not in production. |
 | This checkpoint | Released the Claude trials page, the QA fixes and the Coach update. Next are the repeat pairs. |
 
-Fifteen live files matched the build byte for byte, including the page, scripts, trials and Coach. Preflight, the archived contract, the installer mocks and all 33 browser checks passed locally. `claude-trials`, `return-path`, `skill-guide` and `home-coach` also passed against the public site. `redesign-access` failed one of four live runs, reporting the Home "Prompt alone" button out of view on focus at 390px, then passed three in a row. The cause is unconfirmed. Physical phones and remote CI on this commit remain unconfirmed.
+Eight live files matched the build byte for byte, including the page, trials, guide and both Coach files. Preflight, the archived contract, the installer mocks and all 33 browser checks passed locally. `claude-trials`, `return-path`, `skill-guide`, `home-coach` and `redesign-access` passed against the public site. An earlier release saw one unexplained `redesign-access` failure in four live runs, for focus on the Home "Prompt alone" button at 390px. Physical phones and remote CI on this commit remain unconfirmed.
 
 To release, push the branch and wait for its preview. Then create a Vercel deployment from that preview's ID with target `production`. The promote endpoint rejects preview builds. Do not release stale main, old PRs, recovery bundle `726ccc2` or earlier ZIPs over this tree.
 

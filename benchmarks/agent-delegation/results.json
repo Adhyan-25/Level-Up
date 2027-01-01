@@ -1,0 +1,468 @@
+{
+  "artifacts": {
+    "handoff": "HANDOFF.md",
+    "replay": "proof.zip",
+    "results": "results.json"
+  },
+  "benchmark": "HoldLedger \u00b7 Level Up agent delegation",
+  "codex_prestart_failure": {
+    "actual_solver_attempts": 0,
+    "conditions": {
+      "single": {
+        "actual_solver_attempts": 0,
+        "arm_receipt_sha256": "b4445cf4963a8823515aeafec7b9b0f052fed0a58352d8a0748d4981f00f65c9",
+        "cost_usd": null,
+        "launcher_participant_seconds": 3.693602,
+        "launcher_wall_seconds": 3.717119,
+        "launches": 1,
+        "participants": [
+          {
+            "changed_files": [],
+            "elapsed_seconds": 3.693602,
+            "error_categories": {
+              "readonly": 2
+            },
+            "exit_code": 1,
+            "receipt_sha256": "f0b6c1a758ce2c1d1b75072f778d1329457006345ff3aebf2144130beedecbe1",
+            "role": "single",
+            "thread_started": false,
+            "turns_completed": 0
+          }
+        ],
+        "tokens_total": null
+      },
+      "team": {
+        "actual_solver_attempts": 0,
+        "arm_receipt_sha256": "2f91e23752e346e231dd8ed8883004ab46745588ef6bd3189621c2a95143ba06",
+        "cost_usd": null,
+        "launcher_participant_seconds": 10.576596,
+        "launcher_wall_seconds": 5.26981,
+        "launches": 4,
+        "participants": [
+          {
+            "changed_files": [],
+            "elapsed_seconds": 2.682823,
+            "error_categories": {
+              "readonly": 2
+            },
+            "exit_code": 1,
+            "receipt_sha256": "6795c608e37ab100f107ffb5a80350863ae4e5c7bbb1844a856216109dae5bfc",
+            "role": "normalize",
+            "thread_started": false,
+            "turns_completed": 0
+          },
+          {
+            "changed_files": [],
+            "elapsed_seconds": 2.731652,
+            "error_categories": {
+              "readonly": 2
+            },
+            "exit_code": 1,
+            "receipt_sha256": "b2b9f5c08b0a6db93b8848fe1a7ad86dd68e37eeadd2059b4525287d0a0ae9e5",
+            "role": "allocate",
+            "thread_started": false,
+            "turns_completed": 0
+          },
+          {
+            "changed_files": [],
+            "elapsed_seconds": 2.682558,
+            "error_categories": {
+              "readonly": 2
+            },
+            "exit_code": 1,
+            "receipt_sha256": "35cc05fae813eaf2140538092b446c63b3a3ed21b74c9bd2773decebe0bac243",
+            "role": "report",
+            "thread_started": false,
+            "turns_completed": 0
+          },
+          {
+            "changed_files": [],
+            "elapsed_seconds": 2.479563,
+            "error_categories": {
+              "readonly": 2
+            },
+            "exit_code": 1,
+            "receipt_sha256": "80d629a996502ab4d3b9776d9907bb49970ceadad082467934c34e7677d2efdb",
+            "role": "integrator",
+            "thread_started": false,
+            "turns_completed": 0
+          }
+        ],
+        "tokens_total": null
+      }
+    },
+    "interpretation": "Infrastructure receipts only, excluded from Dot score and timing comparison. They cannot support native Codex delegation claims.",
+    "launches": 5,
+    "reason": "Native Codex CLI returned exit 1 and read-only error categories with no started thread, completed turn, or code changes. Usage not reported.",
+    "status": "failed before solver start"
+  },
+  "comparison": {
+    "conclusion": "Descriptive comparison of one paired observation on this task; no general claim about better agent counts, speedup, model-served identity, or compute/cost efficiency is supported.",
+    "limitations": [
+      "No replicated trials or randomized order.",
+      "Native Codex itself never started either solver condition.",
+      "Served model/effort and tokens/cost unavailable.",
+      "Nominal budget is equal but team concurrency changes the critical path.",
+      "Clock granularity and potential service-load differences confound timing.",
+      "Mutation score measures the submitted regression suite's ability to detect four faults; not source-line coverage.",
+      "An end-to-end mismatch can reflect a component defect or composition defect; it is not necessarily a distinct integration bug.",
+      "Procedure restricts candidates to their workspaces and public files; no adversarial isolation attestation."
+    ],
+    "sample_size_per_condition": 1,
+    "team_minus_single": {
+      "correctness": 0,
+      "integration": 0,
+      "participant_seconds": 54.0,
+      "regression": 0,
+      "wall_seconds": 36.401745
+    }
+  },
+  "conditions": {
+    "single": {
+      "agent_count": 1,
+      "attempts": 1,
+      "candidate_manifest": {
+        "algorithm": "sha256 of canonical JSON map of relative file path to sha256; ignore Python bytecode caches",
+        "files": {
+          "TASK.md": "73a6995ee07368e9de1a0c9beea4f5bb24336fbf12ab61bc94a4e29ba7ad4da3",
+          "examples/outage.expected.json": "064f531b9ff25367703b754f10c32e22d4edcd19de0241809e3ee7def2b25c23",
+          "examples/outage.json": "95c057b02461240f3de6d37739274c1eaf264d0c629b0c5ba7e94d5f18f6b2c7",
+          "holdledger/__init__.py": "229b567308bfeaa1c633d2e9475ccaa180f01153ecfe704b5427036e84b25c65",
+          "holdledger/__main__.py": "fe3abcf14327c8e51b6826de98381e3b61d66eea2206594f2d1777494d97beec",
+          "holdledger/allocate.py": "920d166a8f1dc09207c8ff12b3a66e6920d01dcb4da5f8922e50fa7f00045caa",
+          "holdledger/normalize.py": "399ac549346bc12801f362d520887ead0ae55fcd37d97209da8cda906985a9a5",
+          "holdledger/pipeline.py": "c11f9463c7aca6c804cb06793a1c4a4eec509ed4a950eb4dfeb55dce8c43c12f",
+          "holdledger/report.py": "e83ffad169581fcfaa719467e68ca37c81cf8303102e5cdaf9b7066c848123d9",
+          "tests/test_public.py": "7c067cc916c19541030d9b944812640191e26d68a6d6a5a62ceeec1355ed70e2",
+          "tests/test_regression_ledger.py": "9908a701ce7be6bde8cf5c30ea91d00e33c668c7e135454c159e00319d342900"
+        },
+        "sha256": "a769ca85ad4a4833e0a088ee294638566e0406dc017f820d8c3717ee89aa6870"
+      },
+      "coordination": {
+        "agent_seconds": 74.0,
+        "handoffs": [],
+        "integration_repair_count": 0,
+        "merge_seconds": 0,
+        "messages": 0,
+        "notes": [
+          "No delegation; factual final report only. Timing is root observation, approximate seconds; actual dispatch occurred inside 13 s recorded interval."
+        ],
+        "scope_rejections": []
+      },
+      "correctness": {
+        "failed_checks": [],
+        "passed": 15,
+        "total": 15
+      },
+      "cost_usd": null,
+      "effort_requested": "ultra",
+      "effort_served": null,
+      "end_utc": "2026-12-31T07:12:56.422173+00:00",
+      "grade_sha256": "e3a8163f00ebb977b9d05ea58e622a1544d2e98d7ecfd7344a48bc74d48e0535",
+      "integration": {
+        "failed_checks": [],
+        "passed": 5,
+        "total": 5
+      },
+      "metadata_sha256": "0321a28bb7cf37b0352c2e8e3705a186d369c77777bafa39c0f12fbd52d28cdf",
+      "model_requested": "gpt-6.2-astra",
+      "model_served": null,
+      "notes": [
+        "Fresh Dot subagents. Requested gpt-6.2-astra / ultra; served model and effort not attested.",
+        "Timing from recorded dispatch/finalization and sealing, at second-resolution; elapsed intervals are not CPU/inference time.",
+        "No token, cache, or billed-cost counters were exposed; null means unavailable."
+      ],
+      "participant_seconds": 74.0,
+      "participants": [
+        {
+          "active_s": 74.0,
+          "changed_files": [
+            "holdledger/__main__.py",
+            "holdledger/allocate.py",
+            "holdledger/normalize.py",
+            "holdledger/pipeline.py",
+            "holdledger/report.py",
+            "tests/test_regression_ledger.py"
+          ],
+          "completion_observed_utc": "2026-12-31T07:12:40+00:00",
+          "dispatch_interval": [
+            "2026-12-31T07:11:13+00:00",
+            "2026-12-31T07:11:26+00:00"
+          ],
+          "factual_handoff": "14 tests passed: 4 public, 10 new; CLI example matched expected.",
+          "requested_effort": "ultra",
+          "requested_model": "gpt-6.2-astra",
+          "role": "single",
+          "status": "completed"
+        }
+      ],
+      "regression": {
+        "baseline_passed": true,
+        "failed_checks": [],
+        "mutants": {
+          "killed_ids": [
+            "R01",
+            "R02",
+            "R03",
+            "R04"
+          ],
+          "passed": 4,
+          "survived_ids": [],
+          "total": 4
+        },
+        "passed": 5,
+        "total": 5
+      },
+      "start_utc": "2026-12-31T07:11:13+00:00",
+      "status": "completed",
+      "tokens": {
+        "cached_input": null,
+        "input": null,
+        "output": null,
+        "reasoning_output": null
+      },
+      "tokens_total": null,
+      "wall_seconds": 103.422173
+    },
+    "team": {
+      "agent_count": 4,
+      "attempts": 1,
+      "candidate_manifest": {
+        "algorithm": "sha256 of canonical JSON map of relative file path to sha256; ignore Python bytecode caches",
+        "files": {
+          "TASK.md": "73a6995ee07368e9de1a0c9beea4f5bb24336fbf12ab61bc94a4e29ba7ad4da3",
+          "examples/outage.expected.json": "064f531b9ff25367703b754f10c32e22d4edcd19de0241809e3ee7def2b25c23",
+          "examples/outage.json": "95c057b02461240f3de6d37739274c1eaf264d0c629b0c5ba7e94d5f18f6b2c7",
+          "holdledger/__init__.py": "229b567308bfeaa1c633d2e9475ccaa180f01153ecfe704b5427036e84b25c65",
+          "holdledger/__main__.py": "61c1dc0dcb211bc8a2af259690feee8113e36198ea076604fb45630a7fe3a3ad",
+          "holdledger/allocate.py": "694a0cc6b20ef3b9c555727f7dc93d9d25b555ee469127c3eb1aa931692aad55",
+          "holdledger/normalize.py": "787696e192d14393a01965a7b662b7fe17d12d904965cc563957e5eb120a27e0",
+          "holdledger/pipeline.py": "18b71f69dcd1874121e692fc3411ee37ecba2bce491e9688cee577fbac35b140",
+          "holdledger/report.py": "521ab0793e2b17a2aca209981eac4162835b884ba88ef49dfcbedb2f7a804fd2",
+          "tests/test_public.py": "7c067cc916c19541030d9b944812640191e26d68a6d6a5a62ceeec1355ed70e2",
+          "tests/test_regression_allocate.py": "8b68bf8aa7a2225b091757f6617ed92b2b9cfd2d736e33f36b4746c3efafbe14",
+          "tests/test_regression_normalize.py": "3da3695c4145a8a33140adb4cd8c7d56d1abf91a3fd3f0d23025250f3bdbed4e",
+          "tests/test_regression_pipeline.py": "698c414851034e3193ef3996f5cadb3bc9f6c0da73953795e17ecf49e28d82be",
+          "tests/test_regression_report.py": "f49aedb1ec85d871a9a5cb0018f69809141da68cb290d6da345a108dfd3c1318"
+        },
+        "sha256": "961eee301ae57af936085e3506f0148daf0eb692bc5f616f26700df201ed0b9c"
+      },
+      "coordination": {
+        "agent_seconds": 128.0,
+        "changed_worker_files": [],
+        "handoffs": [
+          {
+            "files": [
+              "holdledger/normalize.py",
+              "tests/test_regression_normalize.py"
+            ],
+            "from": "normalize",
+            "note": "3 regression tests and public normalization test passed; no known caveats; no integration test.",
+            "to": "integrator"
+          },
+          {
+            "files": [
+              "holdledger/allocate.py",
+              "tests/test_regression_allocate.py"
+            ],
+            "from": "allocate",
+            "note": "4 regression tests and public empty replay passed; global expiry before duplicates and generation tracking; no integration test.",
+            "to": "integrator"
+          },
+          {
+            "files": [
+              "holdledger/report.py",
+              "tests/test_regression_report.py"
+            ],
+            "from": "report",
+            "note": "2 regression tests and public empty report passed; sorted output, no known caveats; no integration test.",
+            "to": "integrator"
+          }
+        ],
+        "integration_handoff_wait_seconds": 21.0,
+        "integration_repair_count": 0,
+        "integrator_changed_paths": [
+          "holdledger/__main__.py",
+          "holdledger/pipeline.py",
+          "tests/test_regression_pipeline.py"
+        ],
+        "merge_seconds": 0.005152570000063861,
+        "messages": 3,
+        "notes": [
+          "Three concurrent specialist handoffs and deterministic scoped merge. No overlap or conflict. Integrator fixed original adapter and two separately reported CLI bugs; no specialist file repair. Timing root observations of dispatch/completion, approximate seconds, includes root scheduling/sealing delays."
+        ],
+        "scope_rejections": []
+      },
+      "correctness": {
+        "failed_checks": [],
+        "passed": 15,
+        "total": 15
+      },
+      "cost_usd": null,
+      "effort_requested": "ultra",
+      "effort_served": null,
+      "end_utc": "2026-12-31T07:15:17.823918+00:00",
+      "grade_sha256": "aea206c3bc258f264ec14b1aafa7412b12c10508802db3d9cd32a0933d0ab70e",
+      "integration": {
+        "failed_checks": [],
+        "passed": 5,
+        "total": 5
+      },
+      "metadata_sha256": "935e272ff9a0f9d3699aba4959a45bd2f37d49bbccbbb65c4ce002adba139c3d",
+      "model_requested": "gpt-6.2-astra",
+      "model_served": null,
+      "notes": [
+        "Fresh Dot subagents. Requested gpt-6.2-astra / ultra; served model and effort not attested.",
+        "Timing from recorded dispatch/finalization and sealing, at second-resolution; elapsed intervals are not CPU/inference time.",
+        "No token, cache, or billed-cost counters were exposed; null means unavailable."
+      ],
+      "participant_seconds": 128.0,
+      "participants": [
+        {
+          "active_s": 30.0,
+          "changed_files": [
+            "holdledger/normalize.py",
+            "tests/test_regression_normalize.py"
+          ],
+          "completion_observed_utc": "2026-12-31T07:13:36Z",
+          "dispatch_interval": [
+            "2026-12-31T07:12:58Z",
+            "2026-12-31T07:13:06Z"
+          ],
+          "factual_handoff": "3 regression tests and public normalization test passed; no known caveats; no integration test.",
+          "requested_effort": "ultra",
+          "requested_model": "gpt-6.2-astra",
+          "role": "normalize",
+          "status": "completed"
+        },
+        {
+          "active_s": 31.0,
+          "changed_files": [
+            "holdledger/allocate.py",
+            "tests/test_regression_allocate.py"
+          ],
+          "completion_observed_utc": "2026-12-31T07:13:43Z",
+          "dispatch_interval": [
+            "2026-12-31T07:13:06Z",
+            "2026-12-31T07:13:12Z"
+          ],
+          "factual_handoff": "4 regression tests and public empty replay passed; global expiry before duplicates and generation tracking; no integration test.",
+          "requested_effort": "ultra",
+          "requested_model": "gpt-6.2-astra",
+          "role": "allocate",
+          "status": "completed"
+        },
+        {
+          "active_s": 24.0,
+          "changed_files": [
+            "holdledger/report.py",
+            "tests/test_regression_report.py"
+          ],
+          "completion_observed_utc": "2026-12-31T07:13:43Z",
+          "dispatch_interval": [
+            "2026-12-31T07:13:12Z",
+            "2026-12-31T07:13:19Z"
+          ],
+          "factual_handoff": "2 regression tests and public empty report passed; sorted output, no known caveats; no integration test.",
+          "requested_effort": "ultra",
+          "requested_model": "gpt-6.2-astra",
+          "role": "report",
+          "status": "completed"
+        },
+        {
+          "active_s": 43.0,
+          "changed_files": [
+            "holdledger/__main__.py",
+            "holdledger/pipeline.py",
+            "tests/test_regression_pipeline.py"
+          ],
+          "completion_observed_utc": "2026-12-31T07:14:47+00:00",
+          "dispatch_interval": [
+            "2026-12-31T07:13:55Z",
+            "2026-12-31T07:14:04Z"
+          ],
+          "factual_handoff": "Fixed pipeline dropping same IDs across tenants and duplicate expiry advancement; fixed CLI large integers and escaped surrogate strings; 3 end-to-end regressions; 16 tests passed and CLI sample matched; no specialist edits.",
+          "requested_effort": "ultra",
+          "requested_model": "gpt-6.2-astra",
+          "role": "integrator",
+          "status": "completed"
+        }
+      ],
+      "regression": {
+        "baseline_passed": true,
+        "failed_checks": [],
+        "mutants": {
+          "killed_ids": [
+            "R01",
+            "R02",
+            "R03",
+            "R04"
+          ],
+          "passed": 4,
+          "survived_ids": [],
+          "total": 4
+        },
+        "passed": 5,
+        "total": 5
+      },
+      "start_utc": "2026-12-31T07:12:58+00:00",
+      "status": "completed",
+      "tokens": {
+        "cached_input": null,
+        "input": null,
+        "output": null,
+        "reasoning_output": null
+      },
+      "tokens_total": null,
+      "wall_seconds": 139.823918
+    }
+  },
+  "execution": "Dot collaboration fallback",
+  "protocol": {
+    "attempts_per_condition": 1,
+    "effort": "ultra (requested; served effort unavailable)",
+    "effort_requested": "ultra",
+    "effort_served": null,
+    "grader_sha256": "405d4abf9ca3969ab0c331788b6da9c7c245f5e952fd4a5340f06a14304d4cb5",
+    "model": "gpt-6.2-astra (requested; served identity unavailable)",
+    "model_requested": "gpt-6.2-astra",
+    "model_served": null,
+    "order": [
+      "single",
+      "team"
+    ],
+    "participant_budget_seconds": 720,
+    "participant_caps_seconds": {
+      "single": {
+        "single": 720
+      },
+      "team": {
+        "allocate": 150,
+        "integrator": 270,
+        "normalize": 150,
+        "report": 150
+      }
+    },
+    "resource_budget": [
+      "Matched requested model and effort; one attempt each, no retries or hidden-test feedback.",
+      "Equal 720 agent-second and 720 s wall caps, not equal tokens, billed compute, or elapsed critical path.",
+      "Second-resolution timing; participant durations include tools and waits and may overlap.",
+      "Procedural workspace isolation, not an OS security boundary; no additional delegation permitted.",
+      "Codex launcher failed before any thread or turn. This is the preregistered-before-fallback-start Dot experiment, not native Codex performance.",
+      "Frozen source f61adcf353e6f5e460fe16c79b7acb7dddb6b13c; fallback protocol commit 332e873667efc6f47965d1e429b163d30eaec849."
+    ],
+    "wall_budget_seconds": 720
+  },
+  "provenance": {
+    "base_commit": "4a3c035188c05814d6dff33cd88448ad17222bb5",
+    "branch": "benchmark/agent-delegation-holdledger",
+    "fallback_commit": "332e873667efc6f47965d1e429b163d30eaec849",
+    "fallback_protocol_sha256": "196af3a5fa0db91a02de678766e671f911d934d5923ce5319e6420abd5a7a498",
+    "freeze_commit": "f61adcf353e6f5e460fe16c79b7acb7dddb6b13c",
+    "freeze_json_sha256": "e31d52e60b53c2145376b714d2636286fdf295441641205cd4e3ba584b3c3cdb",
+    "frozen_at_utc": "2026-12-31T07:10:11.928762+00:00",
+    "grader_manifest_sha256": "405d4abf9ca3969ab0c331788b6da9c7c245f5e952fd4a5340f06a14304d4cb5"
+  },
+  "schema_version": 1,
+  "status": "Dot-only fallback; one sealed attempt per condition; native Codex launch failed before solver start"
+}

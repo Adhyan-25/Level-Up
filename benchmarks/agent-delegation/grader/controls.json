@@ -1,0 +1,33 @@
+{
+  "baseline": {
+    "correctness": {
+      "passed": 0,
+      "total": 15
+    },
+    "integration": {
+      "passed": 0,
+      "total": 5
+    },
+    "regression": {
+      "passed": 0,
+      "total": 5
+    }
+  },
+  "baseline_pass_ids": [],
+  "grader_manifest_sha256": "405d4abf9ca3969ab0c331788b6da9c7c245f5e952fd4a5340f06a14304d4cb5",
+  "positive": {
+    "correctness": {
+      "passed": 15,
+      "total": 15
+    },
+    "integration": {
+      "passed": 5,
+      "total": 5
+    },
+    "regression": {
+      "passed": 5,
+      "total": 5
+    }
+  },
+  "positive_failures": []
+}

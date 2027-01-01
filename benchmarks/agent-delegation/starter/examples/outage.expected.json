@@ -1,0 +1,75 @@
+{
+  "errors": [
+    {
+      "row": 4,
+      "reason": "schema"
+    }
+  ],
+  "outcomes": [
+    {
+      "row": 0,
+      "tenant": "alba",
+      "id": "a1",
+      "status": "held"
+    },
+    {
+      "row": 1,
+      "tenant": "zeta",
+      "id": "a1",
+      "status": "held"
+    },
+    {
+      "row": 2,
+      "tenant": "alba",
+      "id": "a2",
+      "status": "sold"
+    },
+    {
+      "row": 3,
+      "tenant": "alba",
+      "id": "a2",
+      "status": "duplicate"
+    }
+  ],
+  "balances": [
+    {
+      "tenant": "alba",
+      "sku": "cup",
+      "free": 3,
+      "held": 0,
+      "sold": 2
+    },
+    {
+      "tenant": "zeta",
+      "sku": "cup",
+      "free": 2,
+      "held": 0,
+      "sold": 0
+    }
+  ],
+  "summary": {
+    "tenants": [
+      {
+        "tenant": "alba",
+        "accepted": 2,
+        "rejected": 0,
+        "duplicates": 1,
+        "sold_units": 2
+      },
+      {
+        "tenant": "zeta",
+        "accepted": 1,
+        "rejected": 0,
+        "duplicates": 0,
+        "sold_units": 0
+      }
+    ],
+    "low_stock": [
+      {
+        "tenant": "zeta",
+        "sku": "cup",
+        "free": 2
+      }
+    ]
+  }
+}

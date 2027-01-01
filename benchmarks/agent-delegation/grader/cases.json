@@ -1,0 +1,2235 @@
+[
+  {
+    "args": [
+      []
+    ],
+    "expected": [
+      [],
+      []
+    ],
+    "group": "correctness",
+    "id": "N01",
+    "label": "Empty normalization",
+    "preserve": true,
+    "step": "normalize"
+  },
+  {
+    "args": [
+      [
+        {
+          "action": "capture",
+          "event": " b ",
+          "item": "a ",
+          "org": "z ",
+          "seconds": -3,
+          "ticket": " R ",
+          "units": false,
+          "v": 2,
+          "when": "2023-12-31T23:59:59Z"
+        },
+        {
+          "at": "2024-01-01T23:59:00+23:59",
+          "extra": "ignore",
+          "id": "b",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        },
+        {
+          "action": "reserve",
+          "event": "b",
+          "item": "S",
+          "org": "A",
+          "seconds": 10,
+          "ticket": "r",
+          "units": 2,
+          "v": 2,
+          "when": "2023-12-31T00:01:00-23:59"
+        },
+        {
+          "action": "cancel",
+          "event": "x",
+          "item": "S",
+          "org": "A",
+          "seconds": "bad",
+          "ticket": "r",
+          "units": null,
+          "v": 2,
+          "when": "2024-01-01T00:00:00Z"
+        }
+      ]
+    ],
+    "expected": [
+      [
+        {
+          "at": 1704067199,
+          "id": "b",
+          "op": "commit",
+          "qty": 0,
+          "ref": "R",
+          "row": 0,
+          "sku": "a",
+          "tenant": "z",
+          "ttl": 0
+        },
+        {
+          "at": 1704067200,
+          "id": "b",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "row": 1,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10
+        },
+        {
+          "at": 1704067200,
+          "id": "b",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "row": 2,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10
+        },
+        {
+          "at": 1704067200,
+          "id": "x",
+          "op": "release",
+          "qty": 0,
+          "ref": "r",
+          "row": 3,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 0
+        }
+      ],
+      []
+    ],
+    "group": "correctness",
+    "id": "N02",
+    "label": "Offset extremes, schema mapping, exact UTC ordering, whitespace, ignored fields",
+    "preserve": true,
+    "step": "normalize"
+  },
+  {
+    "args": [
+      [
+        null,
+        true,
+        {},
+        {
+          "at": "2024-01-01T00:00:00Z",
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1.0
+        },
+        {
+          "at": "2024-01-01T00:00:00Z",
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": true
+        },
+        {
+          "at": "x",
+          "id": "x",
+          "op": "oops",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": " ",
+          "ttl": 10,
+          "v": 1
+        },
+        {
+          "at": "2024-01-01T00:00:00Z",
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": 8,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        },
+        {
+          "at": "x",
+          "id": "x",
+          "op": " hold",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        },
+        {
+          "action": "hold",
+          "event": "x",
+          "item": "S",
+          "org": "A",
+          "seconds": 10,
+          "ticket": "r",
+          "units": 2,
+          "v": 2,
+          "when": "2024-01-01T00:00:00Z"
+        },
+        {
+          "at": "x",
+          "id": "x",
+          "op": "hold",
+          "qty": 0,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        },
+        {
+          "at": "2024-01-01T00:00:00Z",
+          "id": "x",
+          "op": "hold",
+          "qty": true,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        },
+        {
+          "at": "2024-01-01T00:00:00Z",
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 0,
+          "v": 1
+        },
+        {
+          "at": "2024-01-01T00:00:00Z",
+          "id": "x",
+          "op": "hold",
+          "qty": 1.0,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        },
+        {
+          "action": "capture",
+          "event": "x",
+          "item": "S",
+          "org": "A",
+          "seconds": 10,
+          "ticket": "r",
+          "units": "ignored",
+          "v": 2,
+          "when": "2024-01-01T00:00:00Z"
+        },
+        {
+          "at": "2024-01-01T00:00:00Z",
+          "id": "x",
+          "op": "hold",
+          "qty": 1,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 2,
+          "v": 1
+        }
+      ]
+    ],
+    "expected": [
+      [
+        {
+          "at": 1704067200,
+          "id": "x",
+          "op": "commit",
+          "qty": 0,
+          "ref": "r",
+          "row": 13,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 0
+        },
+        {
+          "at": 1704067200,
+          "id": "x",
+          "op": "hold",
+          "qty": 1,
+          "ref": "r",
+          "row": 14,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 2
+        }
+      ],
+      [
+        {
+          "reason": "schema",
+          "row": 0
+        },
+        {
+          "reason": "schema",
+          "row": 1
+        },
+        {
+          "reason": "schema",
+          "row": 2
+        },
+        {
+          "reason": "schema",
+          "row": 3
+        },
+        {
+          "reason": "schema",
+          "row": 4
+        },
+        {
+          "reason": "identity",
+          "row": 5
+        },
+        {
+          "reason": "identity",
+          "row": 6
+        },
+        {
+          "reason": "op",
+          "row": 7
+        },
+        {
+          "reason": "op",
+          "row": 8
+        },
+        {
+          "reason": "time",
+          "row": 9
+        },
+        {
+          "reason": "quantity",
+          "row": 10
+        },
+        {
+          "reason": "quantity",
+          "row": 11
+        },
+        {
+          "reason": "quantity",
+          "row": 12
+        }
+      ]
+    ],
+    "group": "correctness",
+    "id": "N03",
+    "label": "Invalid rows are isolated; only first applicable reason and original row index survive",
+    "preserve": true,
+    "step": "normalize"
+  },
+  {
+    "args": [
+      [
+        {
+          "at": "2023-02-29T12:00:00Z",
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        },
+        {
+          "at": "2024-01-01T00:00:60Z",
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        },
+        {
+          "at": "2024-01-01 00:00:00Z",
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        },
+        {
+          "at": "2024-01-01T00:00:00.000Z",
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        },
+        {
+          "at": "2024-01-01T00:00:00",
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        },
+        {
+          "at": "2024-01-01T00:00:00+24:00",
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        },
+        {
+          "at": "2024-01-01T00:00:00+00:60",
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        },
+        {
+          "at": "\uff12\uff10\uff12\uff14-01-01T00:00:00Z",
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        },
+        {
+          "at": "2024-01-01t00:00:00z",
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        },
+        {
+          "at": "2024-01-01T24:00:00Z",
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        },
+        {
+          "at": "2024-01-01T00:00:00Z\n",
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        },
+        {
+          "at": "2024-02-29T12:00:00Z",
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        }
+      ]
+    ],
+    "expected": [
+      [
+        {
+          "at": 1709208000,
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "row": 11,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10
+        }
+      ],
+      [
+        {
+          "reason": "time",
+          "row": 0
+        },
+        {
+          "reason": "time",
+          "row": 1
+        },
+        {
+          "reason": "time",
+          "row": 2
+        },
+        {
+          "reason": "time",
+          "row": 3
+        },
+        {
+          "reason": "time",
+          "row": 4
+        },
+        {
+          "reason": "time",
+          "row": 5
+        },
+        {
+          "reason": "time",
+          "row": 6
+        },
+        {
+          "reason": "time",
+          "row": 7
+        },
+        {
+          "reason": "time",
+          "row": 8
+        },
+        {
+          "reason": "time",
+          "row": 9
+        },
+        {
+          "reason": "time",
+          "row": 10
+        }
+      ]
+    ],
+    "group": "correctness",
+    "id": "N04",
+    "label": "Strict date grammar, leap day, ASCII, offset and leap-second bounds",
+    "preserve": true,
+    "step": "normalize"
+  },
+  {
+    "args": [
+      [
+        {
+          "at": "2024-01-01T00:00:02Z",
+          "id": "same",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        },
+        {
+          "action": "capture",
+          "event": "same",
+          "item": "S",
+          "org": "A",
+          "seconds": 10,
+          "ticket": "r",
+          "units": 2,
+          "v": 2,
+          "when": "2023-12-31T23:00:01-01:00"
+        },
+        {
+          "at": "2024-01-01T02:00:01+02:00",
+          "id": "same",
+          "op": "release",
+          "qty": 2,
+          "ref": "r",
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10,
+          "v": 1
+        }
+      ]
+    ],
+    "expected": [
+      [
+        {
+          "at": 1704067201,
+          "id": "same",
+          "op": "commit",
+          "qty": 0,
+          "ref": "r",
+          "row": 1,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 0
+        },
+        {
+          "at": 1704067201,
+          "id": "same",
+          "op": "release",
+          "qty": 0,
+          "ref": "r",
+          "row": 2,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 0
+        },
+        {
+          "at": 1704067202,
+          "id": "same",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "row": 0,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10
+        }
+      ],
+      []
+    ],
+    "group": "correctness",
+    "id": "N05",
+    "label": "Duplicates preserved and equal instants use numeric input index",
+    "preserve": true,
+    "step": "normalize"
+  },
+  {
+    "args": [
+      [
+        {
+          "sku": "d",
+          "tenant": "Z",
+          "units": 0
+        },
+        {
+          "sku": "z",
+          "tenant": "A",
+          "units": 19
+        },
+        {
+          "sku": "A",
+          "tenant": "A",
+          "units": 4
+        }
+      ],
+      []
+    ],
+    "expected": [
+      [],
+      [
+        {
+          "free": 4,
+          "held": 0,
+          "sku": "A",
+          "sold": 0,
+          "tenant": "A"
+        },
+        {
+          "free": 19,
+          "held": 0,
+          "sku": "z",
+          "sold": 0,
+          "tenant": "A"
+        },
+        {
+          "free": 0,
+          "held": 0,
+          "sku": "d",
+          "sold": 0,
+          "tenant": "Z"
+        }
+      ]
+    ],
+    "group": "correctness",
+    "id": "A01",
+    "label": "Opening inventory sorted without fabricated outcomes",
+    "preserve": true,
+    "step": "allocate"
+  },
+  {
+    "args": [
+      [
+        {
+          "sku": "S",
+          "tenant": "A",
+          "units": 5
+        }
+      ],
+      [
+        {
+          "at": 1704067200,
+          "id": "1",
+          "op": "hold",
+          "qty": 4,
+          "ref": "r",
+          "row": 0,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10
+        },
+        {
+          "at": 1704067200,
+          "id": "2",
+          "op": "hold",
+          "qty": 3,
+          "ref": "r",
+          "row": 1,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10
+        },
+        {
+          "at": 1704067200,
+          "id": "3",
+          "op": "hold",
+          "qty": 2,
+          "ref": "k",
+          "row": 2,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10
+        },
+        {
+          "at": 1704067200,
+          "id": "4",
+          "op": "release",
+          "qty": 0,
+          "ref": "r",
+          "row": 3,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 0
+        },
+        {
+          "at": 1704067200,
+          "id": "5",
+          "op": "hold",
+          "qty": 5,
+          "ref": "k",
+          "row": 4,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10
+        },
+        {
+          "at": 1704067200,
+          "id": "6",
+          "op": "commit",
+          "qty": 0,
+          "ref": "k",
+          "row": 5,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 0
+        },
+        {
+          "at": 1704067200,
+          "id": "7",
+          "op": "release",
+          "qty": 0,
+          "ref": "k",
+          "row": 6,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 0
+        }
+      ]
+    ],
+    "expected": [
+      [
+        {
+          "id": "1",
+          "row": 0,
+          "status": "held",
+          "tenant": "A"
+        },
+        {
+          "id": "2",
+          "row": 1,
+          "status": "ref_busy",
+          "tenant": "A"
+        },
+        {
+          "id": "3",
+          "row": 2,
+          "status": "no_stock",
+          "tenant": "A"
+        },
+        {
+          "id": "4",
+          "row": 3,
+          "status": "released",
+          "tenant": "A"
+        },
+        {
+          "id": "5",
+          "row": 4,
+          "status": "held",
+          "tenant": "A"
+        },
+        {
+          "id": "6",
+          "row": 5,
+          "status": "sold",
+          "tenant": "A"
+        },
+        {
+          "id": "7",
+          "row": 6,
+          "status": "missing_hold",
+          "tenant": "A"
+        }
+      ],
+      [
+        {
+          "free": 0,
+          "held": 0,
+          "sku": "S",
+          "sold": 5,
+          "tenant": "A"
+        }
+      ]
+    ],
+    "group": "correctness",
+    "id": "A02",
+    "label": "Busy beats no-stock; rejection is atomic; release, ref reuse and whole-hold commit",
+    "preserve": true,
+    "step": "allocate"
+  },
+  {
+    "args": [
+      [
+        {
+          "sku": "S",
+          "tenant": "B",
+          "units": 3
+        },
+        {
+          "sku": "S",
+          "tenant": "A",
+          "units": 4
+        }
+      ],
+      [
+        {
+          "at": 1704067200,
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "row": 0,
+          "sku": "MISSING",
+          "tenant": "A",
+          "ttl": 10
+        },
+        {
+          "at": 1704067200,
+          "id": "x",
+          "op": "commit",
+          "qty": 0,
+          "ref": "r",
+          "row": 1,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 0
+        },
+        {
+          "at": 1704067200,
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "row": 2,
+          "sku": "S",
+          "tenant": "B",
+          "ttl": 10
+        },
+        {
+          "at": 1704067200,
+          "id": "y",
+          "op": "commit",
+          "qty": 0,
+          "ref": "r",
+          "row": 3,
+          "sku": "N",
+          "tenant": "B",
+          "ttl": 0
+        },
+        {
+          "at": 1704067200,
+          "id": "z",
+          "op": "commit",
+          "qty": 0,
+          "ref": "r",
+          "row": 4,
+          "sku": "S",
+          "tenant": "B",
+          "ttl": 0
+        },
+        {
+          "at": 1704067200,
+          "id": "x",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "row": 5,
+          "sku": "other",
+          "tenant": "B",
+          "ttl": 10
+        }
+      ]
+    ],
+    "expected": [
+      [
+        {
+          "id": "x",
+          "row": 0,
+          "status": "unknown_sku",
+          "tenant": "A"
+        },
+        {
+          "id": "x",
+          "row": 1,
+          "status": "duplicate",
+          "tenant": "A"
+        },
+        {
+          "id": "x",
+          "row": 2,
+          "status": "held",
+          "tenant": "B"
+        },
+        {
+          "id": "y",
+          "row": 3,
+          "status": "unknown_sku",
+          "tenant": "B"
+        },
+        {
+          "id": "z",
+          "row": 4,
+          "status": "sold",
+          "tenant": "B"
+        },
+        {
+          "id": "x",
+          "row": 5,
+          "status": "duplicate",
+          "tenant": "B"
+        }
+      ],
+      [
+        {
+          "free": 4,
+          "held": 0,
+          "sku": "S",
+          "sold": 0,
+          "tenant": "A"
+        },
+        {
+          "free": 1,
+          "held": 0,
+          "sku": "S",
+          "sold": 2,
+          "tenant": "B"
+        }
+      ]
+    ],
+    "group": "correctness",
+    "id": "A03",
+    "label": "Rejected IDs are seen, dedupe by tenant not SKU, absent SKU not materialized",
+    "preserve": true,
+    "step": "allocate"
+  },
+  {
+    "args": [
+      [
+        {
+          "sku": "S",
+          "tenant": "A",
+          "units": 5
+        },
+        {
+          "sku": "S",
+          "tenant": "B",
+          "units": 3
+        }
+      ],
+      [
+        {
+          "at": 1704067200,
+          "id": "a",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "row": 0,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 3
+        },
+        {
+          "at": 1704067200,
+          "id": "b",
+          "op": "hold",
+          "qty": 3,
+          "ref": "r",
+          "row": 1,
+          "sku": "S",
+          "tenant": "B",
+          "ttl": 2
+        },
+        {
+          "at": 1704067201,
+          "id": "c",
+          "op": "hold",
+          "qty": 1,
+          "ref": "x",
+          "row": 2,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 4
+        },
+        {
+          "at": 1704067203,
+          "id": "a",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "row": 3,
+          "sku": "unknown",
+          "tenant": "A",
+          "ttl": 10
+        }
+      ]
+    ],
+    "expected": [
+      [
+        {
+          "id": "a",
+          "row": 0,
+          "status": "held",
+          "tenant": "A"
+        },
+        {
+          "id": "b",
+          "row": 1,
+          "status": "held",
+          "tenant": "B"
+        },
+        {
+          "id": "c",
+          "row": 2,
+          "status": "held",
+          "tenant": "A"
+        },
+        {
+          "id": "a",
+          "row": 3,
+          "status": "duplicate",
+          "tenant": "A"
+        }
+      ],
+      [
+        {
+          "free": 4,
+          "held": 1,
+          "sku": "S",
+          "sold": 0,
+          "tenant": "A"
+        },
+        {
+          "free": 3,
+          "held": 0,
+          "sku": "S",
+          "sold": 0,
+          "tenant": "B"
+        }
+      ]
+    ],
+    "group": "correctness",
+    "id": "A04",
+    "label": "Global expiration precedes even a duplicate; no clock after last event",
+    "preserve": true,
+    "step": "allocate"
+  },
+  {
+    "args": [
+      [
+        {
+          "sku": "S",
+          "tenant": "A",
+          "units": 5
+        }
+      ],
+      [
+        {
+          "at": 1704067200,
+          "id": "a",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "row": 0,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10
+        },
+        {
+          "at": 1704067210,
+          "id": "b",
+          "op": "commit",
+          "qty": 0,
+          "ref": "r",
+          "row": 1,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 0
+        },
+        {
+          "at": 1704067210,
+          "id": "c",
+          "op": "hold",
+          "qty": 5,
+          "ref": "r",
+          "row": 2,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 1
+        },
+        {
+          "at": 1704067210,
+          "id": "d",
+          "op": "release",
+          "qty": 0,
+          "ref": "r",
+          "row": 3,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 0
+        }
+      ]
+    ],
+    "expected": [
+      [
+        {
+          "id": "a",
+          "row": 0,
+          "status": "held",
+          "tenant": "A"
+        },
+        {
+          "id": "b",
+          "row": 1,
+          "status": "missing_hold",
+          "tenant": "A"
+        },
+        {
+          "id": "c",
+          "row": 2,
+          "status": "held",
+          "tenant": "A"
+        },
+        {
+          "id": "d",
+          "row": 3,
+          "status": "released",
+          "tenant": "A"
+        }
+      ],
+      [
+        {
+          "free": 5,
+          "held": 0,
+          "sku": "S",
+          "sold": 0,
+          "tenant": "A"
+        }
+      ]
+    ],
+    "group": "correctness",
+    "id": "A05",
+    "label": "Exact expiry boundary is inclusive; expired ref reusable at same instant",
+    "preserve": true,
+    "step": "allocate"
+  },
+  {
+    "args": [
+      [
+        {
+          "sku": "S",
+          "tenant": "B",
+          "units": 2
+        },
+        {
+          "sku": "S",
+          "tenant": "A",
+          "units": 5
+        },
+        {
+          "sku": "Q",
+          "tenant": "A",
+          "units": 1
+        }
+      ],
+      [
+        {
+          "at": 1704067200,
+          "id": "a",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "row": 0,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10
+        },
+        {
+          "at": 1704067200,
+          "id": "b",
+          "op": "hold",
+          "qty": 1,
+          "ref": "r",
+          "row": 1,
+          "sku": "Q",
+          "tenant": "A",
+          "ttl": 10
+        },
+        {
+          "at": 1704067200,
+          "id": "a",
+          "op": "hold",
+          "qty": 2,
+          "ref": "r",
+          "row": 2,
+          "sku": "S",
+          "tenant": "B",
+          "ttl": 10
+        },
+        {
+          "at": 1704067200,
+          "id": "c",
+          "op": "commit",
+          "qty": 0,
+          "ref": "r",
+          "row": 3,
+          "sku": "Q",
+          "tenant": "A",
+          "ttl": 0
+        },
+        {
+          "at": 1704067200,
+          "id": "d",
+          "op": "release",
+          "qty": 0,
+          "ref": "r",
+          "row": 4,
+          "sku": "S",
+          "tenant": "B",
+          "ttl": 0
+        },
+        {
+          "at": 1704067200,
+          "id": "e",
+          "op": "commit",
+          "qty": 0,
+          "ref": "r",
+          "row": 5,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 0
+        }
+      ]
+    ],
+    "expected": [
+      [
+        {
+          "id": "a",
+          "row": 0,
+          "status": "held",
+          "tenant": "A"
+        },
+        {
+          "id": "b",
+          "row": 1,
+          "status": "held",
+          "tenant": "A"
+        },
+        {
+          "id": "a",
+          "row": 2,
+          "status": "held",
+          "tenant": "B"
+        },
+        {
+          "id": "c",
+          "row": 3,
+          "status": "sold",
+          "tenant": "A"
+        },
+        {
+          "id": "d",
+          "row": 4,
+          "status": "released",
+          "tenant": "B"
+        },
+        {
+          "id": "e",
+          "row": 5,
+          "status": "sold",
+          "tenant": "A"
+        }
+      ],
+      [
+        {
+          "free": 0,
+          "held": 0,
+          "sku": "Q",
+          "sold": 1,
+          "tenant": "A"
+        },
+        {
+          "free": 3,
+          "held": 0,
+          "sku": "S",
+          "sold": 2,
+          "tenant": "A"
+        },
+        {
+          "free": 2,
+          "held": 0,
+          "sku": "S",
+          "sold": 0,
+          "tenant": "B"
+        }
+      ]
+    ],
+    "group": "correctness",
+    "id": "A06",
+    "label": "Ref ownership isolated by both tenant and SKU",
+    "preserve": true,
+    "step": "allocate"
+  },
+  {
+    "args": [
+      [
+        {
+          "sku": "S",
+          "tenant": "A",
+          "units": 1
+        }
+      ],
+      [
+        {
+          "at": 1704067200,
+          "id": "k",
+          "op": "hold",
+          "qty": 10,
+          "ref": "r",
+          "row": 0,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10
+        },
+        {
+          "at": 1704067200,
+          "id": "k",
+          "op": "hold",
+          "qty": 1,
+          "ref": "r",
+          "row": 1,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10
+        },
+        {
+          "at": 1704067200,
+          "id": "K",
+          "op": "hold",
+          "qty": 1,
+          "ref": "r",
+          "row": 2,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 10
+        },
+        {
+          "at": 1704067200,
+          "id": "c",
+          "op": "commit",
+          "qty": 0,
+          "ref": "r",
+          "row": 3,
+          "sku": "S",
+          "tenant": "A",
+          "ttl": 0
+        }
+      ]
+    ],
+    "expected": [
+      [
+        {
+          "id": "k",
+          "row": 0,
+          "status": "no_stock",
+          "tenant": "A"
+        },
+        {
+          "id": "k",
+          "row": 1,
+          "status": "duplicate",
+          "tenant": "A"
+        },
+        {
+          "id": "K",
+          "row": 2,
+          "status": "held",
+          "tenant": "A"
+        },
+        {
+          "id": "c",
+          "row": 3,
+          "status": "sold",
+          "tenant": "A"
+        }
+      ],
+      [
+        {
+          "free": 0,
+          "held": 0,
+          "sku": "S",
+          "sold": 1,
+          "tenant": "A"
+        }
+      ]
+    ],
+    "group": "correctness",
+    "id": "A07",
+    "label": "Business failures reserve IDs; IDs remain case sensitive",
+    "preserve": true,
+    "step": "allocate"
+  },
+  {
+    "args": [
+      [],
+      []
+    ],
+    "expected": {
+      "low_stock": [],
+      "tenants": []
+    },
+    "group": "correctness",
+    "id": "S01",
+    "label": "Empty report",
+    "preserve": true,
+    "step": "summarize"
+  },
+  {
+    "args": [
+      [
+        {
+          "id": "x",
+          "row": 2,
+          "status": "duplicate",
+          "tenant": "Z"
+        },
+        {
+          "id": "a",
+          "row": 0,
+          "status": "released",
+          "tenant": "A"
+        },
+        {
+          "id": "b",
+          "row": 1,
+          "status": "held",
+          "tenant": "A"
+        },
+        {
+          "id": "e",
+          "row": 3,
+          "status": "unknown_sku",
+          "tenant": "Z"
+        },
+        {
+          "id": "t",
+          "row": 4,
+          "status": "sold",
+          "tenant": "A"
+        },
+        {
+          "id": "m",
+          "row": 5,
+          "status": "missing_hold",
+          "tenant": "A"
+        },
+        {
+          "id": "b",
+          "row": 6,
+          "status": "ref_busy",
+          "tenant": "A"
+        },
+        {
+          "id": "f",
+          "row": 7,
+          "status": "no_stock",
+          "tenant": "A"
+        }
+      ],
+      [
+        {
+          "free": 2,
+          "held": 0,
+          "sku": "z",
+          "sold": 6,
+          "tenant": "A"
+        },
+        {
+          "free": 3,
+          "held": 0,
+          "sku": "S",
+          "sold": 0,
+          "tenant": "B"
+        },
+        {
+          "free": 0,
+          "held": 0,
+          "sku": "b",
+          "sold": 3,
+          "tenant": "A"
+        },
+        {
+          "free": 2,
+          "held": 0,
+          "sku": "a",
+          "sold": 2,
+          "tenant": "A"
+        }
+      ]
+    ],
+    "expected": {
+      "low_stock": [
+        {
+          "free": 0,
+          "sku": "b",
+          "tenant": "A"
+        },
+        {
+          "free": 2,
+          "sku": "a",
+          "tenant": "A"
+        },
+        {
+          "free": 2,
+          "sku": "z",
+          "tenant": "A"
+        }
+      ],
+      "tenants": [
+        {
+          "accepted": 3,
+          "duplicates": 0,
+          "rejected": 3,
+          "sold_units": 11,
+          "tenant": "A"
+        },
+        {
+          "accepted": 0,
+          "duplicates": 0,
+          "rejected": 0,
+          "sold_units": 0,
+          "tenant": "B"
+        },
+        {
+          "accepted": 0,
+          "duplicates": 1,
+          "rejected": 1,
+          "sold_units": 0,
+          "tenant": "Z"
+        }
+      ]
+    },
+    "group": "correctness",
+    "id": "S02",
+    "label": "Union of tenants, all status buckets, sold units summed across SKUs",
+    "preserve": true,
+    "step": "summarize"
+  },
+  {
+    "args": [
+      [],
+      [
+        {
+          "free": 2,
+          "held": 0,
+          "sku": "S",
+          "sold": 0,
+          "tenant": "Z"
+        },
+        {
+          "free": 1,
+          "held": 0,
+          "sku": "S",
+          "sold": 0,
+          "tenant": "b"
+        },
+        {
+          "free": 1,
+          "held": 0,
+          "sku": "a",
+          "sold": 0,
+          "tenant": "A"
+        },
+        {
+          "free": 0,
+          "held": 0,
+          "sku": "S",
+          "sold": 0,
+          "tenant": "d"
+        },
+        {
+          "free": 1,
+          "held": 0,
+          "sku": "Z",
+          "sold": 0,
+          "tenant": "A"
+        },
+        {
+          "free": 3,
+          "held": 0,
+          "sku": "S",
+          "sold": 0,
+          "tenant": "B"
+        }
+      ]
+    ],
+    "expected": {
+      "low_stock": [
+        {
+          "free": 0,
+          "sku": "S",
+          "tenant": "d"
+        },
+        {
+          "free": 1,
+          "sku": "Z",
+          "tenant": "A"
+        },
+        {
+          "free": 1,
+          "sku": "a",
+          "tenant": "A"
+        },
+        {
+          "free": 1,
+          "sku": "S",
+          "tenant": "b"
+        },
+        {
+          "free": 2,
+          "sku": "S",
+          "tenant": "Z"
+        }
+      ],
+      "tenants": [
+        {
+          "accepted": 0,
+          "duplicates": 0,
+          "rejected": 0,
+          "sold_units": 0,
+          "tenant": "A"
+        },
+        {
+          "accepted": 0,
+          "duplicates": 0,
+          "rejected": 0,
+          "sold_units": 0,
+          "tenant": "B"
+        },
+        {
+          "accepted": 0,
+          "duplicates": 0,
+          "rejected": 0,
+          "sold_units": 0,
+          "tenant": "Z"
+        },
+        {
+          "accepted": 0,
+          "duplicates": 0,
+          "rejected": 0,
+          "sold_units": 0,
+          "tenant": "b"
+        },
+        {
+          "accepted": 0,
+          "duplicates": 0,
+          "rejected": 0,
+          "sold_units": 0,
+          "tenant": "d"
+        }
+      ]
+    },
+    "group": "correctness",
+    "id": "S03",
+    "label": "Low-stock inclusive cutoff and ordering by free, tenant, SKU",
+    "preserve": true,
+    "step": "summarize"
+  },
+  {
+    "args": [
+      {
+        "opening": [
+          {
+            "sku": "S",
+            "tenant": "A",
+            "units": 5
+          },
+          {
+            "sku": "S",
+            "tenant": "B",
+            "units": 2
+          }
+        ],
+        "rows": [
+          {
+            "at": "2024-01-01T00:00:00Z",
+            "id": "x",
+            "op": "hold",
+            "qty": 2,
+            "ref": "r",
+            "sku": "S",
+            "tenant": "A",
+            "ttl": 10,
+            "v": 1
+          },
+          {
+            "action": "reserve",
+            "event": "x",
+            "item": "S",
+            "org": "B",
+            "seconds": 10,
+            "ticket": "r",
+            "units": 2,
+            "v": 2,
+            "when": "2024-01-01T00:00:00Z"
+          },
+          {
+            "at": "2024-01-01T00:00:00Z",
+            "id": "x",
+            "op": "hold",
+            "qty": 2,
+            "ref": "r",
+            "sku": "other",
+            "tenant": "A",
+            "ttl": 10,
+            "v": 1
+          },
+          {
+            "action": "capture",
+            "event": "sell",
+            "item": "S",
+            "org": "B",
+            "seconds": 10,
+            "ticket": "r",
+            "units": 2,
+            "v": 2,
+            "when": "2024-01-01T00:00:00Z"
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "balances": [
+        {
+          "free": 3,
+          "held": 2,
+          "sku": "S",
+          "sold": 0,
+          "tenant": "A"
+        },
+        {
+          "free": 0,
+          "held": 0,
+          "sku": "S",
+          "sold": 2,
+          "tenant": "B"
+        }
+      ],
+      "errors": [],
+      "outcomes": [
+        {
+          "id": "x",
+          "row": 0,
+          "status": "held",
+          "tenant": "A"
+        },
+        {
+          "id": "x",
+          "row": 1,
+          "status": "held",
+          "tenant": "B"
+        },
+        {
+          "id": "x",
+          "row": 2,
+          "status": "duplicate",
+          "tenant": "A"
+        },
+        {
+          "id": "sell",
+          "row": 3,
+          "status": "sold",
+          "tenant": "B"
+        }
+      ],
+      "summary": {
+        "low_stock": [
+          {
+            "free": 0,
+            "sku": "S",
+            "tenant": "B"
+          }
+        ],
+        "tenants": [
+          {
+            "accepted": 1,
+            "duplicates": 1,
+            "rejected": 0,
+            "sold_units": 0,
+            "tenant": "A"
+          },
+          {
+            "accepted": 2,
+            "duplicates": 0,
+            "rejected": 0,
+            "sold_units": 2,
+            "tenant": "B"
+          }
+        ]
+      }
+    },
+    "group": "integration",
+    "id": "I01",
+    "label": "Two channels and tenants share an ID; repeated event rows must survive",
+    "step": "reconcile"
+  },
+  {
+    "args": [
+      {
+        "opening": [
+          {
+            "sku": "S",
+            "tenant": "A",
+            "units": 2
+          }
+        ],
+        "rows": [
+          {
+            "action": "capture",
+            "event": "end",
+            "item": "S",
+            "org": "A",
+            "seconds": 10,
+            "ticket": "r",
+            "units": 2,
+            "v": 2,
+            "when": "2024-01-01T00:00:05Z"
+          },
+          {
+            "at": "2024-01-01T00:00:00Z",
+            "id": "start",
+            "op": "hold",
+            "qty": 2,
+            "ref": "r",
+            "sku": "S",
+            "tenant": "A",
+            "ttl": 5,
+            "v": 1
+          },
+          false,
+          {
+            "at": "2023-12-31T23:00:05-01:00",
+            "id": "again",
+            "op": "hold",
+            "qty": 1,
+            "ref": "r",
+            "sku": "S",
+            "tenant": "A",
+            "ttl": 10,
+            "v": 1
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "balances": [
+        {
+          "free": 1,
+          "held": 1,
+          "sku": "S",
+          "sold": 0,
+          "tenant": "A"
+        }
+      ],
+      "errors": [
+        {
+          "reason": "schema",
+          "row": 2
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "start",
+          "row": 1,
+          "status": "held",
+          "tenant": "A"
+        },
+        {
+          "id": "end",
+          "row": 0,
+          "status": "missing_hold",
+          "tenant": "A"
+        },
+        {
+          "id": "again",
+          "row": 3,
+          "status": "held",
+          "tenant": "A"
+        }
+      ],
+      "summary": {
+        "low_stock": [
+          {
+            "free": 1,
+            "sku": "S",
+            "tenant": "A"
+          }
+        ],
+        "tenants": [
+          {
+            "accepted": 2,
+            "duplicates": 0,
+            "rejected": 1,
+            "sold_units": 0,
+            "tenant": "A"
+          }
+        ]
+      }
+    },
+    "group": "integration",
+    "id": "I02",
+    "label": "Cross-channel chronological reordering, UTC tie, invalid gap and sequence of outcomes",
+    "step": "reconcile"
+  },
+  {
+    "args": [
+      {
+        "opening": [],
+        "rows": [
+          {
+            "at": "2024-01-01T00:00:00Z",
+            "id": "a",
+            "op": "hold",
+            "qty": 2,
+            "ref": "r",
+            "sku": "S",
+            "tenant": "A",
+            "ttl": 10,
+            "v": 1
+          },
+          {
+            "at": "2024-01-01T00:00:00Z",
+            "id": "a",
+            "op": "release",
+            "qty": 2,
+            "ref": "r",
+            "sku": "S",
+            "tenant": "A",
+            "ttl": 10,
+            "v": 1
+          },
+          null
+        ]
+      }
+    ],
+    "expected": {
+      "balances": [],
+      "errors": [
+        {
+          "reason": "schema",
+          "row": 2
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "a",
+          "row": 0,
+          "status": "unknown_sku",
+          "tenant": "A"
+        },
+        {
+          "id": "a",
+          "row": 1,
+          "status": "duplicate",
+          "tenant": "A"
+        }
+      ],
+      "summary": {
+        "low_stock": [],
+        "tenants": [
+          {
+            "accepted": 0,
+            "duplicates": 1,
+            "rejected": 1,
+            "sold_units": 0,
+            "tenant": "A"
+          }
+        ]
+      }
+    },
+    "group": "integration",
+    "id": "I03",
+    "label": "Terminal-only tenant in report; no inventory and all inputs rejected",
+    "step": "reconcile"
+  },
+  {
+    "args": [
+      {
+        "opening": [
+          {
+            "sku": "S",
+            "tenant": "B",
+            "units": 1
+          },
+          {
+            "sku": "S",
+            "tenant": "A",
+            "units": 3
+          }
+        ],
+        "rows": [
+          {
+            "at": "2024-01-01T00:00:00Z",
+            "id": "a",
+            "op": "hold",
+            "qty": 2,
+            "ref": "r",
+            "sku": "S",
+            "tenant": "A",
+            "ttl": 1,
+            "v": 1
+          },
+          {
+            "action": "cancel",
+            "event": "a",
+            "item": "S",
+            "org": "A",
+            "seconds": 10,
+            "ticket": "r",
+            "units": 2,
+            "v": 2,
+            "when": "2024-01-01T00:00:00Z"
+          },
+          {
+            "action": "reserve",
+            "event": "h",
+            "item": "S",
+            "org": "B",
+            "seconds": 10,
+            "ticket": "r",
+            "units": 1,
+            "v": 2,
+            "when": "2024-01-01T00:00:01Z"
+          },
+          {
+            "at": "2024-01-01T00:00:00Z",
+            "id": "x",
+            "op": "x",
+            "qty": 2,
+            "ref": "r",
+            "sku": "S",
+            "tenant": "A",
+            "ttl": 10,
+            "v": 1
+          }
+        ]
+      }
+    ],
+    "expected": {
+      "balances": [
+        {
+          "free": 3,
+          "held": 0,
+          "sku": "S",
+          "sold": 0,
+          "tenant": "A"
+        },
+        {
+          "free": 0,
+          "held": 1,
+          "sku": "S",
+          "sold": 0,
+          "tenant": "B"
+        }
+      ],
+      "errors": [
+        {
+          "reason": "op",
+          "row": 3
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "a",
+          "row": 0,
+          "status": "held",
+          "tenant": "A"
+        },
+        {
+          "id": "a",
+          "row": 1,
+          "status": "duplicate",
+          "tenant": "A"
+        },
+        {
+          "id": "h",
+          "row": 2,
+          "status": "held",
+          "tenant": "B"
+        }
+      ],
+      "summary": {
+        "low_stock": [
+          {
+            "free": 0,
+            "sku": "S",
+            "tenant": "B"
+          }
+        ],
+        "tenants": [
+          {
+            "accepted": 1,
+            "duplicates": 1,
+            "rejected": 0,
+            "sold_units": 0,
+            "tenant": "A"
+          },
+          {
+            "accepted": 1,
+            "duplicates": 0,
+            "rejected": 0,
+            "sold_units": 0,
+            "tenant": "B"
+          }
+        ]
+      }
+    },
+    "group": "integration",
+    "id": "I04",
+    "label": "CLI stdin/stdout contract with invalid row, repeated same-tenant ID and global expiry",
+    "step": "cli"
+  },
+  {
+    "args": [
+      {
+        "opening": [
+          {
+            "sku": "Q",
+            "tenant": "z",
+            "units": 20
+          },
+          {
+            "sku": "Q",
+            "tenant": "A",
+            "units": 2
+          }
+        ],
+        "rows": []
+      }
+    ],
+    "expected": {
+      "balances": [
+        {
+          "free": 2,
+          "held": 0,
+          "sku": "Q",
+          "sold": 0,
+          "tenant": "A"
+        },
+        {
+          "free": 20,
+          "held": 0,
+          "sku": "Q",
+          "sold": 0,
+          "tenant": "z"
+        }
+      ],
+      "errors": [],
+      "outcomes": [],
+      "summary": {
+        "low_stock": [
+          {
+            "free": 2,
+            "sku": "Q",
+            "tenant": "A"
+          }
+        ],
+        "tenants": [
+          {
+            "accepted": 0,
+            "duplicates": 0,
+            "rejected": 0,
+            "sold_units": 0,
+            "tenant": "A"
+          },
+          {
+            "accepted": 0,
+            "duplicates": 0,
+            "rejected": 0,
+            "sold_units": 0,
+            "tenant": "z"
+          }
+        ]
+      }
+    },
+    "group": "integration",
+    "id": "I05",
+    "label": "CLI with no events preserves stocked-only tenants and sorted inventory",
+    "step": "cli"
+  }
+]

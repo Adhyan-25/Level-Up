@@ -1,0 +1,29 @@
+{
+  "base_commit": "4a3c035188c05814d6dff33cd88448ad17222bb5",
+  "files": {
+    "grader/PROTOCOL.md": "689f06095156fd5e2771a183c5078d8280bcb467635f8bfa318015353ed95456",
+    "grader/SHA256SUMS": "405d4abf9ca3969ab0c331788b6da9c7c245f5e952fd4a5340f06a14304d4cb5",
+    "grader/cases.json": "54749572ffdfbb33aa676ad7ae0b93df63b34c7afb86648ae2bce8c7e9bef07a",
+    "grader/checks.py": "639660326a3988cd5172734ca9c2ee4227ae5f6197174fdb3d3502f04d6a44ae",
+    "grader/controls.json": "7c71772bc6c9f1690a3fe76b98592b1347c1de11b0bc29e599eed58cc342458f",
+    "grader/grade.py": "02524b83052cdbc6b7a30a8f811a2913c17f1fff9f5a37538c133685e557be47",
+    "grader/mutants.py": "4359b33dcb2333743846458a775a0dcc9e711c537425c0a00102d1d20975eae7",
+    "grader/runner.py": "d85ab9d51d9a99ed4996bdee742332e982eb85f6e2aa29de55cd59a3f4b7f9d9",
+    "grader/selfcheck.py": "6dfd35bee108b8cfde6c403d93340e8e2e27df78befaf7fd877d188ad555f30b",
+    "protocol.md": "4f3fc6feed34c86043b12c9feb8eb7b8955b8639feb36f4dc45821dc271cb526",
+    "run_attempts.py": "942540ab7f758504f649db561a33cb8b500cf64f035955e911cb10656e54df3f",
+    "starter/TASK.md": "73a6995ee07368e9de1a0c9beea4f5bb24336fbf12ab61bc94a4e29ba7ad4da3",
+    "starter/examples/outage.expected.json": "064f531b9ff25367703b754f10c32e22d4edcd19de0241809e3ee7def2b25c23",
+    "starter/examples/outage.json": "95c057b02461240f3de6d37739274c1eaf264d0c629b0c5ba7e94d5f18f6b2c7",
+    "starter/holdledger/__init__.py": "229b567308bfeaa1c633d2e9475ccaa180f01153ecfe704b5427036e84b25c65",
+    "starter/holdledger/__main__.py": "7d9e6225c58bb3fb0fc47c0aa3c85fe1b683effb5ba0ff807a212fb989634a49",
+    "starter/holdledger/allocate.py": "15686d70364f9fdb3de2673a00ff640e2995b4a05c09ee142d4701ca0ceef49a",
+    "starter/holdledger/normalize.py": "3936780c4815a4db936ef17e78d2d580c82942fdaf5e896e1bf5d8aaa7c4389b",
+    "starter/holdledger/pipeline.py": "dc876162726c79b8a74c03bdea17f356e9a8fb926decd8b46fe1ea04bf7b8d70",
+    "starter/holdledger/report.py": "c10d0b71af52abb2b2516e9d6dde1018669c0cadea40a3bdc5fc61d15abbeea7",
+    "starter/tests/test_public.py": "7c067cc916c19541030d9b944812640191e26d68a6d6a5a62ceeec1355ed70e2",
+    "task-design.md": "769eac9a4c5b43e1e5e3a4768f35f901b1e26b833927a1608c13ee4f47ff8c42"
+  },
+  "frozen_at_utc": "2026-12-31T07:10:11.928762+00:00",
+  "grader_manifest_sha256": "405d4abf9ca3969ab0c331788b6da9c7c245f5e952fd4a5340f06a14304d4cb5"
+}

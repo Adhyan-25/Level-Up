@@ -214,6 +214,10 @@ Prompt 40.471 s and 77,175 tokens. Guided 43.719 s and 79,101 tokens. Includes l
 
 ## Catalog and frontend results
 
+The [usage check](tools/catalog-usage.py) matches elapsed time and total tokens to the displayed comparisons. Time sums the recorded runs per side, including any overlapping sessions. Booking excludes the manual wait. Browser flows report tool time only. The Codex Auto comparison excludes the incomplete second desk block on every side. TypeScript includes both rounds, while the root-cause comparison shows the first hard pair. Claude Code skill totals follow the main model records and exclude separate helper usage. Duet totals include starting context, and the last plain planning task uses the reported two-run mean. Runtime prompts and Duet alternatives can be selected separately.
+
+Total tokens include cached input where reported. A smaller total can coincide with more uncached tokens. The differences describe these runs only and cannot establish price or subscription savings. Model and effort describe recorded settings. Codex default indicates an unconfirmed model ID. The download retains the source, version and limits for each entry where known.
+
 The nine opening picks are editorial choices for specific tasks. The three frontend guides tied at 60/60 on one workshop CSS task with supplied guidance (54/60 plain). The backend comparison is a single pilot. Workflow highlights a Codex README rule, a reproduction step in a tied comparison and explicit TypeScript prevention checks. Document work highlights repeated PDF lookup and retention of facts in repetitive logs. Scores from different studies have no common ranking. Expand a category to see all its tested alternatives, including ties and losses.
 
 The [current catalog](public/research/catalog.json) has **128 entries** across 96 skills, 17 workflows, five libraries, three plugins, four MCP operations and three native tools. Of these, 73 have measured results, four have one run, none are partial, three are references and 48 have no matching test. These are entry counts. Several entries share a study. The catalog and download use the same records.

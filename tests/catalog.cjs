@@ -100,15 +100,30 @@ assert.equal(entries.get('playwright-snapshot').evidence,'Unverified');
       assert(style[0]>=(width<600?28:48)&&style[1]>=700,'Large bold scores');
       const proof=agents.locator('.catalog-evidence');
       const notes=proof.getByRole('button',{name:'Full notes'});
-      assert.match(await proof.innerText(),/5,441 more tokens/);
+      assert.deepEqual(await proof.locator('.usage-values strong').allTextContents(),
+        ['54.406 s','59.921 s','7,950','13,391']);
+      assert.deepEqual(await proof.locator('.usage-change.extra').allTextContents(),['5.515 s extra','5,441 extra']);
+      assert.deepEqual(await proof.locator('.usage-settings strong').allTextContents(),['GPT-6.3 Astra','Medium']);
+      assert.doesNotMatch(await agents.innerText(),/Repository|Review date|Version or pin|Not reported|Set project expectations/i);
       assert.doesNotMatch(await proof.innerText(),/migration/);
       await notes.focus();
       await page.keyboard.press('Enter');
-      assert.equal(await proof.locator('button').getAttribute('aria-expanded'),'true');
+      assert.equal(await proof.getByRole('button',{name:'Hide notes'}).getAttribute('aria-expanded'),'true');
       assert((await proof.innerText()).includes(entries.get('agents').review));
       await page.keyboard.press('Space');
       assert.equal(await notes.getAttribute('aria-expanded'),'false');
       await agents.locator('summary').click();
+      const types=page.locator('[data-entry="pstack-principle-type-system-discipline"]');
+      await types.locator('summary').click();
+      assert.deepEqual(await types.locator('.usage-values strong').allTextContents(),
+        ['152.581 s','214.622 s','713,209','860,132']);
+      assert.deepEqual(await types.locator('.usage-change.extra').allTextContents(),['62.041 s extra','146,923 extra']);
+      assert.deepEqual(await types.locator('.usage-settings strong').allTextContents(),['Sonnet 5.6','Medium']);
+      await types.locator('summary').click();
+      const rule=page.locator('[data-entry="coach-readme"]');
+      await rule.locator('summary').click();
+      assert.deepEqual(await rule.locator('.usage-change.saved').allTextContents(),['17.874 s saved','61,349 saved']);
+      await rule.locator('summary').click();
       const tested=items.filter(i=>['Measured','One run'].includes(i.evidence));
       const testedIds=tested.map(i=>i.id).sort();
       for (const category of new Set(tested.map(i=>i.category))) {
@@ -172,6 +187,42 @@ assert.equal(entries.get('playwright-snapshot').evidence,'Unverified');
       await page.locator('#catAll').click();
       await list.evaluateAll(nodes=>nodes.forEach(n=>n.open=true));
       await page.evaluate(()=>document.fonts.ready);
+      assert.equal(await list.locator('.catalog-facts').count(),0);
+      assert.equal(await list.locator('.usage-row[data-metric="tokens"]').count(),65);
+      assert.equal(await list.locator('.usage-row[data-metric="ms"]').count(),67);
+      assert.equal(await list.locator('.usage-settings').count(),66);
+      const actual=await list.locator('.catalog-usage').evaluateAll(nodes=>nodes.map(panel=>{
+        const entry=panel.closest('[data-entry]');
+        const labels=entry.querySelectorAll('.catalog-scores dt');
+        const centered=(a,b)=>Math.abs(a.left+a.right-b.left-b.right)<4;
+        const variants=panel.querySelector('select');
+        return [entry.dataset.entry,Array.from(variants?.options||[null],option=>{
+          if(option){
+            variants.value=option.value;
+            variants.dispatchEvent(new Event('change'));
+          }
+          return Array.from(panel.querySelectorAll('.usage-row'),row=>{
+            const figures=[...row.querySelectorAll('.usage-values strong')];
+            return [row.dataset.metric,figures.map(n=>n.textContent),
+              figures.every((n,i)=>centered(n.getBoundingClientRect(),labels[i].getBoundingClientRect()) &&
+                n.scrollWidth<=n.clientWidth+1 && n.clientHeight<parseFloat(getComputedStyle(n).fontSize)*1.5),
+              Array.from(row.querySelectorAll('.usage-change'),n=>n.textContent)];
+          });
+        })];
+      }));
+      for(const [id,views] of actual){
+        const usage=entries.get(id).comparison.usage;
+        const expected=usage.variants?Object.values(usage.variants):[usage.values];
+        assert.equal(views.length,expected.length);
+        views.forEach((rows,i)=>rows.forEach(([key,figures,aligned,deltas])=>{
+          const format=n=>key==='ms'?n/1000+' s':n.toLocaleString('en-US');
+          const values=expected[i].map(v=>v[key]);
+          assert(aligned,id+' '+key+' at '+width);
+          assert.deepEqual(figures,values.map(format),id);
+          assert.deepEqual(deltas,values.slice(1).map(n=>n===values[0]?'Same':
+            format(Math.abs(n-values[0]))+(n<values[0]?' saved':' extra')),id);
+        }));
+      }
       const layout=await page.locator('.catalog-scores').evaluateAll(nodes=>nodes.map(n=>{
         const columns=[...n.children];
         const rect=el=>el.getBoundingClientRect();

@@ -51,9 +51,6 @@
 .catalog-more{font-weight:650}
 #catalogList .catalog-picks{margin-bottom:0}
 .catalogDetails{padding:8px 17px 18px;background:var(--milk)}
-.catalogDetails dl{display:grid;grid-template-columns:minmax(120px,18%) 1fr;gap:9px 20px;max-width:95ch;font-size:15px}
-.catalogDetails dt{font-weight:630}
-.catalogDetails dd{margin:0}
 #research .labPrimary{justify-content:center;min-height:45px;border:1.5px solid var(--ink);width:fit-content;padding:10px 15px;box-shadow:2px 3px 0 var(--ink);color:var(--ink);background:var(--lime);font-size:15px;font-weight:670;text-decoration:none}
 #research .labPrimary:hover{background:#d6fe82}
 .kit{padding-block:16px;border-top:1px solid var(--line);margin-top:30px}
@@ -74,8 +71,6 @@
  #catalogList summary span:first-child{grid-row:1/3}
  #catalogList summary:after{grid-column:3;grid-row:1/3}
  #catalogList .starCount{grid-column:2;font-size:12px}
- .catalogDetails dl{grid-template-columns:1fr;gap:2px}
- .catalogDetails dd{margin-bottom:8px}
  #research summary{padding:12px 4px}
  .catalogDetails{padding-inline:10px}
  .labLinks{gap:6px 10px}
@@ -118,12 +113,24 @@
 .catalog-scores .score-long{font-size:clamp(21px,8.5cqi,48px);text-wrap:balance;overflow-wrap:anywhere}
 .three-scores strong{font-size:clamp(20px,7cqi,52px)}
 .three-scores dt{font-size:clamp(13px,2.8cqi,22px)}
-.catalog-notes{min-height:40px;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.catalog-notes{min-height:44px;text-decoration:underline;text-underline-offset:4px;font-size:15px}
 .catalog-notes:hover{background:#e9f3c9}
-#research .catalog-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:none}
-.catalog-facts>div{display:grid;gap:5px;min-width:0;border:1px solid #e0e2d6;background:#fafaf4;padding:11px 12px;border-radius:6px}
-.catalog-facts dt{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
-.catalog-facts dd{overflow-wrap:anywhere;line-height:1.45}
+.catalog-usage{color:var(--ink);text-align:center;font:700 clamp(16px,2.5cqi,22px)/1.25 var(--ui)}
+.catalog-usage select{max-width:100%;margin:0 auto 10px}
+.usage-heading{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px 12px}
+.usage-change{display:inline-block;padding:3px 8px;font-size:clamp(14px,2.4cqi,19px)}
+.usage-change.saved{background:var(--lime)}
+.usage-change.extra{background:#ffe0ba;color:#713607}
+.usage-values,.usage-settings{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.usage-values{margin:9px 0 14px}
+.usage-values>div+div,.usage-settings>div+div{border-left:2px solid var(--ink)}
+.usage-values strong{display:block;font-size:clamp(21px,7.6cqi,40px);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.usage-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.usage-settings{align-items:center;border-block:2px solid var(--ink);padding:12px 0}
+.usage-settings span{display:block;color:var(--soft);font:600 14px/1.3 var(--mono);text-transform:uppercase}
+.usage-settings strong{display:block;padding:4px 5px 0;font-size:clamp(17px,4.8cqi,28px);text-wrap:balance}
+.three-scores+.catalog-usage .usage-values strong{font-size:clamp(15px,5.5cqi,34px)}
+.usage-values .usage-change{margin:6px 2px 0;font-size:clamp(13px,2.2cqi,17px);padding-inline:3px}
 .catalogDetails .labLinks a,.catalogDetails .labLinks button{border:1px solid #c9d3bb;border-radius:5px;padding:9px 12px;text-decoration:none}
 .catalogDetails .labLinks a:hover,.catalogDetails .labLinks button:hover{background:#e9f5d5;border-color:#87a54c;transform:translateY(-1px)}
 .coach-kit-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px}
@@ -133,6 +140,6 @@
 .coach-kit-grid .kit code{overflow-wrap:anywhere}
 .prompt-proof a{display:inline-flex;font-size:13px;margin:2px 8px 2px 0}
 @media(max-width:850px){.coach-kit-grid{grid-template-columns:1fr}.coach-kit-grid .kit{padding:15px}.catalogDetails .labLinks{gap:8px}}
-@media(max-width:570px){#research .catalog-facts{grid-template-columns:1fr}.catalog-area-title small{white-space:nowrap}#catalogList .catalogDetails{padding:12px}}
+@media(max-width:570px){.catalog-area-title small{white-space:nowrap}#catalogList .catalogDetails{padding:12px}}
 
 #catalogList summary:focus-visible{outline-offset:-3px}

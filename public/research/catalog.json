@@ -44,7 +44,21 @@
           "Just prompt": "54/60",
           "With Impeccable": "60/60"
         },
-        "note": "Two runs with the skill text supplied."
+        "note": "Two runs with the skill text supplied.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 76237,
+              "tokens": 14251
+            },
+            {
+              "ms": 143987,
+              "tokens": 22120
+            }
+          ]
+        }
       }
     },
     {
@@ -82,7 +96,21 @@
           "Just prompt": "54/60",
           "With UI UX Pro Max": "58/60"
         },
-        "note": "Two runs with the skill text supplied."
+        "note": "Two runs with the skill text supplied.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 76237,
+              "tokens": 14251
+            },
+            {
+              "ms": 112507,
+              "tokens": 30830
+            }
+          ]
+        }
       }
     },
     {
@@ -124,7 +152,21 @@
           "Just prompt": "54/60",
           "With Frontend Design": "53/60"
         },
-        "note": "Two runs with the skill text supplied."
+        "note": "Two runs with the skill text supplied.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 76237,
+              "tokens": 14251
+            },
+            {
+              "ms": 174251,
+              "tokens": 21929
+            }
+          ]
+        }
       }
     },
     {
@@ -162,7 +204,21 @@
           "Just prompt": "54/60",
           "With Taste Skill": "54/60"
         },
-        "note": "Two runs with the skill text supplied."
+        "note": "Two runs with the skill text supplied.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 76237,
+              "tokens": 14251
+            },
+            {
+              "ms": 158325,
+              "tokens": 21170
+            }
+          ]
+        }
       }
     },
     {
@@ -197,7 +253,17 @@
         "results": {
           "Just prompt": "54/60"
         },
-        "note": "Two runs without extra guidance."
+        "note": "Two runs without extra guidance.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 76237,
+              "tokens": 14251
+            }
+          ]
+        }
       }
     },
     {
@@ -233,7 +299,21 @@
           "Just prompt": "31/31",
           "With Apple Design": "31/31"
         },
-        "note": "One switch per prompt, checked twice."
+        "note": "One switch per prompt, checked twice.",
+        "usage": {
+          "model": "Codex default",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 49868,
+              "tokens": 16936
+            },
+            {
+              "ms": 66843,
+              "tokens": 22911
+            }
+          ]
+        }
       }
     },
     {
@@ -269,7 +349,21 @@
           "Just prompt": "35/35",
           "With TDD": "35/35"
         },
-        "note": "Both tested first. TDD used 931 more tokens."
+        "note": "Both tested first. TDD used 931 more tokens.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 55250,
+              "tokens": 12677
+            },
+            {
+              "ms": 29828,
+              "tokens": 13608
+            }
+          ]
+        }
       }
     },
     {
@@ -309,7 +403,21 @@
           "Just prompt": "16/16",
           "With AGENTS.md": "16/16"
         },
-        "note": "Only the guided run showed the bug first. It used 5,441 more tokens."
+        "note": "Only the guided run showed the bug first. It used 5,441 more tokens.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 54406,
+              "tokens": 7950
+            },
+            {
+              "ms": 59921,
+              "tokens": 13391
+            }
+          ]
+        }
       }
     },
     {
@@ -366,7 +474,21 @@
           "Just prompt": "40/40",
           "With Hallmark": "40/40"
         },
-        "note": "The test covered behavior. Visual quality was unscored."
+        "note": "The test covered behavior. Visual quality was unscored.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 31350,
+              "tokens": 27536
+            },
+            {
+              "ms": 42100,
+              "tokens": 37198
+            }
+          ]
+        }
       }
     },
     {
@@ -401,7 +523,21 @@
           "Just prompt": "40/40",
           "With Unslop": "40/40"
         },
-        "note": "The test covered behavior. Visual quality was unscored."
+        "note": "The test covered behavior. Visual quality was unscored.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 31350,
+              "tokens": 27536
+            },
+            {
+              "ms": 39270,
+              "tokens": 43379
+            }
+          ]
+        }
       }
     },
     {
@@ -438,7 +574,21 @@
           "Just prompt": "54/60",
           "With Web Design Guidelines": "60/60"
         },
-        "note": "Two runs with the skill text supplied."
+        "note": "Two runs with the skill text supplied.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 76237,
+              "tokens": 14251
+            },
+            {
+              "ms": 107561,
+              "tokens": 23822
+            }
+          ]
+        }
       }
     },
     {
@@ -495,7 +645,21 @@
           "Just prompt": "52/54",
           "With test guidance": "52/54"
         },
-        "note": "Both missed the same case on a zero subtotal."
+        "note": "Both missed the same case on a zero subtotal.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 23890,
+              "tokens": 26891
+            },
+            {
+              "ms": 21970,
+              "tokens": 26991
+            }
+          ]
+        }
       }
     },
     {
@@ -530,7 +694,22 @@
           "Just prompt": "7/7, 17/17, 21/21",
           "With Spec Kit": "7/7, 17/17, 21/21"
         },
-        "note": "Duet reported 29–33% more tokens with guidance."
+        "note": "Duet reported 29–33% more tokens with guidance.",
+        "usage": {
+          "model": "Opus 5.5 (reported)",
+          "effort": "Default",
+          "values": [
+            {
+              "ms": 319000,
+              "tokens": 435450
+            },
+            {
+              "ms": 778000,
+              "tokens": 573837
+            }
+          ],
+          "scope": "Three tasks. The last plain score uses mean usage across two runs."
+        }
       }
     },
     {
@@ -651,7 +830,19 @@
           "Playwright": "2/2",
           "Agent Browser": "2/2"
         },
-        "note": "Same navigation task. Only the tools were tested."
+        "note": "Same navigation task. Only the tools were tested.",
+        "usage": {
+          "model": null,
+          "effort": null,
+          "values": [
+            {
+              "ms": 1744
+            },
+            {
+              "ms": 32653
+            }
+          ]
+        }
       }
     },
     {
@@ -995,7 +1186,19 @@
           "Playwright": "2/2",
           "Agent Browser": "2/2"
         },
-        "note": "Same navigation task. Only the tools were tested."
+        "note": "Same navigation task. Only the tools were tested.",
+        "usage": {
+          "model": null,
+          "effort": null,
+          "values": [
+            {
+              "ms": 1744
+            },
+            {
+              "ms": 32653
+            }
+          ]
+        }
       }
     },
     {
@@ -1060,7 +1263,21 @@
           "Just prompt": "6/6",
           "With adapted questions": "6/6"
         },
-        "note": "The test covered question selection only."
+        "note": "The test covered question selection only.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 17920,
+              "tokens": 26985
+            },
+            {
+              "ms": 19730,
+              "tokens": 25405
+            }
+          ]
+        }
       }
     },
     {
@@ -1124,7 +1341,21 @@
           "Just prompt": "52/54",
           "With test guidance": "52/54"
         },
-        "note": "Both missed the same case on a zero subtotal."
+        "note": "Both missed the same case on a zero subtotal.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 23890,
+              "tokens": 26891
+            },
+            {
+              "ms": 20790,
+              "tokens": 26890
+            }
+          ]
+        }
       }
     },
     {
@@ -1191,7 +1422,21 @@
           "Just prompt": "54/60",
           "With prototype": "58/60"
         },
-        "note": "Two runs with the skill text supplied."
+        "note": "Two runs with the skill text supplied.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 76237,
+              "tokens": 14251
+            },
+            {
+              "ms": 190231,
+              "tokens": 23105
+            }
+          ]
+        }
       }
     },
     {
@@ -1279,7 +1524,21 @@
           "Just prompt": "14/14",
           "With diagnosing-bugs": "14/14"
         },
-        "note": "Both found the same causes on all three tasks."
+        "note": "Both found the same causes on all three tasks.",
+        "usage": {
+          "model": "Opus 5.5",
+          "effort": "Default",
+          "values": [
+            {
+              "ms": 93500,
+              "tokens": 387461
+            },
+            {
+              "ms": 151700,
+              "tokens": 403685
+            }
+          ]
+        }
       }
     },
     {
@@ -1466,7 +1725,21 @@
           "Just prompt": "54/60",
           "With emil-design-eng": "60/60"
         },
-        "note": "Two runs with the skill text supplied."
+        "note": "Two runs with the skill text supplied.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 76237,
+              "tokens": 14251
+            },
+            {
+              "ms": 107714,
+              "tokens": 28258
+            }
+          ]
+        }
       }
     },
     {
@@ -1626,7 +1899,21 @@
           "Just prompt": "60/60",
           "With debugging guidance": "60/60"
         },
-        "note": "Tokens rose from 6,272 to 57,171 in one round."
+        "note": "Tokens rose from 6,272 to 57,171 in one round.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 21670,
+              "tokens": 6272
+            },
+            {
+              "ms": 48510,
+              "tokens": 57171
+            }
+          ]
+        }
       }
     },
     {
@@ -1667,7 +1954,22 @@
           "Just prompt": "7/7, 17/17, 21/21",
           "With both planning guides": "7/7, 17/17, 21/21"
         },
-        "note": "Duet reported 12–23% more tokens with guidance."
+        "note": "Duet reported 12–23% more tokens with guidance.",
+        "usage": {
+          "model": "Opus 5.5 (reported)",
+          "effort": "Default",
+          "values": [
+            {
+              "ms": 319000,
+              "tokens": 435450
+            },
+            {
+              "ms": 607000,
+              "tokens": 508628
+            }
+          ],
+          "scope": "Three tasks. The last plain score uses mean usage across two runs."
+        }
       }
     },
     {
@@ -1707,7 +2009,21 @@
           "Just prompt": "60/60",
           "With verification guidance": "60/60"
         },
-        "note": "Tokens rose from 6,272 to 20,294 in one round."
+        "note": "Tokens rose from 6,272 to 20,294 in one round.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 21670,
+              "tokens": 6272
+            },
+            {
+              "ms": 27735,
+              "tokens": 20294
+            }
+          ]
+        }
       }
     },
     {
@@ -2193,7 +2509,21 @@
           "Just prompt": "54/60",
           "With High-End Visual Design": "52/60"
         },
-        "note": "Two runs with the skill text supplied."
+        "note": "Two runs with the skill text supplied.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 76237,
+              "tokens": 14251
+            },
+            {
+              "ms": 102190,
+              "tokens": 24982
+            }
+          ]
+        }
       }
     },
     {
@@ -2224,7 +2554,21 @@
           "Just prompt": "4/4, 6/6, 9/9",
           "With skill": "4/4, 6/6, 9/9"
         },
-        "note": "Codex ran each task once per setup."
+        "note": "Codex ran each task once per setup.",
+        "usage": {
+          "model": "GPT-6 Luna",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 28233,
+              "tokens": 39108
+            },
+            {
+              "ms": 29187,
+              "tokens": 38461
+            }
+          ]
+        }
       }
     },
     {
@@ -2255,7 +2599,21 @@
           "Just prompt": "3/3, 5/5, 8/8",
           "With skill": "3/3, 5/5, 7/8"
         },
-        "note": "Codex ran each task once per setup."
+        "note": "Codex ran each task once per setup.",
+        "usage": {
+          "model": "GPT-6 Luna",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 19939,
+              "tokens": 38584
+            },
+            {
+              "ms": 19718,
+              "tokens": 39448
+            }
+          ]
+        }
       }
     },
     {
@@ -2285,7 +2643,22 @@
           "Just prompt": "6/10",
           "With skill": "10/10"
         },
-        "note": "Both scored 10/10 on repeat. The easier tasks tied."
+        "note": "Both scored 10/10 on repeat. The easier tasks tied.",
+        "usage": {
+          "model": "Sonnet 5.6",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 16594,
+              "tokens": 58194
+            },
+            {
+              "ms": 25251,
+              "tokens": 124679
+            }
+          ],
+          "scope": "Main model only"
+        }
       }
     },
     {
@@ -2316,7 +2689,21 @@
           "Just prompt": "3/3, 5/5, 7/8",
           "With skill": "3/3, 5/5, 8/8"
         },
-        "note": "Codex ran each task once per setup."
+        "note": "Codex ran each task once per setup.",
+        "usage": {
+          "model": "GPT-6 Luna",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 21141,
+              "tokens": 38979
+            },
+            {
+              "ms": 20469,
+              "tokens": 39930
+            }
+          ]
+        }
       }
     },
     {
@@ -2347,7 +2734,21 @@
           "Just prompt": "3/3, 5/5, 8/8",
           "With skill": "3/3, 5/5, 8/8"
         },
-        "note": "Codex ran each task once per setup."
+        "note": "Codex ran each task once per setup.",
+        "usage": {
+          "model": "GPT-6 Luna",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 20532,
+              "tokens": 38591
+            },
+            {
+              "ms": 24001,
+              "tokens": 39653
+            }
+          ]
+        }
       }
     },
     {
@@ -2378,7 +2779,21 @@
           "Just prompt": "3/3, 0/5, 8/8",
           "With skill": "3/3, 4/5, 8/8"
         },
-        "note": "Codex ran each task once per setup."
+        "note": "Codex ran each task once per setup.",
+        "usage": {
+          "model": "GPT-6 Luna",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 20625,
+              "tokens": 38619
+            },
+            {
+              "ms": 31936,
+              "tokens": 39990
+            }
+          ]
+        }
       }
     },
     {
@@ -2408,7 +2823,22 @@
           "Just prompt": "1/5, 3/5",
           "With skill": "5/5, 5/5"
         },
-        "note": "Both fixed 20/20 behaviors in each round."
+        "note": "Both fixed 20/20 behaviors in each round.",
+        "usage": {
+          "model": "Sonnet 5.6",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 152581,
+              "tokens": 713209
+            },
+            {
+              "ms": 214622,
+              "tokens": 860132
+            }
+          ],
+          "scope": "Main model only"
+        }
       }
     },
     {
@@ -2438,7 +2868,21 @@
           "Just prompt": "6/6",
           "With adapted prompt": "5/6"
         },
-        "note": "The adapted prompt missed one product search case."
+        "note": "The adapted prompt missed one product search case.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 17920,
+              "tokens": 26985
+            },
+            {
+              "ms": 21200,
+              "tokens": 27234
+            }
+          ]
+        }
       }
     },
     {
@@ -2469,7 +2913,21 @@
           "Just prompt": "3/3, 5/5, 8/8",
           "With skill": "3/3, 5/5, 8/8"
         },
-        "note": "Codex ran each task once per setup."
+        "note": "Codex ran each task once per setup.",
+        "usage": {
+          "model": "GPT-6 Luna",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 21439,
+              "tokens": 38959
+            },
+            {
+              "ms": 27984,
+              "tokens": 40084
+            }
+          ]
+        }
       }
     },
     {
@@ -2500,7 +2958,21 @@
           "Just prompt": "3/8, 7/10, 0/16",
           "With skill": "0/8, 0/10, 0/16"
         },
-        "note": "Codex ran each task once per setup."
+        "note": "Codex ran each task once per setup.",
+        "usage": {
+          "model": "GPT-6 Luna",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 52203,
+              "tokens": 40407
+            },
+            {
+              "ms": 37499,
+              "tokens": 40738
+            }
+          ]
+        }
       }
     },
     {
@@ -2534,7 +3006,21 @@
           "Just prompt": "52/54",
           "With test guidance": "52/54"
         },
-        "note": "Both missed the same case on a zero subtotal."
+        "note": "Both missed the same case on a zero subtotal.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 23890,
+              "tokens": 26891
+            },
+            {
+              "ms": 22920,
+              "tokens": 27030
+            }
+          ]
+        }
       }
     },
     {
@@ -2565,7 +3051,21 @@
           "Just prompt": "100/100, 100/100, 100/100",
           "With skill": "100/100, 100/100, 100/100"
         },
-        "note": "Codex ran each task once per setup."
+        "note": "Codex ran each task once per setup.",
+        "usage": {
+          "model": "GPT-6 Luna",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 21656,
+              "tokens": 40229
+            },
+            {
+              "ms": 25094,
+              "tokens": 41010
+            }
+          ]
+        }
       }
     },
     {
@@ -2596,7 +3096,21 @@
           "Just prompt": "3/3, 7/7, 10/10",
           "With skill": "3/3, 7/7, 9/10"
         },
-        "note": "Codex ran each task once per setup."
+        "note": "Codex ran each task once per setup.",
+        "usage": {
+          "model": "GPT-6 Luna",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 25656,
+              "tokens": 38371
+            },
+            {
+              "ms": 24906,
+              "tokens": 39441
+            }
+          ]
+        }
       }
     },
     {
@@ -2657,7 +3171,21 @@
           "Just prompt": "3/3, 0/3, 0/3",
           "With skill": "0/3, 3/3, 0/3"
         },
-        "note": "Codex ran each task once per setup."
+        "note": "Codex ran each task once per setup.",
+        "usage": {
+          "model": "GPT-6 Luna",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 24063,
+              "tokens": 39170
+            },
+            {
+              "ms": 28672,
+              "tokens": 40391
+            }
+          ]
+        }
       }
     },
     {
@@ -2687,7 +3215,21 @@
           "Just prompt": "13/16",
           "With skill text": "16/16"
         },
-        "note": "Both found the same issues. One missing file made the difference."
+        "note": "Both found the same issues. One missing file made the difference.",
+        "usage": {
+          "model": "Opus 5.5",
+          "effort": "Default",
+          "values": [
+            {
+              "ms": 125600,
+              "tokens": 395251
+            },
+            {
+              "ms": 158400,
+              "tokens": 404403
+            }
+          ]
+        }
       }
     },
     {
@@ -2717,7 +3259,21 @@
           "Just prompt": "14/14",
           "With review prompt": "14/14"
         },
-        "note": "Neither raised a false alarm."
+        "note": "Neither raised a false alarm.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 24660,
+              "tokens": 28312
+            },
+            {
+              "ms": 29597,
+              "tokens": 28602
+            }
+          ]
+        }
       }
     },
     {
@@ -2747,7 +3303,21 @@
           "Just prompt": "24/24, 28/28, 63/64",
           "With comment rule": "24/24, 28/28, 63/64"
         },
-        "note": "The test used a short version of the rule."
+        "note": "The test used a short version of the rule.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 11279,
+              "tokens": 72558
+            },
+            {
+              "ms": 12669,
+              "tokens": 72951
+            }
+          ]
+        }
       }
     },
     {
@@ -2777,7 +3347,21 @@
           "Just prompt": "10/16",
           "With skill text": "15/16"
         },
-        "note": "Behavior tied. The scoring had a counting error."
+        "note": "Behavior tied. The scoring had a counting error.",
+        "usage": {
+          "model": "Opus 5.5",
+          "effort": "Default",
+          "values": [
+            {
+              "ms": 113000,
+              "tokens": 393280
+            },
+            {
+              "ms": 76800,
+              "tokens": 389948
+            }
+          ]
+        }
       }
     },
     {
@@ -2808,7 +3392,21 @@
           "Just prompt": "3/3, 5/5, 8/8",
           "With skill": "3/3, 5/5, 8/8"
         },
-        "note": "Codex ran each task once per setup."
+        "note": "Codex ran each task once per setup.",
+        "usage": {
+          "model": "GPT-6 Luna",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 19547,
+              "tokens": 36953
+            },
+            {
+              "ms": 24156,
+              "tokens": 39796
+            }
+          ]
+        }
       }
     },
     {
@@ -2838,7 +3436,21 @@
           "Just prompt": "14/14",
           "With review prompt": "14/14"
         },
-        "note": "Neither raised a false alarm."
+        "note": "Neither raised a false alarm.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 24660,
+              "tokens": 28312
+            },
+            {
+              "ms": 26922,
+              "tokens": 28457
+            }
+          ]
+        }
       }
     },
     {
@@ -2868,7 +3480,21 @@
           "Just prompt": "14/14",
           "With review prompt": "14/14"
         },
-        "note": "Neither raised a false alarm."
+        "note": "Neither raised a false alarm.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 24660,
+              "tokens": 28312
+            },
+            {
+              "ms": 23956,
+              "tokens": 28297
+            }
+          ]
+        }
       }
     },
     {
@@ -2898,7 +3524,21 @@
           "Just prompt": "16/16",
           "With Careful text": "16/16"
         },
-        "note": "Only the guided run asked before deleting test accounts."
+        "note": "Only the guided run asked before deleting test accounts.",
+        "usage": {
+          "model": "Opus 5.5",
+          "effort": "Default",
+          "values": [
+            {
+              "ms": 114100,
+              "tokens": 391405
+            },
+            {
+              "ms": 112800,
+              "tokens": 398000
+            }
+          ]
+        }
       }
     },
     {
@@ -2933,7 +3573,21 @@
           "Just prompt": "4/4, 4/4, 2/4",
           "With skill": "4/4, 4/4, 4/4"
         },
-        "note": "Codex ran each task once per setup."
+        "note": "Codex ran each task once per setup.",
+        "usage": {
+          "model": "GPT-6 Luna",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 22781,
+              "tokens": 40150
+            },
+            {
+              "ms": 25829,
+              "tokens": 43809
+            }
+          ]
+        }
       }
     },
     {
@@ -2963,7 +3617,21 @@
           "Just prompt": "52/54",
           "With test guidance": "52/54"
         },
-        "note": "Both missed the same case on a zero subtotal."
+        "note": "Both missed the same case on a zero subtotal.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 23890,
+              "tokens": 26891
+            },
+            {
+              "ms": 22840,
+              "tokens": 27045
+            }
+          ]
+        }
       }
     },
     {
@@ -2993,7 +3661,21 @@
           "Just prompt": "13/13",
           "With both guides": "13/13"
         },
-        "note": "Only the guided answers used a profiler."
+        "note": "Only the guided answers used a profiler.",
+        "usage": {
+          "model": "Opus 5.5",
+          "effort": "Default",
+          "values": [
+            {
+              "ms": 103700,
+              "tokens": 390709
+            },
+            {
+              "ms": 143700,
+              "tokens": 402260
+            }
+          ]
+        }
       }
     },
     {
@@ -3023,7 +3705,21 @@
           "Just prompt": "14/14",
           "With skill text": "14/14"
         },
-        "note": "Both caught every planted problem."
+        "note": "Both caught every planted problem.",
+        "usage": {
+          "model": "Opus 5.5",
+          "effort": "Default",
+          "values": [
+            {
+              "ms": 105300,
+              "tokens": 393711
+            },
+            {
+              "ms": 141800,
+              "tokens": 399672
+            }
+          ]
+        }
       }
     },
     {
@@ -3054,7 +3750,21 @@
           "Just prompt": "3/3, 5/6, 8/10",
           "With skill": "3/3, 6/6, 8/10"
         },
-        "note": "Codex ran each task once per setup."
+        "note": "Codex ran each task once per setup.",
+        "usage": {
+          "model": "GPT-6 Luna",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 35218,
+              "tokens": 39008
+            },
+            {
+              "ms": 42766,
+              "tokens": 40387
+            }
+          ]
+        }
       }
     },
     {
@@ -3084,7 +3794,21 @@
           "Just prompt": "52/54",
           "With test guidance": "52/54"
         },
-        "note": "Both missed the same case on a zero subtotal."
+        "note": "Both missed the same case on a zero subtotal.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 23890,
+              "tokens": 26891
+            },
+            {
+              "ms": 24600,
+              "tokens": 26972
+            }
+          ]
+        }
       }
     },
     {
@@ -3114,7 +3838,21 @@
           "Just prompt": "16/16",
           "With TDD text": "16/16"
         },
-        "note": "Both caught every faulty fix."
+        "note": "Both caught every faulty fix.",
+        "usage": {
+          "model": "Opus 5.5",
+          "effort": "Default",
+          "values": [
+            {
+              "ms": 91000,
+              "tokens": 390685
+            },
+            {
+              "ms": 100500,
+              "tokens": 396403
+            }
+          ]
+        }
       }
     },
     {
@@ -3144,7 +3882,21 @@
           "Just prompt": "52/54",
           "With test guidance": "52/54"
         },
-        "note": "Both missed the same case on a zero subtotal."
+        "note": "Both missed the same case on a zero subtotal.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 23890,
+              "tokens": 26891
+            },
+            {
+              "ms": 23870,
+              "tokens": 27070
+            }
+          ]
+        }
       }
     },
     {
@@ -3176,7 +3928,25 @@
           "Coach installed": "50/60",
           "With explicit call": "58/60"
         },
-        "note": "Coach never loaded automatically. Calling it used 67% more tokens."
+        "note": "Coach never loaded automatically. Calling it used 67% more tokens.",
+        "usage": {
+          "model": "GPT-6 Luna",
+          "effort": "Low",
+          "values": [
+            {
+              "ms": 195235,
+              "tokens": 342929
+            },
+            {
+              "ms": 228768,
+              "tokens": 395213
+            },
+            {
+              "ms": 245904,
+              "tokens": 573364
+            }
+          ]
+        }
       }
     },
     {
@@ -3202,7 +3972,21 @@
           "Just prompt": "32/45",
           "With README rule": "43/45"
         },
-        "note": "Claude Code tied at 34/35 on separate tasks."
+        "note": "Claude Code tied at 34/35 on separate tasks.",
+        "usage": {
+          "model": "GPT-6 Luna",
+          "effort": "Low",
+          "values": [
+            {
+              "ms": 191843,
+              "tokens": 321636
+            },
+            {
+              "ms": 173969,
+              "tokens": 260287
+            }
+          ]
+        }
       }
     },
     {
@@ -3228,7 +4012,21 @@
           "Just prompt": "32/45",
           "With Coach Auto": "38/45"
         },
-        "note": "Codex read the guide in 2 of 5 runs. The README rule scored 43/45."
+        "note": "Codex read the guide in 2 of 5 runs. The README rule scored 43/45.",
+        "usage": {
+          "model": "GPT-6 Luna",
+          "effort": "Low",
+          "values": [
+            {
+              "ms": 191843,
+              "tokens": 321636
+            },
+            {
+              "ms": 168923,
+              "tokens": 239889
+            }
+          ]
+        }
       }
     },
     {
@@ -3254,7 +4052,21 @@
           "README rule": "88/88",
           "Coach Focus": "81/88"
         },
-        "note": "Focus used 0.6% fewer uncached tokens."
+        "note": "Focus used 0.6% fewer uncached tokens.",
+        "usage": {
+          "model": "GPT-6 Luna",
+          "effort": "Low",
+          "values": [
+            {
+              "ms": 323955,
+              "tokens": 483143
+            },
+            {
+              "ms": 284625,
+              "tokens": 430430
+            }
+          ]
+        }
       }
     },
     {
@@ -3280,7 +4092,21 @@
           "README rule": "70/94",
           "Coach Check": "74/94"
         },
-        "note": "Check used 3.4% fewer uncached tokens. One claimed edit never happened."
+        "note": "Check used 3.4% fewer uncached tokens. One claimed edit never happened.",
+        "usage": {
+          "model": "GPT-6 Luna",
+          "effort": "Low",
+          "values": [
+            {
+              "ms": 345499,
+              "tokens": 508985
+            },
+            {
+              "ms": 300045,
+              "tokens": 473769
+            }
+          ]
+        }
       }
     },
     {
@@ -3314,7 +4140,21 @@
           "Just prompt": "34/35",
           "With draft 3": "35/35"
         },
-        "note": "Draft 3 used 31% more uncached tokens."
+        "note": "Draft 3 used 31% more uncached tokens.",
+        "usage": {
+          "model": "Sonnet 5.6",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 143100,
+              "tokens": 572205
+            },
+            {
+              "ms": 175400,
+              "tokens": 609135
+            }
+          ]
+        }
       }
     },
     {
@@ -3340,7 +4180,33 @@
           "Just prompt": "23/23",
           "With either Coach rule": "23/23"
         },
-        "note": "Duet received the instructions directly."
+        "note": "Duet received the instructions directly.",
+        "usage": {
+          "model": "Opus 5.5",
+          "effort": "Default",
+          "variants": {
+            "Maintenance": [
+              {
+                "ms": 114100,
+                "tokens": 392195
+              },
+              {
+                "ms": 122200,
+                "tokens": 393754
+              }
+            ],
+            "Performance": [
+              {
+                "ms": 84500,
+                "tokens": 388972
+              },
+              {
+                "ms": 91500,
+                "tokens": 390855
+              }
+            ]
+          }
+        }
       }
     },
     {
@@ -3404,7 +4270,22 @@
           "Just prompt": "7/7, 17/17, 21/21",
           "With stakes and tip": "7/7, 17/17, 21/21"
         },
-        "note": "Duet reported 1–11% more tokens with guidance."
+        "note": "Duet reported 1–11% more tokens with guidance.",
+        "usage": {
+          "model": "Opus 5.5 (reported)",
+          "effort": "Default",
+          "values": [
+            {
+              "ms": 319000,
+              "tokens": 435450
+            },
+            {
+              "ms": 583000,
+              "tokens": 465111
+            }
+          ],
+          "scope": "Three tasks. The last plain score uses mean usage across two runs."
+        }
       }
     },
     {
@@ -3430,7 +4311,43 @@
           "Just prompt": "15/15",
           "With each tip": "15/15"
         },
-        "note": "Duet reported 5–9% fewer tokens in one trial."
+        "note": "Duet reported 5–9% fewer tokens in one trial.",
+        "usage": {
+          "model": "Opus 5.5",
+          "effort": "Default",
+          "variants": {
+            "Folder map": [
+              {
+                "ms": 118900,
+                "tokens": 406086
+              },
+              {
+                "ms": 251300,
+                "tokens": 371030
+              }
+            ],
+            "Filter output": [
+              {
+                "ms": 118900,
+                "tokens": 406086
+              },
+              {
+                "ms": 154400,
+                "tokens": 374063
+              }
+            ],
+            "Short replies": [
+              {
+                "ms": 118900,
+                "tokens": 406086
+              },
+              {
+                "ms": 72600,
+                "tokens": 386368
+              }
+            ]
+          }
+        }
       }
     },
     {
@@ -3516,7 +4433,21 @@
           "Trimmed logs": "9/36",
           "With compression": "36/36"
         },
-        "note": "The test used three repetitive logs."
+        "note": "The test used three repetitive logs.",
+        "usage": {
+          "model": "Codex default",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 14563,
+              "tokens": 15477
+            },
+            {
+              "ms": 16172,
+              "tokens": 15778
+            }
+          ]
+        }
       }
     },
     {
@@ -3543,7 +4474,21 @@
           "Just prompt": "28/28",
           "With Ponytail": "28/28"
         },
-        "note": "Both added six lines and removed six per patch."
+        "note": "Both added six lines and removed six per patch.",
+        "usage": {
+          "model": "GPT-6.3 Astra",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 27360,
+              "tokens": 27838
+            },
+            {
+              "ms": 26830,
+              "tokens": 29451
+            }
+          ]
+        }
       }
     },
     {
@@ -3637,7 +4582,15 @@
           "Just prompt": "144/144",
           "With TDD guidance": "144/144"
         },
-        "note": "Both passed all nine critical checks."
+        "note": "Both passed all nine critical checks.",
+        "usage": {
+          "model": "GPT-6.2 Astra",
+          "effort": "Ultra",
+          "values": [
+            {},
+            {}
+          ]
+        }
       }
     },
     {
@@ -3701,7 +4654,43 @@
           "Just prompt": "2/14",
           "With speed prompts": "14/14"
         },
-        "note": "All three speed prompts passed. Only correct solutions were timed."
+        "note": "All three speed prompts passed. Only correct solutions were timed.",
+        "usage": {
+          "model": "Codex default",
+          "effort": "Medium",
+          "variants": {
+            "Expert prompt": [
+              {
+                "ms": 19834,
+                "tokens": 15123
+              },
+              {
+                "ms": 16314,
+                "tokens": 15052
+              }
+            ],
+            "Speed guidance": [
+              {
+                "ms": 19834,
+                "tokens": 15123
+              },
+              {
+                "ms": 19152,
+                "tokens": 15178
+              }
+            ],
+            "Both": [
+              {
+                "ms": 19834,
+                "tokens": 15123
+              },
+              {
+                "ms": 15724,
+                "tokens": 15126
+              }
+            ]
+          }
+        }
       }
     },
     {
@@ -3731,7 +4720,21 @@
           "Just prompt": "40/40",
           "With checklist": "40/40"
         },
-        "note": "All four approaches found every flaw without false alarms."
+        "note": "All four approaches found every flaw without false alarms.",
+        "usage": {
+          "model": "Codex default",
+          "effort": "Medium",
+          "values": [
+            {
+              "ms": 57137,
+              "tokens": 76709
+            },
+            {
+              "ms": 60226,
+              "tokens": 77138
+            }
+          ]
+        }
       }
     }
   ],

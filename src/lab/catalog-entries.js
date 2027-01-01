@@ -61,6 +61,58 @@
     }
     return [heading,scores];
   }
+  function usageView({results,usage}){
+    const panel=el('div',null,'catalog-usage');
+    const labels=Object.keys(results);
+    const readings=el('div');
+    function render(values){
+      readings.replaceChildren();
+      for(const [key,title,format] of [
+        ['ms','Time',ms=>ms/1000+' s'],
+        ['tokens','Total tokens',numeric]
+      ]){
+        if(values.some(v=>v[key]==null))continue;
+        const row=el('div',null,'usage-row');
+        row.dataset.metric=key;
+        const heading=el('div',title,'usage-heading');
+        const numbers=el('div',null,'usage-values');
+        values.forEach((v,index)=>{
+          const cell=el('div');
+          cell.append(el('span',labels[index],'usage-label'),el('strong',format(v[key])));
+          if(index){
+            const delta=v[key]-values[0][key];
+            const text=delta===0?'Same':format(Math.abs(delta))+(delta<0?' saved':' extra');
+            const badge=el('span',text,'usage-change');
+            if(delta)badge.classList.add(delta<0?'saved':'extra');
+            (values.length===2?heading:cell).append(badge);
+          }
+          numbers.append(cell);
+        });
+        row.append(heading,numbers);
+        readings.append(row);
+      }
+    }
+    if(usage.variants){
+      const select=el('select');
+      select.setAttribute('aria-label','Compare time and tokens with');
+      for(const name of Object.keys(usage.variants))select.add(new Option(name,name));
+      select.addEventListener('change',()=>render(usage.variants[select.value]));
+      readings.setAttribute('aria-live','polite');
+      panel.append(select);
+      render(usage.variants[select.value]);
+    }else render(usage.values);
+    panel.append(readings);
+    if(usage.model){
+      const settings=el('div',null,'usage-settings');
+      for(const [title,value] of [['Model',usage.model],['Effort',usage.effort]]){
+        const field=el('div');
+        field.append(el('span',title),el('strong',value));
+        settings.append(field);
+      }
+      panel.append(settings);
+    }
+    return panel;
+  }
   function evidenceView(item){
     const proof=el('div',null,'catalog-evidence');
     proof.dataset.evidence=item.evidence;
@@ -71,7 +123,8 @@
     }
     proof.classList.add('catalog-comparison');
     const toggle=el('button','Full notes','catalog-notes');
-    const notes=el('p',item.review);
+    const notes=el('div',null,'study-notes');
+    notes.append(el('p',item.role,'catalog-role'),el('p',item.review));
     notes.id='notes-'+item.id;
     notes.hidden=true;
     toggle.type='button';
@@ -82,7 +135,15 @@
       toggle.setAttribute('aria-expanded',String(!notes.hidden));
       toggle.textContent=notes.hidden?'Full notes':'Hide notes';
     });
-    proof.append(...scoreView(item.comparison),el('p',item.comparison.note),toggle,notes);
+    const {usage}=item.comparison;
+    proof.append(...scoreView(item.comparison));
+    if(usage){
+      proof.append(usageView(item.comparison));
+      if(usage.model && (usage.variants||usage.values[0].tokens)){
+        notes.append(el('p','Time adds up the recorded runs. Total tokens include cached input where reported. Model and effort reflect the recorded settings.'+(usage.scope?' '+usage.scope:''),'fine'));
+      }
+    }
+    proof.append(toggle,notes);
     return proof;
   }
   function itemView(item,reason){
@@ -96,10 +157,8 @@
     d.append(summary);
     const details=el('div',null,'catalogDetails');
     const overview=el('div',null,'catalog-overview');
-    const role=el('p',item.role,'catalog-role');
     overview.append(evidenceView(item));
-    if(item.comparison)overview.append(role);
-    else overview.prepend(role);
+    if(!item.comparison)overview.prepend(el('p',item.role,'catalog-role'));
     details.append(overview);
     const trial=item.trial;
     if(trial){const view=el('button','Try the new comparison','start-trial');view.dataset.trial=trial;details.append(view)}
@@ -113,18 +172,12 @@
       links.append(tryIt,link('Skill instructions ↗',popular.source),link('Install counts ↗',popular.board));
       const note=popular.rank?'Rank '+popular.rank+' on '+popular.asOf+'. ':'';
       if(item.id==='popular23'||item.id==='popular25'){const compare=el('button','See the shipping trial');compare.addEventListener('click',()=>{pick('open-tips').click();pick('prompt-scores').closest('details').open=true;pick('prompt-scores').scrollIntoView({block:'center'})});links.prepend(compare)}
-      details.append(el('h4','Example request'),demo,links,el('small',note+'By '+popular.author+'. Review the instructions and access before installing.'));
+      const extra=overview.querySelector('.study-notes')||details;
+      extra.append(el('h4','Example request'),demo,el('small',note+'By '+popular.author+'. Review the instructions and access before installing.'));
+      details.append(links);
       d.append(details);
       return d;
     }
-    const fields=el('dl',null,'catalog-facts'); const unknown=[];
-    for(const [name,value] of [
-      ['Edition',item.edition],['Review date',item.date],['Availability',item.availability],
-      ['Dependencies',item.dependencies],['Conflicts or limits',item.conflicts],
-      ['Permission',item.permission],['Data destination',item.destination],['Cost',item.cost],
-      ['Repository',item.repo],['Stars recorded',item.starsAt],['Version or pin',item.pin]
-    ]){if(value==null||value==='Unknown'||value==='')unknown.push(name);else{const fact=el('div');fact.append(el('dt',name),el('dd',value));fields.append(fact);}}
-    details.append(fields);if(unknown.length)details.append(el('p','Not reported: '+unknown.join(' · '),'fine'));
     const links=el('div',null,'labLinks');
     const jump=destination[item.id];
     if(jump){

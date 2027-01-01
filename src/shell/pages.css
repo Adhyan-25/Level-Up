@@ -163,7 +163,7 @@ main.shell>#results .live-controls .live-link{min-height:38px;margin:3px 3px 7px
 #catalogList .catalog-kind>details{border:2px solid var(--line);border-radius:0;margin-bottom:8px}
 #catalogList .catalog-kind>details:is(:hover,[open]){border-color:var(--ink)}
 #catalogList .status{border-radius:0}
-:is(.catalog-evidence,.catalog-facts>div,.coach-kit-grid .kit){border-radius:0}
+:is(.catalog-evidence,.coach-kit-grid .kit){border-radius:0}
 .catalog-evidence,.catalog-evidence[data-evidence="Measured"]{border:0}
 #research p.answer{border:0;background:var(--sky)}
 .catalogDetails .labLinks :is(a,button){border:0;padding:0}

@@ -34,7 +34,9 @@ Update "In progress": move finished steps to **Done** with the numbers and file 
 
 ## In progress
 
-**Current priority, 1 January.** The user requested real installed Coach activation and quality checks, separate from earlier experiments, followed by a live report with the existing design. Codex verified production `0881ab2` and 12 exact files including the current Coach SHA-256 `e5960eb2cb0e9b4f3da87c0e7ed711bc448da4f4200d312f3a0977f7497bffd2` before testing. The first launcher configuration was incompatible and two Windows provisioning attempts failed. A disposable CLI project with the supported prefer_mxc option, workspace-write and automatic approval review passed a real read, write and Node check. The explicit invocation delivered the entire skill and an independent rerun confirmed the new value and unique test output. No smoke check scores.
+**Current priority, 1 January.** The user wants selective Coach activation on ordinary requests, higher correctness with fewer tokens and a single view of Coach results across Codex and Claude. Keep the site's design intact. Verified 12 files on production `170437a` before starting. Codex and three subagents prepared four fresh private cases in `../native/coach-auto-1`.
+
+**Previous installed series.** The user requested real installed Coach activation and quality checks, separate from earlier experiments, followed by a live report with the existing design. Codex verified production `0881ab2` and 12 exact files including the current Coach SHA-256 `e5960eb2cb0e9b4f3da87c0e7ed711bc448da4f4200d312f3a0977f7497bffd2` before testing. The first launcher configuration was incompatible and two Windows provisioning attempts failed. A disposable CLI project with the supported prefer_mxc option, workspace-write and automatic approval review passed a real read, write and Node check. The explicit invocation delivered the entire skill and an independent rerun confirmed the new value and unique test output. No smoke check scores.
 
 **Previous supplied-text series.** Codex and three subagents prepared five private tasks under `../native/codex-coach-2`. Its original Windows smoke failed. That series supplied draft 2 and a conditional pointer in AGENTS.md and tested returned code locally.
 
@@ -60,6 +62,7 @@ Frozen inputs SHA-256 `31fbe434b240c0e524ecece701a326c049276f130468142fe7e4a9f23
 - Codex added [draft 2 preparation](tools/coach-next/draft2.py). Four offline tests passed with disposable synthetic controls (`python -B tests/coach-draft2.py -v`). They cover isolated folders, pilot selection and reversed order, frozen inputs and rejecting a symptom-only pass. These are infrastructure checks only.
 
 **Half done**
+- The 940-byte Auto skill and 425-byte project rule are under test. Frozen protocol SHA-256 `d850005eab9f5917f40ecec7b6effb18feaa54d41d5fa5b2c81881a5aa6ec3ea`. All four references passed, all starters and partial fixes fell short. Six plain pilots launched. Preserve all attempts. Check `runs` before resuming and use `verify.py select` to confirm which cases qualify before running `run.py main` once. The README control and Auto use the same inspection and verification instructions. Score Auto only as loaded when the full skill reaches the model before editing.
 - The installed comparison is complete and live. No benchmark runs are pending in this series. Claude Code and Duet remain separate.
 
 **Next**

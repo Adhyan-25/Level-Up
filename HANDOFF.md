@@ -66,10 +66,17 @@ Frozen inputs SHA-256 `31fbe434b240c0e524ecece701a326c049276f130468142fe7e4a9f23
 
 - Codex added [draft 2 preparation](tools/coach-next/draft2.py). Four offline tests passed with disposable synthetic controls (`python -B tests/coach-draft2.py -v`). They cover isolated folders, pilot selection and reversed order, frozen inputs and rejecting a symptom-only pass. These are infrastructure checks only.
 
+- **Rough prompts in Claude Code** (Claude Code, 1 January). Twenty sessions, one per task and setup, with one-line prompts such as "printer keeps printing stuff twice pls fix". Records: `tools/coach-next/claude-rough.json`. Private runner, graders and projects: `../native/coach-claude-1`.
+  - Plain scored 47/47 on four Codex tasks that have a written spec, including two hard ones. It scored 32/34 on "make me a shopping list app" and "make a habit tracker website".
+  - On four known bug tasks plain and the README rule both scored 34/35, with 52,398 and 53,892 uncached tokens. The new combined rule (`tools/coach-next/draft-3-rule.md`) scored 35/35 with 68,706, which is 31% more than plain.
+  - On the two app tasks the combined rule tied plain at 32/34 and used 54% more uncached tokens. **Do not make it the default.**
+  - One old checker crashed on a valid answer with an undefined field. `../native/types/checker2.py` fixes that in a copy. The saved session was regraded, not rerun. All three setups used the copy for that task. Its calibration still needs a rerun with each solution and symptom patch laid over the starter.
+
 **Half done**
-- The earlier Auto seat run interrupted by a credit limit remains unscored, with no replacement. Both later comparisons finished. Verify the new combined report on the production alias after release.
+- The earlier Auto seat run interrupted by a credit limit remains unscored, with no replacement. Both later comparisons finished. The combined report is live at `146f01867b617e88ac45d45c66db3eac3009beb0`. Five files match. The browser tests passed locally but have not been run against the live site.
 
 **Next**
+0. Claude Sonnet 5.6 at medium effort is near full marks on plain rough prompts, so more rules mostly add cost there. Look for gains on a cheaper model (`TRIAL_MODEL` in the private runner), on longer work across several files, and on the two app faults seen so far: long text that overflows and small tap targets. Keep `expense`, `notes`, `packing`, `export` and `leases` untouched for confirmation. Then ship the smallest rule that wins and add these results to the Coach trials page.
 1. For another authorized comparison, keep the exact README rule as baseline. Target reentrant callbacks and retry ordering, with new simple controls. Require evidence of a saved change and a passing test before a success claim. Distinguish a read without an edit from a late read. Keep all 32 existing rows frozen.
 2. In future graders, check exact public queue records after a failed send and repeated nested flushes. For saved projects, check empty edits and unrelated state. Treat these as new controls. Do not change frozen scores. Keep the experimental draft unpublished until gains repeat.
 3. Review any new Duet records when available. For Claude Code only, the offline `tools/coach-next/draft2.py` helper uses CLAUDE.md and .claude/skills. Keep each runtime’s preparations and counts separate.

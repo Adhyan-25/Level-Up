@@ -5,7 +5,7 @@ const {claude_code:code,claude_duet:duet}=require('../public/research/claude-tri
 const shown=(row,maximum)=>[`${row.score}/${maximum}`,...(row.guard_maximum?[`Prevention ${row.guard}/${row.guard_maximum}`]:[]),`${row.seconds.toFixed(1)} s`,`${row.tokens.toLocaleString('en-US')} tokens`];
 (async()=>{
  // Claude Code receipts: the skill text loads only when called, and every token part adds up.
- for(const trial of code.trials)for(const task of trial.tasks){
+ for(const trial of code.trials)for(const task of [...trial.tasks,...trial.repeats.runs]){
   assert.equal(task.plain.skill_text_in_transcript,false);
   assert.equal(task.skill.skill_text_in_transcript,true);
   for(const r of [task.plain,task.skill]){
@@ -26,6 +26,9 @@ const shown=(row,maximum)=>[`${row.score}/${maximum}`,...(row.guard_maximum?[`Pr
    await p.goto(new URL('research/claude-trials.html',base).href);
    const cards=await p.locator('article').evaluateAll(nodes=>nodes.map(n=>[...n.querySelectorAll('b,small')].map(x=>x.textContent)));
    assert.deepEqual(cards,expected);
+   const tally=r=>`${r.score}/${r.maximum}`+(r.guard_maximum?`, prevention ${r.guard}/${r.guard_maximum}`:'');
+   assert.deepEqual(await p.locator('.repeats li').allTextContents(),code.trials.flatMap(t=>t.repeats.runs.map(r=>
+    `${r.tier[0].toUpperCase()+r.tier.slice(1)}, run ${r.run}: plain ${tally(r.plain)}. Guided ${tally(r.skill)}.`)));
    const plain=duet.token_saving.arms[0].total_tokens;
    for(const arm of duet.token_saving.arms)assert.equal(Object.values(arm.tokens).reduce((a,b)=>a+b),arm.total_tokens);
    assert.deepEqual(await p.locator('tbody tr').evaluateAll(rows=>rows.map(r=>[...r.cells].map(c=>c.textContent))),

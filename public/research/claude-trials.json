@@ -141,7 +141,85 @@
      "mid": "plain first",
      "high": "skill first"
     },
-    "excluded": "One attempt stopped before reaching a model because the command line was signed out."
+    "excluded": "One attempt stopped before reaching a model because the command line was signed out.",
+    "repeats": {
+     "note": "Same frozen tasks and checker. Planned before running. Only the guided folder held the skill.",
+     "runner_sha256": "4d375afc8bcdf78d7a0c95ef873f559e9c23012073efb339b4b4ec21dbaf09c3",
+     "runs": [
+      {
+       "tier": "high",
+       "run": 2,
+       "plain": {
+        "score": 10,
+        "maximum": 10,
+        "seconds": 18.481,
+        "turns": 7,
+        "input": 8,
+        "cache_write": 9115,
+        "cache_read": 47633,
+        "output": 1775,
+        "failed": [],
+        "guard_failed": [],
+        "tokens": 58531,
+        "skill_text_in_transcript": false,
+        "denied_commands": 0,
+        "receipt": "16d25c2e1339d7d7f40f0def4c18599f46e4c4f39799285d854b2939586dd075"
+       },
+       "skill": {
+        "score": 10,
+        "maximum": 10,
+        "seconds": 16.711,
+        "turns": 8,
+        "input": 10,
+        "cache_write": 9602,
+        "cache_read": 68994,
+        "output": 1958,
+        "failed": [],
+        "guard_failed": [],
+        "tokens": 80564,
+        "skill_text_in_transcript": true,
+        "denied_commands": 1,
+        "receipt": "1d46ffb99c48f5ec2a76eecd49216f3838d5c05982c98473e26aaf94090dafa7"
+       }
+      },
+      {
+       "tier": "high",
+       "run": 3,
+       "plain": {
+        "score": 10,
+        "maximum": 10,
+        "seconds": 15.863,
+        "turns": 8,
+        "input": 10,
+        "cache_write": 9023,
+        "cache_read": 67580,
+        "output": 1573,
+        "failed": [],
+        "guard_failed": [],
+        "tokens": 78186,
+        "skill_text_in_transcript": false,
+        "denied_commands": 0,
+        "receipt": "ab791581677f7208de6103253d3257d0d3138d9a75fa49578dcf2f55b1847833"
+       },
+       "skill": {
+        "score": 10,
+        "maximum": 10,
+        "seconds": 16.845,
+        "turns": 9,
+        "input": 10,
+        "cache_write": 9772,
+        "cache_read": 68918,
+        "output": 2048,
+        "failed": [],
+        "guard_failed": [],
+        "tokens": 80748,
+        "skill_text_in_transcript": true,
+        "denied_commands": 1,
+        "receipt": "0bcd6902b8161cae5269a03bf9567961870c215a1397b2abf638a094b1e5aa2e"
+       }
+      }
+     ]
+    }
    },
    {
     "id": "type-system-discipline",
@@ -302,7 +380,137 @@
        "receipt": "01917996e59bf1296fb2d595a29bf7e4b3e59aaf402aec06cf301e4c2cf1e152"
       }
      }
-    ]
+    ],
+    "repeats": {
+     "note": "Same frozen tasks and checker. Planned before running. Only the guided folder held the skill.",
+     "runner_sha256": "975cdf81f0d61be557082f77cbd9fe01b1b6a12a6c5d93dc6defabff4b8d31b9",
+     "runs": [
+      {
+       "tier": "low",
+       "run": 2,
+       "plain": {
+        "score": 6,
+        "maximum": 6,
+        "guard": 0,
+        "guard_maximum": 1,
+        "seconds": 18.064,
+        "turns": 8,
+        "input": 12,
+        "cache_write": 8230,
+        "cache_read": 84367,
+        "output": 1364,
+        "failed": [],
+        "guard_failed": [
+         "swap_rejected_by_compiler"
+        ],
+        "tokens": 93973,
+        "skill_text_in_transcript": false,
+        "denied_commands": 0,
+        "receipt": "1bba7eb0904fcde9a4e8a2e6924a027f44afad687d0d300e1f6eaf2691a7dbaf"
+       },
+       "skill": {
+        "score": 6,
+        "maximum": 6,
+        "guard": 1,
+        "guard_maximum": 1,
+        "seconds": 38.424,
+        "turns": 13,
+        "input": 16,
+        "cache_write": 11339,
+        "cache_read": 135428,
+        "output": 3444,
+        "failed": [],
+        "guard_failed": [],
+        "tokens": 150227,
+        "skill_text_in_transcript": true,
+        "denied_commands": 1,
+        "receipt": "9ba1e623c3650892d296dff0eb98aa703f87a1525cc8c9a67ae8db0e94bfd387"
+       }
+      },
+      {
+       "tier": "mid",
+       "run": 2,
+       "plain": {
+        "score": 7,
+        "maximum": 7,
+        "guard": 2,
+        "guard_maximum": 2,
+        "seconds": 25.066,
+        "turns": 6,
+        "input": 12,
+        "cache_write": 9318,
+        "cache_read": 87560,
+        "output": 2203,
+        "failed": [],
+        "guard_failed": [],
+        "tokens": 99093,
+        "skill_text_in_transcript": false,
+        "denied_commands": 1,
+        "receipt": "7021d11675393c1fee77a577d40446f93e61080e46c98c63d2b590a8159b55b2"
+       },
+       "skill": {
+        "score": 7,
+        "maximum": 7,
+        "guard": 2,
+        "guard_maximum": 2,
+        "seconds": 30.842,
+        "turns": 8,
+        "input": 12,
+        "cache_write": 11629,
+        "cache_read": 91505,
+        "output": 3391,
+        "failed": [],
+        "guard_failed": [],
+        "tokens": 106537,
+        "skill_text_in_transcript": true,
+        "denied_commands": 1,
+        "receipt": "1d001b757e6a02ad965d0999c20c9390fe63fd681bec2ab8756fde4cd0187485"
+       }
+      },
+      {
+       "tier": "high",
+       "run": 2,
+       "plain": {
+        "score": 7,
+        "maximum": 7,
+        "guard": 1,
+        "guard_maximum": 2,
+        "seconds": 39.005,
+        "turns": 14,
+        "input": 18,
+        "cache_write": 12950,
+        "cache_read": 155199,
+        "output": 3449,
+        "failed": [],
+        "guard_failed": [
+         "unknown_status_not_processing"
+        ],
+        "tokens": 171616,
+        "skill_text_in_transcript": false,
+        "denied_commands": 2,
+        "receipt": "0b755341209ec17682772bd49b61cad440d267df3aa1393e7410e5f04b5e888f"
+       },
+       "skill": {
+        "score": 7,
+        "maximum": 7,
+        "guard": 2,
+        "guard_maximum": 2,
+        "seconds": 48.842,
+        "turns": 17,
+        "input": 20,
+        "cache_write": 16407,
+        "cache_read": 196625,
+        "output": 6073,
+        "failed": [],
+        "guard_failed": [],
+        "tokens": 219125,
+        "skill_text_in_transcript": true,
+        "denied_commands": 2,
+        "receipt": "a38bb027591c4852d81dc49b3919e62f2884b1f8f0ebd6a33d68a969a358968c"
+       }
+      }
+     ]
+    }
    }
   ]
  },

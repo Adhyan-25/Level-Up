@@ -80,6 +80,7 @@
 <article><h3>Mid · Unlike groups</h3><div>Just prompt<b>6/6</b><small>29.5 s</small><small>129,866 tokens</small></div><div>Supplied rule<b>6/6</b><small>34.3 s</small><small>131,252 tokens</small></div></article>
 <article><h3>High · Skipped work</h3><div>Just prompt<b>11/11</b><small>32.9 s</small><small>130,984 tokens</small></div><div>Supplied rule<b>11/11</b><small>31.8 s</small><small>130,784 tokens</small></div></article>
 <p><a href="https://github.com/Adhyan-25/Level-Up/blob/7047548/public/downloads/level-up-coach-current/SKILL.md">Rule source</a></p>
+<p>In our separate Duet comparisons, the maintenance rule and the performance-claim rule each tied the plain prompt at 23/23. We tested those two excerpts separately. The scores do not cover the complete Coach download.</p>
 <h2 id="tokens">Do token-saving tips work?</h2>
 <p>A little, in this test. Duet fixed the same three bugs in noisy projects using three popular tips. Every answer scored full marks. Each tip used 5 to 9% fewer tokens, and with one run per side that gap could be chance. Short replies also finished fastest.</p>
 <table><thead><tr><th scope="col">Approach</th><th scope="col">Score</th><th scope="col">Tokens</th><th scope="col">Saved</th><th scope="col">Time</th></tr></thead><tbody>
@@ -102,6 +103,8 @@
 <li><strong>Leave a handoff.</strong> In <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Anthropic’s long-running coding experiments</a>, a progress file and descriptive commits helped the next session pick up the work.</li>
 <li><strong>Automate checks that must run every time.</strong> Claude Code can run <a href="https://code.claude.com/docs/en/hooks-guide">hooks</a> at specific events. Review the commands first. Coach installs none.</li>
 </ul>
+<p>Vercel’s framework tasks required facts newer than the model. The pass rate stayed at 53% with a skill available, reached 79% with an explicit instruction to use it and reached 100% with a short documentation index in AGENTS.md.</p>
+<p>Anthropic used two different baselines. The 90.2% research gain was against a single agent. Its estimate of about 15 times as many tokens was relative to a chat.</p>
 <h2>What changed in Coach?</h2><p>Coach now says to check what else uses the same data after a fix, and to ask before repairing anything outside the request. It also says to open a file before reporting it, reread the diff when a small change matters, ask before deleting data, and let the compiler catch a repeat when the code has types.</p><p>For long jobs, Coach suggests filtering noisy output, listing which files matter and keeping replies short. It makes no promise about how much that saves.</p><p>These are working habits, and most come from single runs. No skill became a default. The root-cause skill lost its lead when repeated. The type skill kept a smaller lead. Smaller changes still need repeat runs.</p>
 <h2 id="advice">What do engineers recommend?</h2>
 <p>These are suggestions from practitioners. We haven’t measured a gain from following them together.</p>
@@ -110,4 +113,8 @@
 <li><a href="https://karpathy.bearblog.dev/vibe-coding-menugen/">Andrej Karpathy</a> ran into outdated API calls while building MenuGen. Check the installed version and try a small request against a safe test endpoint.</li>
 <li><a href="https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/">Simon Willison</a> recommends watching a regression test fail before the fix and pass afterward.</li>
 </ul>
+<h2 id="coach-draft-one">Did Claude Code load Coach?</h2>
+<p>In a separate trial, we installed Coach draft 1 for Claude Sonnet 5.6 at medium effort. With the skill alone, Claude loaded the skill on 0 of 4 tasks. Adding one line to CLAUDE.md telling it to read Coach first raised that to 4 of 4.</p>
+<p>Both versions passed 26/30 behavior checks and 3/5 separate checks for preventing a repeat. Across the four tasks, the plain runs used 378,121 tokens and took 85.857 seconds. The runs with the instruction used 662,690 tokens and took 118.420 seconds.</p>
+<p>These totals cover the main Claude Code runs, including cached tokens. They exclude startup and separate Haiku usage. Permission requests were denied twice with plain prompts and six times with the instruction. Price is unknown. We used four familiar tasks once per condition, reversing the order for two. The instruction changed loading without improving the score. We kept draft 1 out of the download and counted this trial separately from the Claude Code and Duet comparisons above.</p>
 <footer><a href="claude-trials.json">All measurements and checksums</a></footer></html>

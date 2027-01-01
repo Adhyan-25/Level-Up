@@ -195,11 +195,10 @@ These source paths identify human-readable summaries, not raw proof locations or
 - `research/hard-backend-study/index.html`
 - `research/workflow-matrix-study/index.html`
 - `research/context-migration.html`
-- `research/nightdispatch-v2.html`
-- `research/flipbook-property-tests.html`
-- `research/document-context.html`
-- `research/agent-delegation/index.html`
-- `research/framed-decoder/index.html`
+- [Earlier comparisons](public/research/benchmarks/index.html#earlier-results) cover NightDispatch, Flipbook, document context, Context7, HoldLedger, the framed decoder, LiftLedger and ParcelSync.
+- [Frontend pilot](public/research/benchmarks/index.html#frontend-pilot) is separate from the CSS workshop.
+- [Claude Code draft 1 activation](public/research/claude-trials.html#coach-draft-one) covers the four paired tasks in [the original records](tools/coach-next/results-1.json). Activation moved from 0/4 to 4/4. Behavioral scores tied at 26/30 and prevention tied separately at 3/5.
+- [Codex draft 2](public/research/coach-codex.html) and [published team studies](public/research/coach-codex.html#teams) separate the local comparison from research on costs, human supervision and checking fixes.
 - `coach-holdout/report.html`
 - `index.html` (booking comparison and project overview)
 

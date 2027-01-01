@@ -4,6 +4,16 @@
   const frames = [...home.querySelectorAll('.store-preview')];
   const display = home.querySelector('.lab-display');
   const wipe = display.querySelector('.lab-wipe');
+  const swap = home.querySelector('.lab-switch');
+  const title = home.querySelector('.lab-kicker span');
+  const scores = home.querySelector('#home-scores');
+  swap.addEventListener('click', () => {
+    const stores = display.hidden;
+    scores.hidden = home.querySelector('.lab-report').hidden = stores;
+    display.hidden = home.querySelector('.lab-stores').hidden = !stores;
+    title.textContent = stores ? 'Different workflows' : 'Email opt-out fix';
+    swap.textContent = stores ? 'Coach test ↔' : 'Earlier camera demo ↔';
+  });
   // The slider position is the seam: Just Prompt to its left, Optimized to its right.
   function cut() {
     display.style.setProperty('--cut', wipe.value + '%');
@@ -108,13 +118,16 @@
       }
     } else {
       viewer.replaceChildren();
-      // Leaving a study returns to the card that opened it. Home always starts at its top.
-      if (opener?.hash === url.hash && url.hash.length > 1 && url.hash !== '#home') {
+      // Restore the opener on return; Home still starts at its top.
+      const page = url.hash || '#home';
+      if (opener && (opener.hash || '#home') === page) {
         const {link, y} = opener;
         requestAnimationFrame(() => {
-          if (location.hash !== url.hash) return;
-          window.scrollTo({top:y,behavior:'instant'});
-          link.focus({preventScroll:true});
+          if ((location.hash || '#home') !== page || !link.isConnected) return;
+          if(page !== '#home') window.scrollTo({top:y,behavior:'instant'});
+          const r = link.getBoundingClientRect();
+          if(page !== '#home' || (r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight))
+            link.focus({preventScroll:true});
         });
       }
       opener = null;

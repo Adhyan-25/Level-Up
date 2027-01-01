@@ -79,13 +79,16 @@ async function browserPage(b,{width=1280,reducedMotion='no-preference',gate,abor
   return {p,c};
 }
 async function landing(p,name){
+  await p.locator('#home-scores').waitFor();
+  assert.deepEqual(await p.locator('#home-scores strong').allTextContents(),['Just prompt','With Coach']);
+  await p.locator('.lab-switch').click();
   const labels=await p.locator('#home .lab-result').allTextContents();
   const links=await p.locator('#home .lab-screen-link').evaluateAll(nodes=>nodes.map(n=>[n.getAttribute('href'),n.getAttribute('aria-label')]));
   const kicker=await p.locator('#home .lab-kicker span').first().textContent();
   check(name+' monitor labels',()=>assert.deepEqual(labels.map(s=>s.trim()),['Just Prompt','Optimized']));
   check(name+' monitor destinations',()=>assert.deepEqual(links.map(x=>x[0]),['forma/plain/index.html','forma/everything/index.html']));
   check(name+' accessible monitor names',()=>assert.deepEqual(links.map(x=>x[1]),['Open Just Prompt store','Open Optimized store']));
-  check(name+' same-brief heading',()=>assert.equal(kicker.trim().toLowerCase(),'same prompt, two builds'));
+  check(name+' different workflows label',()=>assert.equal(kicker.trim().toLowerCase(),'different workflows'));
   const prior=await p.locator('#home-lab-status,#home .method-note,#home-preview-motion').count();
   check(name+' old instructional controls removed',()=>assert.equal(prior,0));
   const wordCounts=await p.locator('#studies .landing-card p').evaluateAll(nodes=>nodes.map(n=>n.textContent.trim().split(/\s+/).length));
@@ -137,6 +140,7 @@ function deferred(){let resolve;const promise=new Promise(r=>resolve=r);return {
       try{
         await ready(p);
         let timeout;try{await Promise.race([seen.promise,new Promise((_,rej)=>{timeout=setTimeout(()=>rej(Error('Preview request was not intercepted')),7000)})])}finally{clearTimeout(timeout)}
+        await p.locator('.lab-switch').click();
         const screen=p.locator('#home .lab-screen').first();
         const img=screen.locator('.store-preview');
         assert.equal(await img.evaluate(i=>i.complete),false,'held actual image unexpectedly completed');
@@ -153,6 +157,7 @@ function deferred(){let resolve;const promise=new Promise(r=>resolve=r);return {
       const {p,c}=await browserPage(b,{abort:true});
       try{
         await ready(p);
+        await p.locator('.lab-switch').click();
         const screen=p.locator('#home .lab-screen').first();
         await p.waitForFunction(()=>{const i=document.querySelector('#home .store-preview');return i?.complete&&!i.naturalWidth});
         const waiting=await screen.locator('.lab-wait').isVisible();

@@ -6,10 +6,11 @@
       <p>See what changes with skills and <button type="button" data-home-coach>Coach</button>.</p>
       <div class="starts"><a class="play" href="#results">See results</a><a href="#studies">All tests</a></div>
     </div>
-    <div class="lab-art" role="group" aria-label="FORMA C1 camera store comparison">
-      <div class="lab-kicker"><span>Same prompt, two builds</span></div>
+    <div class="lab-art" role="group" aria-label="Side-by-side comparisons">
+      <div class="lab-kicker"><span>Email opt-out fix</span><button type="button" class="lab-switch" aria-controls="home-scores home-stores">Earlier camera demo ↔</button></div>
       <div class="lab-bezel">
-        <div class="lab-display">
+        <div class="lab-scoreboard" id="home-scores" aria-label="One of three paired rounds completed">{{HOME_SCORES}}</div>
+        <div class="lab-display" id="home-stores" hidden>
           <div class="lab-screen">
             <span class="lab-wait">Opening recorded preview</span>
             <img class="store-preview" src="forma/plain.webp" width="700" height="1220" alt="Prompt alone camera store preview">
@@ -23,7 +24,10 @@
         </div>
       </div>
       <div class="lab-stand" aria-hidden="true"></div>
-      <div class="lab-caption">
+      <div class="lab-caption lab-report">
+        <span>1 of 3 pairs completed</span><a href="research/coach-home.html">Run details →</a>
+      </div>
+      <div class="lab-caption lab-stores" hidden>
         <a class="lab-screen-link" href="forma/plain/index.html" aria-label="Open Just Prompt store"><span class="lab-result">Just Prompt</span></a>
         <a class="lab-compare" href="forma/index.html">Full comparison</a>
         <a class="lab-screen-link lab-with-guidance" href="forma/everything/index.html" aria-label="Open Optimized store"><span class="lab-result">Optimized</span></a>

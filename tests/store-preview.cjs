@@ -12,6 +12,7 @@ const url=process.argv[2]||require('node:url').pathToFileURL(require('node:path'
       page.setDefaultTimeout(8000);
       await page.goto(url);
       await page.waitForSelector('#initial-loader',{state:'hidden'});
+      await page.locator('.lab-switch').click();
       const wipe=page.getByRole('slider',{name:'Wipe between Just Prompt and Optimized'});
       const box=await wipe.boundingBox();
       const seam=()=>page.evaluate(()=>{
@@ -42,7 +43,7 @@ const url=process.argv[2]||require('node:url').pathToFileURL(require('node:path'
       s=await seam();assert.deepEqual([s.left,s.right],[0,1]);
       assert.equal(await wipe.evaluate(el=>getComputedStyle(el).touchAction),'pan-y','vertical swipes keep scrolling the page');
       assert.equal(await page.locator('#home .store-preview').evaluateAll(n=>n.flatMap(i=>i.getAnimations()).length),0,'previews hold still');
-      const links=page.locator('#home .lab-caption a');
+      const links=page.locator('#home .lab-stores a');
       assert.equal(await links.count(),3);
       console.log(width,'wipe works by keyboard and '+(touch?'touch':'mouse')+', labels match sides');
       await page.close();

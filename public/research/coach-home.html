@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Just prompt vs installed Coach · Level Up</title>
+<link rel="stylesheet" href="../report.css">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1060px;padding:24px 5% 64px;font:16px/1.55 system-ui;color:var(--ink)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid;padding-bottom:14px}
+h1{margin:38px 0 14px}h2{margin:32px 0 12px}p{max-width:75ch}
+.lead{font-size:clamp(19px,2.5vw,24px);line-height:1.4}
+blockquote{margin:12px 0;padding:10px 14px;background:var(--box);border-left:4px solid var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:20px}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:clamp(12px,2.5vw,16px);font-variant-numeric:tabular-nums}
+caption{font:700 18px/1.3 Space,system-ui;background:var(--ink);color:var(--paper);text-align:left;padding:10px}
+th,td{text-align:right;padding:8px 3px;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+tr>:first-child{text-align:left;width:23%}tbody th{font-weight:600}tbody tr:first-child{background:var(--box)}
+tbody th span{display:block;font-weight:400;font-size:.88em}
+details{border-block:1px solid var(--rule);margin:24px 0}
+summary{cursor:pointer;padding:12px 0}
+li+li{margin-top:8px}ul{padding-left:20px}
+a{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<nav><a href="../index.html#home">← Level Up</a><span>1 Jan 2027</span></nav>
+<main>
+<h1>Just prompt vs installed Coach</h1>
+<p class="lead"><strong>Both passed 15/15.</strong> One matched pair completed; Coach took longer and used more tokens in that pair.</p>
+<p>Requested GPT-6.3 Astra · High in Codex CLI. Three paired rounds were scheduled. Both round-two attempts stopped for workspace credits; round three was not launched. No retries.</p>
+<h2>The task</h2>
+<p>Fix notification preferences while two versions of the app run together. Both setups received exactly this prompt:</p>
+<blockquote>someone who turned off marketing emails still got one this week. fix pls</blockquote>
+<h2 id="totals">All six assignments</h2>
+<p>Score and usage shown only for completed work. Credit-stop times measure how long the failed CLI attempt lasted, not successful runtime. Dash means unavailable, not zero.</p>
+<div class="grid">
+<table><caption>Just prompt</caption>
+<thead><tr><th scope="col">Round</th><th scope="col">Checks</th><th scope="col">Time</th><th scope="col">Total</th><th scope="col">Uncached</th></tr></thead><tbody>
+<tr data-status="completed"><th scope="row">1<span>Completed</span></th><td>15/15</td><td>188.7 s</td><td>322,238</td><td>22,770</td></tr>
+<tr data-status="credit-stop"><th scope="row">2<span>Credit stop</span></th><td>—</td><td>10.0 s</td><td>—</td><td>—</td></tr>
+<tr data-status="not-started"><th scope="row">3<span>Not started</span></th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table>
+<table><caption>With Coach</caption>
+<thead><tr><th scope="col">Round</th><th scope="col">Checks</th><th scope="col">Time</th><th scope="col">Total</th><th scope="col">Uncached</th></tr></thead><tbody>
+<tr data-status="completed"><th scope="row">1<span>Completed</span></th><td>15/15</td><td>287.2 s</td><td>539,199</td><td>39,262</td></tr>
+<tr data-status="credit-stop"><th scope="row">2<span>Credit stop</span></th><td>—</td><td>14.1 s</td><td>—</td><td>—</td></tr>
+<tr data-status="not-started"><th scope="row">3<span>Not started</span></th><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</tbody></table>
+
+</div>
+<p>In round one, Coach used 216,961 more total tokens and 16,492 more uncached tokens, with a 98.484-second longer CLI duration. Both saved fixes passed all checks.</p>
+<p>The full installed guide reached the Coach session before its first recorded edit. It also reached the second Coach attempt, but that attempt made no edit and received no score. The completed Coach run also created HANDOFF.md and updated AGENTS.md without an explicit request for notes; plain did neither. No compaction or cross-session recovery was measured. This single completed pair cannot establish a general performance effect.</p>
+<p><a href="coach-home.json" download>Download all six assignment records (JSON)</a> · <a href="coach-home-skill.md" download>Download the exact tested Coach revision</a></p>
+<details>
+<summary>Method, checks and limits</summary>
+<ul>
+<li>Fresh copies of the same task, same requested model and effort, 600 seconds per attempt. Plain prompt vs installed Coach with its project rule and SessionStart hook configuration; this is not a skill-only intervention. The actual served model identity was not independently established.</li>
+<li>The frozen 15-check grader scored the starter 8/15 and the reference 15/15. A prior Duet migration trial had already exposed an old-worker opt-out failure, so this task was not a blind discovery. Independently replayed the starter, reference and both scored saved submissions: 60/60 verdicts matched.</li>
+<li>Total tokens = input + output. Uncached tokens = input − cached input + output. Provider cost and quota use are unknown. CLI duration includes startup, excludes installation and grading; paired attempts overlap.</li>
+<li>The JSON includes named checks, measured values, guide delivery, protocol and checker hashes, and available receipt hashes. Raw private event streams and task files are not included, so this is not a public replay archive.</li>
+<li>The <a href="../forma/index.html">earlier camera demo</a> used different workflows, extra tools and later edits; it was not an isolated test of this edition of Coach.</li>
+</ul>
+</details>
+<p><a href="coach-trials.html">Earlier Coach trials →</a></p>
+</main>
+</body>
+</html>

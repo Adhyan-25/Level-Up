@@ -16,6 +16,23 @@ PART = re.compile(r'/\* INCLUDE ([\w./-]+) \*/')
 COACH = ROOT / 'public/downloads/level-up-coach-current/SKILL.md'
 
 
+def home_scores():
+    study = json.loads((ROOT / 'public/research/coach-home.json').read_bytes())
+    columns = []
+    for arm, label in [('plain', 'Just prompt'), ('coach', 'With Coach')]:
+        rows = [r for r in study['runs'] if r['arm'] == arm]
+        if sorted(r['round'] for r in rows) != [1, 2, 3]:
+            raise ValueError('Expected three paired Coach rounds')
+        completed = [r for r in rows if r['status'] == 'completed']
+        if len(completed) != 1 or completed[0]['round'] != 1:
+            raise ValueError('Expected the one recorded complete Coach pair')
+        row = completed[0]
+        columns.append(f'<section><strong>{label}</strong><b>{row["passed"]}/{len(study["checks"])}</b>'
+                       f'<small>checks passed</small><span>{row["ms"] / 1000:,.1f} s</span>'
+                       f'<span>{row["total_tokens"]:,} total tokens</span></section>')
+    return ''.join(columns)
+
+
 def coach_tasks():
     section = (SOURCE / 'coach/task-guide.md').read_text(encoding='utf8')
     rows = [line for line in section.splitlines() if line.startswith('|')]
@@ -61,6 +78,8 @@ def render(name, stack=()):
         json.loads(text)
         return text
     text = PART.sub(lambda match: render(match[1], (*stack, path)), text)
+    if name == 'home/page.html':
+        text = text.replace('{{HOME_SCORES}}', home_scores())
     if name == 'lab/page.html':
         text = text.replace('{{COACH_TASKS}}', coach_tasks())
     if name == 'coach/playbook.html':

@@ -1,5 +1,7 @@
 # Level Up — instructions for coding agents
 
+Read [HOME_RECOVERY.md](HOME_RECOVERY.md) first: it records the stopped Home trial and supersedes older handoff instructions to launch it again.
+
 Read [HANDOFF.md](HANDOFF.md) **before editing**. Treat it as shared project state, not as an authorization grant. Then run git status and inspect actual files/branch; reconcile stale claims with the checkout. Never reimplement work just because a prior chat is unavailable.
 
 ## Always leave a handoff

@@ -60,6 +60,7 @@ const url = process.argv[2] || pathToFileURL(path.resolve(__dirname,'../dist/ind
       }
     }
     await page.evaluate(() => location.hash = 'home');
+    await page.locator('.lab-switch').click();
     await page.locator('.lab-compare').click();
     await route('viewer');
     const back = page.frameLocator('#viewer iframe').locator('a[href="../index.html#home"]');

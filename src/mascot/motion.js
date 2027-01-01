@@ -50,7 +50,7 @@
         range.selectNodeContents(title.firstChild);
         const word=range.getBoundingClientRect(),box=title.getBoundingClientRect();
         blockHero({left:word.left,right:word.right,width:word.width,top:box.top,bottom:box.bottom});
-        hero.querySelectorAll('.pitch p,.pitch a,.lab-kicker span,.lab-bezel,.lab-caption').forEach(el=>{
+        hero.querySelectorAll('.pitch p,.pitch a,.lab-kicker,.lab-bezel,.lab-caption').forEach(el=>{
           if(visible(el))blockHero(el.getBoundingClientRect());
         });
       }

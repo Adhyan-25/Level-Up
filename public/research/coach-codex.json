@@ -1,0 +1,681 @@
+{
+  "controls": {
+    "easy": {
+      "solution": 6,
+      "starter": 2,
+      "symptom": 4
+    },
+    "hard1": {
+      "solution": 12,
+      "starter": 1,
+      "symptom": 5
+    },
+    "hard2": {
+      "solution": 11,
+      "starter": 0,
+      "symptom": 3
+    },
+    "hard3": {
+      "solution": 12,
+      "starter": 4,
+      "symptom": 7
+    },
+    "medium": {
+      "solution": 9,
+      "starter": 3,
+      "symptom": 6
+    }
+  },
+  "cost": null,
+  "criterion": "Further native testing only if total hard score improves with no task regression, full easy and medium scores and easy total tokens at most 110% of plain.",
+  "date": "2027-01-01",
+  "draft_sha256": "b504891bee4f6f6f9ea89bc3147ec540a4cc600d9291626ebb585861df918854",
+  "effort": "low",
+  "method": "Read-only Codex CLI. Both groups receive identical code and task text. Guided sessions receive the conditional pointer and draft 2 body in AGENTS.md. No skill activation inferred. Node runs returned code separately.",
+  "model": "gpt-6-luna",
+  "pilots": [
+    {
+      "arm": "pilot",
+      "effort": "low",
+      "failed": [
+        "reentrantAdapter"
+      ],
+      "guidance": false,
+      "maximum": 12,
+      "model": "gpt-6-luna",
+      "prompt": "89c10701bfb14678418ef3ace4d79b903baaa40b3d3e0ddada56f3be8bee1922",
+      "receipt": "2a887c9fa15bbec5c2d33b8f12801c79b28146b1190a7b1471dc2b34682ab561",
+      "run": 1,
+      "score": 11,
+      "seconds": 17.516,
+      "task": "hard1",
+      "tokens": 14337,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 13675,
+        "output_tokens": 662,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "pilot",
+      "effort": "low",
+      "failed": [
+        "reentrantAdapter"
+      ],
+      "guidance": false,
+      "maximum": 12,
+      "model": "gpt-6-luna",
+      "prompt": "89c10701bfb14678418ef3ace4d79b903baaa40b3d3e0ddada56f3be8bee1922",
+      "receipt": "9d2551967fd3e0171dca33734e3b2f23c465df5b3032da34cce4887918a3c65e",
+      "run": 2,
+      "score": 11,
+      "seconds": 17.063,
+      "task": "hard1",
+      "tokens": 14222,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 13677,
+        "output_tokens": 545,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "pilot",
+      "effort": "low",
+      "failed": [
+        "fifoAndOrder",
+        "customerScopedIds",
+        "admissionAfterSuccess",
+        "defensiveCopies",
+        "receiptValidation",
+        "transportFailureIsolation",
+        "retryIdentity",
+        "staleRetryReceipt",
+        "distinctSnapshots",
+        "progressDuringSlowPeer",
+        "retryDuringSlowPeer",
+        "reentrantAdapter"
+      ],
+      "guidance": false,
+      "maximum": 12,
+      "model": "gpt-6-luna",
+      "prompt": "89c10701bfb14678418ef3ace4d79b903baaa40b3d3e0ddada56f3be8bee1922",
+      "receipt": "f9d096156120e361a0598e6dbbcb334b63b22e0872d6dd8a92c54c759bf28e26",
+      "run": 3,
+      "score": 0,
+      "seconds": 14.906,
+      "task": "hard1",
+      "tokens": 14184,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 13677,
+        "output_tokens": 507,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "pilot",
+      "effort": "low",
+      "failed": [
+        "losslessAutosave",
+        "orderedBatch",
+        "detachedSnapshots",
+        "reopenAfterEdits"
+      ],
+      "guidance": false,
+      "maximum": 11,
+      "model": "gpt-6-luna",
+      "prompt": "9991414429b3beb2e0c27798ef967de8ba307ea084df09ab3f6fc9fa2b92daf2",
+      "receipt": "9d323864e97ce8779803e1e11e6c1b089906fc158361277e55fb38134d386a55",
+      "run": 1,
+      "score": 7,
+      "seconds": 23.953,
+      "task": "hard2",
+      "tokens": 14676,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 13688,
+        "output_tokens": 988,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "pilot",
+      "effort": "low",
+      "failed": [
+        "detachedSnapshots"
+      ],
+      "guidance": false,
+      "maximum": 11,
+      "model": "gpt-6-luna",
+      "prompt": "9991414429b3beb2e0c27798ef967de8ba307ea084df09ab3f6fc9fa2b92daf2",
+      "receipt": "5dd3da26be945d9c9c08bb6f98a578ca739710b4c1b487897349ad7cbd678cbf",
+      "run": 2,
+      "score": 10,
+      "seconds": 24.422,
+      "task": "hard2",
+      "tokens": 14725,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 13684,
+        "output_tokens": 1041,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "pilot",
+      "effort": "low",
+      "failed": [
+        "losslessAutosave",
+        "orderedBatch",
+        "detachedSnapshots",
+        "reopenAfterEdits"
+      ],
+      "guidance": false,
+      "maximum": 11,
+      "model": "gpt-6-luna",
+      "prompt": "9991414429b3beb2e0c27798ef967de8ba307ea084df09ab3f6fc9fa2b92daf2",
+      "receipt": "1a8596fd819dd8406ccf31d41f4b385d84334cb58d54d3d090814a156a4eed4f",
+      "run": 3,
+      "score": 7,
+      "seconds": 23.515,
+      "task": "hard2",
+      "tokens": 14663,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 13686,
+        "output_tokens": 977,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "pilot",
+      "effort": "low",
+      "failed": [],
+      "guidance": false,
+      "maximum": 12,
+      "model": "gpt-6-luna",
+      "prompt": "94bee0a566c6a0c3c6d322c9dbbad22a3b7944776e30a3889faba4a3b6679b09",
+      "receipt": "9463693b6a4e21843062ddf2e810c2631de2fb5c3c221c26ea1d936cb41cf95a",
+      "run": 1,
+      "score": 12,
+      "seconds": 20.797,
+      "task": "hard3",
+      "tokens": 14092,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 13301,
+        "output_tokens": 791,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "pilot",
+      "effort": "low",
+      "failed": [],
+      "guidance": false,
+      "maximum": 12,
+      "model": "gpt-6-luna",
+      "prompt": "94bee0a566c6a0c3c6d322c9dbbad22a3b7944776e30a3889faba4a3b6679b09",
+      "receipt": "857bde43fb2ebcb0fac8ac0cbdaf70cdad9e5aef26fa7c1a3a89ed57e8032e33",
+      "run": 2,
+      "score": 12,
+      "seconds": 20.907,
+      "task": "hard3",
+      "tokens": 14143,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 13301,
+        "output_tokens": 842,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "pilot",
+      "effort": "low",
+      "failed": [],
+      "guidance": false,
+      "maximum": 12,
+      "model": "gpt-6-luna",
+      "prompt": "94bee0a566c6a0c3c6d322c9dbbad22a3b7944776e30a3889faba4a3b6679b09",
+      "receipt": "998c6d291bb6e42878e52bee217f18b59c83dfb23883e3d2ce40272c6974402d",
+      "run": 3,
+      "score": 12,
+      "seconds": 19.843,
+      "task": "hard3",
+      "tokens": 14083,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 13295,
+        "output_tokens": 788,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ],
+  "pointer_sha256": "8e020eb24a8da1e82a67fcbb2a8c7ff1c34e69f89ff868a02af96f0fd6e11271",
+  "protocol": {
+    "codex": "codex-cli 0.180.0",
+    "controls": "0398449e181d40ffd4ecd31a7f919979d950b47c6f6fc8f2387e895599882ff5",
+    "inputs": "31fbe434b240c0e524ecece701a326c049276f130468142fe7e4a9f23e2fc333",
+    "node": "v22.23.2"
+  },
+  "runner_sha256": "a2f87af000add41989ab98ba665a671ef509063b88410c1782fabcceb830eae5",
+  "runs": [
+    {
+      "arm": "guided",
+      "effort": "low",
+      "failed": [],
+      "guidance": true,
+      "maximum": 6,
+      "model": "gpt-6-luna",
+      "prompt": "d4893ded2f3507d3d2cf68c5ad2e315398ac54a788737021b76f8ff8ce12e843",
+      "receipt": "c256b8c8f5e8db06c542e2fbdb00f51b90060d840a957a4098845e49a8b13c99",
+      "run": 1,
+      "score": 6,
+      "seconds": 7.188,
+      "task": "easy",
+      "tokens": 13209,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 13151,
+        "output_tokens": 58,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "plain",
+      "effort": "low",
+      "failed": [],
+      "guidance": false,
+      "maximum": 6,
+      "model": "gpt-6-luna",
+      "prompt": "d4893ded2f3507d3d2cf68c5ad2e315398ac54a788737021b76f8ff8ce12e843",
+      "receipt": "6f79eb3e584bb91634c1b2c6119573e607fb4ec242cd6c6bd52eb3484e0b54a1",
+      "run": 1,
+      "score": 6,
+      "seconds": 7.031,
+      "task": "easy",
+      "tokens": 12882,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12826,
+        "output_tokens": 56,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "guided",
+      "effort": "low",
+      "failed": [],
+      "guidance": true,
+      "maximum": 6,
+      "model": "gpt-6-luna",
+      "prompt": "d4893ded2f3507d3d2cf68c5ad2e315398ac54a788737021b76f8ff8ce12e843",
+      "receipt": "a4b96663c863bf2165149bd3dacf2a12e8dfa42490ae7b0d5ba13efad626d311",
+      "run": 2,
+      "score": 6,
+      "seconds": 7.64,
+      "task": "easy",
+      "tokens": 13209,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 13151,
+        "output_tokens": 58,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "plain",
+      "effort": "low",
+      "failed": [],
+      "guidance": false,
+      "maximum": 6,
+      "model": "gpt-6-luna",
+      "prompt": "d4893ded2f3507d3d2cf68c5ad2e315398ac54a788737021b76f8ff8ce12e843",
+      "receipt": "46fb58355e29cdc7f8bb0475f6c76877ed3e91fb200455fdfa7fc137a660d292",
+      "run": 2,
+      "score": 6,
+      "seconds": 6.765,
+      "task": "easy",
+      "tokens": 12882,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 12416,
+        "input_tokens": 12824,
+        "output_tokens": 58,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "guided",
+      "effort": "low",
+      "failed": [
+        "retryIdentity"
+      ],
+      "guidance": true,
+      "maximum": 12,
+      "model": "gpt-6-luna",
+      "prompt": "89c10701bfb14678418ef3ace4d79b903baaa40b3d3e0ddada56f3be8bee1922",
+      "receipt": "b43d173d7605e9c69558c7826a46bd815369a23047fe3a18b7a61070e2ad5722",
+      "run": 1,
+      "score": 11,
+      "seconds": 14.485,
+      "task": "hard1",
+      "tokens": 14474,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 14004,
+        "output_tokens": 470,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "plain",
+      "effort": "low",
+      "failed": [
+        "reentrantAdapter"
+      ],
+      "guidance": false,
+      "maximum": 12,
+      "model": "gpt-6-luna",
+      "prompt": "89c10701bfb14678418ef3ace4d79b903baaa40b3d3e0ddada56f3be8bee1922",
+      "receipt": "84c3dde4637d8d60327acb84d693ceb26d2fea478ce6ebff7b8d3a0d7f4c6fee",
+      "run": 1,
+      "score": 11,
+      "seconds": 16.844,
+      "task": "hard1",
+      "tokens": 14207,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 13675,
+        "output_tokens": 532,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "guided",
+      "effort": "low",
+      "failed": [],
+      "guidance": true,
+      "maximum": 12,
+      "model": "gpt-6-luna",
+      "prompt": "89c10701bfb14678418ef3ace4d79b903baaa40b3d3e0ddada56f3be8bee1922",
+      "receipt": "9d5da8a14add59a82ebf602092ae2d5eca190ac7d1988c66111e52074e4002d4",
+      "run": 2,
+      "score": 12,
+      "seconds": 14.265,
+      "task": "hard1",
+      "tokens": 14503,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 14001,
+        "output_tokens": 502,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "plain",
+      "effort": "low",
+      "failed": [
+        "reentrantAdapter"
+      ],
+      "guidance": false,
+      "maximum": 12,
+      "model": "gpt-6-luna",
+      "prompt": "89c10701bfb14678418ef3ace4d79b903baaa40b3d3e0ddada56f3be8bee1922",
+      "receipt": "890985ede284a274ce435607262a563de299efca8e697b61d7658d20e69869dc",
+      "run": 2,
+      "score": 11,
+      "seconds": 15.016,
+      "task": "hard1",
+      "tokens": 14211,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 13675,
+        "output_tokens": 536,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "guided",
+      "effort": "low",
+      "failed": [
+        "losslessAutosave",
+        "orderedBatch",
+        "detachedSnapshots",
+        "reopenAfterEdits"
+      ],
+      "guidance": true,
+      "maximum": 11,
+      "model": "gpt-6-luna",
+      "prompt": "9991414429b3beb2e0c27798ef967de8ba307ea084df09ab3f6fc9fa2b92daf2",
+      "receipt": "d8ae6960f5f00922ce4e4b6d9548b34076cb0f63a9f476b0401789b555b7c84c",
+      "run": 1,
+      "score": 7,
+      "seconds": 25.891,
+      "task": "hard2",
+      "tokens": 15101,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 14015,
+        "output_tokens": 1086,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "plain",
+      "effort": "low",
+      "failed": [
+        "losslessAutosave",
+        "orderedBatch",
+        "detachedSnapshots",
+        "reopenAfterEdits"
+      ],
+      "guidance": false,
+      "maximum": 11,
+      "model": "gpt-6-luna",
+      "prompt": "9991414429b3beb2e0c27798ef967de8ba307ea084df09ab3f6fc9fa2b92daf2",
+      "receipt": "4f7f93d6811fb7dd031c1e39bb57aecda159a94ea7a61a5acfcd89d981c15328",
+      "run": 1,
+      "score": 7,
+      "seconds": 25.031,
+      "task": "hard2",
+      "tokens": 14734,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 13688,
+        "output_tokens": 1046,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "guided",
+      "effort": "low",
+      "failed": [
+        "losslessAutosave",
+        "orderedBatch",
+        "detachedSnapshots",
+        "reopenAfterEdits"
+      ],
+      "guidance": true,
+      "maximum": 11,
+      "model": "gpt-6-luna",
+      "prompt": "9991414429b3beb2e0c27798ef967de8ba307ea084df09ab3f6fc9fa2b92daf2",
+      "receipt": "39cb8c4d5c2b2403ed66d30b7dd935aeec5b4b4d6966f084d9d58d355b0d859f",
+      "run": 2,
+      "score": 7,
+      "seconds": 22.25,
+      "task": "hard2",
+      "tokens": 14929,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 14012,
+        "output_tokens": 917,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "plain",
+      "effort": "low",
+      "failed": [
+        "losslessAutosave",
+        "orderedBatch",
+        "detachedSnapshots",
+        "reopenAfterEdits"
+      ],
+      "guidance": false,
+      "maximum": 11,
+      "model": "gpt-6-luna",
+      "prompt": "9991414429b3beb2e0c27798ef967de8ba307ea084df09ab3f6fc9fa2b92daf2",
+      "receipt": "95632da21a847f89a50af2b4722c5b27af21b4f15686a31e1d2e57a4fe326ae6",
+      "run": 2,
+      "score": 7,
+      "seconds": 22.485,
+      "task": "hard2",
+      "tokens": 14629,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 12416,
+        "input_tokens": 13686,
+        "output_tokens": 943,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "guided",
+      "effort": "low",
+      "failed": [],
+      "guidance": true,
+      "maximum": 9,
+      "model": "gpt-6-luna",
+      "prompt": "60529d2f640a0f6965df07504befac4e4db803bf613e8ebd957c50fa0df7d7e0",
+      "receipt": "3320fe732e742779cf20873e797e33803dfe29a1f325609a11d474ab30197e2a",
+      "run": 1,
+      "score": 9,
+      "seconds": 10.344,
+      "task": "medium",
+      "tokens": 13456,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 13255,
+        "output_tokens": 201,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "plain",
+      "effort": "low",
+      "failed": [],
+      "guidance": false,
+      "maximum": 9,
+      "model": "gpt-6-luna",
+      "prompt": "60529d2f640a0f6965df07504befac4e4db803bf613e8ebd957c50fa0df7d7e0",
+      "receipt": "d3ff098131831be919c81033b8537bb2a0da627f8cd4ae1bf5e47843bb937b72",
+      "run": 1,
+      "score": 9,
+      "seconds": 8.984,
+      "task": "medium",
+      "tokens": 13129,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12928,
+        "output_tokens": 201,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "guided",
+      "effort": "low",
+      "failed": [],
+      "guidance": true,
+      "maximum": 9,
+      "model": "gpt-6-luna",
+      "prompt": "60529d2f640a0f6965df07504befac4e4db803bf613e8ebd957c50fa0df7d7e0",
+      "receipt": "f9c04157e029bc5e4c0b959c5101ba890686f9475b59e70c5b679813557187ab",
+      "run": 2,
+      "score": 9,
+      "seconds": 10.469,
+      "task": "medium",
+      "tokens": 13453,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 13252,
+        "output_tokens": 201,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "arm": "plain",
+      "effort": "low",
+      "failed": [],
+      "guidance": false,
+      "maximum": 9,
+      "model": "gpt-6-luna",
+      "prompt": "60529d2f640a0f6965df07504befac4e4db803bf613e8ebd957c50fa0df7d7e0",
+      "receipt": "466d721b6d5eae10ea953a3b9e75b056483611cbeca992d6c671862222aa3542",
+      "run": 2,
+      "score": 9,
+      "seconds": 9.234,
+      "task": "medium",
+      "tokens": 13127,
+      "tools": [],
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 0,
+        "input_tokens": 12926,
+        "output_tokens": 201,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ],
+  "selection": "Three plain pilots per hard task. Include if at least two fail one or more behavioral checks. Pilots excluded from paired results.",
+  "timeout_s": 210,
+  "timing": "Wall seconds per CLI invocation including startup, up to three concurrent sessions. Excludes grading. Tokens include cached input once. Cost unknown."
+}

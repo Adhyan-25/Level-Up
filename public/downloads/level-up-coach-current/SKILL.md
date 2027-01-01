@@ -31,13 +31,14 @@ Prefer the simpler option on a tie. Distinguish measured evidence for a similar 
 - Keep a single owner for a contained task. In one HoldLedger trial, solo and team both scored 25/25 and the team took about 37 seconds longer. Split only independent work that warrants the extra compute. Choose effort by ambiguity, risk and the verification needed.
 - For an unclear brief, restate the result in your own words and name a counterexample. For review, verify a reported defect against a concrete witness. Pstack sharpening and Gstack review tied their respective baselines. Use the relevant practice when needed and keep full stacks optional.
 - For a release, verify the intended alias, commit and actual served file. Report any difference between the tested build and production.
-- Admit a new default only for a matching task after a calibrated comparison shows an improvement on the intended measure. Preserve negative results and record costs, activation mode, source version and limits. Recheck after changes.
+- Adopt a new default only after repeated calibrated comparisons on matching tasks improve the intended measure. Preserve negative results and record costs, activation mode, source version and limits. Recheck after changes.
 
 ## Follow published guidance
 These come from the linked sources, not from Level Up trials.
 - Start with a plain prompt and a fresh session. Add only what the agent cannot see in the files, plus a check that passes or fails ([Anthropic](https://code.claude.com/docs/en/best-practices.md)).
 - Do not pad prompts with "think step by step" or "be thorough". In Claude Code, raise effort when missed cases are costly, and ask for an ambitious result when the user wants the full version ([Anthropic](https://code.claude.com/docs/en/best-practices.md)).
-- Use subagents for independent parts, long output or a fresh review. They cost more tokens and do not give a smarter answer ([Anthropic](https://code.claude.com/docs/en/best-practices.md)). Research splits well. Most coding splits less well ([Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system)).
+- For coding, reproduce the failure or probe a reference first. Check the observable result. More [agent-written test files](https://arxiv.org/abs/2602.07900v3) alone did not reliably resolve more issues.
+- Start solo for tightly coupled edits. Use subagents for independent work, planning or fresh review. Share progress, test failures and file ownership with one integrator. [Coordinated pairs](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.18) resolved more Python issues but cost more per fix. [Overlapping edits](https://arxiv.org/abs/2601.13295v2) can hurt. Measure time, spend and verified outcomes separately. [Research](https://www.anthropic.com/engineering/multi-agent-research-system) can split differently.
 - Keep AGENTS.md and CLAUDE.md short. Context files did not generally improve success and added over 20% to cost in [one study](https://arxiv.org/abs/2602.11988).
 - Give a must-use skill an explicit line in that file. Without one, a documentation skill went unused in 56% of cases ([Vercel](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals)).
 - Prefer a focused skill to a large bundle ([SkillsBench](https://arxiv.org/abs/2602.12670)).

@@ -37,6 +37,8 @@ Keep Codex Coach trials distinct from Claude Code, Duet and the historical nativ
 Maintain the task, skill, MCP and rule table in `src/coach/task-guide.md`. The site renders it at build time. Keep any copy in the current Coach download in sync. Distinguish recommendations from observed use and measured results. Preserve local alternatives and scope each connection to the requested task. A Coach change needs the file checksum updated in `src/home/page.html` and `tests/coach-installer.ps1`. Review the Codex and Claude Code commands, update both command digests in the same test and run it in Windows PowerShell 5.1.
 
 ## Engineering practice
+
+- For agentic coding, reproduce the symptom or probe the reference before expanding the patch. For a team, share the current edits, failing checks and remaining work. Keep coupled changes with one writer. Verify the integrated result and compare cost per successful outcome separately from elapsed time. See [coding studies](RESEARCH_FINDINGS.md#agentic-coding-and-agent-teams).
 - Keep the main action clear, match Home typography and spacing, and place optional detail behind accessible disclosures. Preserve native touch and wheel movement at every viewport.
 - After any style change run `tests/redesign-access.cjs`. For Home, exercise sustained wheel input, edge positions and nested scrolling with `tests/home-edges.cjs`.
 - For large catalogs start with `python tools/skill-lookup.py QUERY`, then use `--source STACK --show` with the exact name. Inspect permissions and the current provider schema before invoking anything. A filesystem marked read-only does not make a remote action safe.

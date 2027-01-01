@@ -21,6 +21,36 @@ Level Up compares coding-agent techniques under matched tasks, then uses the evi
 
 These measurements were obtained in different studies with different protocols. They should not be pooled or used as a cross-study leaderboard. A full-score tie is reported rather than turned into an invented ranking. Unless shown, token, time and cost figures are unknown; elapsed orchestration time, file bytes and test counts are not substitutes.
 
+## Codex Coach draft 2
+
+[Results](public/research/coach-codex.html) and [per-run records](public/research/coach-codex.json) for 1 January 2027. This is a separate supplied-guidance experiment. Keep it outside the native Codex, Claude Code and Duet counts.
+
+Codex CLI 0.180.0 reported GPT-6 Luna at low effort. A preliminary Windows file-access check failed, so the experiment used identical inline project files and structured JSON replacements. No tools ran in the scored sessions. Only the guided arm received the draft 2 body and conditional pointer via project AGENTS.md. The full guidance was present even on easy tasks. This design measures supplied text, leaving selective skill loading and interactive debugging untested.
+
+Three Codex subagents each prepared one hard case and its grader. Before generation we verified that five starters and five symptom-only patches failed and all five reference solutions passed. For each hard task, two of three plain pilots had to miss a behavioral check. Retry pilots scored 11, 11 and 0 of 12. A Set lookup error caused the zero. Saved projects scored 7, 10 and 7 of 11. Offline sync scored 12 of 12 three times, so it dropped out. These nine pilots never enter paired totals.
+
+Two new pairs per task reversed order. All 25 CLI records were checked for independent thread IDs, identical per-task prompts, actual instruction context, model, effort, token counters, outputs and hashes. Regrading in Node 22 reproduced every score. Each session had a 210-second cap. Times below sum elapsed CLI seconds including startup, excluding grading. Up to three ran concurrently. Input includes cached tokens once. Price and subscription consumption are unknown.
+
+| Task | Plain checks | Guided checks | Plain / guided tokens | Plain / guided seconds |
+| --- | ---: | ---: | ---: | ---: |
+| Easy inbox | 12/12 | 12/12 | 25,764 / 26,418 | 13.796 / 14.828 |
+| Medium catalog | 18/18 | 18/18 | 26,256 / 26,909 | 18.218 / 20.813 |
+| Hard retries | 22/24 | 23/24 | 28,418 / 28,977 | 31.860 / 28.750 |
+| Hard saved projects | 14/22 | 14/22 | 29,363 / 30,030 | 47.516 / 48.141 |
+| All scored runs | 66/76 | 67/76 | 109,801 / 112,334 | 111.390 / 112.532 |
+
+The threshold for further native testing was met. Hard checks rose from 36/46 to 37/46 without a lower task total. Easy and medium were perfect and easy tokens rose 2.54%, within 10%. Seven pairs tied. Two rounds on selected tasks cannot establish a general gain. Both plain retry attempts missed reentrant dispatch. Guided missed retry identity once. After grading, a separate probe of all four retry artifacts found an extra internal key in pending records after a failed send in the 12/12 guided output only. Scores stay frozen. Every saved-project output missed preservation, ordered edits, independent snapshots and reopening. Keep draft 2 experimental.
+
+## Agentic coding and agent teams
+
+External evidence reviewed on 1 January 2027. No new Level Up team comparison was run. Costs below are specific to each study.
+
+- **Agentic coding and verification.** A [SWE-bench Verified preprint](https://arxiv.org/html/2602.07900v3) compared prompt changes encouraging or discouraging new test files for four models on 500 issues each. Resolution counts changed by 0–13 per model, with no statistically significant difference. This intervention did not measure long-term regression coverage. Give the agent a concrete way to reproduce the issue. Add lasting coverage where the gap matters. [OpenAI’s engineering account](https://openai.com/index/harness-engineering/) describes per-worktree app instances, browser checks and accessible logs. It is a case report.
+- **Productivity.** A [Microsoft rollout preprint](https://arxiv.org/abs/2607.01418) estimated about 24% more merged PRs among CLI adopters over four months using an observational comparison. Merges are an output proxy. This does not show a 24% improvement in quality or a saving of developer hours.
+- **Coordination.** [ESEM 2026, Table 1](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESEM.2026.18) averaged three runs per configuration on 266 Python SWE-Bench Pro issues. Two agents with shared commit, status and test signals resolved 4.5–5.3 percentage points more than one. The pair without peer updates showed no statistically clear improvement. List-price cost per resolution rose from $0.060 to $0.137 on DeepSeek and from $0.087 to $0.160 on MiniMax compared with solo. Sharing progress made the pair cheaper than the silent pair. Budgets were per agent.
+- **Overlapping work.** [CooperBench, Table 5](https://arxiv.org/html/2601.13295v2) deliberately paired features that touch interdependent code. GPT-5 completed 315 pairs solo and 183 cooperatively. These tasks stress coordination. A set of independent reviews poses a different problem.
+- **Time and budget.** In a [repository construction preprint, Table 3](https://arxiv.org/html/2611.33893v1), GPT-5.6 Sol with same-model subagents averaged 19.3 vs 26.6 minutes solo on 30 NL2Repo tasks. Mean list-price cost was $11.56 vs $3.02. The mean difference in hidden-test share was +2.9 points with a 95% bootstrap interval of −3.3 to +8.4. On 30 ProgramBench tasks the corresponding durations were 40.2 vs 39.3 minutes. Another [ProgramBench study](https://arxiv.org/html/2610.17471v1) found that planning-only delegation matched full-stage delegation at about half its cost in one setup. Neither establishes a fixed optimal team size.
+
 ## Claude Code and Claude Duet trials
 
 [The page](public/research/claude-trials.html) and [records](public/research/claude-trials.json) hold 33 paired tasks, one run per arm and tier. They stay separate from the 39 Codex pairs and from each other.

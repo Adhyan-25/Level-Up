@@ -22,7 +22,7 @@ li+li{margin-top:8px}ul{padding-left:20px}
 <main>
 <h1>Coach on Codex</h1>
 <p class="lead">Coach passed <mark>67 of 76 checks</mark> against 66 for the plain prompt. It used 2.3% more tokens. The extra point came from one retry fix.</p>
-<p>We gave Codex the experimental draft 2 instructions in AGENTS.md. This tests written guidance. Whether Codex would load the skill on its own remains open.</p>
+<p>These scores are for experimental draft 2 supplied in AGENTS.md. We also tested the current download in a separate <a href="#installed">installed Coach trial</a>.</p>
 <h2>Two runs per task</h2>
 <div class="grid">
 <table>
@@ -74,6 +74,60 @@ li+li{margin-top:8px}ul{padding-left:20px}
 <p>Across eight scored pairs, plain prompts passed 66/76 checks using 109,801 tokens and 111.390 seconds in total. With Coach, Codex passed 67/76 using 112,334 tokens and 112.532 seconds. The two hard tasks accounted for 36/46 and 37/46 respectively. These totals exclude all nine pilots.</p>
 </details>
 <a href="coach-codex.json" download>Download scores and checksums (JSON)</a>
+<section id="installed">
+<h2>Does installed Coach load on its own?</h2>
+<p><strong>Codex saw Coach in all six projects with the skill installed alone. It opened the file in none of them.</strong> Plain and installed-only runs each passed 50/60 checks. Installation alone used 15.2% more tokens in this sample.</p>
+<p>Starting the request with <code>$level-up-coach</code> delivered the complete file before the first edit in all six runs. Those runs passed 58/60 checks and used 67.2% more tokens than plain runs. Seven of the eight extra passes came from the calendar task.</p>
+<p>A separate rule in AGENTS.md told Codex to consult Coach for hard work. Codex opened it for both refund runs. It received the full text once and a shortened copy once. This setup scored 44/60. The installer adds no such rule.</p>
+<h2>Which fixes worked?</h2>
+<p>Each table adds two runs per task. The badge had to show zero and cap large counts. The calendar had to find free time around overlapping bookings. Refunds had to split cents correctly and handle repeated returns.</p>
+<div class="grid">
+<table>
+<caption>Plain</caption>
+<thead><tr><th>Task</th><th>Checks</th><th>Tokens</th><th>Time</th></tr></thead>
+<tbody>
+<tr><th>Badge</th><td>12/12</td><td>114,113</td><td>61.5 s</td></tr>
+<tr><th>Calendar</th><td>13/20</td><td>78,649</td><td>40.7 s</td></tr>
+<tr><th>Refunds</th><td>25/28</td><td>150,167</td><td>93.0 s</td></tr>
+<tr><th>Total</th><td>50/60</td><td>342,929</td><td>195.2 s</td></tr>
+</tbody></table>
+<table>
+<caption>Installed only</caption>
+<thead><tr><th>Task</th><th>Checks</th><th>Tokens</th><th>Time</th></tr></thead>
+<tbody>
+<tr><th>Badge</th><td>12/12</td><td>139,564</td><td>71.1 s</td></tr>
+<tr><th>Calendar</th><td>12/20</td><td>79,939</td><td>50.2 s</td></tr>
+<tr><th>Refunds</th><td>26/28</td><td>175,710</td><td>107.5 s</td></tr>
+<tr><th>Total</th><td>50/60</td><td>395,213</td><td>228.8 s</td></tr>
+</tbody></table>
+<table>
+<caption>Project rule</caption>
+<thead><tr><th>Task</th><th>Checks</th><th>Tokens</th><th>Time</th></tr></thead>
+<tbody>
+<tr><th>Badge</th><td>10/12</td><td>126,494</td><td>55.3 s</td></tr>
+<tr><th>Calendar</th><td>13/20</td><td>56,716</td><td>35.5 s</td></tr>
+<tr><th>Refunds</th><td>21/28</td><td>181,733</td><td>100.1 s</td></tr>
+<tr><th>Total</th><td>44/60</td><td>364,943</td><td>190.8 s</td></tr>
+</tbody></table>
+<table>
+<caption>Named in prompt</caption>
+<thead><tr><th>Task</th><th>Checks</th><th>Tokens</th><th>Time</th></tr></thead>
+<tbody>
+<tr><th>Badge</th><td>12/12</td><td>128,532</td><td>58.1 s</td></tr>
+<tr><th>Calendar</th><td>20/20</td><td>238,392</td><td>79.2 s</td></tr>
+<tr><th>Refunds</th><td>26/28</td><td>206,440</td><td>108.5 s</td></tr>
+<tr><th>Total</th><td>58/60</td><td>573,364</td><td>245.9 s</td></tr>
+</tbody></table>
+</div>
+<p>Only the two calendar runs that named Coach received the full project README before editing. They handled both bookings outside the day and appointments of zero length. On refunds, all eight implementations passed the public example, but none passed all 14 hidden checks. Seven let a caller change a saved receipt by editing a previous result.</p>
+<p>For these tasks, naming Coach reliably loaded it. Even on the simple badge fix, it used 12.6% more tokens for the same score. With just two runs per setup on each task and no repeated gain on refunds, we kept Coach optional.</p>
+<p><strong>Two runs reported work they never did.</strong> One plain calendar run and one with the project rule claimed a fix and a passing test. Both read the files, left the code unchanged and never ran the check. The original code failed the public test and earned 4/10 on each hidden evaluation.</p>
+<h2>How we checked activation</h2>
+<p>We used the exact download in fresh Windows projects with Codex CLI 0.180.0 and GPT-6 Luna at low effort. Only plain projects lacked the skill. We checked what reached the model before editing, compared file hashes, reran the public test and graded each saved file with hidden Node 22 checks.</p>
+<p>We reversed the order for the second round. The nine plain pilots used to select a hard task are excluded. Refunds scored 13, 13 and 12 out of 14. It was the only hard task to miss checks in at least two pilots. Redirects and cache invalidation each fell short once.</p>
+<p>Time includes CLI startup and excludes grading. Up to three sessions ran together. Totals include cached input once. Price and subscription impact are unknown. The download’s original note about untested activation predates this trial. We kept the tested file unchanged.</p>
+<a href="coach-installed.json" download>Download installed Coach scores and checksums (JSON)</a>
+</section>
 <h2 id="teams">When do coding agents help?</h2>
 <p>These independent studies use other tasks and models. We keep their findings separate from our Coach scores.</p>
 <ul>

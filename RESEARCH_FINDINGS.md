@@ -21,6 +21,27 @@ Level Up compares coding-agent techniques under matched tasks, then uses the evi
 
 These measurements were obtained in different studies with different protocols. They should not be pooled or used as a cross-study leaderboard. A full-score tie is reported rather than turned into an invented ranking. Unless shown, token, time and cost figures are unknown; elapsed orchestration time, file bytes and test counts are not substitutes.
 
+## Installed Coach in Codex
+
+[Report](public/research/coach-codex.html#installed) and [33 run records](public/research/coach-installed.json), 1 January 2027. This tests the current downloadable file, SHA-256 `e5960eb2cb0e9b4f3da87c0e7ed711bc448da4f4200d312f3a0977f7497bffd2`. The installation, project rule and explicit invocation are three separate interventions. Keep this series apart from draft 2, the earlier individual skill trials, Claude Code and Duet.
+
+| Setup | Full body before edit | Checks | All checks passed | CLI seconds | Total tokens | Cached input included |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Plain | 0/6 | 50/60 | 2/6 | 195.235 | 342,929 | 309,110 |
+| Installed alone | 0/6 | 50/60 | 2/6 | 228.768 | 395,213 | 358,179 |
+| Installed with conditional AGENTS.md rule | 1/6 | 44/60 | 1/6 | 190.843 | 364,943 | 323,003 |
+| Installed and explicitly named | 6/6 | 58/60 | 4/6 | 245.904 | 573,364 | 503,191 |
+
+Installation alone produced six listings and no observed reads. The conditional rule prompted reads on the two hard refund runs. One shell command printed the whole file but the model received a shortened response missing 1,590 tokens. It counts as partial exposure separately from the one complete read. The rule itself advises a direct approach to easy tasks. Explicit prompts added only `$level-up-coach` before the request. The full installed file appeared before work in all six sessions. Receiving text does not establish that each instruction was followed.
+
+Plain, installed, rule and explicit scores respectively were 12/12, 12/12, 10/12 and 12/12 on the basket badge, 13/20, 12/20, 13/20 and 20/20 on calendar gaps, and 25/28, 26/28, 21/28 and 26/28 on partial refunds. The explicit group used 67.2% more total tokens and 12.6% more on easy. It gained one refund check in the first round and tied in the second. No setup earned default use. The frozen threshold required repeated hard gains, no task regression, perfect easy and medium scores and at most 10% extra easy tokens. Installation alone tied despite 15.2% more tokens. Timing and token differences include variation in tool use and runs that stopped early.
+
+Exploratory observations. Only the explicit calendar runs received the whole README before editing. In round one both plain and project-rule calendar runs claimed a change and a passing test after successful reads, but neither edited or ran the test. We graded their actual unchanged files at 4/10 each. The other 22 scored runs changed the implementation and ran the public test. All eight refund fixes passed that example. Seven replayed caller-mutated receipts. No refund solution passed every hidden check. Repeated failures of the same invariant are correlated.
+
+Codex and three subagents prepared five new tasks. Starter, partial and reference controls scored 2/4/6 on the badge, 4/7/10 on the calendar, 3/8/14 on refunds, 1/5/13 on redirects and 4/8/13 on cache invalidation. Nine independent plain pilots were excluded. Refunds qualified at 13, 13 and 12 of 14. Redirects scored 13, 12 and 13 of 13. Cache scored 13, 13 and 0 of 13. A deferred loader violated the synchronous start condition shared by many checks. Only refunds missed checks in at least two pilots.
+
+CLI 0.180.0 reported GPT-6 Luna at low effort. Each session used a fresh Windows Git project, a 300-second limit, local tools, automatic approval review and a workspace-write sandbox with prefer_mxc enabled. Three preliminary launch or provisioning failures were unscored. A separate smoke passed a verified file edit and Node check. We disabled web search, memory reads and nested agents and ignored user config for the trials. We verified project hashes, prompt and skill context, distinct sessions, tool records, usage and Node 22.23.2 regrading. Other available skills were not globally removed. No run crossed the 400,000-token review threshold. Time sums CLI duration including startup, with up to three concurrent runs, excluding external grading. Each task had two rounds with reversed submission order. Totals include cached tokens once. Prices and subscription impact are unknown. Raw projects and traces remain private.
+
 ## Codex Coach draft 2
 
 [Results](public/research/coach-codex.html) and [per-run records](public/research/coach-codex.json) for 1 January 2027. This is a separate supplied-guidance experiment. Keep it outside the native Codex, Claude Code and Duet counts.
@@ -170,7 +191,7 @@ In the [paired review](public/research/stacks/results.json), four adapted instru
 
 ## Coach evidence edition
 
-The [current download](public/downloads/level-up-coach-current/SKILL.md) applies the workshop CSS comparison, Taskboard regression order, context preservation and HoldLedger coordination findings within their measured scope. Guidance is conditional on the job. A tied stack or untested pack stays optional. The [archived download](public/downloads/level-up-coach/SKILL.md) remains the subject of the v3 contract. On 1 January it gained seven working habits from the Claude trials, each labeled as a single observation. Two of its rules tied with a plain prompt at 23/23. The edition as a whole has download integrity checks only and no native activation result.
+The [current download](public/downloads/level-up-coach-current/SKILL.md) applies the workshop CSS comparison, Taskboard regression order, context preservation and HoldLedger coordination findings within their measured scope. Guidance is conditional on the job. A tied stack or untested pack stays optional. The [archived download](public/downloads/level-up-coach/SKILL.md) remains the subject of the v3 contract. On 1 January it gained seven working habits from the Claude trials, each labeled as a single observation. Two of its rules tied with a plain prompt at 23/23. The [installed Coach trial](#installed-coach-in-codex) tests the exact edition in Codex. Its original activation note predates that test.
 
 ## Next required matched studies
 

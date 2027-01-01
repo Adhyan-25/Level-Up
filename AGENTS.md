@@ -34,6 +34,8 @@ Findings published by a verified source, such as Anthropic, OpenAI or a controll
 
 Keep Codex Coach trials distinct from Claude Code, Duet and the historical native Codex skill series. Label guidance supplied in AGENTS.md separately from observed skill loading. Check the actual session context, preserve failed attempts and exclude pilot runs from paired totals. Count cached input as part of input and reasoning output as part of output when Codex reports them as subsets. A blocked workspace check gives no evidence about Coach quality.
 
+For installed Coach trials, separate installation alone, a conditional project rule and explicit invocation. Check the skill file hash and what reached the model before the first edit. Record partial reads when tool output was truncated. Verify persisted changes and test commands independently of the final message. Grade the unchanged starter when the agent had working access but made no edit.
+
 Maintain the task, skill, MCP and rule table in `src/coach/task-guide.md`. The site renders it at build time. Keep any copy in the current Coach download in sync. Distinguish recommendations from observed use and measured results. Preserve local alternatives and scope each connection to the requested task. A Coach change needs the file checksum updated in `src/home/page.html` and `tests/coach-installer.ps1`. Review the Codex and Claude Code commands, update both command digests in the same test and run it in Windows PowerShell 5.1.
 
 ## Engineering practice

@@ -34,6 +34,10 @@ Update "In progress": move finished steps to **Done** with the numbers and file 
 
 ## In progress
 
+**Current priority, 1 January.** The user asked for Codex and its subagents to continue Coach now, separately from Claude and Duet. Codex prepared five private tasks under `../native/codex-coach-2`. Three subagents independently wrote the hard tasks. The Windows CLI smoke could see the skill listing but could not read or write the local project, so it is excluded. This new series supplies draft 2 and its conditional pointer in AGENTS.md and tests returned code locally. It measures supplied guidance only. Native activation remains open.
+
+Frozen inputs SHA-256 `31fbe434b240c0e524ecece701a326c049276f130468142fe7e4a9f23e2fc333`. All five controls passed calibration. Plain pilots started. Resume by checking the private `runs` receipts. Use `python -B run.py pairs` only after three valid plain pilots per hard task. Preserve partial folders for review.
+
 **Goal from the person, 1 January:** install Coach, type a normal prompt, get the best output for the fewest tokens. Easy tasks should stay close to a plain prompt. Coach adds a method only on hard tasks where it earns its tokens. Test on tasks hard enough that plain often falls short. Cite published Anthropic and OpenAI findings instead of retesting them, and label engineers' advice as advice. Apply what is proven to the person's own Claude setup. Use Duet and its subagents where possible.
 
 **Done**
@@ -119,8 +123,8 @@ To release, push the branch and wait for its preview. Then create a Vercel deplo
 
 - **Home and navigation.** Browser-native touch and wheel scrolling across edges, header, cards and nested controls. Preserve explicit navigation, focus, reduced motion and loader Skip.
 - **Mascot and scenery.** Original layered SVG terrain, five reactive platforms and grounded jumps in `src/arrival`. Aligned header and visible mascot beside the wordmark across routes. Compact phone layout, green open and held hands, constrained drag and resize fixes in `src/mascot`, `src/shell` and `public/hand-*.svg`. Higgsfield rejected free generations from the workspace with zero credits. No provider asset was generated. Revisit only if access changes.
-- **[Coach](https://level-up-lab-red.vercel.app/?lab=coach#research).** The planner and typo form were removed. Nine task disclosures show relevant skills, MCP options and rules. The Task guide table in [current Coach](public/downloads/level-up-coach-current/SKILL.md) drives the page via `build.py`. Suggestions do not imply a connected tool or automatic skill activation.
-- **Downloads.** Current SHA-256 `d33b53ab94ea4a512029213d4238bcdb35320e42a47e4fbad153c800a76a5cea`. If changed, update `src/home/page.html` and `tests/coach-installer.ps1` together. Preserve [archived v3](public/downloads/level-up-coach/SKILL.md) at `7da3bbf2bb9e45cf97108ca656b0977b79fe7e40d6355d10695a191fd62a73e2` and its frozen evidence.
+- **[Coach](https://level-up-lab-red.vercel.app/?lab=coach#research).** The planner and typo form were removed. Nine task disclosures show relevant skills, MCP options and rules. The [task table](src/coach/task-guide.md) drives the page via `build.py`. The current download also contains a copy. Suggestions do not imply a connected tool or automatic skill activation.
+- **Downloads.** Current SHA-256 `25e185f188f9fcfa5582f9dc287bd23833996326bf951dee5eb88b95380afed0`. If changed, update `src/home/page.html` and `tests/coach-installer.ps1` together. Preserve [archived v3](public/downloads/level-up-coach/SKILL.md) at `7da3bbf2bb9e45cf97108ca656b0977b79fe7e40d6355d10695a191fd62a73e2` and its frozen evidence.
 
 ## Evidence and limits
 

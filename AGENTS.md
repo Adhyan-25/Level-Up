@@ -31,6 +31,9 @@ Apply the task-specific guidance in [current Coach](public/downloads/level-up-co
 Findings published by a verified source, such as Anthropic, OpenAI or a controlled study, go straight into Coach and the site with a link and no benchmark of their own. Read the source first and keep its limits. Engineers' opinions are labeled as advice.
 
 ## Coach task guide
+
+Keep Codex Coach trials distinct from Claude Code, Duet and the historical native Codex skill series. Label guidance supplied in AGENTS.md separately from observed skill loading. Check the actual session context, preserve failed attempts and exclude pilot runs from paired totals. Count cached input as part of input and reasoning output as part of output when Codex reports them as subsets. A blocked workspace check gives no evidence about Coach quality.
+
 Maintain the task, skill, MCP and rule table in `src/coach/task-guide.md`. The site renders it at build time. Keep any copy in the current Coach download in sync. Distinguish recommendations from observed use and measured results. Preserve local alternatives and scope each connection to the requested task. A Coach change needs the file checksum updated in `src/home/page.html` and `tests/coach-installer.ps1`. Review the Codex and Claude Code commands, update both command digests in the same test and run it in Windows PowerShell 5.1.
 
 ## Engineering practice

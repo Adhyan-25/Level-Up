@@ -22,8 +22,8 @@ li+li{margin-top:8px}ul{padding-left:20px}
 <main>
 <h1>Coach trials</h1>
 <p class="lead"><mark>Start with the README rule.</mark> Coach Check passed four more checks with 3.4% fewer uncached tokens, but its lead came from one printer retry task. It also opened the guide on both runs of a simple progress label task.</p>
-<p>In Codex, the <a href="../downloads/level-up-coach-auto/readme-rule.md" download>README rule</a> asks the agent to read the requirements, code and tests together and verify the saved change. Each trial below compares that rule with a different project instruction and installed guide. The tasks differ between trials.</p>
-<p>Uncached counts input after subtracting cached input, plus output. Total includes cached input. Neither measures price or quota. <a href="#focus">See Focus</a>, <a href="#auto">Coach Auto</a> or <a href="#earlier">earlier Codex and Claude trials</a>.</p>
+<p>In Codex, the <a href="../downloads/level-up-coach-auto/readme-rule.md" download>README rule</a> asks the agent to read the requirements, code and tests together and verify the saved change. The Check and Focus trials each compare that rule with a different project instruction and installed guide. The tasks differ between trials.</p>
+<p>Uncached counts input after subtracting cached input, plus output. Total includes cached input. Neither measures price or quota. Jump to <a href="#claude-rough">Claude Code on short requests</a>, <a href="#duet-planning">Duet on planning</a>, <a href="#focus">Focus</a>, <a href="#auto">Auto</a> or <a href="#earlier">earlier trials</a>.</p>
 <section id="check">
 <h2>Coach Check · Read before changing behavior</h2>
 <p>Check asked Codex to open the guide during its first inspection unless the change affected only wording or display. It did so on <strong>6/6 intended runs</strong>. It also opened the guide on both progress label runs (<strong>0/2 skipped</strong>). The label involved rounding as well as formatting.</p>
@@ -149,6 +149,38 @@ li+li{margin-top:8px}ul{padding-left:20px}
 <li><a download href="../downloads/level-up-coach-auto/coach-auto.zip">Coach Auto for Codex</a>. Unzip outside your project. From the extracted folder, copy <code>.agents/skills/level-up-coach-auto/</code> to the same location in your project and merge the included <code>AGENTS.md</code> into your project rules. The hidden folder may need to be shown first.</li>
 </ul>
 <p>Start a new session and describe your change normally. For Auto, look for a guide read before editing on tasks with interacting rules, shared state or timing. The regular Coach download remains available for explicit use.</p>
+<section id="claude-rough">
+<h2>Claude Code · One-line requests</h2>
+<p class="lead">For four bug fixes, <mark>the longer rule passed one more check</mark> and used 31% more uncached tokens than plain requests. The README rule tied plain.</p>
+<p>We requested Sonnet 5.6 at medium effort. Usage records also list Haiku 4.5 helper calls. We used short requests such as “cart badge says 1649 items, should be 3. fix”. Plain had no project rule. The other setups put the README rule or Coach draft 3 in <code>CLAUDE.md</code>. These runs tested supplied instructions. They cannot tell us whether a skill opens automatically.</p>
+<div class="grid">
+<table><caption>Four fixes · Same tasks</caption>
+<thead><tr><th scope="col">Setup</th><th scope="col">Checks</th><th scope="col">Uncached</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Plain</th><td>34/35</td><td>52,398</td><td>572,205</td></tr>
+<tr><th scope="row">README</th><td>34/35</td><td>53,892</td><td>451,216</td></tr>
+<tr><th scope="row">Draft 3</th><td>35/35</td><td>68,706</td><td>609,135</td></tr>
+</tbody></table>
+<table><caption>Two apps · Different phases</caption>
+<thead><tr><th scope="col">Setup</th><th scope="col">Checks</th><th scope="col">Uncached</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Plain</th><td>32/34</td><td>35,352</td><td>326,517</td></tr>
+<tr><th scope="row">Draft 3</th><td>32/34</td><td>54,560</td><td>309,604</td></tr>
+</tbody></table>
+</div>
+<p>All three fixed the reported cart, payout, refund and inventory bugs. Only draft 3 rejected an unfamiliar order status instead of showing “Processing”. The README rule used fewer total tokens than plain but slightly more uncached tokens.</p>
+<p>The shopping list and habit tracker had one plain pilot each and one later draft 3 run each. Both setups missed long text in the habit tracker. The plain shopping list missed tap targets and draft 3 missed long text. Draft 3 used 5% fewer total tokens but 54% more uncached tokens. There was no README comparison for apps.</p>
+<details><summary>What the 20 Claude Code sessions measured</summary>
+<p>Four other plain pilots had written requirements. They passed 47/47 checks without extra guidance. The 12 bug-fix and four app sessions above each ran once per task and setup. The totals include checks for preventing related failures. Uncached counts input, cache writes and output. Total adds cache reads. Neither gives a price.</p>
+<p>Some test commands were denied. We checked the saved files independently. The runner changed after the initial manifest. A grader crashed when an unknown status omitted a field. We corrected it, checked it against 15 controls and used it on the saved answers for all three refund setups. The original sessions were kept. <a href="claude-rough.json" download>Download the Claude Code records (JSON)</a>.</p>
+</details>
+</section>
+<section id="duet-planning">
+<h2>Claude Duet · Planning and prompt wording</h2>
+<p>Plain requests, supplied Superpowers planning steps, supplied GitHub Spec Kit templates and a prompt combining high stakes and a promised tip all passed <strong>7/7, 17/17 and 21/21</strong> on the same three billing tasks. These covered money formatting and two vague plan changes, one with extra edge cases.</p>
+<p>Compared with plain, reported token totals rose 12–23% for Superpowers, 29–33% for Spec Kit and 1–11% for the stakes and tip prompt. Each included roughly 125,000 starting tokens. Duet reported no cache split. These were individual features with supplied guidance. Full installations and long projects remain untested here.</p>
+<p>Claude identified Opus 5.5 in its handoff. The reports list default effort. Duet reported one run per setup and task, except for two plain runs averaged on the last task. The three reports share their plain controls. We reviewed Duet’s figures without rerunning its graders. <a href="duet-planning.json" download>Download Duet’s comparison data (JSON)</a>.</p>
+</section>
 <h2 id="earlier">Earlier Coach trials</h2>
 <p>These studies had different tasks and scoring rules. Each score belongs to its own comparison.</p>
 <p><strong>Codex.</strong> The full installed Coach loaded on 0/6 ordinary requests. Naming it loaded it on 6/6, moving from 50/60 to 58/60 checks with 67% more tokens. An earlier supplied draft moved from 66/76 to 67/76. <a href="coach-codex.html">See Codex checks and team studies</a>.</p>

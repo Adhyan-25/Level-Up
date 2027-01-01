@@ -21,6 +21,23 @@ Level Up compares coding-agent techniques under matched tasks, then uses the evi
 
 These measurements were obtained in different studies with different protocols. They should not be pooled or used as a cross-study leaderboard. A full-score tie is reported rather than turned into an invented ranking. Unless shown, token, time and cost figures are unknown; elapsed orchestration time, file bytes and test counts are not substitutes.
 
+## Short requests in Claude Code
+
+[Combined Coach report](public/research/coach-trials.html#claude-rough) · [20 observed sessions](public/research/claude-rough.json) · [draft 3 instructions](tools/coach-next/draft-3-rule.md). Claude Code 2.1.231, Sonnet 5.6 medium, one run per observed setup and task on 1 January 2027. The main CLI usage includes input, cache writes and output in the uncached measure, plus cache reads in total. Model usage also lists auxiliary Haiku 4.5 calls. Receipt hashes refer to session IDs. Permission denials occurred. All 20 distinct terminal results matched the recorded usage, rule files and prompts. Codex independently reproduced every score and failed check on a temporary copy of each saved submission.
+
+| Set | Setup | Checks | Uncached | Total | Summed seconds |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Four written-spec pilots | Plain | 47/47 | 89,956 | 408,138 | 152.3 |
+| Four maintenance fixes | Plain | 34/35 | 52,398 | 572,205 | 143.1 |
+| Four maintenance fixes | README | 34/35 | 53,892 | 451,216 | 128.0 |
+| Four maintenance fixes | Draft 3 | 35/35 | 68,706 | 609,135 | 175.4 |
+| Two app pilots | Plain | 32/34 | 35,352 | 326,517 | 94.2 |
+| Two later apps | Draft 3 | 32/34 | 54,560 | 309,604 | 142.2 |
+
+Only the four maintenance tasks have all three conditions. Both rules were supplied in CLAUDE.md. The extra point was rejection of an unknown order status. All three fixed the reported refund issue. Draft 3 took 31% more uncached tokens than plain. The app comparison spans two phases. Draft 3 used 54% more uncached tokens despite 5% fewer total tokens. Three app submissions missed the long-entry check and one missed the target-size check. No draft promotion or price inference.
+
+The initial runner hash started with `2514e351`, while the reviewed runner starts with `a177e2f0`. The initial manifest did not lock every grader and starter. The corrected checker (`73538a9db5b3766a87f73650271759ba93e3f0e35cfe9b3d575512ab86a5cc46`) tolerates a missing cancellation field for the unknown status while still requiring explicit false on a partial refund. It produced 8/9, 8/9 and 9/9 on the same saved refund submissions. Codex copied the toolchain and overlaid starter, symptom, careless, plain and full controls for each of three levels in a disposable folder. All 15 met the expected discrimination and all 22 frozen source hashes stayed unchanged. The original type study is untouched.
+
 ## README baseline in Codex
 
 On 1 January 2027 we compared two experimental project rules and installed skills with the same [published README rule](public/downloads/level-up-coach-auto/readme-rule.md). [Coach trials](public/research/coach-trials.html) presents each comparison separately. Each had four new tasks, two setups and two rounds in reversed order. Codex CLI 0.180.0 recorded GPT-6 Luna low in fresh workspaces. GPT-6.3 Astra Ultra subagents helped prepare tasks. We fixed inputs, checks and schedules before each series. Identical ordinary requests within a task, no pilots or replacements. Each change combines a new project instruction with a guide, so the effect of the trigger alone is unknown.
@@ -283,4 +300,4 @@ Read on 1 January 2027 and not retested here. Models and tasks differ from ours.
 
 Duet’s 38-item market map supplied leads. The [advice section](public/research/claude-trials.html#advice) draws on three original sources. Lauren Tan’s [Pstack introduction](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/README.md) favors understanding the problem before adding code. Andrej Karpathy’s [MenuGen account](https://karpathy.bearblog.dev/vibe-coding-menugen/) illustrates why version-sensitive API calls need checking. Simon Willison’s [red/green workflow](https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/) checks that a test exposes the original failure. These are practitioner perspectives. No score or default follows from them.
 
-Duet’s handoff lists plan-first workflows, Spec Kit, prompts promising a tip or describing high stakes, and a lightweight BMAD workflow as pending. Require the actual instructions and run records before reporting results. A supplied extract cannot establish how an installed stack performs.
+On 1 January Codex reviewed three private Duet documents, “Superpowers plan-and-execute”, “Spec Kit” and “Stakes or tip prompt”. The [transcribed tables](public/research/duet-planning.json) share the same plain controls. All four approaches passed 7/7, 17/17 and 21/21 on three Python billing tasks. Superpowers planning instructions added 12–23% to helper totals, Spec Kit templates 29–33% and a combined career-stakes and tip prompt 1–11%. Totals include roughly 125,000 starting tokens per agent. The last plain figure averages two runs. The reports describe the same model at default effort and Claude’s handoff identifies Opus 5.5. No separate cache split or independent replay. These supplied instructions do not establish installed-stack performance. A lightweight BMAD result remains unverified.

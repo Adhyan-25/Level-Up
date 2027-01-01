@@ -1,0 +1,111 @@
+{
+  "date": "2027-01-01",
+  "host": "Claude Duet",
+  "effort": "default",
+  "model": "Opus 5.5 per Claude project handoff, not independently confirmed",
+  "source": [
+    "Superpowers plan-and-execute",
+    "Spec Kit",
+    "Stakes or tip prompt"
+  ],
+  "note": "Transcribed from three Duet reports. The same plain controls appear in each. Tokens include about 125,000 initial tokens. No cache breakdown or independent replay. Values are ordered as format money, vague plan change, vague plan change with traps. Final plain values are means of two full-score runs. All approaches passed every scored check.",
+  "maximum": [
+    7,
+    17,
+    21
+  ],
+  "approaches": [
+    {
+      "label": "Plain",
+      "runs": [
+        1,
+        1,
+        2
+      ],
+      "score": [
+        7,
+        17,
+        21
+      ],
+      "tokens": [
+        129268,
+        147969,
+        158213
+      ],
+      "seconds": [
+        15,
+        120,
+        184
+      ]
+    },
+    {
+      "label": "Superpowers",
+      "runs": [
+        1,
+        1,
+        1
+      ],
+      "score": [
+        7,
+        17,
+        21
+      ],
+      "tokens": [
+        148876,
+        182335,
+        177417
+      ],
+      "seconds": [
+        75,
+        291,
+        241
+      ]
+    },
+    {
+      "label": "Spec Kit",
+      "runs": [
+        1,
+        1,
+        1
+      ],
+      "score": [
+        7,
+        17,
+        21
+      ],
+      "tokens": [
+        166902,
+        196848,
+        210087
+      ],
+      "seconds": [
+        114,
+        311,
+        353
+      ]
+    },
+    {
+      "label": "Stakes + tip",
+      "runs": [
+        1,
+        1,
+        1
+      ],
+      "score": [
+        7,
+        17,
+        21
+      ],
+      "tokens": [
+        130459,
+        158844,
+        175808
+      ],
+      "seconds": [
+        24,
+        216,
+        343
+      ]
+    }
+  ]
+}

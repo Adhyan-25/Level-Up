@@ -77,6 +77,55 @@ for (const arm of Object.keys(arms)) {
   }
 }
 const withoutCache=Object.values(totals).map(t=>t.uncachedAndOutput);
+async function verifyRoughPrompts(report, page) {
+  const rough = require('../public/research/claude-rough.json');
+  const source = require('../tools/coach-next/claude-rough.json');
+  const {createHash} = require('node:crypto');
+  const digest = value=>createHash('sha256').update(value).digest('hex');
+  const fs = require('node:fs');
+  const hash = file=>digest(fs.readFileSync(path.resolve(__dirname,'..',file)));
+  const rule = {plain:null,readme:hash('public/downloads/level-up-coach-auto/readme-rule.md'),
+    coach:hash('tools/coach-next/draft-3-rule.md')};
+  assert.deepEqual(rough.runs.map(({phase,...r})=>r),source.runs);
+  assert.equal(new Set(rough.runs.map(r=>r.receipt)).size,20);
+  assert.deepEqual(Object.keys(rough.prompts).sort(),[...new Set(rough.runs.map(r=>r.task))].sort());
+  for (const r of rough.runs) {
+    assert.equal(digest(rough.prompts[r.task]),r.prompt_sha256);
+    assert.equal(r.rule_sha256,rule[r.arm]);
+    assert.equal(r.score+r.failed.length,r.maximum);
+    assert(r.total>=r.uncached && r.uncached>=r.output);
+  }
+  const section = report.locator('#claude-rough');
+  const expected = [];
+  for (const tasks of [['cart','payout','refund','stock'],['shopping','habit']]) {
+    const apps = tasks.length===2;
+    for(const arm of apps?['plain','coach']:['plain','readme','coach']) {
+      const rows = rough.runs.filter(r=>tasks.includes(r.task) && r.arm===arm);
+      assert.deepEqual(rows.map(r=>r.task).sort(),[...tasks].sort());
+      assert(rows.every(r=>r.phase===(apps && arm==='plain'?'pilot':'dev')));
+      const sum = key=>rows.reduce((n,r)=>n+r[key],0);
+      expected.push([{plain:'Plain',readme:'README',coach:'Draft 3'}[arm],sum('score')+'/'+sum('maximum'),
+        sum('uncached').toLocaleString('en-US'),sum('total').toLocaleString('en-US')]);
+    }
+  }
+  assert.deepEqual(await section.locator('tbody tr').evaluateAll(rows=>rows.map(row=>[...row.cells].map(c=>c.textContent))),expected);
+  const pilots=rough.runs.filter(r=>r.phase==='pilot' && !['shopping','habit'].includes(r.task));
+  assert.equal(pilots.reduce((n,r)=>n+r.score,0),47);
+  assert(pilots.every(r=>r.arm==='plain' && r.score===r.maximum));
+  assert.equal(await section.locator('a[download][href="claude-rough.json"]').count(),1);
+  await section.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await section.locator('a[download]').waitFor({state:'visible'});
+  const duet = require('../public/research/duet-planning.json');
+  const [plain,...variants] = duet.approaches;
+  const copy = await report.locator('#duet-planning').innerText();
+  for (const variant of variants) {
+    assert.deepEqual(variant.score,duet.maximum);
+    const pct=variant.tokens.map((n,i)=>Math.round(100*(n/plain.tokens[i]-1)));
+    assert(copy.includes(Math.min(...pct)+'–'+Math.max(...pct)+'%'));
+  }
+  assert.equal(await report.locator('#duet-planning a[download][href="duet-planning.json"]').count(),1);
+}
 async function verifyComparisons(report, page) {
   const seen = new Set(all.map(r => r.receipt));
   for (const id of ['focus','check']) {
@@ -169,6 +218,7 @@ assert.equal(increase,'1.9');
       assert.deepEqual(await report.locator('main > .grid tbody tr').evaluateAll(rows=>
         rows.map(row=>[...row.cells].map(c=>c.textContent))),expected);
       await verifyComparisons(report,p);
+      await verifyRoughPrompts(report,p);
       for(const file of ['claude-trials.html','coach-codex.html','coach-auto.json']){
         assert(await report.locator('a[href="'+file+'"]').count());
       }

@@ -1,0 +1,99 @@
+{
+ "date": "2027-01-01",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "arms": {
+  "auto": "Coach installed as a skill, plain prompt",
+  "pointer": "Same, plus one CLAUDE.md line telling the agent to read Coach first"
+ },
+ "runs": [
+  {
+   "task": "root-causes high",
+   "arm": "auto",
+   "score": 6,
+   "maximum": 10,
+   "prevention": null,
+   "prevention_maximum": null,
+   "seconds": 15.561,
+   "tokens": 66600,
+   "coach_loaded": false
+  },
+  {
+   "task": "types high",
+   "arm": "auto",
+   "score": 7,
+   "maximum": 7,
+   "prevention": 1,
+   "prevention_maximum": 2,
+   "seconds": 28.245,
+   "tokens": 112053,
+   "coach_loaded": false
+  },
+  {
+   "task": "types low",
+   "arm": "auto",
+   "score": 6,
+   "maximum": 6,
+   "prevention": 0,
+   "prevention_maximum": 1,
+   "seconds": 21.477,
+   "tokens": 132913,
+   "coach_loaded": false
+  },
+  {
+   "task": "types mid",
+   "arm": "auto",
+   "score": 7,
+   "maximum": 7,
+   "prevention": 2,
+   "prevention_maximum": 2,
+   "seconds": 20.574,
+   "tokens": 66555,
+   "coach_loaded": false
+  },
+  {
+   "task": "root-causes high",
+   "arm": "pointer",
+   "score": 6,
+   "maximum": 10,
+   "prevention": null,
+   "prevention_maximum": null,
+   "seconds": 24.274,
+   "tokens": 172544,
+   "coach_loaded": true
+  },
+  {
+   "task": "types high",
+   "arm": "pointer",
+   "score": 7,
+   "maximum": 7,
+   "prevention": 1,
+   "prevention_maximum": 2,
+   "seconds": 44.551,
+   "tokens": 228027,
+   "coach_loaded": true
+  },
+  {
+   "task": "types low",
+   "arm": "pointer",
+   "score": 6,
+   "maximum": 6,
+   "prevention": 0,
+   "prevention_maximum": 1,
+   "seconds": 24.878,
+   "tokens": 142879,
+   "coach_loaded": true
+  },
+  {
+   "task": "types mid",
+   "arm": "pointer",
+   "score": 7,
+   "maximum": 7,
+   "prevention": 2,
+   "prevention_maximum": 2,
+   "seconds": 24.717,
+   "tokens": 119240,
+   "coach_loaded": true
+  }
+ ]
+}

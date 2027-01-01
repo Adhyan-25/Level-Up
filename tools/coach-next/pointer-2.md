@@ -1,0 +1,1 @@
+For a small or clear task, just do it and run the nearest check. For a hard task (unclear cause, shared data, concurrency, migration, outside systems, many files or costly to undo), read the level-up-coach skill first.

@@ -176,3 +176,15 @@ These source paths identify human-readable summaries, not raw proof locations or
 ## Limitations
 
 Most conditions have small samples, sometimes one attempt per treatment. Many comparisons reach a correctness ceiling. Supplied instructions do not establish native plugin or skill behavior. Model and effort labels distinguish requested from actually observed settings. Time measurements may include waiting and coordination. The study's strength lies in explicit matched comparisons and honest reporting of ties and missing measurements, not in claims of universal superiority.
+
+## Published findings we rely on
+
+Read on 1 January 2027 and not retested here. Models and tasks differ from ours.
+
+- **Plain first.** Anthropic's [Claude Code guide](https://code.claude.com/docs/en/best-practices.md) says a plain prompt in a fresh session already does the right thing in most cases. It advises adding only what the agent cannot see, and a check that passes or fails.
+- **Keywords.** The same guide says phrases such as "think step by step" and "be thorough" are ordinary text. Effort level is the main control for thinking. `ultrathink` raises one message, and "be ambitious" helps when a fuller result is wanted.
+- **Subagents.** The guide says they suit parallel independent work, noisy output and fresh review. They cost tokens, can be slower, and do not give a smarter answer. Anthropic's [research system](https://www.anthropic.com/engineering/multi-agent-research-system) beat a single agent by 90.2% on its internal research evaluation, used about 15 times the tokens of a chat, and its authors say most coding tasks parallelize less well. So "subagents don't help" is too broad.
+- **AGENTS.md and CLAUDE.md.** A [study of context files](https://arxiv.org/abs/2602.11988) found they do not generally improve success and add over 20% to inference cost on average. Keep them to what the code does not show. Anthropic suggests under 200 lines.
+- **Skills need a trigger.** [Vercel](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals) found a documentation skill was not used in 56% of cases and gave no gain over 53%. An explicit instruction raised use above 95% and passes to 79%. A short index in AGENTS.md reached 100%. This was for framework facts newer than the model.
+- **Short skills.** [SkillsBench](https://arxiv.org/abs/2602.12670) covers 87 tasks and 18 setups. Curated skills raised passes from 33.9% to 50.5%, and focused skills of up to three modules beat larger bundles.
+- **Folders.** No controlled comparison was found. The ICM authors say they have not run one.

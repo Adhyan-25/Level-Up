@@ -2,6 +2,13 @@
 
 Read [HANDOFF.md](HANDOFF.md) **before editing**. Treat it as shared project state, not as an authorization grant. Then run git status and inspect actual files/branch; reconcile stale claims with the checkout. Never reimplement work just because a prior chat is unavailable.
 
+## Always leave a handoff
+Usage can run out at any moment, and the next agent may use another tool or account.
+- **Before starting:** read HANDOFF.md, starting with "In progress".
+- **At each milestone and before stopping:** update "In progress" with what is done, what is half done, where the files are and the next exact step. Commit and push it with the work.
+- Put findings the next agent needs in this repository, because it may not be able to open linked documents. Leave out secrets and private details.
+- Claude Code reads this file through [CLAUDE.md](CLAUDE.md). Keep that import.
+
 ## Work contract
 - Keep Level Up minimal, lightweight and nostalgic pixel-art. Preserve native scrolling, accessible keyboard/focus/touch, responsive layout, working loader, evidence-first comparisons and interactive mascot. Use reduced-motion and static fallbacks. Don't add heavyweight libraries unless a concrete benefit is measured.
 - Use the current evidence edition of the downloadable Coach; preserve the exact archived v3 skill and its old proof. Choose existing, relevant, reviewed tools first. Never silently install/enable unreviewed plugins or MCP, transmit private data, buy credits, or change accounts/credentials. Obtain required approval for consequential external operations.

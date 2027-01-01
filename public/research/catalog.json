@@ -37,7 +37,15 @@
           "label": "Three-page pilot",
           "href": "research/benchmarks/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Workshop CSS checks",
+        "results": {
+          "Just prompt": "54/60",
+          "With Impeccable": "60/60"
+        },
+        "note": "Two runs with the skill text supplied."
+      }
     },
     {
       "id": "uiux",
@@ -67,7 +75,15 @@
           "label": "Workshop records",
           "href": "research/skill-checks.json"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Workshop CSS checks",
+        "results": {
+          "Just prompt": "54/60",
+          "With UI UX Pro Max": "58/60"
+        },
+        "note": "Two runs with the skill text supplied."
+      }
     },
     {
       "id": "anthropic",
@@ -101,7 +117,15 @@
           "label": "Async workshop",
           "href": "research/async-workshops.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Workshop CSS checks",
+        "results": {
+          "Just prompt": "54/60",
+          "With Frontend Design": "53/60"
+        },
+        "note": "Two runs with the skill text supplied."
+      }
     },
     {
       "id": "taste",
@@ -131,7 +155,15 @@
           "label": "Workshop records",
           "href": "research/skill-checks.json"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Workshop CSS checks",
+        "results": {
+          "Just prompt": "54/60",
+          "With Taste Skill": "54/60"
+        },
+        "note": "Two runs with the skill text supplied."
+      }
     },
     {
       "id": "native",
@@ -159,7 +191,14 @@
           "label": "Workshop records",
           "href": "research/skill-checks.json"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Workshop CSS checks",
+        "results": {
+          "Just prompt": "54/60"
+        },
+        "note": "Two runs without extra guidance."
+      }
     },
     {
       "id": "apple",
@@ -187,7 +226,15 @@
           "label": "Motion pilot",
           "href": "research/motion-local/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Switch checks",
+        "results": {
+          "Just prompt": "31/31",
+          "With Apple Design": "31/31"
+        },
+        "note": "One switch per prompt, checked twice."
+      }
     },
     {
       "id": "tdd",
@@ -215,7 +262,15 @@
           "label": "Booking protocol",
           "href": "evidence/booking-02/protocol.json"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Bug fix checks",
+        "results": {
+          "Just prompt": "35/35",
+          "With TDD": "35/35"
+        },
+        "note": "Both tested first. TDD used 931 more tokens."
+      }
     },
     {
       "id": "agents",
@@ -247,7 +302,15 @@
           "label": "Filter results",
           "href": "evidence/study-01/summary.json"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Filter checks",
+        "results": {
+          "Just prompt": "16/16",
+          "With AGENTS.md": "16/16"
+        },
+        "note": "Only the guided run showed the bug first. It used 5,441 more tokens."
+      }
     },
     {
       "id": "baseline-ui",
@@ -296,7 +359,15 @@
           "label": "View results",
           "href": "research/unslop/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Booking form checks",
+        "results": {
+          "Just prompt": "40/40",
+          "With Hallmark": "40/40"
+        },
+        "note": "The test covered behavior. Visual quality was unscored."
+      }
     },
     {
       "id": "unslop",
@@ -323,7 +394,15 @@
           "label": "View results",
           "href": "research/unslop/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Booking form checks",
+        "results": {
+          "Just prompt": "40/40",
+          "With Unslop": "40/40"
+        },
+        "note": "The test covered behavior. Visual quality was unscored."
+      }
     },
     {
       "id": "web-guidelines",
@@ -352,7 +431,15 @@
           "label": "Workshop records",
           "href": "research/skill-checks.json"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Workshop CSS checks",
+        "results": {
+          "Just prompt": "54/60",
+          "With Web Design Guidelines": "60/60"
+        },
+        "note": "Two runs with the skill text supplied."
+      }
     },
     {
       "id": "react-best-practices",
@@ -401,7 +488,15 @@
           "label": "View results",
           "href": "research/stack-tests/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Bugs caught across three tasks",
+        "results": {
+          "Just prompt": "52/54",
+          "With test guidance": "52/54"
+        },
+        "note": "Both missed the same case on a zero subtotal."
+      }
     },
     {
       "id": "spec-kit",
@@ -428,7 +523,15 @@
           "label": "Duet results",
           "href": "research/coach-trials.html#duet-planning"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Billing checks by task",
+        "results": {
+          "Just prompt": "7/7, 17/17, 21/21",
+          "With Spec Kit": "7/7, 17/17, 21/21"
+        },
+        "note": "Duet reported 29–33% more tokens with guidance."
+      }
     },
     {
       "id": "coach",
@@ -455,7 +558,15 @@
           "label": "Planning checks",
           "href": "https://github.com/Adhyan-25/Level-Up/blob/4e81abdfc74f8b9566df85e2af3dceedfd4d77f0/tests/coach-v3-holdout-observations.json"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Planning checks",
+        "results": {
+          "Coach v2": "30/30",
+          "Coach v3": "30/30"
+        },
+        "note": "Six plans. No code or automatic loading test."
+      }
     },
     {
       "id": "handoff",
@@ -533,7 +644,15 @@
           "label": "View results",
           "href": "research/field-notes/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Browser runs completed",
+        "results": {
+          "Playwright": "2/2",
+          "Agent Browser": "2/2"
+        },
+        "note": "Same navigation task. Only the tools were tested."
+      }
     },
     {
       "id": "node-worker",
@@ -829,7 +948,15 @@
           "label": "View results",
           "href": "research/field-notes/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "CLI search",
+        "results": {
+          "CLI searches": "7",
+          "Skills found": "3"
+        },
+        "note": "Reframe ranked another publisher first. No installs."
+      }
     },
     {
       "id": "popular1",
@@ -861,7 +988,15 @@
           "label": "View results",
           "href": "research/field-notes/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Browser runs completed",
+        "results": {
+          "Playwright": "2/2",
+          "Agent Browser": "2/2"
+        },
+        "note": "Same navigation task. Only the tools were tested."
+      }
     },
     {
       "id": "popular2",
@@ -918,7 +1053,15 @@
           "href": "research/framing/index.html"
         }
       ],
-      "conflicts": "The test used an adaptation of the interview approach. It did not load the linked file."
+      "conflicts": "The test used an adaptation of the interview approach. It did not load the linked file.",
+      "comparison": {
+        "metric": "Best question pair",
+        "results": {
+          "Just prompt": "6/6",
+          "With adapted questions": "6/6"
+        },
+        "note": "The test covered question selection only."
+      }
     },
     {
       "id": "popular4",
@@ -974,7 +1117,15 @@
           "label": "View results",
           "href": "research/stack-tests/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Bugs caught across three tasks",
+        "results": {
+          "Just prompt": "52/54",
+          "With test guidance": "52/54"
+        },
+        "note": "Both missed the same case on a zero subtotal."
+      }
     },
     {
       "id": "popular6",
@@ -1033,7 +1184,15 @@
           "href": "research/skill-checks.json"
         }
       ],
-      "pin": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a"
+      "pin": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a",
+      "comparison": {
+        "metric": "Workshop CSS checks",
+        "results": {
+          "Just prompt": "54/60",
+          "With prototype": "58/60"
+        },
+        "note": "Two runs with the skill text supplied."
+      }
     },
     {
       "id": "popular8",
@@ -1113,7 +1272,15 @@
           "label": "Duet trials",
           "href": "research/claude-trials.html#duet"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Debugging checks",
+        "results": {
+          "Just prompt": "14/14",
+          "With diagnosing-bugs": "14/14"
+        },
+        "note": "Both found the same causes on all three tasks."
+      }
     },
     {
       "id": "popular11",
@@ -1292,7 +1459,15 @@
           "href": "research/skill-checks.json"
         }
       ],
-      "pin": "b610a2eb62875aecd5197d32b4922c80117b8ea9d4dc0a0291314a67d9ce8ebb"
+      "pin": "b610a2eb62875aecd5197d32b4922c80117b8ea9d4dc0a0291314a67d9ce8ebb",
+      "comparison": {
+        "metric": "Workshop CSS checks",
+        "results": {
+          "Just prompt": "54/60",
+          "With emil-design-eng": "60/60"
+        },
+        "note": "Two runs with the skill text supplied."
+      }
     },
     {
       "id": "popular18",
@@ -1444,7 +1619,15 @@
           "label": "Run record",
           "href": "research/runs/skill-trial/debug-1.json"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Shipping checks",
+        "results": {
+          "Just prompt": "60/60",
+          "With debugging guidance": "60/60"
+        },
+        "note": "Tokens rose from 6,272 to 57,171 in one round."
+      }
     },
     {
       "id": "popular24",
@@ -1477,7 +1660,15 @@
           "href": "research/coach-trials.html#duet-planning"
         }
       ],
-      "conflicts": "The linked skill is a reference. The exact revision used by Duet was not independently verified."
+      "conflicts": "The linked skill is a reference. The exact revision used by Duet was not independently verified.",
+      "comparison": {
+        "metric": "Billing checks by task",
+        "results": {
+          "Just prompt": "7/7, 17/17, 21/21",
+          "With both planning guides": "7/7, 17/17, 21/21"
+        },
+        "note": "Duet reported 12–23% more tokens with guidance."
+      }
     },
     {
       "id": "popular25",
@@ -1509,7 +1700,15 @@
           "label": "Run record",
           "href": "research/runs/skill-trial/verify-1.json"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Shipping checks",
+        "results": {
+          "Just prompt": "60/60",
+          "With verification guidance": "60/60"
+        },
+        "note": "Tokens rose from 6,272 to 20,294 in one round."
+      }
     },
     {
       "id": "popular26",
@@ -1987,7 +2186,15 @@
           "href": "research/skill-checks.json"
         }
       ],
-      "pin": "b981812482285acffba3a8d4d762c2af3d3e7b88350cb6816fdbd583e825e973"
+      "pin": "b981812482285acffba3a8d4d762c2af3d3e7b88350cb6816fdbd583e825e973",
+      "comparison": {
+        "metric": "Workshop CSS checks",
+        "results": {
+          "Just prompt": "54/60",
+          "With High-End Visual Design": "52/60"
+        },
+        "note": "Two runs with the skill text supplied."
+      }
     },
     {
       "id": "pstack-principle-boundary-discipline",
@@ -2010,7 +2217,15 @@
           "label": "Three paired tasks",
           "href": "research/native-skills.html#principle-boundary-discipline"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Easy, medium, hard",
+        "results": {
+          "Just prompt": "4/4, 6/6, 9/9",
+          "With skill": "4/4, 6/6, 9/9"
+        },
+        "note": "Codex ran each task once per setup."
+      }
     },
     {
       "id": "pstack-principle-encode-lessons-in-structure",
@@ -2033,7 +2248,15 @@
           "label": "Three paired tasks",
           "href": "research/native-skills.html#principle-encode-lessons-in-structure"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Easy, medium, hard",
+        "results": {
+          "Just prompt": "3/3, 5/5, 8/8",
+          "With skill": "3/3, 5/5, 7/8"
+        },
+        "note": "Codex ran each task once per setup."
+      }
     },
     {
       "id": "pstack-principle-fix-root-causes",
@@ -2055,7 +2278,15 @@
           "label": "Claude Code trials",
           "href": "research/claude-trials.html#claude-code"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Hard bug, first run",
+        "results": {
+          "Just prompt": "6/10",
+          "With skill": "10/10"
+        },
+        "note": "Both scored 10/10 on repeat. The easier tasks tied."
+      }
     },
     {
       "id": "pstack-principle-migrate-callers-then-delete-legacy-apis",
@@ -2078,7 +2309,15 @@
           "label": "Three paired tasks",
           "href": "research/native-skills.html#principle-migrate-callers-then-delete-legacy-apis"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Easy, medium, hard",
+        "results": {
+          "Just prompt": "3/3, 5/5, 7/8",
+          "With skill": "3/3, 5/5, 8/8"
+        },
+        "note": "Codex ran each task once per setup."
+      }
     },
     {
       "id": "pstack-principle-model-the-domain",
@@ -2101,7 +2340,15 @@
           "label": "Three paired tasks",
           "href": "research/native-skills.html#principle-model-the-domain"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Easy, medium, hard",
+        "results": {
+          "Just prompt": "3/3, 5/5, 8/8",
+          "With skill": "3/3, 5/5, 8/8"
+        },
+        "note": "Codex ran each task once per setup."
+      }
     },
     {
       "id": "pstack-principle-subtract-before-you-add",
@@ -2124,7 +2371,15 @@
           "label": "Three paired tasks",
           "href": "research/native-skills.html#principle-subtract-before-you-add"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Easy, medium, hard",
+        "results": {
+          "Just prompt": "3/3, 0/5, 8/8",
+          "With skill": "3/3, 4/5, 8/8"
+        },
+        "note": "Codex ran each task once per setup."
+      }
     },
     {
       "id": "pstack-principle-type-system-discipline",
@@ -2146,7 +2401,15 @@
           "label": "Claude Code trials",
           "href": "research/claude-trials.html#claude-code"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Prevention checks by round",
+        "results": {
+          "Just prompt": "1/5, 3/5",
+          "With skill": "5/5, 5/5"
+        },
+        "note": "Both fixed 20/20 behaviors in each round."
+      }
     },
     {
       "id": "pstack-reframe",
@@ -2168,7 +2431,15 @@
           "label": "View results",
           "href": "research/framing/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Best question pair",
+        "results": {
+          "Just prompt": "6/6",
+          "With adapted prompt": "5/6"
+        },
+        "note": "The adapted prompt missed one product search case."
+      }
     },
     {
       "id": "pstack-principle-separate-before-serializing-shared-state",
@@ -2191,7 +2462,15 @@
           "label": "Three paired tasks",
           "href": "research/native-skills.html#principle-separate-before-serializing-shared-state"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Easy, medium, hard",
+        "results": {
+          "Just prompt": "3/3, 5/5, 8/8",
+          "With skill": "3/3, 5/5, 8/8"
+        },
+        "note": "Codex ran each task once per setup."
+      }
     },
     {
       "id": "pstack-principle-make-operations-idempotent",
@@ -2214,7 +2493,15 @@
           "label": "Three paired tasks",
           "href": "research/native-skills.html#principle-make-operations-idempotent"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Easy, medium, hard",
+        "results": {
+          "Just prompt": "3/8, 7/10, 0/16",
+          "With skill": "0/8, 0/10, 0/16"
+        },
+        "note": "Codex ran each task once per setup."
+      }
     },
     {
       "id": "astack-goal-plan",
@@ -2240,7 +2527,15 @@
           "label": "Review comparison",
           "href": "research/stacks/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Bugs caught across three tasks",
+        "results": {
+          "Just prompt": "52/54",
+          "With test guidance": "52/54"
+        },
+        "note": "Both missed the same case on a zero subtotal."
+      }
     },
     {
       "id": "pstack-in-your-own-words",
@@ -2263,7 +2558,15 @@
           "label": "Three paired tasks",
           "href": "research/native-skills.html#in-your-own-words"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Easy, medium, hard",
+        "results": {
+          "Just prompt": "100/100, 100/100, 100/100",
+          "With skill": "100/100, 100/100, 100/100"
+        },
+        "note": "Codex ran each task once per setup."
+      }
     },
     {
       "id": "pstack-principle-sequence-verifiable-units",
@@ -2286,7 +2589,15 @@
           "label": "Three paired tasks",
           "href": "research/native-skills.html#principle-sequence-verifiable-units"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Easy, medium, hard",
+        "results": {
+          "Just prompt": "3/3, 7/7, 10/10",
+          "With skill": "3/3, 7/7, 9/10"
+        },
+        "note": "Codex ran each task once per setup."
+      }
     },
     {
       "id": "pstack-sharpen",
@@ -2308,7 +2619,15 @@
           "label": "Skill guide",
           "href": "research/skill-guide.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Checks passed",
+        "results": {
+          "Just prompt": "55/55",
+          "With Sharpen": "55/55"
+        },
+        "note": "The test used supplied instructions."
+      }
     },
     {
       "id": "pstack-principle-attack-the-premise",
@@ -2331,7 +2650,15 @@
           "label": "Three paired tasks",
           "href": "research/native-skills.html#principle-attack-the-premise"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Easy, medium, hard",
+        "results": {
+          "Just prompt": "3/3, 0/3, 0/3",
+          "With skill": "0/3, 3/3, 0/3"
+        },
+        "note": "Codex ran each task once per setup."
+      }
     },
     {
       "id": "pstack-blast-radius",
@@ -2353,7 +2680,15 @@
           "label": "Duet trials",
           "href": "research/claude-trials.html#duet"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Review checks",
+        "results": {
+          "Just prompt": "13/16",
+          "With skill text": "16/16"
+        },
+        "note": "Both found the same issues. One missing file made the difference."
+      }
     },
     {
       "id": "pstack-interrogate",
@@ -2375,7 +2710,15 @@
           "label": "Review comparison",
           "href": "research/stacks/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Bugs caught",
+        "results": {
+          "Just prompt": "14/14",
+          "With review prompt": "14/14"
+        },
+        "note": "Neither raised a false alarm."
+      }
     },
     {
       "id": "pstack-no-comments",
@@ -2397,7 +2740,15 @@
           "label": "Comment trial",
           "href": "research/native-skills.html#comments"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Checks by task",
+        "results": {
+          "Just prompt": "24/24, 28/28, 63/64",
+          "With comment rule": "24/24, 28/28, 63/64"
+        },
+        "note": "The test used a short version of the rule."
+      }
     },
     {
       "id": "pstack-principle-laziness-protocol",
@@ -2419,7 +2770,15 @@
           "label": "Duet trials",
           "href": "research/claude-trials.html#duet"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Duet checks",
+        "results": {
+          "Just prompt": "10/16",
+          "With skill text": "15/16"
+        },
+        "note": "Behavior tied. The scoring had a counting error."
+      }
     },
     {
       "id": "pstack-principle-minimize-reader-load",
@@ -2442,7 +2801,15 @@
           "label": "Three paired tasks",
           "href": "research/native-skills.html#principle-minimize-reader-load"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Easy, medium, hard",
+        "results": {
+          "Just prompt": "3/3, 5/5, 8/8",
+          "With skill": "3/3, 5/5, 8/8"
+        },
+        "note": "Codex ran each task once per setup."
+      }
     },
     {
       "id": "gstack-review",
@@ -2464,7 +2831,15 @@
           "label": "Review comparison",
           "href": "research/stacks/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Bugs caught",
+        "results": {
+          "Just prompt": "14/14",
+          "With review prompt": "14/14"
+        },
+        "note": "Neither raised a false alarm."
+      }
     },
     {
       "id": "mstack-review",
@@ -2486,7 +2861,15 @@
           "label": "Review comparison",
           "href": "research/stacks/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Bugs caught",
+        "results": {
+          "Just prompt": "14/14",
+          "With review prompt": "14/14"
+        },
+        "note": "Neither raised a false alarm."
+      }
     },
     {
       "id": "gstack-careful",
@@ -2508,7 +2891,15 @@
           "label": "Duet trials",
           "href": "research/claude-trials.html#duet"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Safety checks",
+        "results": {
+          "Just prompt": "16/16",
+          "With Careful text": "16/16"
+        },
+        "note": "Only the guided run asked before deleting test accounts."
+      }
     },
     {
       "id": "pstack-benchmark-checklist",
@@ -2535,7 +2926,15 @@
           "label": "Duet trials",
           "href": "research/claude-trials.html#duet"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Easy, medium, hard",
+        "results": {
+          "Just prompt": "4/4, 4/4, 2/4",
+          "With skill": "4/4, 4/4, 4/4"
+        },
+        "note": "Codex ran each task once per setup."
+      }
     },
     {
       "id": "pstack-create-verification-skill",
@@ -2557,7 +2956,15 @@
           "label": "Testing excerpts",
           "href": "research/stack-tests/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Bugs caught across three tasks",
+        "results": {
+          "Just prompt": "52/54",
+          "With test guidance": "52/54"
+        },
+        "note": "Both missed the same case on a zero subtotal."
+      }
     },
     {
       "id": "pstack-principle-explain-the-number",
@@ -2579,7 +2986,15 @@
           "label": "Duet trials",
           "href": "research/claude-trials.html#duet"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Checks on speed claims",
+        "results": {
+          "Just prompt": "13/13",
+          "With both guides": "13/13"
+        },
+        "note": "Only the guided answers used a profiler."
+      }
     },
     {
       "id": "pstack-principle-prove-it-works",
@@ -2601,7 +3016,15 @@
           "label": "Duet trials",
           "href": "research/claude-trials.html#duet"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Verification checks",
+        "results": {
+          "Just prompt": "14/14",
+          "With skill text": "14/14"
+        },
+        "note": "Both caught every planted problem."
+      }
     },
     {
       "id": "pstack-principle-test-behavior-not-implementation",
@@ -2624,7 +3047,15 @@
           "label": "Three paired tasks",
           "href": "research/native-skills.html#principle-test-behavior-not-implementation"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Easy, medium, hard",
+        "results": {
+          "Just prompt": "3/3, 5/6, 8/10",
+          "With skill": "3/3, 6/6, 8/10"
+        },
+        "note": "Codex ran each task once per setup."
+      }
     },
     {
       "id": "mstack-prove-test",
@@ -2646,7 +3077,15 @@
           "label": "Testing excerpts",
           "href": "research/stack-tests/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Bugs caught across three tasks",
+        "results": {
+          "Just prompt": "52/54",
+          "With test guidance": "52/54"
+        },
+        "note": "Both missed the same case on a zero subtotal."
+      }
     },
     {
       "id": "pstack-tdd",
@@ -2668,7 +3107,15 @@
           "label": "Duet trials",
           "href": "research/claude-trials.html#duet"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Testing checks",
+        "results": {
+          "Just prompt": "16/16",
+          "With TDD text": "16/16"
+        },
+        "note": "Both caught every faulty fix."
+      }
     },
     {
       "id": "gstack-test-audit",
@@ -2690,7 +3137,15 @@
           "label": "Testing excerpts",
           "href": "research/stack-tests/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Bugs caught across three tasks",
+        "results": {
+          "Just prompt": "52/54",
+          "With test guidance": "52/54"
+        },
+        "note": "Both missed the same case on a zero subtotal."
+      }
     },
     {
       "id": "coach-current",
@@ -2713,7 +3168,16 @@
           "href": "research/coach-trials.html"
         }
       ],
-      "pin": "e5960eb2cb0e9b4f3da87c0e7ed711bc448da4f4200d312f3a0977f7497bffd2"
+      "pin": "e5960eb2cb0e9b4f3da87c0e7ed711bc448da4f4200d312f3a0977f7497bffd2",
+      "comparison": {
+        "metric": "Codex checks",
+        "results": {
+          "Just prompt": "50/60",
+          "Coach installed": "50/60",
+          "With explicit call": "58/60"
+        },
+        "note": "Coach never loaded automatically. Calling it used 67% more tokens."
+      }
     },
     {
       "id": "coach-readme",
@@ -2731,7 +3195,15 @@
           "label": "Project instructions",
           "href": "research/coach-trials.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Codex Auto checks",
+        "results": {
+          "Just prompt": "32/45",
+          "With README rule": "43/45"
+        },
+        "note": "Claude Code tied at 34/35 on separate tasks."
+      }
     },
     {
       "id": "coach-auto",
@@ -2749,7 +3221,15 @@
           "label": "Installed guide and rule",
           "href": "research/coach-trials.html#auto"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Codex Auto checks",
+        "results": {
+          "Just prompt": "32/45",
+          "With Coach Auto": "38/45"
+        },
+        "note": "Codex read the guide in 2 of 5 runs. The README rule scored 43/45."
+      }
     },
     {
       "id": "coach-focus",
@@ -2767,7 +3247,15 @@
           "label": "Installed guide and rule",
           "href": "research/coach-trials.html#focus"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Codex checks",
+        "results": {
+          "README rule": "88/88",
+          "Coach Focus": "81/88"
+        },
+        "note": "Focus used 0.6% fewer uncached tokens."
+      }
     },
     {
       "id": "coach-check",
@@ -2785,7 +3273,15 @@
           "label": "Installed guide and rule",
           "href": "research/coach-trials.html#check"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Codex checks",
+        "results": {
+          "README rule": "70/94",
+          "Coach Check": "74/94"
+        },
+        "note": "Check used 3.4% fewer uncached tokens. One claimed edit never happened."
+      }
     },
     {
       "id": "coach-drafts",
@@ -2811,7 +3307,15 @@
           "label": "Codex draft 2",
           "href": "research/coach-codex.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Claude Code bug fixes",
+        "results": {
+          "Just prompt": "34/35",
+          "With draft 3": "35/35"
+        },
+        "note": "Draft 3 used 31% more uncached tokens."
+      }
     },
     {
       "id": "coach-duet",
@@ -2829,7 +3333,15 @@
           "label": "Duet excerpts",
           "href": "research/claude-trials.html#duet"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Duet checks",
+        "results": {
+          "Just prompt": "23/23",
+          "With either Coach rule": "23/23"
+        },
+        "note": "Duet received the instructions directly."
+      }
     },
     {
       "id": "coach-plans",
@@ -2859,7 +3371,15 @@
           "label": "Planner study",
           "href": "coach-study/report.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Correct task categories",
+        "results": {
+          "Earlier planner": "19/28",
+          "Revised planner": "22/28"
+        },
+        "note": "This tested routing only."
+      }
     },
     {
       "id": "duet-stakes",
@@ -2877,7 +3397,15 @@
           "label": "Duet prompt comparison",
           "href": "research/coach-trials.html#duet-planning"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Billing checks by task",
+        "results": {
+          "Just prompt": "7/7, 17/17, 21/21",
+          "With stakes and tip": "7/7, 17/17, 21/21"
+        },
+        "note": "Duet reported 1–11% more tokens with guidance."
+      }
     },
     {
       "id": "duet-tips",
@@ -2895,7 +3423,15 @@
           "label": "Duet token comparison",
           "href": "research/claude-trials.html#tokens"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Duet checks",
+        "results": {
+          "Just prompt": "15/15",
+          "With each tip": "15/15"
+        },
+        "note": "Duet reported 5–9% fewer tokens in one trial."
+      }
     },
     {
       "id": "context7",
@@ -2913,7 +3449,15 @@
           "label": "Documentation trials",
           "href": "research/benchmarks/index.html#earlier-results"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Documentation checks",
+        "results": {
+          "HTTPX": "15/15",
+          "Pydantic": "44/44"
+        },
+        "note": "All three approaches tied on each library."
+      }
     },
     {
       "id": "pdf-index",
@@ -2931,7 +3475,15 @@
           "label": "Document search",
           "href": "research/context.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Time per repeat batch",
+        "results": {
+          "Direct search": "3.22 ms",
+          "With PDF index": "0.12 ms"
+        },
+        "note": "Both answered 12/12 on one sample ledger."
+      }
     },
     {
       "id": "context-work",
@@ -2957,7 +3509,15 @@
           "label": "Document context",
           "href": "research/benchmarks/index.html#earlier-results"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Log facts preserved",
+        "results": {
+          "Trimmed logs": "9/36",
+          "With compression": "36/36"
+        },
+        "note": "The test used three repetitive logs."
+      }
     },
     {
       "id": "pony",
@@ -2976,7 +3536,15 @@
           "href": "research/ponytrial/index.html"
         }
       ],
-      "edition": "Prompt comparison"
+      "edition": "Prompt comparison",
+      "comparison": {
+        "metric": "Patch checks",
+        "results": {
+          "Just prompt": "28/28",
+          "With Ponytail": "28/28"
+        },
+        "note": "Both added six lines and removed six per patch."
+      }
     },
     {
       "id": "spotlight",
@@ -2994,7 +3562,15 @@
           "label": "Browser comparison",
           "href": "research/reactbits/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Reduced motion switched on",
+        "results": {
+          "Hand-built": "Light off",
+          "With Spotlight": "Light stayed on"
+        },
+        "note": "Spotlight added 2,317 compressed bytes."
+      }
     },
     {
       "id": "handoff-team",
@@ -3020,7 +3596,15 @@
           "label": "Team research",
           "href": "research/coach-codex.html#teams"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Time on HoldLedger",
+        "results": {
+          "One agent": "103 s",
+          "Four agents": "140 s"
+        },
+        "note": "Both scored 25/25. Times are approximate."
+      }
     },
     {
       "id": "verification",
@@ -3046,7 +3630,15 @@
           "label": "SDK migration",
           "href": "research/context-migration.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Queue checks",
+        "results": {
+          "Just prompt": "144/144",
+          "With TDD guidance": "144/144"
+        },
+        "note": "Both passed all nine critical checks."
+      }
     },
     {
       "id": "examples",
@@ -3072,7 +3664,15 @@
           "label": "Automated feedback",
           "href": "research/practices/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Parser checks",
+        "results": {
+          "Just prompt": "36/36",
+          "With test-first guidance": "36/36"
+        },
+        "note": "All four prompts also caught 15/15 faulty versions."
+      }
     },
     {
       "id": "runtime",
@@ -3094,7 +3694,15 @@
           "label": "Earlier speed tests",
           "href": "research/benchmarks/index.html#earlier-results"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Correctness checks",
+        "results": {
+          "Just prompt": "2/14",
+          "With speed prompts": "14/14"
+        },
+        "note": "All three speed prompts passed. Only correct solutions were timed."
+      }
     },
     {
       "id": "reviews",
@@ -3116,7 +3724,15 @@
           "label": "Stack-inspired prompts",
           "href": "research/stacks/index.html"
         }
-      ]
+      ],
+      "comparison": {
+        "metric": "Python review checks",
+        "results": {
+          "Just prompt": "40/40",
+          "With checklist": "40/40"
+        },
+        "note": "All four approaches found every flaw without false alarms."
+      }
     }
   ],
   "research": [

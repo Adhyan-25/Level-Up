@@ -16,7 +16,15 @@ for (const item of items) {
   const name = item.stack ? item.name.slice(stack.length+3) : item.name;
   const matches = definitions.filter(d=>d.stack===stack && d.name===name);
   assert.equal(matches.length,1,item.id);
+  assert.equal(!!item.comparison,['Measured','One run'].includes(item.evidence),item.id);
   if (['Measured','One run'].includes(item.evidence)) {
+    const {metric,results,note}=item.comparison;
+    assert(metric && note && Object.keys(results).length,item.id);
+    for(const value of Object.values(results)){
+      for(const score of value.match(/\d+\/\d+/g)||[]){
+        if(metric!=='Easy, medium, hard')assert(item.review.includes(score),item.id+' '+score);
+      }
+    }
     assert(matches[0].evidence.includes(item.review),item.name);
     assert.equal(matches[0].source,item.source);
   }
@@ -41,10 +49,15 @@ for(const rank of new Set(scores.map(s=>s.rank))) {
     assert.equal(row.guidanceSha256,run.receipt.guidanceSha256);
   }
   assert(row.review.includes((completed[0].score+completed[1].score)+'/60'));
+  assert.deepEqual(Object.values(row.comparison.results),['54/60',(completed[0].score+completed[1].score)+'/60']);
 }
 for (const pair of require('../public/research/native-skills.json').pairs) {
   const item = entries.get('pstack-'+pair.name);
   assert.equal(item.installedSha256,pair.sha256);
+  const tier=['Low','Mid','High'].indexOf(pair.tier);
+  for(const [arm,label] of [['plain','Just prompt'],['skill','With skill']]){
+    assert.equal(item.comparison.results[label].split(', ')[tier],pair[arm].score+'/'+pair[arm].maximum);
+  }
   assert(item.review.includes(pair.tier+' '+pair.plain.score+' → '+pair.skill.score+' of '+pair.skill.maximum));
 }
 const trials = require('../public/research/claude-trials.json');
@@ -71,6 +84,24 @@ assert.equal(entries.get('playwright-snapshot').evidence,'Unverified');
       const picks=['impeccable','web-guidelines','popular17','runtime','agents','coach-readme',
         'pstack-principle-type-system-discipline','pdf-index','context-work'].sort();
       assert.deepEqual(await ids(),picks);
+      const agents=page.locator('[data-entry="agents"]');
+      await agents.locator('summary').click();
+      assert.deepEqual(await agents.locator('.catalog-scores dt, .catalog-scores dd').allTextContents(),
+        ['Just prompt','16/16','With AGENTS.md','16/16']);
+      const [plain,guided]=await agents.locator('.catalog-scores dd').evaluateAll(nodes=>
+        nodes.map(n=>n.getBoundingClientRect().toJSON()));
+      assert(plain.bottom<=guided.top && Math.abs(plain.right-guided.right)<1,'Separate, aligned scores');
+      const proof=agents.locator('.catalog-evidence');
+      const notes=proof.getByRole('button',{name:'Full notes'});
+      assert.match(await proof.innerText(),/5,441 more tokens/);
+      assert.doesNotMatch(await proof.innerText(),/migration/);
+      await notes.focus();
+      await page.keyboard.press('Enter');
+      assert.equal(await proof.locator('button').getAttribute('aria-expanded'),'true');
+      assert((await proof.innerText()).includes(entries.get('agents').review));
+      await page.keyboard.press('Space');
+      assert.equal(await notes.getAttribute('aria-expanded'),'false');
+      await agents.locator('summary').click();
       const tested=items.filter(i=>['Measured','One run'].includes(i.evidence));
       const testedIds=tested.map(i=>i.id).sort();
       for (const category of new Set(tested.map(i=>i.category))) {
@@ -91,6 +122,8 @@ assert.equal(entries.get('playwright-snapshot').evidence,'Unverified');
       }
       await page.locator('#catTested').click();
       assert.deepEqual(await ids(),testedIds);
+      assert.equal(await list.locator('.catalog-scores').count(),tested.length);
+      assert.equal(await list.locator('.catalog-notes[aria-expanded=false]').count(),tested.length);
       await page.locator('#catTested').click();
       assert.deepEqual(await ids(),picks);
       await page.locator('#catTested').click();
@@ -131,6 +164,10 @@ assert.equal(entries.get('playwright-snapshot').evidence,'Unverified');
       await page.locator('#catReset').click();
       await page.locator('#catAll').click();
       await list.evaluateAll(nodes=>nodes.forEach(n=>n.open=true));
+      assert.deepEqual(await page.locator('.catalog-scores').evaluateAll(nodes=>nodes
+        .filter(n=>n.scrollWidth>n.clientWidth+1 || [...n.children].some((row,i)=>
+          i && row.getBoundingClientRect().top<row.previousElementSibling.getBoundingClientRect().bottom))
+        .map(n=>n.closest('details').dataset.entry)),[]);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow at '+width);
       await page.locator('#catSearch').fill('web design guidelines');
       await list.locator('summary').click();

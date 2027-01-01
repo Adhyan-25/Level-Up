@@ -103,6 +103,13 @@
 .catalog-evidence{padding:14px 16px;border:1px solid #dce3cf;border-left:3px solid #879b68;background:#f4f5ee;border-radius:4px;margin-bottom:18px}
 .catalog-evidence[data-evidence="Measured"]{background:#eef7db;border-left-color:#75a02c}
 #research .catalog-evidence p{margin:6px 0 0;max-width:none}
+#catalogList .catalog-scores{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;max-width:32rem;margin:10px 0;font-size:17px}
+.catalog-scores div{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.catalog-scores dt{display:flex;align-items:center;gap:10px;flex:auto}
+.catalog-scores dt::after{content:"";flex:1;border-bottom:3px dotted #b4c79d}
+.catalog-scores dd{margin:0;font:700 18px/1.2 var(--mono)}
+.catalog-notes{min-height:40px;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.catalog-notes:hover{background:#e9f3c9}
 #research .catalog-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:none}
 .catalog-facts>div{display:grid;gap:5px;min-width:0;border:1px solid #e0e2d6;background:#fafaf4;padding:11px 12px;border-radius:6px}
 .catalog-facts dt{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}

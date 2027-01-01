@@ -15,6 +15,36 @@
   function appendReports(links,item){
     for(const report of item.reports||[])links.append(link(report.label+' ↗',report.href));
   }
+  function evidenceView(item){
+    const proof=el('div',null,'catalog-evidence');
+    proof.dataset.evidence=item.evidence;
+    if(!item.comparison){
+      const status=item.evidence==='Unverified'?'Not tested':item.evidence;
+      proof.append(el('span',status,'eyeline'),el('p',item.review));
+      return proof;
+    }
+    const {metric,results,note}=item.comparison;
+    const scores=el('dl',null,'catalog-scores');
+    for(const [label,value] of Object.entries(results)){
+      const row=el('div');
+      row.append(el('dt',label),el('dd',value));
+      scores.append(row);
+    }
+    const toggle=el('button','Full notes','catalog-notes');
+    const notes=el('p',item.review);
+    notes.id='notes-'+item.id;
+    notes.hidden=true;
+    toggle.type='button';
+    toggle.setAttribute('aria-controls',notes.id);
+    toggle.setAttribute('aria-expanded','false');
+    toggle.addEventListener('click',()=>{
+      notes.hidden=!notes.hidden;
+      toggle.setAttribute('aria-expanded',String(!notes.hidden));
+      toggle.textContent=notes.hidden?'Full notes':'Hide notes';
+    });
+    proof.append(el('span',metric,'eyeline'),scores,el('p',note),toggle,notes);
+    return proof;
+  }
   function itemView(item,reason){
     const d=el('details'),summary=el('summary');
     d.dataset.entry=item.id;
@@ -26,10 +56,8 @@
     d.append(summary);
     const details=el('div',null,'catalogDetails');
     const overview=el('div',null,'catalog-overview');
-    overview.append(el('p',item.role,'catalog-role'));
-    const proof=el('div',null,'catalog-evidence');proof.dataset.evidence=item.evidence;
-    proof.append(el('span',item.evidence==='Unverified'?'NOT TESTED':item.evidence.toUpperCase(),'eyeline'),el('p',item.review));
-    overview.append(proof);details.append(overview);
+    overview.append(el('p',item.role,'catalog-role'),evidenceView(item));
+    details.append(overview);
     const trial=item.trial;
     if(trial){const view=el('button','Try the new comparison','start-trial');view.dataset.trial=trial;details.prepend(view)}
     if(popular){

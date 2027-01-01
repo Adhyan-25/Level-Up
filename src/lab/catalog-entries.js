@@ -15,12 +15,12 @@
   function appendReports(links,item){
     for(const report of item.reports||[])links.append(link(report.label+' ↗',report.href));
   }
-  function itemView(item){
+  function itemView(item,reason){
     const d=el('details'),summary=el('summary');
     d.dataset.entry=item.id;
-    const title=el('span');title.append(el('strong',item.name),el('small',itemKind(item)));
+    const title=el('span');title.append(el('strong',item.name),el('small',reason||itemKind(item)));
     const popular=item.community;
-    const count=popular?.installs!=null?numeric(popular.installs)+' installs':item.stars==null?'':'★ '+numeric(item.stars);
+    const count=reason?'':popular?.installs!=null?numeric(popular.installs)+' installs':item.stars==null?'':'★ '+numeric(item.stars);
     summary.append(title,el('span',item.evidence==='Unverified'?'Not tested':item.evidence,'status kind'+evidenceOrder.indexOf(item.evidence)),
       el('span',count,'starCount'));
     d.append(summary);

@@ -23,7 +23,8 @@ const base=process.argv[2]||require('url').pathToFileURL(path.resolve(__dirname,
       await p.waitForTimeout(1300);await shot('first');
       await p.waitForSelector('#home h1');assert(!await p.isVisible('#design'));assert(!await p.isVisible('#results'));await p.click('header nav [href="#research"]');
       await p.waitForSelector('#catSearch:visible');await shot('library');
-      const entries=await p.locator('#catalogList details').count();assert(entries>=51);
+      const entries=await p.locator('#catalogList details').count();
+      assert.equal(entries,9);
       assert(await p.locator('#catalogList summary strong').first().isVisible(),'Catalog names must be visible');
       assert(await p.locator('#catalogList summary .status').first().isVisible(),'Catalog status must be visible');
       await p.selectOption('#catSort','installs');await p.locator('#catalogList summary').first().click();

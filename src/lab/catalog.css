@@ -28,7 +28,7 @@
 .labTable table{min-width:825px;white-space:nowrap}
 .labTable td a+a{margin-left:12px}
 .labTable td a{display:inline-block;padding:6px 0}
-#research summary:hover,#catReset:hover{background:#e9f3c9}
+#research summary:hover,.catalog-actions button:hover,.catalog-more:hover{background:#e9f3c9}
 #research details{border-block:1px solid var(--line)}
 #research details+details{border-top:0}
 #research summary{font-weight:640;padding:13px 9px;line-height:1.4;gap:8px}
@@ -46,7 +46,10 @@
 #catalogList .kind0{background:#dff5a9}
 #catalogList .kind1{background:#f7dfbf}
 #catalogList .kind2{background:#e4e9f7}
-#catReset{min-height:40px;padding-inline:6px;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.catalog-actions{display:flex;flex-wrap:wrap;gap:4px 12px}
+.catalog-actions button,.catalog-more{min-height:44px;padding-inline:6px;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+.catalog-more{font-weight:650}
+#catalogList .catalog-picks{margin-bottom:0}
 .catalogDetails{padding:8px 17px 18px;background:var(--milk)}
 .catalogDetails dl{display:grid;grid-template-columns:minmax(120px,18%) 1fr;gap:9px 20px;max-width:95ch;font-size:15px}
 .catalogDetails dt{font-weight:630}

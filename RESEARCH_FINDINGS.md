@@ -214,6 +214,8 @@ Prompt 40.471 s and 77,175 tokens. Guided 43.719 s and 79,101 tokens. Includes l
 
 ## Catalog and frontend results
 
+The nine opening picks are editorial choices for specific tasks. The three frontend guides tied at 60/60 on one workshop CSS task with supplied guidance (54/60 plain). The backend comparison is a single pilot. Workflow highlights a Codex README rule, a reproduction step in a tied comparison and explicit TypeScript prevention checks. Document work highlights repeated PDF lookup and retention of facts in repetitive logs. Scores from different studies have no common ranking. Expand a category to see all its tested alternatives, including ties and losses.
+
 The [current catalog](public/research/catalog.json) has **128 entries** across 96 skills, 17 workflows, five libraries, three plugins, four MCP operations and three native tools. Of these, 73 have measured results, four have one run, none are partial, three are references and 48 have no matching test. These are entry counts. Several entries share a study. The catalog and download use the same records.
 
 On 1 January, 11 of 59 previously unverified entries gained scoped results. Hallmark, Unslop, Web Design Guidelines, Superpowers TDD, Spec Kit, Grill Me, Matt Pocock’s TDD, diagnosing-bugs and writing-plans used supplied text or adaptations. Find Skills and Agent Browser have CLI results only. The remaining 48 retain their status. Completed motion and workshop comparisons now appear alongside the earlier partial Apple Design and Taste Skill observations. Playwright browser automation and the Playwright MCP operation have separate records.

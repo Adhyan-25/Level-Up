@@ -34,7 +34,7 @@ Update "In progress": move finished steps to **Done** with the numbers and file 
 
 ## In progress
 
-**Current priority, 1 January.** The Skills catalog now incorporates the published comparisons. Keep measured skills, tool-only checks and supplied excerpts clearly scoped. No new trials were run for this update. The pending Duet comparison is separate.
+**Current priority, 1 January.** Skills opens on nine task-specific picks. Keep single runs, supplied instructions, tool checks and native tests distinct. The pending Duet comparison is separate.
 
 **Previous installed series.** The user requested real installed Coach activation and quality checks, separate from earlier experiments, followed by a live report with the existing design. Codex verified production `0881ab2` and 12 exact files including the current Coach SHA-256 `e5960eb2cb0e9b4f3da87c0e7ed711bc448da4f4200d312f3a0977f7497bffd2` before testing. The first launcher configuration was incompatible and two Windows provisioning attempts failed. A disposable CLI project with the supported prefer_mxc option, workspace-write and automatic approval review passed a real read, write and Node check. The explicit invocation delivered the entire skill and an independent rerun confirmed the new value and unique test output. No smoke check scores.
 
@@ -45,6 +45,8 @@ Frozen inputs SHA-256 `31fbe434b240c0e524ecece701a326c049276f130468142fe7e4a9f23
 **Goal from the person, 1 January:** install Coach, type a normal prompt, get the best output for the fewest tokens. Easy tasks should stay close to a plain prompt. Coach adds a method only on hard tasks where it earns its tokens. Test on tasks hard enough that plain often falls short. Cite published Anthropic and OpenAI findings instead of retesting them, and label engineers' advice as advice. Apply what is proven to the person's own Claude setup. Use Duet and its subagents where possible.
 
 **Done**
+- Codex (GPT-6) added a compact default to the Skills catalog in `src/lab/catalog-{entries,filters}.js`, `src/lab/page.html`, `src/lab/catalog.css` and `src/guide/{index,proof}.js`. The four tested categories expand independently. The full tested view includes 73 measured and four one-run entries. Search includes all 128 entries even from that view. Keep the 48 untested and three references accessible. No new trials or changed benchmarks.
+- Build preflight, release, archived Coach v3, Chrome catalog checks offline and over HTTP at 320/390/1366, lab, effects, study menu and sheet history passed. The navigation test log used an undefined count after updating the assertion. Restored the local count and reran the test. Of 519 assets, only index.html, guide.js, lab.js and style.css changed.
 - Codex and three read-only subagents reconciled 76 existing catalog entries and added 52 from prior reports. The new breakdown is 73 measured, 4 one-run, 0 partial, 3 references and 48 without a matching test. Eleven of the old 59 have scoped evidence. Keep CLI and supplied-instruction results distinct from native activation. The remaining tasks have no inferred scores.
 - `public/research/catalog.json` now supplies both the download and the offline bundle through `build.py`. The guide has 389 stack definitions plus 97 library entries. Preserve the 31 shared stack identities without duplicating them as Library entries. `tests/catalog.cjs` verifies mapping, source and guidance pins, filters, the download and layout. Local Chrome passed offline and over HTTP at 320, 390 and 1366 pixels. The guide also passed at 844. All 519 asset paths remain, with no CSS or image changes.
 - Codex and GPT-6.3 Astra Ultra subagents prepared fresh tasks in private `../native/coach-focus-1` and `../native/coach-focus-2`. GPT-6 Luna low ran two reversed rounds per task. Both `python -B verify.py final` audits verified 16/16 terminal receipts and saved files. Read [the findings](RESEARCH_FINDINGS.md#readme-baseline-in-codex) and [Coach trials](public/research/coach-trials.html). The existing Coach panel and playbook link to the results. The two experimental ZIPs match the measured rules and skills.
@@ -76,6 +78,7 @@ Frozen inputs SHA-256 `31fbe434b240c0e524ecece701a326c049276f130468142fe7e4a9f23
   - [Claude Code results](public/research/claude-rough.json) and [three Duet report tables](public/research/duet-planning.json) appear together in [Coach](public/research/coach-trials.html#claude-rough). Duet reported full scores for all methods on three billing tasks. The comparison used supplied planning text and a stakes prompt, with shared plain scores. No raw Duet replay. No model launches for this review.
 
 **Half done**
+- Verify the compact Skills view on the public alias.
 - The earlier Auto seat run interrupted by a credit limit remains unscored. Both later Codex comparisons shipped in `146f018`. Claude Code showed 100% usage and Duet showed a pause until 7:40 PM local time on 1 January. Duet confirmed the rough-prompt request was queued behind the hard-task write-up. Its hard-task document still held placeholders. Do not score the chat preview.
 
 **Next**

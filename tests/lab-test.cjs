@@ -30,7 +30,7 @@ const calls=[],issues=[];
  await p.fill('#shipAmount','-1');assert.match(await p.textContent('#fees'),/whole number/);
  await p.click('header [data-goto=catalog]');await verify('catalog');
  const {items}=require('../public/research/catalog.json');
- assert.equal(await p.locator('#catalogList details').count(),items.length);
+ assert.equal(await p.locator('#catalogList details').count(),9);
  await p.click('.extra-filters summary');await p.selectOption('#catCategory','Frontend');await p.selectOption('#catKind','Skill');await p.selectOption('#catEvidence','Measured');
  assert.equal(await p.locator('#catalogList details').count(),items.filter(i=>i.category==='Frontend'&&i.kind==='Skill'&&i.evidence==='Measured').length);
  await p.selectOption('#catSort','stars');await p.fill('#catSearch','ui ux pro');

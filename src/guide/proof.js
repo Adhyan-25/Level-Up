@@ -37,6 +37,7 @@
   const syncProof=()=>board.querySelectorAll('[data-evidence]').forEach(row=>
     row.setAttribute('aria-pressed',String(by('catEvidence').value===row.dataset.evidence)));
   by('catEvidence').addEventListener('input',syncProof);
+  by('catalogList').addEventListener('catalog-view',syncProof);
   by('catReset').addEventListener('click',()=>queueMicrotask(syncProof));
   function paintProof(active){
     board.replaceChildren();

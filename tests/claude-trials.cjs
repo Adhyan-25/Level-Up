@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path').resolve(__dirname,'../dist/index.html')).href;
 const {claude_code:code,claude_duet:duet}=require('../public/research/claude-trials.json');
-const shown=(row,maximum)=>[`${row.score}/${maximum}`,`${row.seconds.toFixed(1)} s`,`${row.tokens.toLocaleString('en-US')} tokens`];
+const shown=(row,maximum)=>[`${row.score}/${maximum}`,...(row.guard_maximum?[`Prevention ${row.guard}/${row.guard_maximum}`]:[]),`${row.seconds.toFixed(1)} s`,`${row.tokens.toLocaleString('en-US')} tokens`];
 (async()=>{
  // Claude Code receipts: the skill text loads only when called, and every token part adds up.
  for(const trial of code.trials)for(const task of trial.tasks){
@@ -11,6 +11,7 @@ const shown=(row,maximum)=>[`${row.score}/${maximum}`,`${row.seconds.toFixed(1)}
   for(const r of [task.plain,task.skill]){
    assert.equal(r.input+r.cache_write+r.cache_read+r.output,r.tokens);
    assert.equal(r.maximum-r.score,r.failed.length);
+   if(r.guard_maximum)assert.equal(r.guard_maximum-r.guard,r.guard_failed.length);
   }
  }
  for(const trial of [...code.trials,...duet.trials])assert.deepEqual(trial.tasks.map(t=>t.tier),['low','mid','high']);

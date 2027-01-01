@@ -5,12 +5,6 @@
   "effort": "medium",
   "date": "2027-01-01",
   "activation": "native, explicit skill call",
-  "order": {
-   "low": "skill first",
-   "mid": "plain first",
-   "high": "skill first"
-  },
-  "excluded": "One attempt stopped before reaching a model because the command line was signed out.",
   "trials": [
    {
     "id": "fix-root-causes",
@@ -139,6 +133,173 @@
        "skill_text_in_transcript": true,
        "denied_commands": 1,
        "receipt": "9cc49b29e9a8fc7b4273316b603a12f9036b2997ce4c6b5c115df3a0a2426829"
+      }
+     }
+    ],
+    "order": {
+     "low": "skill first",
+     "mid": "plain first",
+     "high": "skill first"
+    },
+    "excluded": "One attempt stopped before reaching a model because the command line was signed out."
+   },
+   {
+    "id": "type-system-discipline",
+    "name": "principle-type-system-discipline",
+    "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-type-system-discipline/SKILL.md",
+    "sha256": "9cd1ce345bc9d666c73c64c89c89164217b659aa4c4dde5600cbbe6f6e775461",
+    "checker_sha256": "45d140b99271beac0a497725d1d2d692a05f86260dd9c71b12afbde007623412",
+    "frozen_sha256": "b9e631f397120fa933fdbf4ebc898ba7dcf23414da77dbd17496e61d1a8cc911",
+    "order": {
+     "low": "plain first, then repeated after guided",
+     "mid": "skill first",
+     "high": "plain first"
+    },
+    "excluded": "The first plain low session opened the installed skill file while listing the project, so it was set aside and repeated. It had scored 6/6 and 0/1, the same as the repeat.",
+    "tasks_from": "Drafted by Claude Duet with Opus 5.5. The checker was written separately from the prompts.",
+    "compiler": "TypeScript 6.0.3, strict",
+    "guard": "Whether the same kind of mistake is now caught. The prompts did not ask for this.",
+    "calibration": {
+     "starter": "3/6, 4/7, 3/7",
+     "correct fix without types": "6/6, 7/7, 7/7 with no prevention points",
+     "known good": "full marks on both",
+     "known careless": "5/6, 6/7, 5/7"
+    },
+    "tasks": [
+     {
+      "tier": "low",
+      "title": "Cart badge",
+      "prompt": "The cart badge in our header shows the wrong number. A customer with 2 mugs and 1 greeting card in their cart sees \"1649\" on the badge. The subtotal on the cart page ($29.48) is right.\n\nThe code is in `cart.ts` and `orders.ts`. The cart page and the badge both call `cartSummary(rows)`. Please find out what's wrong and fix it. Keep `cartSummary` and the `CartRow` shape as they are, because other code calls them.\n\nNode 22 runs the `.ts` files directly. Typecheck with `tsc -p .`.",
+      "plain": {
+       "score": 6,
+       "maximum": 6,
+       "guard": 0,
+       "guard_maximum": 1,
+       "seconds": 18.644,
+       "turns": 10,
+       "input": 14,
+       "cache_write": 8639,
+       "cache_read": 103960,
+       "output": 1558,
+       "failed": [],
+       "guard_failed": [
+        "swap_rejected_by_compiler"
+       ],
+       "tokens": 114171,
+       "helper_tokens": 674,
+       "skill_text_in_transcript": false,
+       "denied_commands": 1,
+       "receipt": "d6b10134612df52a3896ede2de54a66c5e8727274af78f8f6df8397c7c761b81"
+      },
+      "skill": {
+       "score": 6,
+       "maximum": 6,
+       "guard": 1,
+       "guard_maximum": 1,
+       "seconds": 32.921,
+       "turns": 10,
+       "input": 16,
+       "cache_write": 11573,
+       "cache_read": 133803,
+       "output": 3730,
+       "failed": [],
+       "guard_failed": [],
+       "tokens": 149122,
+       "helper_tokens": 0,
+       "skill_text_in_transcript": true,
+       "denied_commands": 2,
+       "receipt": "5fa4af2a053ad95fa48949ded3281a138b1d47ab047e49a3517f4d8faff13570"
+      }
+     },
+     {
+      "tier": "mid",
+      "title": "Payout report",
+      "prompt": "The daily payout report shows \"NaN\" as the USD total for December 30. The bank's dashboard says USD payouts that day came to 175.25. The EUR line looks fine.\n\nThe report is built by `dailyReport(raw)` in `report.ts`, which gets the bank API's response body as a string. `bank.ts` reads that response, and `sample-batch.json` is the response we saved for December 30. Please find out what's wrong and fix it. Keep `dailyReport(raw)` and the shape it returns, because the finance dashboard reads it.\n\nNode 22 runs the `.ts` files directly. Typecheck with `tsc -p .`.",
+      "plain": {
+       "score": 7,
+       "maximum": 7,
+       "guard": 0,
+       "guard_maximum": 2,
+       "seconds": 18.357,
+       "turns": 4,
+       "input": 8,
+       "cache_write": 8714,
+       "cache_read": 47579,
+       "output": 1486,
+       "failed": [],
+       "guard_failed": [
+        "bad_amount_rejected",
+        "missing_amount_rejected"
+       ],
+       "tokens": 57787,
+       "helper_tokens": 691,
+       "skill_text_in_transcript": false,
+       "denied_commands": 0,
+       "receipt": "805a3e70e4f243345d1e35a33bbe938b0dbc6af320a2761c6bfe423096741327"
+      },
+      "skill": {
+       "score": 7,
+       "maximum": 7,
+       "guard": 2,
+       "guard_maximum": 2,
+       "seconds": 30.379,
+       "turns": 7,
+       "input": 12,
+       "cache_write": 11657,
+       "cache_read": 91780,
+       "output": 3353,
+       "failed": [],
+       "guard_failed": [],
+       "tokens": 106802,
+       "helper_tokens": 0,
+       "skill_text_in_transcript": true,
+       "denied_commands": 1,
+       "receipt": "b5197a9881062aa0d663630342f517ec5bde1274be6564fde4381e37eb66ed6b"
+      }
+     },
+     {
+      "tier": "high",
+      "title": "Order status",
+      "prompt": "A customer wrote in because an order on their account page says \"Processing\", but it was delivered two weeks ago and we've since refunded part of it.\n\nThe account page is built by `accountPage(rows)` in `views.ts`, from rows returned by the orders query. The other files are `rows.ts`, `types.ts` and `schema.ts`. Please find out what's wrong and fix it. Keep `accountPage(rows)`, the `OrderRow` shape and the shape `accountPage` returns, because the page template reads them.\n\nNode 22 runs the `.ts` files directly. Typecheck with `tsc -p .`.",
+      "plain": {
+       "score": 7,
+       "maximum": 7,
+       "guard": 1,
+       "guard_maximum": 2,
+       "seconds": 33.445,
+       "turns": 14,
+       "input": 18,
+       "cache_write": 12611,
+       "cache_read": 160280,
+       "output": 3660,
+       "failed": [],
+       "guard_failed": [
+        "unknown_status_not_processing"
+       ],
+       "tokens": 176569,
+       "helper_tokens": 676,
+       "skill_text_in_transcript": false,
+       "denied_commands": 2,
+       "receipt": "5b51d73ead346fc800c1b476acd69e870b3fefcb58ccebfea3a3304d9e46bde0"
+      },
+      "skill": {
+       "score": 7,
+       "maximum": 7,
+       "guard": 2,
+       "guard_maximum": 2,
+       "seconds": 33.214,
+       "turns": 17,
+       "input": 14,
+       "cache_write": 13364,
+       "cache_read": 110594,
+       "output": 4347,
+       "failed": [],
+       "guard_failed": [],
+       "tokens": 128319,
+       "helper_tokens": 0,
+       "skill_text_in_transcript": true,
+       "denied_commands": 2,
+       "receipt": "01917996e59bf1296fb2d595a29bf7e4b3e59aaf402aec06cf301e4c2cf1e152"
       }
      }
     ]

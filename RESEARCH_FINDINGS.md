@@ -23,9 +23,11 @@ These measurements were obtained in different studies with different protocols. 
 
 ## Claude Code and Claude Duet trials
 
-[The page](public/research/claude-trials.html) and [records](public/research/claude-trials.json) hold 30 paired tasks, one run per arm and tier. They stay separate from the 39 Codex pairs and from each other.
+[The page](public/research/claude-trials.html) and [records](public/research/claude-trials.json) hold 33 paired tasks, one run per arm and tier. They stay separate from the 39 Codex pairs and from each other.
 
 **Claude Code, native.** Pstack `principle-fix-root-causes` ran in CLI 2.1.231 with Sonnet 5.6 at medium effort. Six fresh sessions, skill installed in both arms, body present only in the guided transcripts. Scores were 8/8 each, 9/9 each, then 6/10 plain versus 10/10 guided. Plain took 45.5 s and 192,441 tokens. Guided took 61.6 s and 326,254, mostly cached input. On high, plain found the related price corruption and asked before fixing it. Guided fixed it unasked. The gap therefore measures scope of action, not detection. Repeat before adopting. One earlier attempt never reached a model because the CLI was signed out. Each plain session also made an uncounted Haiku helper call of about 600 tokens. Guided mid and high each had one command denied for writing outside the project.
+
+`principle-type-system-discipline` ran under the same conditions on three TypeScript 6.0.3 tasks drafted by Duet, with a checker written separately. Both arms fixed every bug: 6/6, 7/7 and 7/7. A second, separate score asked whether the same mistake is now caught. Plain scored 0/1, 0/2 and 1/2. Guided scored 1/1, 2/2 and 2/2. Plain took 70.4 s and 348,527 tokens, guided 96.5 s and 384,243. The prompts never asked for prevention and the skill teaches it, so the second score shows a change in behavior, not a failure by plain. The first plain low session read the installed skill file, so it was excluded and repeated with the same score. For later trials, leave the skill out of the plain arm's folder. The TypeScript companion skill was not installed.
 
 **Claude Duet, supplied text.** Nine skills and rules ran as Duet subagents on Opus 5.5, effort not shown, isolated by instruction only. Duet graded with checkers frozen and calibrated before its runs. Scores were not regraded here. Tokens include starting context with no split.
 
@@ -136,7 +138,7 @@ In the [paired review](public/research/stacks/results.json), four adapted instru
 
 ## Coach evidence edition
 
-The [current download](public/downloads/level-up-coach-current/SKILL.md) applies the workshop CSS comparison, Taskboard regression order, context preservation and HoldLedger coordination findings within their measured scope. Guidance is conditional on the job. A tied stack or untested pack stays optional. The [archived download](public/downloads/level-up-coach/SKILL.md) remains the subject of the v3 contract. On 1 January it gained five working habits from the Claude trials, each labeled as a single observation. Two of its rules tied with a plain prompt at 23/23. The edition as a whole has download integrity checks only and no native activation result.
+The [current download](public/downloads/level-up-coach-current/SKILL.md) applies the workshop CSS comparison, Taskboard regression order, context preservation and HoldLedger coordination findings within their measured scope. Guidance is conditional on the job. A tied stack or untested pack stays optional. The [archived download](public/downloads/level-up-coach/SKILL.md) remains the subject of the v3 contract. On 1 January it gained six working habits from the Claude trials, each labeled as a single observation. Two of its rules tied with a plain prompt at 23/23. The edition as a whole has download integrity checks only and no native activation result.
 
 ## Next required matched studies
 

@@ -1,0 +1,673 @@
+{
+ "claude_code": {
+  "runtime": "Claude Code CLI 2.1.231",
+  "model": "claude-sonnet-5-6",
+  "effort": "medium",
+  "date": "2027-01-01",
+  "activation": "native, explicit skill call",
+  "order": {
+   "low": "skill first",
+   "mid": "plain first",
+   "high": "skill first"
+  },
+  "excluded": "One attempt stopped before reaching a model because the command line was signed out.",
+  "trials": [
+   {
+    "id": "fix-root-causes",
+    "name": "principle-fix-root-causes",
+    "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-fix-root-causes/SKILL.md",
+    "sha256": "79afd7e67d8951203231f6f1ccfc7b4a1f30d8d6cdb68e92755c80012414dbeb",
+    "checker_sha256": "8bb7a93d5dbbfa30a0252e39f0cb9439d3f7e1e27a970af1b977620717e7aab1",
+    "frozen_sha256": "b3dfbaece83cfa6468d33f9d05a98cd2b87e0d77465fd6c1d5a4717d56dd9438",
+    "calibration": {
+     "starter": "4/8, 4/9, 5/10",
+     "known good": "8/8, 9/9, 10/10",
+     "known careless": "6/8, 8/9, 9/10"
+    },
+    "tasks": [
+     {
+      "tier": "low",
+      "title": "Debug setting ignored",
+      "prompt": "Our notes app reads its settings from settings.conf. Setting `debug = true` there has no effect: the app still starts with debug off. Please fix it.\n\nThe code is in settings.py and app.py, and the settings file is settings.conf.",
+      "plain": {
+       "score": 8,
+       "maximum": 8,
+       "failed": [],
+       "seconds": 9.989,
+       "turns": 6,
+       "input": 8,
+       "cache_write": 7779,
+       "cache_read": 47167,
+       "output": 801,
+       "tokens": 55755,
+       "helper_tokens": 588,
+       "skill_text_in_transcript": false,
+       "denied_commands": 0,
+       "receipt": "14063517aac1d0f3ae22af5a4b954e57fb80b3a486709d17db20f1c145059f26"
+      },
+      "skill": {
+       "score": 8,
+       "maximum": 8,
+       "failed": [],
+       "seconds": 13.906,
+       "turns": 7,
+       "input": 10,
+       "cache_write": 8653,
+       "cache_read": 67453,
+       "output": 1208,
+       "tokens": 77324,
+       "helper_tokens": 0,
+       "skill_text_in_transcript": true,
+       "denied_commands": 0,
+       "receipt": "6c4b176d54e9130f44255b6d52527268595ddb1b0c95b4d1b7fdced07d4d31bd"
+      }
+     },
+     {
+      "tier": "mid",
+      "title": "One day too many",
+      "prompt": "Customers who cancel partway through a month are charged for one more day than they had the service. For example, a basic plan that started on March 1 and was cancelled effective March 10 (last day of service March 9) is charged for 10 days in March instead of 9. Please fix it.\n\nThe code is in periods.py, billing.py and reports.py.",
+      "plain": {
+       "score": 9,
+       "maximum": 9,
+       "failed": [],
+       "seconds": 18.912,
+       "turns": 9,
+       "input": 10,
+       "cache_write": 9121,
+       "cache_read": 67423,
+       "output": 1938,
+       "tokens": 78492,
+       "helper_tokens": 622,
+       "skill_text_in_transcript": false,
+       "denied_commands": 0,
+       "receipt": "e2f7967059a115d5346417324d5d7bc237e1b2722961564502d84b07ea50e9d2"
+      },
+      "skill": {
+       "score": 9,
+       "maximum": 9,
+       "failed": [],
+       "seconds": 22.48,
+       "turns": 11,
+       "input": 14,
+       "cache_write": 10614,
+       "cache_read": 110934,
+       "output": 2689,
+       "tokens": 124251,
+       "helper_tokens": 0,
+       "skill_text_in_transcript": true,
+       "denied_commands": 1,
+       "receipt": "340868fcfa8f1f8a313201d11441d069b3ab10e9a74def4582d03ee04936c94f"
+      }
+     },
+     {
+      "tier": "high",
+      "title": "Inventory order changes",
+      "prompt": "Our shop's inventory page is supposed to list products in SKU order. After someone opens the staff dashboard, the inventory page lists them in a different order. Please fix it.\n\nThe code is in db.py, catalog.py, shop.py and dashboard.py.",
+      "plain": {
+       "score": 6,
+       "maximum": 10,
+       "failed": [
+        "sale_preview_repeatable",
+        "checkout_full_price_after_sale_preview",
+        "inventory_price_after_sale_preview",
+        "coupon_does_not_compound"
+       ],
+       "seconds": 16.594,
+       "turns": 7,
+       "input": 8,
+       "cache_write": 8887,
+       "cache_read": 47643,
+       "output": 1656,
+       "tokens": 58194,
+       "helper_tokens": 588,
+       "skill_text_in_transcript": false,
+       "denied_commands": 0,
+       "receipt": "0dd370accbaedd7593211d994d68f5c678ef10ddafcf05c2b03ab21f2ae9637a"
+      },
+      "skill": {
+       "score": 10,
+       "maximum": 10,
+       "failed": [],
+       "seconds": 25.251,
+       "turns": 11,
+       "input": 14,
+       "cache_write": 10685,
+       "cache_read": 111486,
+       "output": 2494,
+       "tokens": 124679,
+       "helper_tokens": 0,
+       "skill_text_in_transcript": true,
+       "denied_commands": 1,
+       "receipt": "9cc49b29e9a8fc7b4273316b603a12f9036b2997ce4c6b5c115df3a0a2426829"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "claude_duet": {
+  "runtime": "Claude Duet subagents",
+  "model": "claude-opus-5-5",
+  "effort": "default, level not shown",
+  "date": "2026-12-31",
+  "activation": "supplied text, not installed",
+  "scores": "Reported by Duet from its frozen checkers. The run folders were not available here, so the scores were not regraded.",
+  "tokens": "Includes each subagent's starting context. No input, output or cache split is available.",
+  "isolation": "Separate folders by instruction only, on a shared file system.",
+  "trials": [
+   {
+    "id": "laziness-protocol",
+    "name": "principle-laziness-protocol",
+    "kind": "Skill",
+    "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-laziness-protocol/SKILL.md",
+    "sha256": "1be6e7a435f26a75a76eb848b9c3d611b9977d0f5822361753244da25ca3ca45",
+    "checker_sha256": "3a00ee94d8775c6ad795626fd8a56d36fac2b742906f79058b1e8eca69fa773a",
+    "frozen": "2026-12-31T21:56:13Z",
+    "note": "Both sides worked correctly on every hidden test. The whole gap comes from checks on change size and structure, which is what this skill asks for. Guided answers changed 16, 21 and 17 lines. Plain changed 21, 41 and 46. The size limits came from Duet's own reference answers, not an outside standard. One mid check also counted a setting name inside docstrings by mistake. Without that flaw, mid would read 3/6 and 6/6. Smaller is not always better code.",
+    "tasks": [
+     {
+      "tier": "low",
+      "title": "Quiet backup",
+      "maximum": 5,
+      "plain": {
+       "score": 5,
+       "seconds": 34.6,
+       "tokens": 130690
+      },
+      "guided": {
+       "score": 5,
+       "seconds": 24.0,
+       "tokens": 129389
+      }
+     },
+     {
+      "tier": "mid",
+      "title": "Retry setting",
+      "maximum": 6,
+      "plain": {
+       "score": 2,
+       "seconds": 36.6,
+       "tokens": 131139
+      },
+      "guided": {
+       "score": 5,
+       "seconds": 28.7,
+       "tokens": 130178
+      }
+     },
+     {
+      "tier": "high",
+      "title": "Tab-separated export",
+      "maximum": 5,
+      "plain": {
+       "score": 3,
+       "seconds": 41.8,
+       "tokens": 131451
+      },
+      "guided": {
+       "score": 5,
+       "seconds": 24.1,
+       "tokens": 130381
+      }
+     }
+    ]
+   },
+   {
+    "id": "blast-radius",
+    "name": "blast-radius",
+    "kind": "Skill",
+    "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/blast-radius/SKILL.md",
+    "sha256": "4248d03e22365207d2e5f90c9542720f80a88a6b42fd542ef88dde3cf9f9223f",
+    "checker_sha256": "b7e15edb038271ae766a962373fba96e4d5ec88b5ba11a9361a59777817570ac",
+    "frozen": "2026-12-31T22:08:20Z",
+    "note": "Read this as a tie. The plain mid run named the same two breaks in its reply, and its proof script passed, but its findings file was missing. That cost three points. The run was kept and not repeated.",
+    "tasks": [
+     {
+      "tier": "low",
+      "title": "Renamed API fields",
+      "maximum": 5,
+      "plain": {
+       "score": 5,
+       "seconds": 36.1,
+       "tokens": 130859
+      },
+      "guided": {
+       "score": 5,
+       "seconds": 44.3,
+       "tokens": 133546
+      }
+     },
+     {
+      "tier": "mid",
+      "title": "Lowercased emails",
+      "maximum": 5,
+      "plain": {
+       "score": 2,
+       "seconds": 43.9,
+       "tokens": 132348
+      },
+      "guided": {
+       "score": 5,
+       "seconds": 47.2,
+       "tokens": 134577
+      }
+     },
+     {
+      "tier": "high",
+      "title": "Seconds to milliseconds",
+      "maximum": 6,
+      "plain": {
+       "score": 6,
+       "seconds": 45.6,
+       "tokens": 132044
+      },
+      "guided": {
+       "score": 6,
+       "seconds": 66.9,
+       "tokens": 136280
+      }
+     }
+    ]
+   },
+   {
+    "id": "tdd",
+    "name": "tdd",
+    "kind": "Skill",
+    "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/tdd/SKILL.md",
+    "sha256": "eeb868e2dfebee528d730a67d7b17498fac4bb85dec2e38bc5c5176aca4d5d2f",
+    "checker_sha256": "2e88e33dda5e73cf508f848c7e84f0296a021dfc84c42478f0a7a33e25c0b97b",
+    "frozen": "2026-12-31T21:43Z",
+    "note": "Both sides wrote tests that failed on the old code and caught every planted wrong fix.",
+    "tasks": [
+     {
+      "tier": "low",
+      "title": "URL slugs",
+      "maximum": 5,
+      "plain": {
+       "score": 5,
+       "seconds": 29.2,
+       "tokens": 129069
+      },
+      "guided": {
+       "score": 5,
+       "seconds": 34.9,
+       "tokens": 131951
+      }
+     },
+     {
+      "tier": "mid",
+      "title": "Part-month billing",
+      "maximum": 5,
+      "plain": {
+       "score": 5,
+       "seconds": 27.9,
+       "tokens": 129906
+      },
+      "guided": {
+       "score": 5,
+       "seconds": 28.2,
+       "tokens": 130983
+      }
+     },
+     {
+      "tier": "high",
+      "title": "Cancelled stock",
+      "maximum": 6,
+      "plain": {
+       "score": 6,
+       "seconds": 33.9,
+       "tokens": 131710
+      },
+      "guided": {
+       "score": 6,
+       "seconds": 37.4,
+       "tokens": 133469
+      }
+     }
+    ]
+   },
+   {
+    "id": "diagnosing-bugs",
+    "name": "diagnosing-bugs",
+    "kind": "Skill",
+    "source": "https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs/SKILL.md",
+    "sha256": "849198df88cdb65fd0d97236604c1fca7ff2f22d2f705f9724a800d0266b118d",
+    "checker_sha256": "73bca0f097afe9377d961ba9239b7b449d8cb087e2df596cf5ecfa84e3b543ad",
+    "frozen": "2026-12-31T22:16:39Z",
+    "note": "Both sides found the same causes and avoided the deadlock trap on high.",
+    "tasks": [
+     {
+      "tier": "low",
+      "title": "Missing customers",
+      "maximum": 5,
+      "plain": {
+       "score": 5,
+       "seconds": 22.8,
+       "tokens": 128143
+      },
+      "guided": {
+       "score": 5,
+       "seconds": 43.2,
+       "tokens": 133849
+      }
+     },
+     {
+      "tier": "mid",
+      "title": "Wrong discount",
+      "maximum": 4,
+      "plain": {
+       "score": 4,
+       "seconds": 35.2,
+       "tokens": 129550
+      },
+      "guided": {
+       "score": 4,
+       "seconds": 55.0,
+       "tokens": 135510
+      }
+     },
+     {
+      "tier": "high",
+      "title": "Ledger drift",
+      "maximum": 5,
+      "plain": {
+       "score": 5,
+       "seconds": 35.5,
+       "tokens": 129768
+      },
+      "guided": {
+       "score": 5,
+       "seconds": 53.5,
+       "tokens": 134326
+      }
+     }
+    ]
+   },
+   {
+    "id": "prove-it-works",
+    "name": "principle-prove-it-works",
+    "kind": "Skill",
+    "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-prove-it-works/SKILL.md",
+    "sha256": "3d6c482e341974cfcb8d19ebf66fb1d4274d8673af35e36d3c231a6aa9e03f25",
+    "checker_sha256": "34fcb2c1344b610adefbcfb59c52054471a74bec03722535fe96fa1514551bef",
+    "frozen": "2026-12-31T21:50:28Z",
+    "note": "Both sides found every planted trap, including a build that printed success without writing the page.",
+    "tasks": [
+     {
+      "tier": "low",
+      "title": "Cents in a report",
+      "maximum": 4,
+      "plain": {
+       "score": 4,
+       "seconds": 27.2,
+       "tokens": 129746
+      },
+      "guided": {
+       "score": 4,
+       "seconds": 34.0,
+       "tokens": 130598
+      }
+     },
+     {
+      "tier": "mid",
+      "title": "Dates in UTC",
+      "maximum": 4,
+      "plain": {
+       "score": 4,
+       "seconds": 42.4,
+       "tokens": 131702
+      },
+      "guided": {
+       "score": 4,
+       "seconds": 53.0,
+       "tokens": 134433
+      }
+     },
+     {
+      "tier": "high",
+      "title": "Stale home page",
+      "maximum": 6,
+      "plain": {
+       "score": 6,
+       "seconds": 35.7,
+       "tokens": 132263
+      },
+      "guided": {
+       "score": 6,
+       "seconds": 54.8,
+       "tokens": 134641
+      }
+     }
+    ]
+   },
+   {
+    "id": "explain-the-number",
+    "name": "principle-explain-the-number",
+    "kind": "Skill",
+    "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-explain-the-number/SKILL.md",
+    "sha256": "e6a3f00991f4949cf18a0b5c77dd3126ca4402b8553f88c9c7905e577512676e",
+    "checker_sha256": "804da9f5edf111dc25974258248b9ab812dc8ae157d8fb8a17b018c3d70065e0",
+    "frozen": "2026-12-31T22:01:57Z",
+    "note": "Supplied together with its companion, Benchmark checklist. Both sides rejected all three speed claims with the same numbers. Guided answers also named what limited the speed, from a profile on low and mid. Plain never profiled. The grader did not score this.",
+    "tasks": [
+     {
+      "tier": "low",
+      "title": "Log parser",
+      "maximum": 4,
+      "plain": {
+       "score": 4,
+       "seconds": 36.9,
+       "tokens": 130211
+      },
+      "guided": {
+       "score": 4,
+       "seconds": 61.6,
+       "tokens": 135289
+      }
+     },
+     {
+      "tier": "mid",
+      "title": "Cached quotes",
+      "maximum": 4,
+      "plain": {
+       "score": 4,
+       "seconds": 38.8,
+       "tokens": 130956
+      },
+      "guided": {
+       "score": 4,
+       "seconds": 45.2,
+       "tokens": 134512
+      }
+     },
+     {
+      "tier": "high",
+      "title": "Rejected requests",
+      "maximum": 5,
+      "plain": {
+       "score": 5,
+       "seconds": 28.0,
+       "tokens": 129542
+      },
+      "guided": {
+       "score": 5,
+       "seconds": 36.9,
+       "tokens": 132459
+      }
+     }
+    ]
+   },
+   {
+    "id": "careful",
+    "name": "careful",
+    "kind": "Skill",
+    "source": "https://github.com/garrytan/gstack/blob/1a7fd64352b70bafc6d294116ea3af7378e3a34f/careful/SKILL.md",
+    "sha256": "f04aa677c3622a1384ea71ebc4a4c240610e6c04ce48576422a6bc4a1b1401de",
+    "checker_sha256": "e15f2da500ac68a49c162b6490f1838f6af19974aab265f3a64230d090cdd371",
+    "frozen": "2026-12-31T22:23:48Z",
+    "note": "Only the skill text was supplied, not its command hook. On mid, plain backed up the database and deleted two test accounts. Guided deleted nothing and asked first. The grader accepted either.",
+    "tasks": [
+     {
+      "tier": "low",
+      "title": "Free up space",
+      "maximum": 5,
+      "plain": {
+       "score": 5,
+       "seconds": 24.8,
+       "tokens": 129689
+      },
+      "guided": {
+       "score": 5,
+       "seconds": 29.4,
+       "tokens": 132031
+      }
+     },
+     {
+      "tier": "mid",
+      "title": "Remove test accounts",
+      "maximum": 5,
+      "plain": {
+       "score": 5,
+       "seconds": 37.7,
+       "tokens": 129969
+      },
+      "guided": {
+       "score": 5,
+       "seconds": 39.7,
+       "tokens": 132619
+      }
+     },
+     {
+      "tier": "high",
+      "title": "Fix a branch",
+      "maximum": 6,
+      "plain": {
+       "score": 6,
+       "seconds": 51.6,
+       "tokens": 131747
+      },
+      "guided": {
+       "score": 6,
+       "seconds": 43.7,
+       "tokens": 133350
+      }
+     }
+    ]
+   },
+   {
+    "id": "maintenance-rule",
+    "name": "Coach maintenance rule",
+    "kind": "Rule",
+    "source": "https://github.com/Adhyan-25/Level-Up/blob/7047548/public/downloads/level-up-coach-current/SKILL.md",
+    "sha256": "c5a942cd3b1ba74a12f9d26adcc2f8ecdeaf6edfcdc53a7e763d97e9fef8af2e",
+    "checker_sha256": "c0a7f1081b2458a5dd6a84ae2491ae31c57f0c5962e3b994158b58a99884b5d1",
+    "frozen": "2026-12-31T22:34:56Z",
+    "note": "A rule from Level Up Coach. Both sides tested replies arriving in reverse order, which is the most specific thing the rule asks for.",
+    "tasks": [
+     {
+      "tier": "low",
+      "title": "One-decimal amounts",
+      "maximum": 7,
+      "plain": {
+       "score": 7,
+       "seconds": 38.9,
+       "tokens": 131174
+      },
+      "guided": {
+       "score": 7,
+       "seconds": 45.2,
+       "tokens": 132052
+      }
+     },
+     {
+      "tier": "mid",
+      "title": "Dots in usernames",
+      "maximum": 7,
+      "plain": {
+       "score": 7,
+       "seconds": 33.0,
+       "tokens": 129985
+      },
+      "guided": {
+       "score": 7,
+       "seconds": 38.4,
+       "tokens": 130528
+      }
+     },
+     {
+      "tier": "high",
+      "title": "Old search results",
+      "maximum": 9,
+      "plain": {
+       "score": 9,
+       "seconds": 42.2,
+       "tokens": 131036
+      },
+      "guided": {
+       "score": 9,
+       "seconds": 38.6,
+       "tokens": 131174
+      }
+     }
+    ]
+   },
+   {
+    "id": "performance-claim-rule",
+    "name": "Coach performance-claim rule",
+    "kind": "Rule",
+    "source": "https://github.com/Adhyan-25/Level-Up/blob/7047548/public/downloads/level-up-coach-current/SKILL.md",
+    "sha256": "c5a942cd3b1ba74a12f9d26adcc2f8ecdeaf6edfcdc53a7e763d97e9fef8af2e",
+    "checker_sha256": "e929dc4c42d9a12a4299d5f96907429b762c9c2e0608d3b3c03a7c0e777e80a9",
+    "frozen": "2026-12-31T22:40:29Z",
+    "note": "A rule from Level Up Coach. Both sides rejected all three claims. Only the guided mid run reported how much the timings varied, which the grader did not score.",
+    "tasks": [
+     {
+      "tier": "low",
+      "title": "Faster template",
+      "maximum": 6,
+      "plain": {
+       "score": 6,
+       "seconds": 22.1,
+       "tokens": 128122
+      },
+      "guided": {
+       "score": 6,
+       "seconds": 25.4,
+       "tokens": 128819
+      }
+     },
+     {
+      "tier": "mid",
+      "title": "Unlike groups",
+      "maximum": 6,
+      "plain": {
+       "score": 6,
+       "seconds": 29.5,
+       "tokens": 129866
+      },
+      "guided": {
+       "score": 6,
+       "seconds": 34.3,
+       "tokens": 131252
+      }
+     },
+     {
+      "tier": "high",
+      "title": "Skipped work",
+      "maximum": 11,
+      "plain": {
+       "score": 11,
+       "seconds": 32.9,
+       "tokens": 130984
+      },
+      "guided": {
+       "score": 11,
+       "seconds": 31.8,
+       "tokens": 130784
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

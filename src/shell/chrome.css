@@ -6,7 +6,7 @@
   --display:Pixel,Space,system-ui;--ui:Space,system-ui;
   --tabbar:0px;--piix-z:31;
 }
-html{--nav-height:65px;scroll-padding-top:calc(var(--nav-height) + 12px);scroll-behavior:auto}
+html{--nav-height:65px;scroll-padding-block:calc(var(--nav-height) + 12px) calc(var(--tabbar) + 12px);scroll-behavior:auto}
 body{padding-top:var(--nav-height);padding-bottom:var(--tabbar);background:var(--paper)}
 body .shell{width:min(90%,1190px)}
 body :is(a,button,summary),body a span{text-decoration:none}

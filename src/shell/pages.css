@@ -11,7 +11,7 @@
 #study-menu a[aria-current=page]:focus-visible{outline-color:var(--lime)}
 body.tour-running .study-switch{display:none}
 
-main.shell>.page:not(#home){padding-bottom:56px}
+main.shell>.page:not(#home,#viewer){padding-bottom:56px}
 main.shell>.page>.intro:not(.home-stop){
   display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 32px;
   min-height:0;max-width:none;margin:0;padding:clamp(26px,5vh,48px) 0 clamp(18px,3vh,28px);border:0;text-align:left
@@ -25,7 +25,8 @@ main.shell>.page>.intro:not(.home-stop) p{
 }
 main.shell>.page>.intro :is(.kicker,.art){display:none}
 main :is(h2,h3){letter-spacing:-.022em}
-main.shell>:is(#results,#scores,#backend,#workflow,#design,#frontend){scroll-margin-top:68px}
+/* A deep link keeps the section tabs in view. */
+main.shell>:is(#results,#scores,#backend,#workflow,#design,#frontend,#studies){scroll-margin-top:200px}
 
 /* Results: verdict first, then one row of controls, then both builds. */
 #results:target{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:26px;align-items:center}
@@ -51,6 +52,8 @@ main.shell>#results .live-controls .live-link{min-height:38px;margin:3px 3px 7px
 :is(#results,#design,#frontend) .design-head{display:flex;align-items:center;flex-wrap:nowrap;min-width:0;border-bottom:2px solid var(--line)}
 :is(#results,#design,#frontend) .letter{flex:none;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:0;background:var(--ink);color:var(--paper);font:400 20px/1 var(--display)}
 :is(#results,#design,#frontend) .design-slot:nth-of-type(2) .letter{background:var(--lime);color:var(--ink)}
+/* Side by side on a tablet, a long skill name takes two lines. */
+@media(min-width:761px) and (max-width:1000px){#results .design-head{height:76px}}
 #results .design-head .points{flex:none;font:400 30px/1 var(--display);letter-spacing:0}
 #results .design-head .design-choice{min-width:0;flex:1}
 #results .design-head select{width:100%;max-width:100%;text-overflow:ellipsis}
@@ -148,6 +151,7 @@ main.shell>#results .live-controls .live-link{min-height:38px;margin:3px 3px 7px
 #research[data-current=catalog] .proof-row strong{font-size:34px}
 #research[data-current=catalog] .proof-row:nth-child(2){background:var(--lime)}
 #research[data-current=catalog] .proof-row:enabled:hover{background:var(--sky)}
+#research[data-current=catalog] .proof-row[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 @media(max-width:760px){
   #research[data-current=catalog] .proof-board{display:flex;flex-wrap:wrap;gap:8px}
   #research[data-current=catalog] .proof-row{width:auto;flex-direction:row;align-items:center;min-height:44px;padding:6px 11px;gap:8px;font-size:14px}
@@ -208,6 +212,7 @@ main.shell>#results .live-controls .live-link{min-height:38px;margin:3px 3px 7px
 #playbook .coach-start li strong{display:block;margin-bottom:6px;font:700 clamp(20px,1.8vw,25px)/1.2 var(--ui)}
 #playbook .article>h2{font:700 clamp(23px,2.3vw,32px)/1.15 var(--ui)}
 
+body:has(#viewer:target) footer{display:none}
 main.shell>#viewer{width:100vw;margin-inline:calc(50% - 50vw);padding:0}
 #viewer iframe{display:block;width:100%;height:calc(100dvh - var(--nav-height) - var(--tabbar));border:0}
 #frontend .context b{color:var(--soft)}

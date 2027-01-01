@@ -64,6 +64,7 @@
     });
   }
   function name(frame, title) {
+    title = title.replace(/^Level Up\s*[—·|-]\s*|\s*[—·|-]\s*Level Up$/g, '');
     frame.title = title;
     viewer.setAttribute('aria-label', title);
     if (location.hash === '#viewer') document.title = 'Level Up — ' + title;
@@ -80,6 +81,12 @@
       const index = path => path.replace(/\/index\.html$/, '/');
       if (index(url.pathname) !== index(location.pathname) || url.origin !== location.origin) return;
       event.preventDefault();
+      // A report's back link returns to the card that opened it, without reloading the site.
+      if (!url.search) {
+        const back = anchor.textContent.trim().startsWith('←');
+        location.hash = back && opener?.hash || url.hash || '#home';
+        return;
+      }
       const target = new URL(location.href);
       target.search = url.search;
       target.hash = url.hash || '#home';

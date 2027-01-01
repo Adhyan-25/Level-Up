@@ -1,5 +1,19 @@
 # Level Up — Research Findings
 
+## Claude Code and Claude Duet trials
+
+[The page](public/research/claude-trials.html) and [records](public/research/claude-trials.json) hold 30 paired tasks, one run per arm and tier. They stay separate from the 39 Codex pairs and from each other.
+
+**Claude Code, native.** Pstack `principle-fix-root-causes` ran in CLI 2.1.231 with Sonnet 5.6 at medium effort. Six fresh sessions, skill installed in both arms, body present only in the guided transcripts. Scores were 8/8 each, 9/9 each, then 6/10 plain versus 10/10 guided. Plain took 45.5 s and 192,441 tokens. Guided took 61.6 s and 326,254, mostly cached input. On high, plain found the related price corruption and asked before fixing it. Guided fixed it unasked. The gap therefore measures scope of action, not detection. Repeat before adopting. One earlier attempt never reached a model because the CLI was signed out. Each plain session also made an uncounted Haiku helper call of about 600 tokens. Guided mid and high each had one command denied for writing outside the project.
+
+**Claude Duet, supplied text.** Nine skills and rules ran as Duet subagents on Opus 5.5, effort not shown, isolated by instruction only. Duet graded with checkers frozen and calibrated before its runs. Scores were not regraded here. Tokens include starting context with no split.
+
+- Ties at full marks: tdd 16/16, diagnosing-bugs 14/14, prove-it-works 14/14, explain-the-number 13/13, careful 16/16, and the Coach maintenance and performance-claim rules at 23/23 each.
+- Laziness protocol scored 15/16 guided and 10/16 plain. Both passed every behavior test. The gap is change size and structure, against limits set from Duet's own reference answers. One check also counted docstrings. Repeat before adopting.
+- Blast radius scored 16/16 guided and 13/16 plain. Plain lost three points to a missing findings file after naming the same breaks. Treat as a tie.
+
+No Coach change. Ceiling ties show the tasks were too easy, not that a skill is useless.
+
 ## Cleanup decisions and reader load
 
 [Six new native pairs](public/research/native-skills.json) used isolated Codex sessions configured for GPT-6 Luna medium. One run per condition and tier, guided first for low and high. Only guided transcripts included the explicitly invoked body. Both frozen graders checked incorrect, reversed, duplicate and missing fields. Totals include startup and cached input. Cost unknown.

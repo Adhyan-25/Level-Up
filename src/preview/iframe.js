@@ -38,6 +38,10 @@
       if(entry.progress!=null)follow(entry,entry.progress);
       entry.lastScroll=doc.defaultView.scrollY;
       doc.defaultView.addEventListener('scroll',()=>track(entry),{passive:true});
+      // Tabbing into a preview brings it back on screen.
+      doc.addEventListener('focusin',event=>{
+        if(event.target.matches(':focus-visible'))holder.scrollIntoView({block:'nearest'});
+      });
       clearTimeout(entry.timeout);
       const restoreFocus=waiting.contains(document.activeElement);
       frame.inert=false;

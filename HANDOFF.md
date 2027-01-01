@@ -34,7 +34,7 @@ Update "In progress": move finished steps to **Done** with the numbers and file 
 
 ## In progress
 
-**Current priority, 1 January.** The user wants selective Coach activation on ordinary requests, higher correctness with fewer tokens and a single view of Coach results across Codex and Claude. Keep the site's design intact. Verified 12 files on production `170437a` before starting. Codex and three subagents prepared four fresh private cases in `../native/coach-auto-1`.
+**Current priority, 1 January.** Compare a selective Coach with the exact published README rule, targeting more correct fixes and fewer uncached input plus output tokens. Keep the site design. Production `9faae30` was ready and the baseline SHA-256 is `0d9cefd4e8420d1827a4abc298e8e4af228cf1ea9ce8850763623c7f44fbcfb6`. The earlier Auto experiment stays frozen.
 
 **Previous installed series.** The user requested real installed Coach activation and quality checks, separate from earlier experiments, followed by a live report with the existing design. Codex verified production `0881ab2` and 12 exact files including the current Coach SHA-256 `e5960eb2cb0e9b4f3da87c0e7ed711bc448da4f4200d312f3a0977f7497bffd2` before testing. The first launcher configuration was incompatible and two Windows provisioning attempts failed. A disposable CLI project with the supported prefer_mxc option, workspace-write and automatic approval review passed a real read, write and Node check. The explicit invocation delivered the entire skill and an independent rerun confirmed the new value and unique test output. No smoke check scores.
 
@@ -65,6 +65,7 @@ Frozen inputs SHA-256 `31fbe434b240c0e524ecece701a326c049276f130468142fe7e4a9f23
 - Codex added [draft 2 preparation](tools/coach-next/draft2.py). Four offline tests passed with disposable synthetic controls (`python -B tests/coach-draft2.py -v`). They cover isolated folders, pilot selection and reversed order, frozen inputs and rejecting a symptom-only pass. These are infrastructure checks only.
 
 **Half done**
+- New study in private `../native/coach-focus-1`. The CLI smoke passed a file edit and independently rerun Node check. Three GPT-6.3 Astra Ultra subagents built packing, export and lease fixtures. All four starters and partial controls fell short, all solutions passed. Two reversed rounds across four tasks on GPT-6 Luna low. Protocol SHA-256 `792ef2fa3e4731b504466f13262d844a62518b9ce79cdde08c2e4421462d1573`. The main series started. Inspect the existing records and run `python -B verify.py final` after completion. Do not relaunch or replace attempts.
 - The CLI returned a workspace credit limit during the second Auto seat task. It had already read the skill and edited the file. No score or final usage. No charges or account changes. The report and opt-in downloads are live. No replacement or follow-up trial was launched.
 
 **Next**

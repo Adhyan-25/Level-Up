@@ -3,15 +3,21 @@
   const pairs=[['catCategory','category'],['catKind','kind'],['catEvidence','evidence']];
   const search=pick('catSearch'),sort=pick('catSort');
   for(const [id,field] of pairs){
-    for(const v of [...new Set(items.map(item=>item[field]))].sort())pick(id).add(new Option(v==='Unverified'?'Not tested':field==='kind'?kindLabel(v):v,v));
+    const values=field==='evidence'?Object.keys(catalog.definitions):[...new Set(items.map(item=>item[field]))];
+    for(const v of values.sort())pick(id).add(new Option(v==='Unverified'?'Not tested':field==='kind'?kindLabel(v):v,v));
   }
   for(const option of pick('catEvidence').options){
     option.dataset.count=items.filter(item=>item.evidence===option.value).length;
+    option.disabled=!!option.value&&option.dataset.count==='0';
   }
   const destination={native:'design',impeccable:'design',uiux:'design',anthropic:'design',taste:'design',apple:'frontend',agents:'workflow',tdd:'backend',coach:'playbook'};
-  const evidenceOrder=['Measured','Partial','One run','Reference','Unverified'];
+  const evidenceOrder=Object.keys(catalog.definitions);
+  function appendReports(links,item){
+    for(const report of item.reports||[])links.append(link(report.label+' ↗',report.href));
+  }
   function itemView(item){
     const d=el('details'),summary=el('summary');
+    d.dataset.entry=item.id;
     const title=el('span');title.append(el('strong',item.name),el('small',itemKind(item)));
     const popular=item.community;
     const count=popular?.installs!=null?numeric(popular.installs)+' installs':item.stars==null?'':'★ '+numeric(item.stars);
@@ -24,7 +30,7 @@
     const proof=el('div',null,'catalog-evidence');proof.dataset.evidence=item.evidence;
     proof.append(el('span',item.evidence==='Unverified'?'NOT TESTED':item.evidence.toUpperCase(),'eyeline'),el('p',item.review));
     overview.append(proof);details.append(overview);
-    const trial={impeccable:127,uiux:100,taste:47,anthropic:12}[item.id]||([23,97,151,15].includes(popular?.rank)?popular.rank:null);
+    const trial=item.trial;
     if(trial){const view=el('button','Try the new comparison','start-trial');view.dataset.trial=trial;details.prepend(view)}
     if(popular){
       const demo=el('blockquote',popular.example,'practice');
@@ -32,9 +38,10 @@
       tryIt.type='button';
       tryIt.addEventListener('click',()=>pick('open-coach').click());
       const links=el('div',null,'labLinks');
+      appendReports(links,item);
       links.append(tryIt,link('Skill instructions ↗',popular.source),link('Install counts ↗',popular.board));
       const note=popular.rank?'Rank '+popular.rank+' on '+popular.asOf+'. ':'';
-      if(item.evidence==='One run'){const compare=el('button','See the shipping trial');compare.addEventListener('click',()=>{pick('open-tips').click();pick('prompt-scores').closest('details').open=true;pick('prompt-scores').scrollIntoView({block:'center'})});links.prepend(compare)}
+      if(item.id==='popular23'||item.id==='popular25'){const compare=el('button','See the shipping trial');compare.addEventListener('click',()=>{pick('open-tips').click();pick('prompt-scores').closest('details').open=true;pick('prompt-scores').scrollIntoView({block:'center'})});links.prepend(compare)}
       details.append(el('h4','Example request'),demo,links,el('small',note+'By '+popular.author+'. Review the instructions and access before installing.'));
       d.append(details);
       return d;
@@ -59,7 +66,8 @@
       links.append(a);
     }
     const src=item.source.replace('https://level-up-lab-red.vercel.app/','');
-    links.append(link('Source ↗',src));
+    appendReports(links,item);
+    if(!item.reports?.some(report=>report.href===src))links.append(link('Source ↗',src));
     details.append(links);
     d.append(details);
     return d;

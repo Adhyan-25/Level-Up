@@ -214,7 +214,11 @@ Prompt 40.471 s and 77,175 tokens. Guided 43.719 s and 79,101 tokens. Includes l
 
 ## Catalog and frontend results
 
-The [current catalog](public/research/catalog.json) has **76 entries**: 59 skills, 4 workflows, 4 libraries, 3 plugins, 3 MCP operations and 3 native tools. By evidence, 8 are measured, 2 have one run, 2 are partial, 5 are references and 59 are unverified. These labels cover the library's own studies. The separate skill guide labels the native and Claude trials. The counts do not claim that entries were installed, audited for security or fully benchmarked.
+The [current catalog](public/research/catalog.json) has **128 entries** across 96 skills, 17 workflows, five libraries, three plugins, four MCP operations and three native tools. Of these, 73 have measured results, four have one run, none are partial, three are references and 48 have no matching test. These are entry counts. Several entries share a study. The catalog and download use the same records.
+
+On 1 January, 11 of 59 previously unverified entries gained scoped results. Hallmark, Unslop, Web Design Guidelines, Superpowers TDD, Spec Kit, Grill Me, Matt Pocock’s TDD, diagnosing-bugs and writing-plans used supplied text or adaptations. Find Skills and Agent Browser have CLI results only. The remaining 48 retain their status. Completed motion and workshop comparisons now appear alongside the earlier partial Apple Design and Taste Skill observations. Playwright browser automation and the Playwright MCP operation have separate records.
+
+The 52 additions index existing work, including 31 entries from the four stacks. For native Codex skills, scores stay separate by tier. An installed file’s checksum may differ from the repository source. For the CSS workshop, `pin` identifies the source hash and `guidanceSha256` the supplied instructions. The guide records scope and links to the applicable trials. A test of one excerpt, workflow or CLI does not validate automatic activation or a complete installation.
 
 | Frontend guidance | Two completed arena runs (out of 60) |
 | --- | ---: |
@@ -240,7 +244,7 @@ Whole-turn durations were 117.184 and 133.737 seconds. Session token totals were
 
 ## Task-based stack review
 
-The [skill guide](public/research/skill-guide.html) groups 389 pinned definitions and 76 existing library records by purpose. It includes 63 Pstack definitions (three for Benny automation), 72 Gstack definitions, 26 Astack definitions and 228 Mstack definitions. Counts include host adapters and two different Mstack finders. Excludes 18 synthetic fixtures. This is a source assessment, including description-based Mstack judgments. Each proposed check needs a controlled trial before use as a performance claim.
+The [skill guide](public/research/skill-guide.html) groups 389 pinned definitions and 97 library records by purpose. It includes 63 Pstack definitions (three for Benny automation), 72 Gstack definitions, 26 Astack definitions and 228 Mstack definitions. Counts include host adapters and two different Mstack finders. Excludes 18 synthetic fixtures. This is a source assessment, including description-based Mstack judgments. Each proposed check needs a controlled trial before use as a performance claim.
 
 In the [paired review](public/research/stacks/results.json), four adapted instructions and plain review all found 14/14 differences. Pstack clarification and Gstack review are optional practices. No evidence supports mandatory activation of a complete stack. For a feature, check acceptance and observed behavior. For a release, verify the deployment identity, served bytes and browser journey. For delegation, account for time and token cost as well as output quality.
 

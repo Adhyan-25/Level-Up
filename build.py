@@ -36,6 +36,15 @@ def coach_tasks():
 
 
 def render(name, stack=()):
+    if name == 'data/catalog.json':
+        # The offline catalog and its downloadable evidence must have identical rows.
+        data = json.loads((ROOT / 'public/research/catalog.json').read_bytes())
+        entries = data['items']
+        if not entries or len({entry['id'] for entry in entries}) != len(entries):
+            raise ValueError('Missing catalog entries or duplicate IDs')
+        if any(entry['evidence'] not in data['definitions'] for entry in entries):
+            raise ValueError('Unknown catalog evidence status')
+        return json.dumps(data, ensure_ascii=False, separators=(',', ':'))
     if name == 'data/usage.json':
         runs = json.loads((ROOT / 'public/research/skill-checks.json').read_bytes())['runs']
         return json.dumps({

@@ -44,7 +44,7 @@ const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path
   assert(await p.locator('#prompt-comparison summary').evaluate(el=>el.offsetWidth>=el.parentElement.clientWidth-2));
   await p.click('header [data-goto=catalog]');
   await p.locator('.proof-row').filter({hasText:'Measured'}).click();
-  assert.equal(await p.locator('#catalogList details').count(),8);
+  assert.equal(await p.locator('#catalogList details').count(),require('../public/research/catalog.json').items.filter(i=>i.evidence==='Measured').length);
   await p.click('#open-coach');
   await p.waitForSelector('#research[data-current=coach]');
   const coach=await p.evaluate(()=>{

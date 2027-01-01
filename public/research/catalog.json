@@ -1,12 +1,12 @@
 {
-  "asOf": "2026-12-29T16:53:57Z",
+  "asOf": "2027-01-01",
   "items": [
     {
       "id": "impeccable",
       "name": "Impeccable",
       "kind": "Skill",
       "category": "Frontend",
-      "source": "https://github.com/pbakaus/impeccable/blob/main/.agents/skills/impeccable/SKILL.md",
+      "source": "https://github.com/pbakaus/impeccable/blob/98b3a9d307d5e2477bac5fba66b557c8728bf3ad/.agents/skills/impeccable/SKILL.md",
       "repo": "pbakaus/impeccable",
       "stars": 132716,
       "starsAt": "2026-12-29T16:49:47Z",
@@ -14,21 +14,37 @@
       "role": "Critique hierarchy and improve layout, typography and controls.",
       "dependencies": "Full use relies on project context files, playbooks and setup commands.",
       "conflicts": "Setup commands and supporting playbooks were outside this trial.",
-      "review": "18/18 browser checks on the saved CSS. One written-guidance run at two widths.",
+      "review": "Workshop CSS with supplied guidance scored 60/60 across two completed runs against 54/60 for the plain prompt. The earlier CSS pilot scored 18/18. It used one submission at two widths. All six approaches scored 41/42 in a separate async workshop with a shared contrast grading error. Adapted advice also improved the filter reset in one of three pages in a separate pilot.",
       "permission": "One local CSS save. No scripts or network.",
       "destination": "The model received only the task, starter and permitted instructions. The grader ran locally.",
       "cost": null,
-      "availability": "Recorded run",
+      "availability": "Supplied CSS guidance",
       "evidence": "Measured",
-      "edition": "design-02",
-      "date": "2026-12-29"
+      "edition": "Workshop CSS and design-02",
+      "date": "2027-01-01",
+      "trial": 127,
+      "guidanceSha256": "732709dd6245a9d5d7dbfde137d33d1b70c7cb88074eb135aa603cb629248e4f",
+      "reports": [
+        {
+          "label": "Workshop records",
+          "href": "research/skill-checks.json"
+        },
+        {
+          "label": "Async workshop",
+          "href": "research/async-workshops.html"
+        },
+        {
+          "label": "Three-page pilot",
+          "href": "research/benchmarks/index.html"
+        }
+      ]
     },
     {
       "id": "uiux",
       "name": "UI UX Pro Max",
       "kind": "Skill",
       "category": "Frontend",
-      "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6/.claude/skills/ui-ux-pro-max/SKILL.md",
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
       "stars": 175576,
       "starsAt": "2026-12-29T16:49:47Z",
@@ -36,21 +52,29 @@
       "role": "Select a visual direction, colors and typography for an interface.",
       "dependencies": "Its normal search tool requires Python and the bundled design data.",
       "conflicts": "The design system search did not run.",
-      "review": "18/18 browser checks on the saved CSS. One written-guidance run at two widths.",
+      "review": "Workshop CSS with supplied guidance scored 58/60 across two completed runs against 54/60 for the plain prompt. The earlier CSS pilot scored 18/18. It used one submission at two widths.",
       "permission": "One local CSS save. No scripts or network.",
       "destination": "The model received only the task, starter and permitted instructions. The grader ran locally.",
       "cost": null,
-      "availability": "Recorded run",
+      "availability": "Supplied CSS guidance",
       "evidence": "Measured",
-      "edition": "design-02",
-      "date": "2026-12-29"
+      "edition": "Workshop CSS and design-02",
+      "date": "2027-01-01",
+      "trial": 100,
+      "guidanceSha256": "da9076af213b8cf93043cd80501dc45845713e9ba83dec2c1b4bdf797188e6df",
+      "reports": [
+        {
+          "label": "Workshop records",
+          "href": "research/skill-checks.json"
+        }
+      ]
     },
     {
       "id": "anthropic",
       "name": "Frontend Design",
       "kind": "Skill",
       "category": "Frontend",
-      "source": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md",
+      "source": "https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design/SKILL.md",
       "repo": "anthropics/skills",
       "stars": 213429,
       "starsAt": "2026-12-29T16:49:31Z",
@@ -58,36 +82,56 @@
       "role": "Shape the look and typography of a new or existing interface.",
       "dependencies": "A skill reader or host that accepts written instructions.",
       "conflicts": "This trial restricted the design to local CSS and system fonts.",
-      "review": "18/18 browser checks on the saved CSS. One written-guidance run at two widths.",
+      "review": "Workshop CSS with supplied guidance scored 53/60 across two completed runs against 54/60 for the plain prompt. The earlier CSS pilot scored 18/18. It used one submission at two widths. All six approaches scored 41/42 in a separate async workshop with a shared contrast grading error.",
       "permission": "One local CSS save. No scripts or network.",
       "destination": "The model received only the task, starter and permitted instructions. The grader ran locally.",
       "cost": null,
-      "availability": "Recorded run",
+      "availability": "Supplied CSS guidance",
       "evidence": "Measured",
-      "edition": "design-02",
-      "date": "2026-12-29"
+      "edition": "Workshop CSS and design-02",
+      "date": "2027-01-01",
+      "trial": 12,
+      "guidanceSha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3",
+      "reports": [
+        {
+          "label": "Workshop records",
+          "href": "research/skill-checks.json"
+        },
+        {
+          "label": "Async workshop",
+          "href": "research/async-workshops.html"
+        }
+      ]
     },
     {
       "id": "taste",
       "name": "Taste Skill",
       "kind": "Skill",
       "category": "Frontend",
-      "source": "https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill/SKILL.md",
+      "source": "https://github.com/leonxlnx/taste-skill/blob/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-skill/SKILL.md",
       "repo": "Leonxlnx/taste-skill",
       "stars": 134931,
       "starsAt": "2026-12-29T16:49:47Z",
       "pin": "eb02bf1f1b24813f44bcf548d7036327dd0860379e2fc8699a2b1bbfb8c71e78",
       "role": "Develop the visual direction of an interface and review its layout.",
       "dependencies": "Full use can involve design references, hooks and a browser.",
-      "conflicts": "Hooks and scripts were disabled. The model turn stopped after saving CSS.",
-      "review": "10/18 browser checks on the saved CSS. Incomplete turn. Excluded from recommendations.",
+      "conflicts": "The earlier CSS pilot stopped after a save. The workshop score uses two completed runs only.",
+      "review": "Workshop CSS with supplied guidance scored 54/60 across two completed runs against 54/60 for the plain prompt. An interrupted attempt was excluded. The earlier CSS pilot scored 10/18. That turn ended early and was excluded.",
       "permission": "One local CSS save. No scripts or network.",
       "destination": "The model received only the task, starter and permitted instructions. The grader ran locally.",
       "cost": null,
-      "availability": "Recorded run",
-      "evidence": "Partial",
-      "edition": "design-02",
-      "date": "2026-12-29"
+      "availability": "Supplied CSS guidance",
+      "evidence": "Measured",
+      "edition": "Workshop CSS and design-02",
+      "date": "2027-01-01",
+      "trial": 47,
+      "guidanceSha256": "eb02bf1f1b24813f44bcf548d7036327dd0860379e2fc8699a2b1bbfb8c71e78",
+      "reports": [
+        {
+          "label": "Workshop records",
+          "href": "research/skill-checks.json"
+        }
+      ]
     },
     {
       "id": "native",
@@ -102,14 +146,20 @@
       "role": "Establish the comparison without supplemental design guidance.",
       "dependencies": "Same Astra 6.3 Medium setup and locked Buildroom files.",
       "conflicts": "This baseline applies to the CSS task only.",
-      "review": "17/18 checks. The mobile introduction missed the contrast threshold.",
+      "review": "Workshop CSS without guidance scored 54/60 across two completed runs. The earlier CSS pilot scored 17/18. The mobile introduction missed the contrast threshold.",
       "permission": "One local CSS save. No scripts or network.",
       "destination": "The model received only the task, starter and permitted instructions. The grader ran locally.",
       "cost": null,
-      "availability": "Recorded run",
+      "availability": "Plain CSS baseline",
       "evidence": "Measured",
       "edition": "design-02",
-      "date": "2026-12-29"
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Workshop records",
+          "href": "research/skill-checks.json"
+        }
+      ]
     },
     {
       "id": "apple",
@@ -123,15 +173,21 @@
       "pin": "6be1c6ff92c14e4d254c31ef92ef135b6f2c57552b463779ef4136fbdb2f07b8",
       "role": "Guide interface typography, motion and feedback.",
       "dependencies": "Previously available local instruction file. Upstream origin unknown.",
-      "conflicts": "The pilot allowed HTML edits and added a prompt suffix. Keep it separate from the CSS series.",
-      "review": "Skill read confirmed. Extra SVG IDs and incomplete initial contrast measurements prevented ranking.",
+      "conflicts": "The earlier CSS pilot allowed HTML edits. Its partial result is separate from the motion task.",
+      "review": "One switch built with supplied Apple Design guidance passed 31/31, tying both controls. The same design was checked twice. The earlier CSS pilot remains incomplete.",
       "permission": "Local HTML and CSS edits only.",
       "destination": "The model received only the task, starter and permitted instructions. The grader ran locally.",
       "cost": null,
-      "availability": "Recorded run",
-      "evidence": "Partial",
+      "availability": "Supplied text",
+      "evidence": "One run",
       "edition": "pilot-01",
-      "date": "2026-12-29"
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Motion pilot",
+          "href": "research/motion-local/index.html"
+        }
+      ]
     },
     {
       "id": "tdd",
@@ -150,10 +206,16 @@
       "permission": "Read and write the fixture and JSON tests. Run reviewed functions in a restricted local worker.",
       "destination": "The model received only the task, starter and permitted instructions. The grader ran locally.",
       "cost": null,
-      "availability": "Recorded run",
-      "evidence": "Measured",
+      "availability": "Supplied guidance",
+      "evidence": "One run",
       "edition": "booking-02",
-      "date": "2026-12-29"
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Booking protocol",
+          "href": "evidence/booking-02/protocol.json"
+        }
+      ]
     },
     {
       "id": "agents",
@@ -168,14 +230,24 @@
       "role": "Set project expectations for test order, verification and reporting.",
       "dependencies": "A project instruction file and a host that applies it.",
       "conflicts": "This trial inserted the file as guidance. Automatic discovery remains untested.",
-      "review": "Both runs passed 16/16. Only the guided run demonstrated failure before editing. It used 5,441 more tokens.",
+      "review": "Both runs passed 16/16. Only the guided run demonstrated failure before editing. It used 5,441 more tokens. In a separate migration, all six setups passed 52/52.",
       "permission": "Read local instructions and edit the Taskboard fixture and tests.",
       "destination": "The model received only the task, starter and permitted instructions. The grader ran locally.",
       "cost": null,
-      "availability": "Recorded run",
+      "availability": "Project instructions",
       "evidence": "Measured",
       "edition": "study-01",
-      "date": "2026-12-29"
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Migration study",
+          "href": "research/workflow-matrix-study/index.html"
+        },
+        {
+          "label": "Filter results",
+          "href": "evidence/study-01/summary.json"
+        }
+      ]
     },
     {
       "id": "baseline-ui",
@@ -204,7 +276,7 @@
       "name": "Hallmark",
       "kind": "Skill",
       "category": "Frontend",
-      "source": "https://github.com/Nutlope/hallmark",
+      "source": "https://github.com/Nutlope/hallmark/blob/04977e15f3dfd6ee4b74c887dac3eb52665d6c92/skills/hallmark/SKILL.md",
       "repo": "Nutlope/hallmark",
       "stars": 73593,
       "starsAt": "2026-12-29T16:49:47Z",
@@ -212,21 +284,26 @@
       "role": "Give a site a specific visual direction and avoid repetitive patterns.",
       "dependencies": "A compatible skill host and a visual brief.",
       "conflicts": "Check any external imagery separately before use.",
-      "review": "Public source inspected. Bundle and behavior unverified.",
+      "review": "Two stylesheets passed 40/40 browser checks, tying plain on the bike reservation form. Codex received the pinned text. Visual quality was unscored.",
       "permission": "No access granted by this catalog.",
       "destination": "No data sent by this catalog.",
       "cost": null,
-      "availability": "Candidate only",
-      "evidence": "Unverified",
-      "edition": null,
-      "date": "2026-12-29"
+      "availability": "Supplied text",
+      "evidence": "Measured",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "View results",
+          "href": "research/unslop/index.html"
+        }
+      ]
     },
     {
       "id": "unslop",
       "name": "Unslop",
       "kind": "Skill",
       "category": "Frontend",
-      "source": "https://github.com/heydamir/unslop",
+      "source": "https://github.com/heydamir/unslop/blob/86c7e48a902b3ebab404a79489efdf16ae068773/skills/unslop/SKILL.md",
       "repo": "heydamir/unslop",
       "stars": 35129,
       "starsAt": "2026-12-29T16:49:47Z",
@@ -234,36 +311,48 @@
       "role": "Critique generic-looking UI and develop a more coherent redesign.",
       "dependencies": "A compatible host and an existing interface.",
       "conflicts": "Published examples use different tasks and grading conditions.",
-      "review": "Public source inspected. Bundle and behavior unverified.",
+      "review": "Two stylesheets passed 40/40 browser checks, tying plain on the bike reservation form. Codex received the pinned text. Visual quality was unscored.",
       "permission": "No access granted by this catalog.",
       "destination": "No data sent by this catalog.",
       "cost": null,
-      "availability": "Candidate only",
-      "evidence": "Unverified",
-      "edition": null,
-      "date": "2026-12-29"
+      "availability": "Supplied text",
+      "evidence": "Measured",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "View results",
+          "href": "research/unslop/index.html"
+        }
+      ]
     },
     {
       "id": "web-guidelines",
       "name": "Web Design Guidelines",
       "kind": "Skill",
       "category": "Frontend",
-      "source": "https://github.com/vercel-labs/agent-skills",
+      "source": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines/SKILL.md",
       "repo": "vercel-labs/agent-skills",
       "stars": 36509,
       "starsAt": "2026-12-29T16:49:47Z",
-      "pin": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "pin": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070",
       "role": "Review interface code for usability, keyboard access and accessibility.",
       "dependencies": "A skill host, interface files and applicable guidelines.",
       "conflicts": "A code review cannot establish rendered contrast or responsive behavior.",
-      "review": "Public source inspected. Bundle and behavior unverified.",
+      "review": "Workshop CSS with supplied guidance scored 60/60 across two completed runs against 54/60 for the plain prompt.",
       "permission": "No access granted by this catalog.",
       "destination": "No data sent by this catalog.",
       "cost": null,
-      "availability": "Candidate only",
-      "evidence": "Unverified",
-      "edition": null,
-      "date": "2026-12-29"
+      "availability": "Supplied CSS guidance",
+      "evidence": "Measured",
+      "date": "2027-01-01",
+      "trial": 23,
+      "guidanceSha256": "74944d37f7bc13b9d9308818cc05e1d3d784ac676fd3f1ae4272c92e871e6d08",
+      "reports": [
+        {
+          "label": "Workshop records",
+          "href": "research/skill-checks.json"
+        }
+      ]
     },
     {
       "id": "react-best-practices",
@@ -292,22 +381,27 @@
       "name": "Superpowers TDD",
       "kind": "Skill",
       "category": "Backend",
-      "source": "https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md",
+      "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/test-driven-development/SKILL.md",
       "repo": "obra/superpowers",
       "stars": 345460,
       "starsAt": "2026-12-29T16:49:51Z",
       "pin": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "role": "Guide a test-first change with a repeatable test cycle.",
       "dependencies": "An executable test suite and a compatible host.",
-      "conflicts": "The local booking experiment used a different TDD file.",
-      "review": "Public source inspected. Bundle and behavior unverified.",
+      "conflicts": "The local booking trial used a different TDD file. The separate shipping trial did not complete.",
+      "review": "Codex received a testing excerpt. It caught 52/54 faults across two rounds, tying plain. Both missed the zero-subtotal shipping case.",
       "permission": "No access granted by this catalog.",
       "destination": "No data sent by this catalog.",
       "cost": null,
-      "availability": "Candidate only",
-      "evidence": "Unverified",
-      "edition": null,
-      "date": "2026-12-29"
+      "availability": "Supplied excerpt",
+      "evidence": "Measured",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "View results",
+          "href": "research/stack-tests/index.html"
+        }
+      ]
     },
     {
       "id": "spec-kit",
@@ -321,15 +415,20 @@
       "pin": "571736d35db0f0611f2faf90bc0703f2eb632670",
       "role": "Turn product requirements into implementation and validation tasks.",
       "dependencies": "A compatible coding agent and project tooling.",
-      "conflicts": "Template creation can change existing project files.",
-      "review": "Public source inspected. Bundle and behavior unverified.",
+      "conflicts": "The linked repository is a reference. Duet used supplied files without running the CLI.",
+      "review": "Duet received Spec Kit templates for specification, planning, tasks and implementation. It tied plain at 7/7, 17/17 and 21/21 on three billing tasks. Reported token totals rose 29–33%.",
       "permission": "No access granted by this catalog.",
       "destination": "No data sent by this catalog.",
       "cost": null,
-      "availability": "Candidate only",
-      "evidence": "Unverified",
-      "edition": null,
-      "date": "2026-12-29"
+      "availability": "Supplied workflow",
+      "evidence": "Measured",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Duet results",
+          "href": "research/coach-trials.html#duet-planning"
+        }
+      ]
     },
     {
       "id": "coach",
@@ -341,17 +440,22 @@
       "stars": null,
       "starsAt": null,
       "pin": "7da3bbf2bb9e45cf97108ca656b0977b79fe7e40d6355d10695a191fd62a73e2",
-      "role": "Turn a rough request into a scoped task, choose complementary authorized capabilities, act and verify.",
+      "role": "Review a change with the archived v3 planning instructions. The current Coach has a separate entry.",
       "dependencies": "A compatible skill host. Discover actual capabilities and obtain necessary authorization before use.",
-      "conflicts": "No automatic installation or connection. V3 activation and end-to-end behavior remain untested.",
-      "review": "V3 is a candidate instruction revision. Prior measured v2 outcomes and other narrowly scoped trials do not establish v3 performance.",
+      "conflicts": "Planning only. Automatic activation and implementation were outside this comparison.",
+      "review": "The archived v3 tied v2 at 30/30 on six planning cases. Reviewers knew the setup. The test covered plans only, without implementation or automatic loading.",
       "permission": "No access granted by this catalog.",
       "destination": "No data sent by this catalog.",
       "cost": null,
-      "availability": "Downloadable instructions",
-      "evidence": "Reference",
-      "edition": null,
-      "date": "2026-12-31"
+      "availability": "Planning probe",
+      "evidence": "Measured",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Planning checks",
+          "href": "https://github.com/Adhyan-25/Level-Up/blob/4e81abdfc74f8b9566df85e2af3dceedfd4d77f0/tests/coach-v3-holdout-observations.json"
+        }
+      ]
     },
     {
       "id": "handoff",
@@ -388,14 +492,20 @@
       "role": "Delegate independent work and keep integration and acceptance with the controller.",
       "dependencies": "Host support, authorization, isolated scopes and an explicit budget.",
       "conflicts": "Coordination adds time and model usage. Avoid overlapping writes.",
-      "review": "Public source inspected. Bundle and behavior unverified.",
+      "review": "No matched trial verified the Codex host for this entry. The separate HoldLedger team comparison tied at 25/25.",
       "permission": "Delegate only approved scopes.",
       "destination": "Selected task context reaches the configured model provider.",
       "cost": null,
       "availability": "Candidate only",
       "evidence": "Unverified",
       "edition": null,
-      "date": "2026-12-29"
+      "date": "2026-12-29",
+      "reports": [
+        {
+          "label": "Delegation study",
+          "href": "research/benchmarks/index.html#earlier-results"
+        }
+      ]
     },
     {
       "id": "playwright",
@@ -410,14 +520,20 @@
       "role": "Reproduce browser journeys at fixed desktop and mobile sizes.",
       "dependencies": "Browser runtime, isolated test profile and a reviewed fixture.",
       "conflicts": "Automation does not replace visual inspection.",
-      "review": "Used in the design grader. No comparison between browser tools.",
+      "review": "Agent Browser and Playwright each completed the same navigation flow 2/2 times. The CLI and persistent browser used different setups. This checks the tools only.",
       "permission": "Browser grade on an intercepted offline fixture.",
       "destination": "Screenshots and assertion logs stored locally. Selected evidence published.",
       "cost": null,
-      "availability": "Used by grader",
-      "evidence": "Reference",
+      "availability": "Browser tool only",
+      "evidence": "Measured",
       "edition": "design-02",
-      "date": "2026-12-29"
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "View results",
+          "href": "research/field-notes/index.html"
+        }
+      ]
     },
     {
       "id": "node-worker",
@@ -688,9 +804,9 @@
       "name": "find-skills",
       "category": "Workflow",
       "kind": "Skill",
-      "evidence": "Unverified",
-      "role": "Finds published skills for a task and points you to their sources.",
-      "review": "You know the job but have no idea which skill to try.",
+      "evidence": "Measured",
+      "role": "Find published skills for a task. Only the search command was tested.",
+      "review": "Seven searches with the skills CLI returned the expected publishers for three named skills. Reframe ranked another publisher first. Search only. No installation or skill invocation.",
       "source": "https://github.com/vercel-labs/skills/blob/d39719a60cc463f507bec94c362b15b2bdd08a4e/skills/find-skills/SKILL.md",
       "repo": "vercel-labs",
       "community": {
@@ -705,16 +821,24 @@
         "installs": 4944125,
         "board": "https://www.skills.sh/",
         "asOf": "2026-12-30"
-      }
+      },
+      "availability": "CLI search only",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "View results",
+          "href": "research/field-notes/index.html"
+        }
+      ]
     },
     {
       "id": "popular1",
       "name": "agent-browser",
       "category": "Frontend",
       "kind": "Skill",
-      "evidence": "Unverified",
-      "role": "Drives a browser to follow links, enter text and inspect what changed.",
-      "review": "A bug only appears after several actions in a real browser.",
+      "evidence": "Measured",
+      "role": "Use Agent Browser to inspect pages and test interactions. The comparison exercised the CLI only.",
+      "review": "Agent Browser and Playwright each completed the same navigation flow 2/2 times. The CLI and persistent browser used different setups. This checks the tools only.",
       "source": "https://github.com/vercel-labs/agent-browser/blob/e461e8e92fc8b90d1952259f52b0351045ee6594/skills/agent-browser/SKILL.md",
       "repo": "vercel-labs",
       "community": {
@@ -729,7 +853,15 @@
         "installs": 2281641,
         "board": "https://www.skills.sh/",
         "asOf": "2026-12-30"
-      }
+      },
+      "availability": "Browser tool only",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "View results",
+          "href": "research/field-notes/index.html"
+        }
+      ]
     },
     {
       "id": "popular2",
@@ -760,9 +892,9 @@
       "name": "grill-me",
       "category": "Workflow",
       "kind": "Skill",
-      "evidence": "Unverified",
+      "evidence": "Measured",
       "role": "Calls the companion grilling skill to question assumptions in a proposal.",
-      "review": "A feature sounds straightforward until you consider exceptions.",
+      "review": "A prompt adapted from Grill Me and Grilling picked the best question pair 6/6 times, tying plain. The full interview workflow was outside the test.",
       "source": "https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/productivity/grill-me/SKILL.md",
       "repo": "mattpocock",
       "community": {
@@ -777,7 +909,16 @@
         "installs": 1784473,
         "board": "https://www.skills.sh/",
         "asOf": "2026-12-30"
-      }
+      },
+      "availability": "Adapted prompt",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "View results",
+          "href": "research/framing/index.html"
+        }
+      ],
+      "conflicts": "The test used an adaptation of the interview approach. It did not load the linked file."
     },
     {
       "id": "popular4",
@@ -808,9 +949,9 @@
       "name": "tdd",
       "category": "Backend",
       "kind": "Skill",
-      "evidence": "Unverified",
+      "evidence": "Measured",
       "role": "Builds one observable behavior at a time, starting with a failing test.",
-      "review": "A bug has a clear example you can turn into a test.",
+      "review": "Codex received a testing excerpt. It caught 52/54 faults across two rounds, tying plain. Both missed the zero-subtotal shipping case.",
       "source": "https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/tdd/SKILL.md",
       "repo": "mattpocock",
       "community": {
@@ -825,7 +966,15 @@
         "installs": 1406590,
         "board": "https://www.skills.sh/",
         "asOf": "2026-12-30"
-      }
+      },
+      "availability": "Supplied excerpt",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "View results",
+          "href": "research/stack-tests/index.html"
+        }
+      ]
     },
     {
       "id": "popular6",
@@ -858,7 +1007,7 @@
       "kind": "Skill",
       "evidence": "Measured",
       "role": "Builds a small disposable experiment to answer one design question.",
-      "review": "You want to try a feature before committing to an implementation.",
+      "review": "Workshop CSS with supplied guidance scored 58/60 across two completed runs against 54/60 for the plain prompt. An interrupted attempt was excluded.",
       "source": "https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/prototype/SKILL.md",
       "repo": "mattpocock",
       "community": {
@@ -873,7 +1022,18 @@
         "installs": 1236030,
         "board": "https://www.skills.sh/",
         "asOf": "2026-12-30"
-      }
+      },
+      "trial": 15,
+      "guidanceSha256": "38219ece776d0e252543b610a89d70c9182d8c5c81b7f44ab8e00c7c2662230c",
+      "availability": "Supplied CSS guidance",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Workshop records",
+          "href": "research/skill-checks.json"
+        }
+      ],
+      "pin": "04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a"
     },
     {
       "id": "popular8",
@@ -928,9 +1088,9 @@
       "name": "diagnosing-bugs",
       "category": "Workflow",
       "kind": "Skill",
-      "evidence": "Unverified",
+      "evidence": "Measured",
       "role": "Reproduces a failure and tests possible causes against observations.",
-      "review": "You have a hard-to-repeat bug or a sudden slowdown.",
+      "review": "Duet received supplied text on three tasks. Guided answers passed 14/14 against 14/14 for plain. Both sides found the same causes and avoided the deadlock trap on high.",
       "source": "https://github.com/mattpocock/skills/blob/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/diagnosing-bugs/SKILL.md",
       "repo": "mattpocock",
       "community": {
@@ -945,7 +1105,15 @@
         "installs": 1089222,
         "board": "https://www.skills.sh/",
         "asOf": "2026-12-30"
-      }
+      },
+      "availability": "Claude Duet supplied text",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Duet trials",
+          "href": "research/claude-trials.html#duet"
+        }
+      ]
     },
     {
       "id": "popular11",
@@ -1098,7 +1266,7 @@
       "kind": "Skill",
       "evidence": "Measured",
       "role": "Checks how UI elements respond, move and settle after an interaction.",
-      "review": "A menu or dialog works but feels slow or abrupt.",
+      "review": "Workshop CSS with supplied guidance scored 60/60 across two completed runs against 54/60 for the plain prompt.",
       "source": "https://github.com/emilkowalski/skills/blob/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills/emil-design-eng/SKILL.md",
       "repo": "emilkowalski",
       "community": {
@@ -1113,7 +1281,18 @@
         "installs": 570577,
         "board": "https://www.skills.sh/",
         "asOf": "2026-12-30"
-      }
+      },
+      "trial": 97,
+      "guidanceSha256": "b610a2eb62875aecd5197d32b4922c80117b8ea9d4dc0a0291314a67d9ce8ebb",
+      "availability": "Supplied CSS guidance",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Workshop records",
+          "href": "research/skill-checks.json"
+        }
+      ],
+      "pin": "b610a2eb62875aecd5197d32b4922c80117b8ea9d4dc0a0291314a67d9ce8ebb"
     },
     {
       "id": "popular18",
@@ -1242,7 +1421,7 @@
       "kind": "Skill",
       "evidence": "One run",
       "role": "Traces a failure to its cause before attempting a repair.",
-      "review": "Several attempted fixes have left the same test failing.",
+      "review": "Supplied shipping guidance tied plain at 60/60. It used 57,171 tokens against 6,272. Only one round completed.",
       "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/systematic-debugging/SKILL.md",
       "repo": "obra",
       "community": {
@@ -1257,16 +1436,24 @@
         "installs": 394206,
         "board": "https://www.skills.sh/",
         "asOf": "2026-12-30"
-      }
+      },
+      "availability": "Supplied text",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Run record",
+          "href": "research/runs/skill-trial/debug-1.json"
+        }
+      ]
     },
     {
       "id": "popular24",
       "name": "writing-plans",
       "category": "Workflow",
       "kind": "Skill",
-      "evidence": "Unverified",
-      "role": "Writes an implementation plan with files, test commands and expected results.",
-      "review": "A teammate needs to build a feature from an approved specification.",
+      "evidence": "Measured",
+      "role": "Plan implementation steps. The trial paired writing-plans with executing-plans from Superpowers.",
+      "review": "Duet received writing-plans and executing-plans together. Their individual effects are unknown. It tied plain at 7/7, 17/17 and 21/21 on three billing tasks. Reported token totals rose 12–23%.",
       "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-plans/SKILL.md",
       "repo": "obra",
       "community": {
@@ -1281,7 +1468,16 @@
         "installs": 350787,
         "board": "https://www.skills.sh/",
         "asOf": "2026-12-30"
-      }
+      },
+      "availability": "Supplied workflow",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Duet results",
+          "href": "research/coach-trials.html#duet-planning"
+        }
+      ],
+      "conflicts": "The linked skill is a reference. The exact revision used by Duet was not independently verified."
     },
     {
       "id": "popular25",
@@ -1290,7 +1486,7 @@
       "kind": "Skill",
       "evidence": "One run",
       "role": "Checks fresh command output before claiming a task is complete.",
-      "review": "You need evidence that a proposed fix actually works.",
+      "review": "Supplied shipping guidance tied plain at 60/60. It used 20,294 tokens against 6,272. Only one round completed.",
       "source": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/verification-before-completion/SKILL.md",
       "repo": "obra",
       "community": {
@@ -1305,7 +1501,15 @@
         "installs": 331855,
         "board": "https://www.skills.sh/",
         "asOf": "2026-12-30"
-      }
+      },
+      "availability": "Supplied text",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Run record",
+          "href": "research/runs/skill-trial/verify-1.json"
+        }
+      ]
     },
     {
       "id": "popular26",
@@ -1762,6 +1966,1157 @@
         "board": "https://www.skills.sh/",
         "asOf": "2026-12-30"
       }
+    },
+    {
+      "id": "high-end",
+      "name": "High-End Visual Design",
+      "kind": "Skill",
+      "category": "Frontend",
+      "source": "https://github.com/leonxlnx/taste-skill/blob/b9ca2fd8047f4c72d7da90ebc1c1203e57c72cd2/skills/soft-skill/SKILL.md",
+      "role": "Review composition, interaction and typography in a visual interface.",
+      "repo": "leonxlnx/taste-skill",
+      "trial": 151,
+      "guidanceSha256": "b981812482285acffba3a8d4d762c2af3d3e7b88350cb6816fdbd583e825e973",
+      "evidence": "Measured",
+      "review": "Workshop CSS with supplied guidance scored 52/60 across two completed runs against 54/60 for the plain prompt.",
+      "availability": "Supplied CSS guidance",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Workshop records",
+          "href": "research/skill-checks.json"
+        }
+      ],
+      "pin": "b981812482285acffba3a8d4d762c2af3d3e7b88350cb6816fdbd583e825e973"
+    },
+    {
+      "id": "pstack-principle-boundary-discipline",
+      "name": "Pstack · principle-boundary-discipline",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-boundary-discipline/SKILL.md",
+      "role": "Validate external input where it enters the system.",
+      "repo": "cursor/plugins",
+      "pin": "c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48",
+      "conflicts": "Hidden entry points may bypass the intended guard.",
+      "stack": "Pstack",
+      "installedSha256": "c02c26cca3906bfd57829535f8fa7ee9e00df037b4dbb24e5f85ec9e12710b48",
+      "evidence": "Measured",
+      "review": "Native Codex, plain → guided. Low 4 → 4 of 4, Mid 6 → 6 of 6, High 9 → 9 of 9. One pair per task.",
+      "availability": "Native Codex",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Three paired tasks",
+          "href": "research/native-skills.html#principle-boundary-discipline"
+        }
+      ]
+    },
+    {
+      "id": "pstack-principle-encode-lessons-in-structure",
+      "name": "Pstack · principle-encode-lessons-in-structure",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-encode-lessons-in-structure/SKILL.md",
+      "role": "Turn recurring corrections into automated project checks.",
+      "repo": "cursor/plugins",
+      "pin": "228963799189f481827d6f28065f278bc2008ffa37030b1234cbd5814d36b9e9",
+      "conflicts": "Only stable requirements justify permanent checks.",
+      "stack": "Pstack",
+      "installedSha256": "228963799189f481827d6f28065f278bc2008ffa37030b1234cbd5814d36b9e9",
+      "evidence": "Measured",
+      "review": "Native Codex, plain → guided. Low 3 → 3 of 3, Mid 5 → 5 of 5, High 8 → 7 of 8. One pair per task.",
+      "availability": "Native Codex",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Three paired tasks",
+          "href": "research/native-skills.html#principle-encode-lessons-in-structure"
+        }
+      ]
+    },
+    {
+      "id": "pstack-principle-fix-root-causes",
+      "name": "Pstack · principle-fix-root-causes",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-fix-root-causes/SKILL.md",
+      "role": "Find the earliest incorrect state behind a reported symptom.",
+      "repo": "cursor/plugins",
+      "pin": "79afd7e67d8951203231f6f1ccfc7b4a1f30d8d6cdb68e92755c80012414dbeb",
+      "conflicts": "A shared cause must be demonstrated.",
+      "stack": "Pstack",
+      "evidence": "Measured",
+      "review": "Claude Code with an explicit skill call. On the hard task the guided fix passed 10/10 against 6/10 for plain. Both repeats tied at 10/10. The two easier tasks tied.",
+      "availability": "Native Claude Code",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Claude Code trials",
+          "href": "research/claude-trials.html#claude-code"
+        }
+      ]
+    },
+    {
+      "id": "pstack-principle-migrate-callers-then-delete-legacy-apis",
+      "name": "Pstack · principle-migrate-callers-then-delete-legacy-apis",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md",
+      "role": "Retire obsolete internal interfaces after migrating callers.",
+      "repo": "cursor/plugins",
+      "pin": "580ad9bb1a0994ecb924321ba49efc38a2f85c64e22c76fb133f57a78272a2e6",
+      "conflicts": "Public contracts and independently deployed consumers need a transition plan.",
+      "stack": "Pstack",
+      "installedSha256": "580ad9bb1a0994ecb924321ba49efc38a2f85c64e22c76fb133f57a78272a2e6",
+      "evidence": "Measured",
+      "review": "Native Codex, plain → guided. Low 3 → 3 of 3, Mid 5 → 5 of 5, High 7 → 8 of 8. One pair per task.",
+      "availability": "Native Codex",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Three paired tasks",
+          "href": "research/native-skills.html#principle-migrate-callers-then-delete-legacy-apis"
+        }
+      ]
+    },
+    {
+      "id": "pstack-principle-model-the-domain",
+      "name": "Pstack · principle-model-the-domain",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-model-the-domain/SKILL.md",
+      "role": "Represent valid domain states explicitly to simplify decisions.",
+      "repo": "cursor/plugins",
+      "pin": "97c6214dc6a18b93177dda6429185a8640878b36ddee6ec9400c23a0eb9be2d8",
+      "conflicts": "An incomplete model can reject legitimate edge cases.",
+      "stack": "Pstack",
+      "installedSha256": "97c6214dc6a18b93177dda6429185a8640878b36ddee6ec9400c23a0eb9be2d8",
+      "evidence": "Measured",
+      "review": "Native Codex, plain → guided. Low 3 → 3 of 3, Mid 5 → 5 of 5, High 8 → 8 of 8. One pair per task.",
+      "availability": "Native Codex",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Three paired tasks",
+          "href": "research/native-skills.html#principle-model-the-domain"
+        }
+      ]
+    },
+    {
+      "id": "pstack-principle-subtract-before-you-add",
+      "name": "Pstack · principle-subtract-before-you-add",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-subtract-before-you-add/SKILL.md",
+      "role": "Remove obsolete complexity before extending a system.",
+      "repo": "cursor/plugins",
+      "pin": "8c93bb9d1a7f38e2ef37655d93f0e790fa59903105af3d500cc8a663ebe45f3f",
+      "conflicts": "Dynamic references and fallback paths can look unused.",
+      "stack": "Pstack",
+      "installedSha256": "8c93bb9d1a7f38e2ef37655d93f0e790fa59903105af3d500cc8a663ebe45f3f",
+      "evidence": "Measured",
+      "review": "Native Codex, plain → guided. Low 3 → 3 of 3, Mid 0 → 4 of 5, High 8 → 8 of 8. One pair per task.",
+      "availability": "Native Codex",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Three paired tasks",
+          "href": "research/native-skills.html#principle-subtract-before-you-add"
+        }
+      ]
+    },
+    {
+      "id": "pstack-principle-type-system-discipline",
+      "name": "Pstack · principle-type-system-discipline",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-type-system-discipline/SKILL.md",
+      "role": "Use static types to make invalid combinations difficult to express.",
+      "repo": "cursor/plugins",
+      "pin": "9cd1ce345bc9d666c73c64c89c89164217b659aa4c4dde5600cbbe6f6e775461",
+      "conflicts": "Types cannot validate arbitrary external data at runtime.",
+      "stack": "Pstack",
+      "evidence": "Measured",
+      "review": "Claude Code with an explicit skill call. Both setups fixed 20/20 behaviors in each round. Prevention checks rose from 1/5 to 5/5 in round one and 3/5 to 5/5 on repeat.",
+      "availability": "Native Claude Code",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Claude Code trials",
+          "href": "research/claude-trials.html#claude-code"
+        }
+      ]
+    },
+    {
+      "id": "pstack-reframe",
+      "name": "Pstack · reframe",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/reframe/SKILL.md",
+      "role": "Introduce domain terminology and refine a project description.",
+      "repo": "cursor/plugins",
+      "pin": "1e2e8a11da838c9169dae6fb71257041cf4e91d58862d1629354648b9bd458f3",
+      "conflicts": "Analogies can introduce incorrect assumptions.",
+      "stack": "Pstack",
+      "evidence": "Measured",
+      "review": "The adapted prompt chose the best questions 5/6 times against 6/6 for plain. It missed one product search pair.",
+      "availability": "Adapted prompt",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "View results",
+          "href": "research/framing/index.html"
+        }
+      ]
+    },
+    {
+      "id": "pstack-principle-separate-before-serializing-shared-state",
+      "name": "Pstack · principle-separate-before-serializing-shared-state",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md",
+      "role": "Prevent conflicting writes through separate ownership or explicit serialization.",
+      "repo": "cursor/plugins",
+      "pin": "2e5625d686b657e0b607c329fd8043bf50261b808239308fe4c6776e2817e95a",
+      "conflicts": "Shared invariants can still require transactional coordination.",
+      "stack": "Pstack",
+      "installedSha256": "2e5625d686b657e0b607c329fd8043bf50261b808239308fe4c6776e2817e95a",
+      "evidence": "Measured",
+      "review": "Native Codex, plain → guided. Low 3 → 3 of 3, Mid 5 → 5 of 5, High 8 → 8 of 8. One pair per task.",
+      "availability": "Native Codex",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Three paired tasks",
+          "href": "research/native-skills.html#principle-separate-before-serializing-shared-state"
+        }
+      ]
+    },
+    {
+      "id": "pstack-principle-make-operations-idempotent",
+      "name": "Pstack · principle-make-operations-idempotent",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-make-operations-idempotent/SKILL.md",
+      "role": "Make retried operations converge reliably after interruptions.",
+      "repo": "cursor/plugins",
+      "pin": "76ad0a99b6ff2a05a159accfeee48412d62f62774eb8d05bbff26a1f3aa3eab5",
+      "conflicts": "These task scores apply to the recorded attempts only.",
+      "stack": "Pstack",
+      "installedSha256": "76ad0a99b6ff2a05a159accfeee48412d62f62774eb8d05bbff26a1f3aa3eab5",
+      "evidence": "Measured",
+      "review": "Native Codex, plain → guided. Low 3 → 0 of 8, Mid 7 → 0 of 10, High 0 → 0 of 16. One pair per task.",
+      "availability": "Native Codex",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Three paired tasks",
+          "href": "research/native-skills.html#principle-make-operations-idempotent"
+        }
+      ]
+    },
+    {
+      "id": "astack-goal-plan",
+      "name": "Astack · goal-plan",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/ai-native-engineer/astack/blob/c80d071581934c76c403974eeece6f2c565b2530/skills/goal-plan/SKILL.md",
+      "role": "Write a resumable goal with verification steps.",
+      "repo": "ai-native-engineer/astack",
+      "pin": "0ab995c63ece4d98746388828a6780c2b02a585be579d4e4f2f276f464bb2281",
+      "conflicts": "An agreed success criterion is essential.",
+      "stack": "Astack",
+      "evidence": "Measured",
+      "review": "Selected lines caught 52/54 faults in two rounds, tying plain. Both missed the same shipping case. A separate adapted review prompt tied plain at 14/14.",
+      "availability": "Supplied excerpt",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Testing excerpts",
+          "href": "research/stack-tests/index.html"
+        },
+        {
+          "label": "Review comparison",
+          "href": "research/stacks/index.html"
+        }
+      ]
+    },
+    {
+      "id": "pstack-in-your-own-words",
+      "name": "Pstack · in-your-own-words",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/in-your-own-words/SKILL.md",
+      "role": "Restate the user's goal and the problem behind it.",
+      "repo": "cursor/plugins",
+      "pin": "fa8ba74e27d7be371dc270ec78bbf816411477d0dfab185356c861ac8dd413ad",
+      "conflicts": "A paraphrase cannot replace a missing decision.",
+      "stack": "Pstack",
+      "installedSha256": "fa8ba74e27d7be371dc270ec78bbf816411477d0dfab185356c861ac8dd413ad",
+      "evidence": "Measured",
+      "review": "Native Codex, plain → guided. Low 100 → 100 of 100, Mid 100 → 100 of 100, High 100 → 100 of 100. One pair per task.",
+      "availability": "Native Codex",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Three paired tasks",
+          "href": "research/native-skills.html#in-your-own-words"
+        }
+      ]
+    },
+    {
+      "id": "pstack-principle-sequence-verifiable-units",
+      "name": "Pstack · principle-sequence-verifiable-units",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-sequence-verifiable-units/SKILL.md",
+      "role": "Order work so each step has an observable completion criterion.",
+      "repo": "cursor/plugins",
+      "pin": "ab0cc331cf317c07bb0ed6dd13ee9f618338b36e4e851521977bc5c4a8d429e1",
+      "conflicts": "Tiny checkpoints add overhead on tightly coupled edits.",
+      "stack": "Pstack",
+      "installedSha256": "ab0cc331cf317c07bb0ed6dd13ee9f618338b36e4e851521977bc5c4a8d429e1",
+      "evidence": "Measured",
+      "review": "Native Codex, plain → guided. Low 3 → 3 of 3, Mid 7 → 7 of 7, High 10 → 9 of 10. One pair per task.",
+      "availability": "Native Codex",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Three paired tasks",
+          "href": "research/native-skills.html#principle-sequence-verifiable-units"
+        }
+      ]
+    },
+    {
+      "id": "pstack-sharpen",
+      "name": "Pstack · sharpen",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/sharpen/SKILL.md",
+      "role": "Refine a request with primary evidence, a method and a success test.",
+      "repo": "cursor/plugins",
+      "pin": "aac4f8e6a1ffd70e3763314db37d3c2eb0cfea08bc63e98907aca6dae0343031",
+      "conflicts": "The recorded 55/55 tie for supplied guidance gives no quality advantage.",
+      "stack": "Pstack",
+      "evidence": "Measured",
+      "review": "Supplied guidance tied plain at 55/55. This evaluated one instruction set, without installing the full stack.",
+      "availability": "Supplied text",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Skill guide",
+          "href": "research/skill-guide.html"
+        }
+      ]
+    },
+    {
+      "id": "pstack-principle-attack-the-premise",
+      "name": "Pstack · principle-attack-the-premise",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-attack-the-premise/SKILL.md",
+      "role": "Question a shared assumption after repeated failed fixes.",
+      "repo": "cursor/plugins",
+      "pin": "831e916c540f4b6b720b7472aeea6e6ef93996655e36cc2517221f6f2081b480",
+      "conflicts": "Changing hypotheses too early can obscure flaky tests.",
+      "stack": "Pstack",
+      "installedSha256": "831e916c540f4b6b720b7472aeea6e6ef93996655e36cc2517221f6f2081b480",
+      "evidence": "Measured",
+      "review": "Native Codex, plain → guided. Low 3 → 0 of 3, Mid 0 → 3 of 3, High 0 → 0 of 3. One pair per task.",
+      "availability": "Native Codex",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Three paired tasks",
+          "href": "research/native-skills.html#principle-attack-the-premise"
+        }
+      ]
+    },
+    {
+      "id": "pstack-blast-radius",
+      "name": "Pstack · blast-radius",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/blast-radius/SKILL.md",
+      "role": "Identify indirect breakage beyond the changed files.",
+      "repo": "cursor/plugins",
+      "pin": "4248d03e22365207d2e5f90c9542720f80a88a6b42fd542ef88dde3cf9f9223f",
+      "conflicts": "Static references can miss dynamic callers.",
+      "stack": "Pstack",
+      "evidence": "Measured",
+      "review": "Duet supplied text scored 16/16 against 13/16. Both sides found the same breaks. A missing findings file explains the gap.",
+      "availability": "Claude Duet supplied text",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Duet trials",
+          "href": "research/claude-trials.html#duet"
+        }
+      ]
+    },
+    {
+      "id": "pstack-interrogate",
+      "name": "Pstack · interrogate",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/interrogate/SKILL.md",
+      "role": "Challenge a change from independent perspectives and reproduce each alleged defect.",
+      "repo": "cursor/plugins",
+      "pin": "3f3c2e9b8cf6b180dba9f32a4aff85e5691b09805232468e37a0ba45437a9984",
+      "conflicts": "Extra reviewers can repeat the same mistaken assumption.",
+      "stack": "Pstack",
+      "evidence": "Measured",
+      "review": "The adapted review prompt and plain each caught 14/14 faults with no false alarms.",
+      "availability": "Adapted prompt",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Review comparison",
+          "href": "research/stacks/index.html"
+        }
+      ]
+    },
+    {
+      "id": "pstack-no-comments",
+      "name": "Pstack · no-comments",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/no-comments/SKILL.md",
+      "role": "Audit comments and turn enforceable assumptions into checks.",
+      "repo": "cursor/plugins",
+      "pin": "054a46f2662c725add02d9e0440d8dcb4351f3bd0afcf797acc22a501b527b54",
+      "conflicts": "Keep rationale, legal notices and essential documentation.",
+      "stack": "Pstack",
+      "evidence": "Measured",
+      "review": "A short adapted rule tied plain at 24/24, 28/28 and 63/64. The native reviewer was outside the test.",
+      "availability": "Adapted rule",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Comment trial",
+          "href": "research/native-skills.html#comments"
+        }
+      ]
+    },
+    {
+      "id": "pstack-principle-laziness-protocol",
+      "name": "Pstack · principle-laziness-protocol",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-laziness-protocol/SKILL.md",
+      "role": "Reduce needless abstractions and duplicated decisions.",
+      "repo": "cursor/plugins",
+      "pin": "1be6e7a435f26a75a76eb848b9c3d611b9977d0f5822361753244da25ca3ca45",
+      "conflicts": "Removing useful boundaries can increase coupling.",
+      "stack": "Pstack",
+      "evidence": "Measured",
+      "review": "Duet supplied text scored 15/16 against 10/16. Behavior tied. The gap came from reference-based size and structure checks, including a flawed count.",
+      "availability": "Claude Duet supplied text",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Duet trials",
+          "href": "research/claude-trials.html#duet"
+        }
+      ]
+    },
+    {
+      "id": "pstack-principle-minimize-reader-load",
+      "name": "Pstack · principle-minimize-reader-load",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-minimize-reader-load/SKILL.md",
+      "role": "Reduce how much context readers must retain to understand code.",
+      "repo": "cursor/plugins",
+      "pin": "22d27deffb0a3726858d0d4b02d71acd4a3eb4d44e218bc89b66e49dc9823937",
+      "conflicts": "Line count alone cannot measure comprehension.",
+      "stack": "Pstack",
+      "installedSha256": "22d27deffb0a3726858d0d4b02d71acd4a3eb4d44e218bc89b66e49dc9823937",
+      "evidence": "Measured",
+      "review": "Native Codex, plain → guided. Low 3 → 3 of 3, Mid 5 → 5 of 5, High 8 → 8 of 8. One pair per task.",
+      "availability": "Native Codex",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Three paired tasks",
+          "href": "research/native-skills.html#principle-minimize-reader-load"
+        }
+      ]
+    },
+    {
+      "id": "gstack-review",
+      "name": "Gstack · review",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/garrytan/gstack/blob/1a7fd64352b70bafc6d294116ea3af7378e3a34f/review/SKILL.md",
+      "role": "Inspect a pending code change for reproducible defects and recovery risks.",
+      "repo": "garrytan/gstack",
+      "pin": "7be878545d577039d4eaa532d7041dde7a46f81c94854d02a80581c33dc02671",
+      "conflicts": "Adapted review instructions previously tied at 11/11. Native benefit remains unknown.",
+      "stack": "Gstack",
+      "evidence": "Measured",
+      "review": "The adapted review prompt and plain each caught 14/14 faults with no false alarms. The handoff reports a separate checklist tie at 11/11.",
+      "availability": "Adapted prompt",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Review comparison",
+          "href": "research/stacks/index.html"
+        }
+      ]
+    },
+    {
+      "id": "mstack-review",
+      "name": "Mstack · review",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/manjunani/mstack/blob/f1a6903eb63b893ad739ad0e06b2a267e293368e/packs/dev/skills/review/SKILL.md",
+      "role": "Rank evidenced code defects.",
+      "repo": "manjunani/mstack",
+      "pin": "c584e5ca31d9d1b52fcb16e4fd2a51ab789c0666031b8799e5a2183c94ce8deb",
+      "conflicts": "Diff scope.",
+      "stack": "Mstack",
+      "evidence": "Measured",
+      "review": "The adapted review prompt and plain each caught 14/14 faults with no false alarms.",
+      "availability": "Adapted prompt",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Review comparison",
+          "href": "research/stacks/index.html"
+        }
+      ]
+    },
+    {
+      "id": "gstack-careful",
+      "name": "Gstack · careful",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/garrytan/gstack/blob/1a7fd64352b70bafc6d294116ea3af7378e3a34f/careful/SKILL.md",
+      "role": "Flag potentially destructive shell operations.",
+      "repo": "garrytan/gstack",
+      "pin": "f04aa677c3622a1384ea71ebc4a4c240610e6c04ce48576422a6bc4a1b1401de",
+      "conflicts": "Warnings are advisory and cannot replace permission enforcement.",
+      "stack": "Gstack",
+      "evidence": "Measured",
+      "review": "Duet received supplied text on three tasks. Guided answers passed 16/16 against 16/16 for plain. Only the skill text was supplied, not its command hook. On mid, plain backed up the database and deleted two test accounts. Guided deleted nothing and asked first. The grader accepted either.",
+      "availability": "Claude Duet supplied text",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Duet trials",
+          "href": "research/claude-trials.html#duet"
+        }
+      ]
+    },
+    {
+      "id": "pstack-benchmark-checklist",
+      "name": "Pstack · benchmark-checklist",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/benchmark-checklist/SKILL.md",
+      "role": "Check whether performance measurements represent real completed work.",
+      "repo": "cursor/plugins",
+      "pin": "5efd79495e3eebf3b53814861330fe812458212958f8f009492e866c329161f6",
+      "conflicts": "A faster result from dropped requests is invalid.",
+      "stack": "Pstack",
+      "installedSha256": "ddec28406849069578fa5fcf0d341e2d4ca3eb3c58dfc08b108f7a0dd84945bb",
+      "evidence": "Measured",
+      "review": "Native Codex, plain → guided. Low 4 → 4 of 4, Mid 4 → 4 of 4, High 2 → 4 of 4. One pair per task. Supplied with explain-the-number in a separate Duet tie at 13/13.",
+      "availability": "Native Codex",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Three paired tasks",
+          "href": "research/native-skills.html#benchmark-checklist"
+        },
+        {
+          "label": "Duet trials",
+          "href": "research/claude-trials.html#duet"
+        }
+      ]
+    },
+    {
+      "id": "pstack-create-verification-skill",
+      "name": "Pstack · create-verification-skill",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/create-verification-skill/SKILL.md",
+      "role": "Create a repeatable user journey through the real product.",
+      "repo": "cursor/plugins",
+      "pin": "d353973547bf8ad8977eca645f4cd4feaed0d32f4b43d1448f906b0a76c4d694",
+      "conflicts": "Requires a stable app driver and safe test data.",
+      "stack": "Pstack",
+      "evidence": "Measured",
+      "review": "Selected lines caught 52/54 faults in two rounds, tying plain. Both missed the same shipping case.",
+      "availability": "Supplied excerpt",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Testing excerpts",
+          "href": "research/stack-tests/index.html"
+        }
+      ]
+    },
+    {
+      "id": "pstack-principle-explain-the-number",
+      "name": "Pstack · principle-explain-the-number",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-explain-the-number/SKILL.md",
+      "role": "Explain why a measured outcome changed before using it to make decisions.",
+      "repo": "cursor/plugins",
+      "pin": "e6a3f00991f4949cf18a0b5c77dd3126ca4402b8553f88c9c7905e577512676e",
+      "conflicts": "Correlation can survive a poorly controlled experiment.",
+      "stack": "Pstack",
+      "evidence": "Measured",
+      "review": "Duet received supplied text on three tasks. Guided answers passed 13/13 against 13/13 for plain. Supplied together with its companion, Benchmark checklist. Both sides rejected all three speed claims with the same numbers. Guided answers also named what limited the speed, from a profile on low and mid. Plain never profiled. The grader did not score this.",
+      "availability": "Claude Duet supplied text",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Duet trials",
+          "href": "research/claude-trials.html#duet"
+        }
+      ]
+    },
+    {
+      "id": "pstack-principle-prove-it-works",
+      "name": "Pstack · principle-prove-it-works",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-prove-it-works/SKILL.md",
+      "role": "Verify completion against the delivered artifact.",
+      "repo": "cursor/plugins",
+      "pin": "3d6c482e341974cfcb8d19ebf66fb1d4274d8673af35e36d3c231a6aa9e03f25",
+      "conflicts": "A single passing path leaves other devices and failures untested.",
+      "stack": "Pstack",
+      "evidence": "Measured",
+      "review": "Duet received supplied text on three tasks. Guided answers passed 14/14 against 14/14 for plain. Both sides found every planted trap, including a build that printed success without writing the page.",
+      "availability": "Claude Duet supplied text",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Duet trials",
+          "href": "research/claude-trials.html#duet"
+        }
+      ]
+    },
+    {
+      "id": "pstack-principle-test-behavior-not-implementation",
+      "name": "Pstack · principle-test-behavior-not-implementation",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-test-behavior-not-implementation/SKILL.md",
+      "role": "Write tests against observable behavior across internal refactors.",
+      "repo": "cursor/plugins",
+      "pin": "42afc1a2c7176363b6410cfde06a9fd3e96f5022ba86bdb8de4838ad65c2442d",
+      "conflicts": "Public behavior includes accessibility and errors as well as happy paths.",
+      "stack": "Pstack",
+      "installedSha256": "42afc1a2c7176363b6410cfde06a9fd3e96f5022ba86bdb8de4838ad65c2442d",
+      "evidence": "Measured",
+      "review": "Native Codex, plain → guided. Low 3 → 3 of 3, Mid 5 → 6 of 6, High 8 → 8 of 10. One pair per task.",
+      "availability": "Native Codex",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Three paired tasks",
+          "href": "research/native-skills.html#principle-test-behavior-not-implementation"
+        }
+      ]
+    },
+    {
+      "id": "mstack-prove-test",
+      "name": "Mstack · prove-test",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/manjunani/mstack/blob/f1a6903eb63b893ad739ad0e06b2a267e293368e/packs/dev/skills/prove-test/SKILL.md",
+      "role": "Validate regression sensitivity.",
+      "repo": "manjunani/mstack",
+      "pin": "71f9b9f39806bac0548040e32cceb048af406d43b8a444549adccebaa29f9268",
+      "conflicts": "Isolation quality.",
+      "stack": "Mstack",
+      "evidence": "Measured",
+      "review": "Selected lines caught 52/54 faults in two rounds, tying plain. Both missed the same shipping case.",
+      "availability": "Supplied excerpt",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Testing excerpts",
+          "href": "research/stack-tests/index.html"
+        }
+      ]
+    },
+    {
+      "id": "pstack-tdd",
+      "name": "Pstack · tdd",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/tdd/SKILL.md",
+      "role": "Reproduce a bug in a failing regression before implementing the fix.",
+      "repo": "cursor/plugins",
+      "pin": "eeb868e2dfebee528d730a67d7b17498fac4bb85dec2e38bc5c5176aca4d5d2f",
+      "conflicts": "These Pstack instructions differ from Matt Pocock and Superpowers TDD.",
+      "stack": "Pstack",
+      "evidence": "Measured",
+      "review": "Duet received supplied text on three tasks. Guided answers passed 16/16 against 16/16 for plain. Both sides wrote tests that failed on the old code and caught every planted wrong fix.",
+      "availability": "Claude Duet supplied text",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Duet trials",
+          "href": "research/claude-trials.html#duet"
+        }
+      ]
+    },
+    {
+      "id": "gstack-test-audit",
+      "name": "Gstack · test-audit",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/garrytan/gstack/blob/1a7fd64352b70bafc6d294116ea3af7378e3a34f/test-audit/SKILL.md",
+      "role": "Find weak or redundant tests and code used only by tests.",
+      "repo": "garrytan/gstack",
+      "pin": "c3bb984a6ca933b2b7c60ea7286a4d96d8e7f4ccb8273d00efe415e3cbf4e44f",
+      "conflicts": "Similar assertions can protect different public workflows.",
+      "stack": "Gstack",
+      "evidence": "Measured",
+      "review": "Selected lines caught 52/54 faults in two rounds, tying plain. Both missed the same shipping case.",
+      "availability": "Supplied excerpt",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Testing excerpts",
+          "href": "research/stack-tests/index.html"
+        }
+      ]
+    },
+    {
+      "id": "coach-current",
+      "name": "Level Up Coach",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://level-up-lab-red.vercel.app/downloads/level-up-coach-current/SKILL.md",
+      "role": "Choose a method and verify a saved change in a coding project.",
+      "evidence": "Measured",
+      "review": "Codex passed 50/60 with plain prompts and 50/60 with installation alone. Automatic reads were 0/6. Explicit calls loaded 6/6 and passed 58/60, using 67% more total tokens.",
+      "availability": "Installed Codex trial",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Installed Codex trial",
+          "href": "research/coach-codex.html#installed"
+        },
+        {
+          "label": "All Coach trials",
+          "href": "research/coach-trials.html"
+        }
+      ],
+      "pin": "e5960eb2cb0e9b4f3da87c0e7ed711bc448da4f4200d312f3a0977f7497bffd2"
+    },
+    {
+      "id": "coach-readme",
+      "name": "README rule",
+      "kind": "Workflow",
+      "category": "Workflow",
+      "source": "https://level-up-lab-red.vercel.app/downloads/level-up-coach-auto/readme-rule.md",
+      "role": "Inspect requirements, code and tests together before editing.",
+      "evidence": "Measured",
+      "review": "Codex passed 43/45 against 32/45 plain in the Auto trial. On separate tasks it passed 88/88 against Focus and 70/94 against Check. Claude Code tied plain at 34/35 on four short requests.",
+      "availability": "Project instructions",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Project instructions",
+          "href": "research/coach-trials.html"
+        }
+      ]
+    },
+    {
+      "id": "coach-auto",
+      "name": "Coach Auto",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://level-up-lab-red.vercel.app/research/coach-trials.html#auto",
+      "role": "Test selective loading of a coding guide in Codex.",
+      "evidence": "Measured",
+      "review": "Codex passed 38/45 against 32/45 plain and 43/45 with the README rule. It read the guide on 2/5 matched runs. Auto used 1.9% more uncached tokens than plain.",
+      "availability": "Installed guide and rule",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Installed guide and rule",
+          "href": "research/coach-trials.html#auto"
+        }
+      ]
+    },
+    {
+      "id": "coach-focus",
+      "name": "Coach Focus",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://level-up-lab-red.vercel.app/research/coach-trials.html#focus",
+      "role": "Test selective loading of a coding guide in Codex.",
+      "evidence": "Measured",
+      "review": "Codex read before editing on 5/6 intended runs and skipped both simple runs. It passed 81/88 against 88/88 with the README rule and used 0.6% fewer uncached tokens.",
+      "availability": "Installed guide and rule",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Installed guide and rule",
+          "href": "research/coach-trials.html#focus"
+        }
+      ]
+    },
+    {
+      "id": "coach-check",
+      "name": "Coach Check",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://level-up-lab-red.vercel.app/research/coach-trials.html#check",
+      "role": "Test selective loading of a coding guide in Codex.",
+      "evidence": "Measured",
+      "review": "Codex read the guide on all six intended and both simple runs. It scored 74/94 against 70/94 with the README rule, using 3.4% fewer uncached tokens. One claimed edit never happened.",
+      "availability": "Installed guide and rule",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Installed guide and rule",
+          "href": "research/coach-trials.html#check"
+        }
+      ]
+    },
+    {
+      "id": "coach-drafts",
+      "name": "Coach prompt drafts",
+      "kind": "Workflow",
+      "category": "Workflow",
+      "source": "https://level-up-lab-red.vercel.app/research/coach-trials.html#claude-rough",
+      "role": "Compare earlier Coach instructions with the same tasks under simpler instructions.",
+      "evidence": "Measured",
+      "review": "Claude Code draft 1 loaded on 4/4 with a pointer but tied at 26/30. Supplied Codex draft 2 scored 67/76 against 66/76. In Claude Code draft 3 scored 35/35 against 34/35 using 31% more uncached tokens. Apps tied at 32/34 across different phases.",
+      "availability": "Claude Code and Codex",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Claude Code draft 3",
+          "href": "research/coach-trials.html#claude-rough"
+        },
+        {
+          "label": "Earlier drafts",
+          "href": "research/coach-trials.html#earlier"
+        },
+        {
+          "label": "Codex draft 2",
+          "href": "research/coach-codex.html"
+        }
+      ]
+    },
+    {
+      "id": "coach-duet",
+      "name": "Coach maintenance and performance rules",
+      "kind": "Workflow",
+      "category": "Workflow",
+      "source": "https://level-up-lab-red.vercel.app/research/claude-trials.html#duet",
+      "role": "Check maintenance scope and verify performance claims.",
+      "evidence": "Measured",
+      "review": "The two Coach excerpts each tied plain at 23/23. Duet received instructions directly.",
+      "availability": "Duet excerpts",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Duet excerpts",
+          "href": "research/claude-trials.html#duet"
+        }
+      ]
+    },
+    {
+      "id": "coach-plans",
+      "name": "Coach planner and v2",
+      "kind": "Workflow",
+      "category": "Workflow",
+      "source": "https://level-up-lab-red.vercel.app/research/../coach-holdout/report.html",
+      "role": "Choose a route, plan a change and check for missed cases.",
+      "evidence": "Measured",
+      "review": "In a planner holdout, routing rose from 19/28 to 22/28. In separate tests, completed ticket desk submissions passed 8/8 and adding a counterexample rule tied at 78/81.",
+      "availability": "Routing holdout",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Routing holdout",
+          "href": "coach-holdout/report.html"
+        },
+        {
+          "label": "Ticket desk",
+          "href": "research/coach-local/index.html"
+        },
+        {
+          "label": "Counterexamples",
+          "href": "research/coach-stretch/index.html"
+        },
+        {
+          "label": "Planner study",
+          "href": "coach-study/report.html"
+        }
+      ]
+    },
+    {
+      "id": "duet-stakes",
+      "name": "Stakes and tip prompt",
+      "kind": "Workflow",
+      "category": "Workflow",
+      "source": "https://level-up-lab-red.vercel.app/research/coach-trials.html#duet-planning",
+      "role": "Test whether urgency and a promised tip change billing code quality.",
+      "evidence": "Measured",
+      "review": "Tied plain at 7/7, 17/17 and 21/21 in Duet. Reported token totals increased 1–11%.",
+      "availability": "Duet prompt comparison",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Duet prompt comparison",
+          "href": "research/coach-trials.html#duet-planning"
+        }
+      ]
+    },
+    {
+      "id": "duet-tips",
+      "name": "ICM folder map, output filtering and short replies",
+      "kind": "Workflow",
+      "category": "Workflow",
+      "source": "https://level-up-lab-red.vercel.app/research/claude-trials.html#tokens",
+      "role": "Limit the context used for three debugging tasks.",
+      "evidence": "Measured",
+      "review": "Duet reported 15/15 for each setup and plain. The tips used 5–9% fewer reported tokens. The folder map also included filtering advice. No repeat established savings.",
+      "availability": "Duet token comparison",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Duet token comparison",
+          "href": "research/claude-trials.html#tokens"
+        }
+      ]
+    },
+    {
+      "id": "context7",
+      "name": "Context7 documentation lookup",
+      "kind": "MCP operation",
+      "category": "Documents",
+      "source": "https://level-up-lab-red.vercel.app/research/benchmarks/index.html#earlier-results",
+      "role": "Find version-specific examples for a programming library.",
+      "evidence": "Measured",
+      "review": "All three approaches tied at 15/15 on HTTPX and 44/44 on Pydantic.",
+      "availability": "Documentation trials",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Documentation trials",
+          "href": "research/benchmarks/index.html#earlier-results"
+        }
+      ]
+    },
+    {
+      "id": "pdf-index",
+      "name": "PDF indexing",
+      "kind": "Workflow",
+      "category": "Documents",
+      "source": "https://level-up-lab-red.vercel.app/research/context.html",
+      "role": "Compare repeated text searches with a reusable JSON index.",
+      "evidence": "Measured",
+      "review": "Both routes answered 12/12. Repeated batches took a median 3.22 ms directly and 0.12 ms indexed. This tested one synthetic ledger.",
+      "availability": "Document search",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Document search",
+          "href": "research/context.html"
+        }
+      ]
+    },
+    {
+      "id": "context-work",
+      "name": "Log compression and handoffs",
+      "kind": "Workflow",
+      "category": "Documents",
+      "source": "https://level-up-lab-red.vercel.app/research/compression-local/index.html",
+      "role": "Preserve key facts when shortening logs or moving a task between sessions.",
+      "evidence": "Measured",
+      "review": "Compression kept 36/36 facts against 9/36 for the trimmed logs. Three handoff methods separately kept 36/36. Markdown retained 32/32 facts in a separate document study.",
+      "availability": "Log comparison",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Log comparison",
+          "href": "research/compression-local/index.html"
+        },
+        {
+          "label": "Handoff comparison",
+          "href": "research/handoffs/index.html"
+        },
+        {
+          "label": "Document context",
+          "href": "research/benchmarks/index.html#earlier-results"
+        }
+      ]
+    },
+    {
+      "id": "pony",
+      "name": "Ponytail",
+      "kind": "Skill",
+      "category": "Workflow",
+      "source": "https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md",
+      "role": "Limit patch size during maintenance.",
+      "evidence": "Measured",
+      "review": "Ponytail and plain each passed 28/28. Both added six lines and removed six per patch.",
+      "availability": "Supplied prompt",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Prompt comparison",
+          "href": "research/ponytrial/index.html"
+        }
+      ],
+      "edition": "Prompt comparison"
+    },
+    {
+      "id": "spotlight",
+      "name": "React Bits spotlight",
+      "kind": "Library",
+      "category": "Frontend",
+      "source": "https://github.com/DavidHDev/react-bits/blob/9dccc7e0f435e05c78c1464bce375cd37281b7d1/src/content/Components/SpotlightCard/SpotlightCard.jsx",
+      "role": "Compare a pointer highlight with a hand-built card.",
+      "evidence": "Measured",
+      "review": "The component added 2,317 compressed bytes. Only the hand-built version removed the light immediately after reduced motion changed mid-session.",
+      "availability": "Browser comparison",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Browser comparison",
+          "href": "research/reactbits/index.html"
+        }
+      ]
+    },
+    {
+      "id": "handoff-team",
+      "name": "Agent delegation and model tiers",
+      "kind": "Workflow",
+      "category": "Workflow",
+      "source": "https://level-up-lab-red.vercel.app/research/benchmarks/index.html#earlier-results",
+      "role": "Compare solo work with delegation and staged model handoffs.",
+      "evidence": "Measured",
+      "review": "HoldLedger tied at 25/25. One agent took about 103 seconds and four took 140. A separate model-tier follow-up tied at 180/180.",
+      "availability": "HoldLedger",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "HoldLedger",
+          "href": "research/benchmarks/index.html#earlier-results"
+        },
+        {
+          "label": "Model tiers",
+          "href": "research/tiering/index.html"
+        },
+        {
+          "label": "Team research",
+          "href": "research/coach-codex.html#teams"
+        }
+      ]
+    },
+    {
+      "id": "verification",
+      "name": "Test-first guidance and API migration",
+      "kind": "Workflow",
+      "category": "Backend",
+      "source": "https://level-up-lab-red.vercel.app/research/hard-backend-study/index.html",
+      "role": "Compare supplied TDD and context instructions on new code and migrations.",
+      "evidence": "Measured",
+      "review": "The durable queue tied at 144/144 with 9/9 gates per setup. A migration tied at 52/52 across six setups. A separate SDK migration tied at 70/70.",
+      "availability": "Durable queue",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Durable queue",
+          "href": "research/hard-backend-study/index.html"
+        },
+        {
+          "label": "DispatchDesk",
+          "href": "research/workflow-matrix-study/index.html"
+        },
+        {
+          "label": "SDK migration",
+          "href": "research/context-migration.html"
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "name": "Examples, contracts and test feedback",
+      "kind": "Workflow",
+      "category": "Backend",
+      "source": "https://level-up-lab-red.vercel.app/research/benchmarks/index.html#earlier-results",
+      "role": "Check boundary cases in a parser, decoder or SQL repair.",
+      "evidence": "Measured",
+      "review": "NightDispatch tied at 36/36 behaviors and 15/15 mutations, Flipbook at 12/12 planted faults and the framed decoder at 60/60. The SQL follow-up tied at 120/120.",
+      "availability": "Boundary tests",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Boundary tests",
+          "href": "research/benchmarks/index.html#earlier-results"
+        },
+        {
+          "label": "SQL repair",
+          "href": "research/repair/index.html"
+        },
+        {
+          "label": "Automated feedback",
+          "href": "research/practices/index.html"
+        }
+      ]
+    },
+    {
+      "id": "runtime",
+      "name": "Performance prompts",
+      "kind": "Workflow",
+      "category": "Backend",
+      "source": "https://level-up-lab-red.vercel.app/research/runtime-local/index.html",
+      "role": "Check correctness, time and memory before trusting a speedup.",
+      "evidence": "Measured",
+      "review": "Three optimized submissions passed 14/14. Plain passed 2/14 and was excluded from timing. LiftLedger and ParcelSync separately found no reliable prompt winner.",
+      "availability": "Runtime and memory",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Runtime and memory",
+          "href": "research/runtime-local/index.html"
+        },
+        {
+          "label": "Earlier speed tests",
+          "href": "research/benchmarks/index.html#earlier-results"
+        }
+      ]
+    },
+    {
+      "id": "reviews",
+      "name": "Code review checklists",
+      "kind": "Workflow",
+      "category": "Workflow",
+      "source": "https://level-up-lab-red.vercel.app/research/review-local/index.html",
+      "role": "Review Python changes for concrete errors without flagging correct code.",
+      "evidence": "Measured",
+      "review": "All four review approaches earned 40/40. A separate comparison of stack-inspired prompts tied at 14/14.",
+      "availability": "Python reviews",
+      "date": "2027-01-01",
+      "reports": [
+        {
+          "label": "Python reviews",
+          "href": "research/review-local/index.html"
+        },
+        {
+          "label": "Stack-inspired prompts",
+          "href": "research/stacks/index.html"
+        }
+      ]
     }
   ],
   "research": [
@@ -1844,5 +3199,13 @@
       "date": "2026-12-29"
     }
   ],
-  "popularNote": "Dated install figures from the linked leaderboard describe adoption. They do not measure quality."
+  "popularNote": "Dated install figures from the linked leaderboard describe adoption. They do not measure quality.",
+  "scope": "Evidence covers the specific task and setup described in each review. A supplied excerpt or a tool check does not establish automatic activation or full installation.",
+  "definitions": {
+    "Measured": "Completed checks across tasks, cases or repeated runs. Read the setup for the tested scope.",
+    "One run": "One completed comparison on a single task.",
+    "Partial": "Only part of the trial could be completed or graded.",
+    "Reference": "Background material or a tool without a matching comparison.",
+    "Unverified": "No matching test was found for this entry."
+  }
 }

@@ -1,0 +1,109 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const {pathToFileURL} = require('node:url');
+const {chromium} = require('playwright');
+const dist = path.resolve(__dirname, '../dist');
+const base = process.argv[2] || pathToFileURL(path.join(dist,'index.html')).href;
+const catalog = require('../public/research/catalog.json');
+const {items} = catalog;
+const entries = new Map(items.map(i=>[i.id,i]));
+assert.equal(entries.size, items.length);
+const guide = fs.readFileSync(path.join(dist,'research/skill-guide.html'),'utf8');
+const definitions = JSON.parse(guide.split('id="records">')[1].split('</script>')[0]);
+for (const item of items) {
+  const stack = item.stack || 'Library';
+  const name = item.stack ? item.name.slice(stack.length+3) : item.name;
+  const matches = definitions.filter(d=>d.stack===stack && d.name===name);
+  assert.equal(matches.length,1,item.id);
+  if (['Measured','One run'].includes(item.evidence)) {
+    assert(matches[0].evidence.includes(item.review),item.name);
+    assert.equal(matches[0].source,item.source);
+  }
+  for (const {href} of item.reports||[]) {
+    if(href.startsWith('https://github.com/'))continue;
+    const [file,anchor] = href.split('#');
+    const data = fs.readFileSync(path.join(dist,file),'utf8');
+    if (anchor) assert(data.includes('id="'+anchor+'"'),href);
+  }
+}
+const scores = Object.values(require('../src/data/scores.json'));
+const receipts = require('../public/research/skill-checks.json').runs;
+for(const rank of new Set(scores.map(s=>s.rank))) {
+  if(rank==='default')continue;
+  const completed=scores.filter(s=>s.rank===rank&&!s.partial);
+  const row=items.find(i=>String(i.trial)===rank);
+  assert.equal(completed.length,2);
+  assert.equal(row.source,completed[0].source);
+  for (const [id,run] of Object.entries(receipts)) {
+    if (!id.startsWith('run'+rank+'-') || run.receipt.turnStatus!=='completed')continue;
+    assert.equal(row.pin,run.source.sha256);
+    assert.equal(row.guidanceSha256,run.receipt.guidanceSha256);
+  }
+  assert(row.review.includes((completed[0].score+completed[1].score)+'/60'));
+}
+for (const pair of require('../public/research/native-skills.json').pairs) {
+  const item = entries.get('pstack-'+pair.name);
+  assert.equal(item.installedSha256,pair.sha256);
+  assert(item.review.includes(pair.tier+' '+pair.plain.score+' → '+pair.skill.score+' of '+pair.skill.maximum));
+}
+const trials = require('../public/research/claude-trials.json');
+for (const trial of [...trials.claude_code.trials,...trials.claude_duet.trials]) {
+  if(trial.kind==='Rule')continue;
+  assert(items.some(i=>i.source===trial.source && i.evidence==='Measured'),trial.name);
+}
+assert.equal(entries.get('popular10').availability,'Claude Duet supplied text');
+assert.equal(entries.get('popular5').availability,'Supplied excerpt');
+assert.equal(entries.get('pstack-tdd').availability,'Claude Duet supplied text');
+assert.equal(entries.get('react-best-practices').evidence,'Unverified');
+assert.equal(entries.get('playwright-snapshot').evidence,'Unverified');
+
+(async()=>{
+  const browser=await chromium.launch({channel:'chrome'});
+  try {
+    for (const width of [320,390,1366]) {
+      const page=await browser.newPage({viewport:{width,height:800},reducedMotion:'reduce'});
+      page.setDefaultTimeout(15000);
+      await page.goto(new URL('?lab=catalog#research',base).href);
+      await page.locator('#initial-loader').waitFor({state:'hidden'});
+      const list=page.locator('#catalogList details');
+      const ids=async()=>list.evaluateAll(nodes=>nodes.map(n=>n.dataset.entry).sort());
+      assert.deepEqual(await ids(),[...entries.keys()].sort());
+      assert((await page.locator('#research .intro p').innerText()).includes(String(items.length)));
+      assert.equal(await page.locator('.proof-row[data-evidence]').count(),5);
+      for(const status of Object.keys(catalog.definitions)) {
+        const button=page.locator('.proof-row[data-evidence="'+status+'"]');
+        const expected=items.filter(i=>i.evidence===status).map(i=>i.id).sort();
+        assert.equal(Number(await button.locator('strong').innerText()),expected.length);
+        assert.equal(await button.isDisabled(),expected.length===0);
+        if (!expected.length) continue;
+        await button.click();
+        assert.equal(await button.getAttribute('aria-pressed'),'true');
+        assert.deepEqual(await ids(),expected);
+      }
+      await page.locator('#catReset').click();
+      const current=page.url();
+      const [download]=await Promise.all([page.waitForEvent('download'),page.locator('a[download][href="research/catalog.json"]').click()]);
+      assert.equal(download.suggestedFilename(),'catalog.json');
+      assert.equal(page.url(),current);
+      assert.deepEqual(JSON.parse(fs.readFileSync(await download.path())),catalog);
+      await download.delete();
+      await page.locator('#catSearch').fill('diagnosing bugs');
+      const result=page.locator('[data-entry="popular10"]');
+      await result.locator('summary').focus();
+      await page.keyboard.press('Enter');
+      assert((await result.locator('.catalog-evidence').innerText()).includes('14/14'));
+      await result.locator('a[href="research/claude-trials.html#duet"]').waitFor();
+      await page.locator('#catReset').click();
+      await list.evaluateAll(nodes=>nodes.forEach(n=>n.open=true));
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow at '+width);
+      await page.locator('#catSearch').fill('web design guidelines');
+      await list.locator('summary').click();
+      await list.locator('[data-trial="23"]').click();
+      await page.waitForURL('**#results');
+      assert.equal(await page.locator('#results select').last().inputValue(),'run23-1');
+      console.log('Catalog evidence, filters, links and download passed',width);
+      await page.close();
+    }
+  } finally { await browser.close(); }
+})().catch(error=>{console.error(error);process.exitCode=1});

@@ -19,8 +19,9 @@ const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path
    const entries=guide.locator('main details');
    await entries.first().waitFor();
    assert.equal(await guide.locator('body > p a[href="native-skills.html"]').count(),1);
-   assert.equal(await entries.count(),465);
-   for(const [name,count] of Object.entries({Pstack:63,Gstack:72,Astack:26,Mstack:228,Library:76})){
+   const library=require('../public/research/catalog.json').items.filter(i=>!i.stack).length;
+   assert.equal(await entries.count(),389+library);
+   for(const [name,count] of Object.entries({Pstack:63,Gstack:72,Astack:26,Mstack:228,Library:library})){
     await guide.locator('#stack').selectOption(name);assert.equal(await entries.count(),count)
    }
    await guide.locator('#stack').selectOption('Pstack');
@@ -29,10 +30,10 @@ const base=process.argv[2]||require('node:url').pathToFileURL(require('node:path
    await entries.locator('summary').click();
    await entries.locator('article a[href^="https://github.com/"]').waitFor();
    assert.match(await entries.locator('article a[href^="https://github.com/"]').getAttribute('href'),/in-your-own-words\/SKILL.md$/);
-   assert.equal(await entries.locator('a[href="native-skills.html"]').count(),1);
+   assert.equal(await entries.locator('a[href="native-skills.html#in-your-own-words"]').count(),1);
    assert(await guide.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
    await guide.locator('#search').fill('no-match-000');assert.equal(await entries.count(),0);
-   await guide.locator('[type=reset]').click();await entries.nth(464).waitFor({state:'attached'});
+   await guide.locator('[type=reset]').click();await entries.nth(388+library).waitFor({state:'attached'});
    await guide.locator('body > p a[href="native-skills.html"]').click();
    await guide.locator('article').first().waitFor();
    const {pairs}=require('../dist/research/native-skills.json');

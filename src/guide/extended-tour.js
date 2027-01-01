@@ -61,7 +61,7 @@
     ['workflow','.intro','Add AGENTS.md','Both fixes passed all 16 checks. Only the guided run showed a failing test before the edit.'],
     ['workflow','.casebox','Combine two filters','No to-do task matches “routes”. The starter returned all three tasks. The fix returns none.',()=>example('workflow','1')],
     ['frontend','.toolbar','Revisit the first pilot','The pilot compared a default request with an explicit Apple Design prompt. Open the original to see the starting point.'],
-    ['playbook','.intro','Take the Coach with you','Download the instructions or read them on this page. The file passed validation. Its behavior is still untested.']
+    ['playbook','.intro','Take the Coach with you','Download the instructions or read them on this page. The Coach trials compare installation alone with explicit requests.']
   ];
   let current = -1;
   let original;

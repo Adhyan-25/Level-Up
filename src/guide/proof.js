@@ -50,6 +50,7 @@
       row.append(node('span',name),node('strong',value,mark?'highlight':''));
       if(key){
         row.type='button';row.dataset.evidence=key;
+        row.disabled=value==='0';
         row.setAttribute('aria-pressed',String(by('catEvidence').value===key));
         row.addEventListener('click',()=>showTool(active,key));
       }

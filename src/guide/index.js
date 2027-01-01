@@ -21,7 +21,7 @@
 /* INCLUDE guide/study-results.js */
 /* INCLUDE guide/proof.js */
   const sheets={
-    catalog:['Find a skill for your task','Browse 76 skills, tools and guides by evidence.'],
+    catalog:['Find a skill for your task','Browse '+panels.catalog.rows.reduce((sum,row)=>sum+Number(row[1]),0)+' skills, tools and guides by evidence.'],
     tips:['Compare prompts','Both stopped double clicks. Only one let you retry.'],
     coach:['What Coach uses','Choose a task to see the skills, MCP tools and rules Coach recommends.'],
     shipping:['Does test-first guidance help?','Four approaches fixed the same bug in both rounds.'],

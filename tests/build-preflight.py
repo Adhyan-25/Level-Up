@@ -31,4 +31,17 @@ with TemporaryDirectory() as tmp:
         assert not (root / 'outside').exists()
     assert build(valid) == 0
     assert (root / 'dist/index.html').read_text() == 'new'
+    # A broken catalog must leave the previous bundle and export together.
+    source = root / 'public/research/catalog.json'
+    source.parent.mkdir()
+    plan = {'index.html': ['data/catalog.json']}
+    entry = {'id': 'sample', 'evidence': 'Measured'}
+    catalog = {'items': [entry], 'definitions': {'Measured': 'Recorded comparison'}}
+    source.write_text(json.dumps(catalog))
+    assert build(plan) == 0
+    for rows in ([], [entry, entry], [dict(entry, evidence='Unknown')]):
+        source.write_text(json.dumps(dict(catalog, items=rows)))
+        assert build(plan) != 0
+        for path in ('index.html', 'research/catalog.json'):
+            assert json.loads((root / 'dist' / path).read_bytes()) == catalog
     print('Build preflight passed')

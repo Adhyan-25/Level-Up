@@ -13,7 +13,20 @@
     if(external){a.target='_blank';a.rel='noopener noreferrer'}
     return a;
   };
-  const {items,research,experiment,studies}=window.LevelUpData;
+  const {experiment,studies,...catalog}=window.LevelUpData;
+  const {items,research}=catalog;
+  // Chrome opens a file: JSON link as a document. Save the same embedded rows offline.
+  if(location.protocol==='file:'){
+    const download=document.querySelector('a[download][href="research/catalog.json"]');
+    download.addEventListener('click',event=>{
+      event.preventDefault();
+      const file=new Blob([JSON.stringify(catalog,null,2)+'\n'],{type:'application/json'});
+      const save=link('Download catalog',URL.createObjectURL(file),false);
+      save.download='catalog.json';
+      save.click();
+      setTimeout(()=>URL.revokeObjectURL(save.href),1000);
+    });
+  }
   window.LevelUpStudies=studies;
   delete window.LevelUpData;
   const numeric=n=>n.toLocaleString('en-US');

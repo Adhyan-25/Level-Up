@@ -90,7 +90,14 @@ assert.equal(entries.get('playwright-snapshot').evidence,'Unverified');
         ['Just prompt','16/16','With AGENTS.md','16/16']);
       const [plain,guided]=await agents.locator('.catalog-scores dd').evaluateAll(nodes=>
         nodes.map(n=>n.getBoundingClientRect().toJSON()));
-      assert(plain.bottom<=guided.top && Math.abs(plain.right-guided.right)<1,'Separate, aligned scores');
+      assert(plain.right<=guided.left && Math.abs(plain.top-guided.top)<1,'Baseline left, guidance right');
+      assert.equal(await agents.locator('.score-outcome').innerText(),'Same score');
+      assert.equal(await agents.locator('.score-lead').count(),0);
+      const style=await agents.locator('.catalog-scores strong').first().evaluate(n=>{
+        const s=getComputedStyle(n);
+        return [parseFloat(s.fontSize),Number(s.fontWeight)];
+      });
+      assert(style[0]>=(width<600?28:48)&&style[1]>=700,'Large bold scores');
       const proof=agents.locator('.catalog-evidence');
       const notes=proof.getByRole('button',{name:'Full notes'});
       assert.match(await proof.innerText(),/5,441 more tokens/);
@@ -164,10 +171,35 @@ assert.equal(entries.get('playwright-snapshot').evidence,'Unverified');
       await page.locator('#catReset').click();
       await page.locator('#catAll').click();
       await list.evaluateAll(nodes=>nodes.forEach(n=>n.open=true));
-      assert.deepEqual(await page.locator('.catalog-scores').evaluateAll(nodes=>nodes
-        .filter(n=>n.scrollWidth>n.clientWidth+1 || [...n.children].some((row,i)=>
-          i && row.getBoundingClientRect().top<row.previousElementSibling.getBoundingClientRect().bottom))
-        .map(n=>n.closest('details').dataset.entry)),[]);
+      await page.evaluate(()=>document.fonts.ready);
+      const layout=await page.locator('.catalog-scores').evaluateAll(nodes=>nodes.map(n=>{
+        const columns=[...n.children];
+        const rect=el=>el.getBoundingClientRect();
+        const values=columns.map(c=>[...c.querySelectorAll('dd strong')]);
+        const aligned=columns.every((column,i)=>{
+          const box=rect(column);
+          return (!i||box.left>=rect(columns[i-1]).right-1) &&
+            Math.abs(box.width-rect(columns[0]).width)<1 &&
+            values[i].every((v,j)=>rect(v).left>=box.left && rect(v).right<=box.right &&
+              Math.abs((rect(v).top+rect(v).bottom)-(rect(values[0][j]).top+rect(values[0][j]).bottom))<2 &&
+              (!v.textContent.includes('/')||rect(v).height<parseFloat(getComputedStyle(v).fontSize)*1.5));
+        });
+        return {id:n.closest('details').dataset.entry,aligned,
+          results:columns.map((c,i)=>[c.querySelector('dt').textContent,values[i].map(v=>v.textContent).join(', ')])};
+      }));
+      assert.equal(layout.length,tested.length);
+      for(const row of layout){
+        assert(row.aligned,row.id+' alignment at '+width);
+        assert.deepEqual(row.results,Object.entries(entries.get(row.id).comparison.results),row.id);
+      }
+      for(const [id,value] of [['impeccable','60/60'],['anthropic','54/60'],['coach-current','58/60'],
+        ['pdf-index','0.12 ms'],['handoff-team','103 s']]){
+        assert.equal(await page.locator('[data-entry="'+id+'"] .score-lead').innerText(),value);
+      }
+      assert.equal(await page.locator('[data-entry="pstack-principle-type-system-discipline"] .score-lead').count(),2);
+      for(const id of ['context7','spotlight','popular0','native']){
+        assert.equal(await page.locator('[data-entry="'+id+'"] .score-lead').count(),0);
+      }
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Overflow at '+width);
       await page.locator('#catSearch').fill('web design guidelines');
       await list.locator('summary').click();

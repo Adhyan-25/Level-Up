@@ -15,6 +15,52 @@
   function appendReports(links,item){
     for(const report of item.reports||[])links.append(link(report.label+' ↗',report.href));
   }
+  function scoreView({metric,results}){
+    const heading=el('div',null,'score-heading');
+    heading.append(el('span',metric,'eyeline'));
+    const scores=el('dl',null,'catalog-scores');
+    scores.setAttribute('aria-label',metric);
+    const entries=Object.entries(results);
+    const columns=entries.map(([label,value])=>{
+      const column=el('div');
+      column.append(el('dt',label));
+      scores.append(column);
+      return value.split(', ');
+    });
+    scores.style.setProperty('--score-rows',columns[0].length+1);
+    if(entries.length===3)scores.classList.add('three-scores');
+    const multiple=columns[0].length>1;
+    const tiers=metric==='Easy, medium, hard'?['Easy','Medium','Hard']:null;
+    const round=metric.endsWith('by round')?'Round':'Task';
+    // Highlight more checks passed or less time taken, only within a matching pair.
+    for(let i=0;i<columns[0].length;i++){
+      const values=columns.map(column=>column[i]);
+      const measures=values.map(v=>/^(\d+(?:\.\d+)?)(\/\d+| ms| s)$/.exec(v));
+      const comparable=entries.length>1&&measures.every(m=>m&&m[2]===measures[0][2]);
+      const unit=comparable?measures[0][2]:'';
+      const timed=unit.startsWith(' ');
+      const points=comparable?measures.map(m=>Number(m[1])):[];
+      const best=timed?Math.min(...points):Math.max(...points);
+      const tied=comparable&&points.every(p=>p===best);
+      if(comparable&&!multiple&&entries.length===2){
+        const label=entries[points.indexOf(best)][0].replace(/^With /,'');
+        const leader=label[0].toUpperCase()+label.slice(1);
+        const gap=Math.abs(points[0]-points[1]);
+        const delta=timed?(unit===' ms'?gap.toFixed(2)+' ms less':'≈'+gap+' s less'):'+'+gap;
+        heading.append(el('strong',tied?'Same score':leader+' '+delta,'score-outcome'));
+      }
+      values.forEach((value,j)=>{
+        const result=el('dd');
+        if(multiple)result.append(el('span',tiers?tiers[i]:round+' '+(i+1)));
+        const number=el('strong',value);
+        if(comparable&&!tied&&points[j]===best)number.className='score-lead';
+        if(value.length>5)number.classList.add('score-long');
+        result.append(number);
+        scores.children[j].append(result);
+      });
+    }
+    return [heading,scores];
+  }
   function evidenceView(item){
     const proof=el('div',null,'catalog-evidence');
     proof.dataset.evidence=item.evidence;
@@ -23,13 +69,7 @@
       proof.append(el('span',status,'eyeline'),el('p',item.review));
       return proof;
     }
-    const {metric,results,note}=item.comparison;
-    const scores=el('dl',null,'catalog-scores');
-    for(const [label,value] of Object.entries(results)){
-      const row=el('div');
-      row.append(el('dt',label),el('dd',value));
-      scores.append(row);
-    }
+    proof.classList.add('catalog-comparison');
     const toggle=el('button','Full notes','catalog-notes');
     const notes=el('p',item.review);
     notes.id='notes-'+item.id;
@@ -42,7 +82,7 @@
       toggle.setAttribute('aria-expanded',String(!notes.hidden));
       toggle.textContent=notes.hidden?'Full notes':'Hide notes';
     });
-    proof.append(el('span',metric,'eyeline'),scores,el('p',note),toggle,notes);
+    proof.append(...scoreView(item.comparison),el('p',item.comparison.note),toggle,notes);
     return proof;
   }
   function itemView(item,reason){
@@ -56,10 +96,13 @@
     d.append(summary);
     const details=el('div',null,'catalogDetails');
     const overview=el('div',null,'catalog-overview');
-    overview.append(el('p',item.role,'catalog-role'),evidenceView(item));
+    const role=el('p',item.role,'catalog-role');
+    overview.append(evidenceView(item));
+    if(item.comparison)overview.append(role);
+    else overview.prepend(role);
     details.append(overview);
     const trial=item.trial;
-    if(trial){const view=el('button','Try the new comparison','start-trial');view.dataset.trial=trial;details.prepend(view)}
+    if(trial){const view=el('button','Try the new comparison','start-trial');view.dataset.trial=trial;details.append(view)}
     if(popular){
       const demo=el('blockquote',popular.example,'practice');
       const tryIt=el('button','See what Coach uses');

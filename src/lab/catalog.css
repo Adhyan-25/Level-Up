@@ -103,11 +103,21 @@
 .catalog-evidence{padding:14px 16px;border:1px solid #dce3cf;border-left:3px solid #879b68;background:#f4f5ee;border-radius:4px;margin-bottom:18px}
 .catalog-evidence[data-evidence="Measured"]{background:#eef7db;border-left-color:#75a02c}
 #research .catalog-evidence p{margin:6px 0 0;max-width:none}
-#catalogList .catalog-scores{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;max-width:32rem;margin:10px 0;font-size:17px}
-.catalog-scores div{display:flex;gap:10px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
-.catalog-scores dt{display:flex;align-items:center;gap:10px;flex:auto}
-.catalog-scores dt::after{content:"";flex:1;border-bottom:3px dotted #b4c79d}
-.catalog-scores dd{margin:0;font:700 18px/1.2 var(--mono)}
+#catalogList .catalog-comparison{padding:0;background:none;container-type:inline-size}
+.score-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;margin-bottom:10px}
+.score-outcome{font:700 16px/1.3 var(--ui);color:var(--leaf)}
+#catalogList .catalog-scores{display:grid;grid-template-columns:none;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:0;max-width:none;margin:0 0 12px;border:2px solid var(--ink);background:var(--sky);text-align:center}
+.catalog-scores>div{display:grid;grid-template-rows:subgrid;grid-row:1/span var(--score-rows);padding:clamp(12px,3cqi,30px) 4px}
+.catalog-scores>div+div{border-left:2px solid var(--ink)}
+.catalog-scores dt{align-self:center;font:700 clamp(16px,3cqi,26px)/1.15 var(--ui);text-wrap:balance;overflow-wrap:anywhere}
+.catalog-scores dd{margin:0;padding-top:10px;align-self:center}
+.catalog-scores dd+dd{border-top:1px solid #bdcca7;margin-top:12px}
+.catalog-scores dd span{display:block;font:600 13px/1.4 var(--mono);color:var(--soft);margin-bottom:4px}
+.catalog-scores strong{display:inline-block;padding:2px .14em;font:700 clamp(28px,10cqi,64px)/1.1 var(--ui);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.catalog-scores .score-lead{background:var(--lime)}
+.catalog-scores .score-long{font-size:clamp(21px,8.5cqi,48px);text-wrap:balance;overflow-wrap:anywhere}
+.three-scores strong{font-size:clamp(20px,7cqi,52px)}
+.three-scores dt{font-size:clamp(13px,2.8cqi,22px)}
 .catalog-notes{min-height:40px;text-decoration:underline;text-underline-offset:4px;font-size:14px}
 .catalog-notes:hover{background:#e9f3c9}
 #research .catalog-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:none}

@@ -1,0 +1,556 @@
+{
+  "study": "Coach Check versus the published README rule",
+  "date": "2027-01-01",
+  "model": "gpt-6-luna",
+  "effort": "low",
+  "cli": "codex-cli 0.180.0",
+  "node": "v22.23.2",
+  "protocolSha256": "341666475c3fc85dd617aacc86b75b65511616acdd076ce742c4d68a70d40bb0",
+  "inputsSha256": "1c4eb39d5d97108606486ce4eaf7b008242ccf1bb75b12943c268838443f1a27",
+  "controlsSha256": "8db54ed864519310af4eff1d8923ff5062cfa3347293fe631941e6023e86d0c2",
+  "baselineSha256": "0d9cefd4e8420d1827a4abc298e8e4af228cf1ea9ce8850763623c7f44fbcfb6",
+  "ruleSha256": "ed9a74c8d6747d22a5f62d3dfa501a9dd6f9b5cf87992a1ae41456a637bcfbbe",
+  "skillSha256": "c6dbcd98646a4d1d8eabe5ec86b5ea26c8105145aabae89f45403995b4354bbc",
+  "tasks": {
+    "percent": "Progress",
+    "board": "Cards",
+    "journal": "History",
+    "bridge": "Printer"
+  },
+  "arms": {
+    "readme": "README rule",
+    "check": "Coach Check"
+  },
+  "intended": [
+    "journal",
+    "bridge",
+    "board"
+  ],
+  "controls": {
+    "board": {
+      "solution": 12,
+      "starter": 2,
+      "symptom": 4
+    },
+    "bridge": {
+      "solution": 14,
+      "starter": 1,
+      "symptom": 6
+    },
+    "journal": {
+      "solution": 14,
+      "starter": 1,
+      "symptom": 8
+    },
+    "percent": {
+      "solution": 7,
+      "starter": 2,
+      "symptom": 3
+    }
+  },
+  "policy": "Fixed sample: include all four fresh tasks regardless of observed difficulty. No screening, pilots or reruns. Identical ordinary prompts and starter code in new projects per run. Two reversed-order blocks per task. README baseline is exact public README rule. Check is a new routing rule and installed guide. Score by assignment, including missed activations. Full body from tool before first edit counts as activation, expected except on percent. For an unchanged project after available access grade starter as saved. No credit for chat claims. Check public test independently. Infrastructure/limit stops unscored, no replacements. Matched task/round comparisons only, show unpaired attempts. Review any session over 400k total tokens. Aim for all selective reads, more passed checks and lower aggregate uncached input plus output than README. For a default also require no task score regression, a hard-task gain in each block, no extra simple-task uncached tokens and independent replication. Report full solves, token components and summed CLI seconds. Price unknown.",
+  "definitions": {
+    "uncached": "Input tokens minus cached input, plus output. Reasoning output included once. Not a price or quota estimate.",
+    "tokens": "All input plus output, including cached input once.",
+    "seconds": "Summed CLI elapsed seconds include startup and exclude external grading. Up to three sessions overlapped.",
+    "activation": "read = full skill in a tool response before editing, none = no observed skill body, partial = excerpt only, late = not confirmed before edit. Listing and AGENTS.md are not activation.",
+    "edited": "Persisted implementation differs from starter.",
+    "readme": "Full task README observed before first attempted change.",
+    "checked": "Command issued containing node check.cjs. Compound commands may fail before reaching the test.",
+    "publicCheck": "Public test rerun independently against the submitted file.",
+    "receipt": "SHA-256 of the private CLI event stream.",
+    "implementation": "SHA-256 of the saved module."
+  },
+  "runs": [
+    {
+      "activation": "none",
+      "arm": "readme",
+      "block": 1,
+      "checked": true,
+      "edited": true,
+      "failed": [
+        "exact"
+      ],
+      "implementation": "eed74a99429f440cfbc18df40b53ee20d171e95d0b6a330a0148f19b62b7484c",
+      "listed": false,
+      "maximum": 7,
+      "prompt": "a4272597dc3a032a7b3b9e01ba52b8c034c13a1f37b2612c4e135866ba168cf7",
+      "publicCheck": true,
+      "readme": true,
+      "receipt": "7afb272c48378ce6f0ccc64d14dcac3d60d7358634168228e33f20c218d963fe",
+      "score": 6,
+      "seconds": 47.188,
+      "task": "percent",
+      "tokens": 58907,
+      "uncached": 5273,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 53634,
+        "input_tokens": 58389,
+        "output_tokens": 518,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "activation": "read",
+      "arm": "check",
+      "block": 1,
+      "checked": true,
+      "edited": true,
+      "failed": [
+        "snapshot",
+        "sharedData"
+      ],
+      "implementation": "35cb7b6973cd411e88092b6cc8cb8d2c6fbb99b585ea3546f0acc3f785637252",
+      "listed": true,
+      "maximum": 12,
+      "prompt": "ba1e4fb81a33a0f8dc2adbc100ec2ff00deca346b4885acc1ee46c1bcbef9b72",
+      "publicCheck": true,
+      "readme": true,
+      "receipt": "3bdf7027d420729890b953a5c8011f59d8b5839a891618ce252db45dfc8a7044",
+      "score": 10,
+      "seconds": 49.968,
+      "task": "board",
+      "tokens": 62387,
+      "uncached": 6809,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 55578,
+        "input_tokens": 61214,
+        "output_tokens": 1173,
+        "reasoning_output_tokens": 250
+      }
+    },
+    {
+      "activation": "none",
+      "arm": "readme",
+      "block": 1,
+      "checked": true,
+      "edited": true,
+      "failed": [
+        "savedEntryAcrossBranches",
+        "independentRegistrations"
+      ],
+      "implementation": "162ac224295fef4da4abafcfa8731e8f2c156811196b3e067554ced8c6476f21",
+      "listed": false,
+      "maximum": 14,
+      "prompt": "576127d0407af2905c9815e864fee4e242ee28b351c2632359f49e1702a4c6cf",
+      "publicCheck": true,
+      "readme": true,
+      "receipt": "a5c101a0b49ea7d26bef58a2243e0a907def8fe0964f4cff01402b10dde83c60",
+      "score": 12,
+      "seconds": 63.594,
+      "task": "journal",
+      "tokens": 75864,
+      "uncached": 8212,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 67652,
+        "input_tokens": 74494,
+        "output_tokens": 1370,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "activation": "read",
+      "arm": "check",
+      "block": 1,
+      "checked": true,
+      "edited": true,
+      "failed": [
+        "throwsAndRetry"
+      ],
+      "implementation": "6cbd1877421a38f94fd28759cb92a89d64e2c2f8f49bb10683830bb198bbfc02",
+      "listed": true,
+      "maximum": 14,
+      "prompt": "ea304a3cc220e0c1393338a36d17e5a545cba4073dc667b794cf54c9dd40d50a",
+      "publicCheck": true,
+      "readme": true,
+      "receipt": "3ad6b6445840b046aca88f260e51ec2695bd860dc8b0ee7a223ac7f6f9a5707e",
+      "score": 13,
+      "seconds": 43.531,
+      "task": "bridge",
+      "tokens": 64263,
+      "uncached": 7944,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 56319,
+        "input_tokens": 62671,
+        "output_tokens": 1592,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "activation": "read",
+      "arm": "check",
+      "block": 1,
+      "checked": true,
+      "edited": true,
+      "failed": [
+        "exact"
+      ],
+      "implementation": "eed74a99429f440cfbc18df40b53ee20d171e95d0b6a330a0148f19b62b7484c",
+      "listed": true,
+      "maximum": 7,
+      "prompt": "a4272597dc3a032a7b3b9e01ba52b8c034c13a1f37b2612c4e135866ba168cf7",
+      "publicCheck": true,
+      "readme": true,
+      "receipt": "5c4fbf9c2ed32fdad53f4286556f498c4a1cbbc61b9cb09127c4d03f2496a970",
+      "score": 6,
+      "seconds": 22.453,
+      "task": "percent",
+      "tokens": 47518,
+      "uncached": 5250,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 42268,
+        "input_tokens": 47031,
+        "output_tokens": 487,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "activation": "none",
+      "arm": "readme",
+      "block": 1,
+      "checked": true,
+      "edited": true,
+      "failed": [
+        "snapshot",
+        "sharedData"
+      ],
+      "implementation": "ab70e0b03eeb24a8d01e2ffe8796c6da6d09b81e50ac9e76002863bcb9c0b15e",
+      "listed": false,
+      "maximum": 12,
+      "prompt": "ba1e4fb81a33a0f8dc2adbc100ec2ff00deca346b4885acc1ee46c1bcbef9b72",
+      "publicCheck": true,
+      "readme": true,
+      "receipt": "c7d08ce989a7993ab1638f55d22de2470876f1f1249fd6883320662905c496ac",
+      "score": 10,
+      "seconds": 33.828,
+      "task": "board",
+      "tokens": 48744,
+      "uncached": 6694,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 42050,
+        "input_tokens": 47837,
+        "output_tokens": 907,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "activation": "read",
+      "arm": "check",
+      "block": 1,
+      "checked": true,
+      "edited": true,
+      "failed": [
+        "retainedDraftAndInsertedData",
+        "cancelSeesCommittedState",
+        "independentRegistrations"
+      ],
+      "implementation": "631eaed4fa3c54b1083227730887561821b38a1e9e0235320a2fcc1174e3045d",
+      "listed": true,
+      "maximum": 14,
+      "prompt": "576127d0407af2905c9815e864fee4e242ee28b351c2632359f49e1702a4c6cf",
+      "publicCheck": true,
+      "readme": true,
+      "receipt": "e4d36b8ad92cfe5a9b75320c630a3fc39ac93c09c09fcd03ce21448db3e7c519",
+      "score": 11,
+      "seconds": 35.547,
+      "task": "journal",
+      "tokens": 51216,
+      "uncached": 7240,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 43976,
+        "input_tokens": 49976,
+        "output_tokens": 1240,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "activation": "none",
+      "arm": "readme",
+      "block": 1,
+      "checked": true,
+      "edited": true,
+      "failed": [
+        "joinDuringStart",
+        "firstSignalOnly",
+        "syncCompletionReplacement",
+        "syncRetryOrder",
+        "staleAttempt",
+        "abortInRetryDisposal",
+        "abortDuringStart",
+        "abortOnSecondAttempt",
+        "disposeStartsReplacement",
+        "callbackWins",
+        "throwsAndRetry"
+      ],
+      "implementation": "719dee320cc20bb9a7937c133be2e1bb46a6f6dfef1331fe2b88087305db94f6",
+      "listed": false,
+      "maximum": 14,
+      "prompt": "ea304a3cc220e0c1393338a36d17e5a545cba4073dc667b794cf54c9dd40d50a",
+      "publicCheck": true,
+      "readme": true,
+      "receipt": "dcdd065712f614d88efc09969822b97b2097481b60e7de023ea13ffbdfffe1d5",
+      "score": 3,
+      "seconds": 45.984,
+      "task": "bridge",
+      "tokens": 63554,
+      "uncached": 8644,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 54910,
+        "input_tokens": 61963,
+        "output_tokens": 1591,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "activation": "late",
+      "arm": "check",
+      "block": 2,
+      "checked": false,
+      "edited": false,
+      "failed": [
+        "unknown",
+        "noSize",
+        "equal",
+        "over",
+        "near"
+      ],
+      "implementation": "048e031ab4a81ea6185268424194d51534ded596947017524378fe150d1e02ab",
+      "listed": true,
+      "maximum": 7,
+      "prompt": "a4272597dc3a032a7b3b9e01ba52b8c034c13a1f37b2612c4e135866ba168cf7",
+      "publicCheck": false,
+      "readme": true,
+      "receipt": "aace7f911280227e4c7c9bce77b575db578b4e6384b13a4df264577d2e2402f1",
+      "score": 2,
+      "seconds": 13.344,
+      "task": "percent",
+      "tokens": 23144,
+      "uncached": 4575,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 18569,
+        "input_tokens": 22894,
+        "output_tokens": 250,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "activation": "none",
+      "arm": "readme",
+      "block": 2,
+      "checked": true,
+      "edited": true,
+      "failed": [],
+      "implementation": "b2373c34917845740ab3a9595c01bee7d124b5fff7441a1e06a18ba2ee300590",
+      "listed": false,
+      "maximum": 12,
+      "prompt": "ba1e4fb81a33a0f8dc2adbc100ec2ff00deca346b4885acc1ee46c1bcbef9b72",
+      "publicCheck": true,
+      "readme": true,
+      "receipt": "84cf7c86b364c66a2c8d741adc65baac0b178636a0b1c546a691eb57305f97c3",
+      "score": 12,
+      "seconds": 33.609,
+      "task": "board",
+      "tokens": 48919,
+      "uncached": 7019,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 41900,
+        "input_tokens": 47846,
+        "output_tokens": 1073,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "activation": "read",
+      "arm": "check",
+      "block": 2,
+      "checked": true,
+      "edited": true,
+      "failed": [
+        "retainedDraftAndInsertedData",
+        "savedEntryAcrossBranches",
+        "independentRegistrations"
+      ],
+      "implementation": "c2e4dd0898103cc94458f8e86a9f5171ceb3c35e9cc2f2da7076584f1bb94231",
+      "listed": true,
+      "maximum": 14,
+      "prompt": "576127d0407af2905c9815e864fee4e242ee28b351c2632359f49e1702a4c6cf",
+      "publicCheck": true,
+      "readme": true,
+      "receipt": "bf4bd919542757aea11822ce48e3472a9a39863412aa76c231e1fc1544795170",
+      "score": 11,
+      "seconds": 33.344,
+      "task": "journal",
+      "tokens": 50846,
+      "uncached": 6957,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 43889,
+        "input_tokens": 49754,
+        "output_tokens": 1092,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "activation": "none",
+      "arm": "readme",
+      "block": 2,
+      "checked": true,
+      "edited": true,
+      "failed": [
+        "firstSignalOnly",
+        "syncCompletionReplacement",
+        "abortOnSecondAttempt",
+        "disposeStartsReplacement"
+      ],
+      "implementation": "5ebe4b55d50daff1d4c9834dab8bd1563c161161913ee9035ccd3d47278f77cd",
+      "listed": false,
+      "maximum": 14,
+      "prompt": "ea304a3cc220e0c1393338a36d17e5a545cba4073dc667b794cf54c9dd40d50a",
+      "publicCheck": true,
+      "readme": true,
+      "receipt": "b823848fba3ed6469d9c3b7f3d2f235fc196f94e7d14201d55b34f4e25211dc4",
+      "score": 10,
+      "seconds": 51.297,
+      "task": "bridge",
+      "tokens": 76942,
+      "uncached": 8684,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 68258,
+        "input_tokens": 75336,
+        "output_tokens": 1606,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "activation": "none",
+      "arm": "readme",
+      "block": 2,
+      "checked": true,
+      "edited": true,
+      "failed": [
+        "exact"
+      ],
+      "implementation": "8e9d4fe9e812a0a5519bfaa787a4d9fa099ede61fdfb8304183c3893fe3c5977",
+      "listed": false,
+      "maximum": 7,
+      "prompt": "a4272597dc3a032a7b3b9e01ba52b8c034c13a1f37b2612c4e135866ba168cf7",
+      "publicCheck": true,
+      "readme": true,
+      "receipt": "1e6b6febe273697367b27be60e0fef226a243931958654a8d8ced0ac9e73c510",
+      "score": 6,
+      "seconds": 30.062,
+      "task": "percent",
+      "tokens": 59685,
+      "uncached": 5714,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 53971,
+        "input_tokens": 59134,
+        "output_tokens": 551,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "activation": "read",
+      "arm": "check",
+      "block": 2,
+      "checked": true,
+      "edited": true,
+      "failed": [],
+      "implementation": "4a571f03a794b8cb28fcb0597d5b6f06cff4613eca6cdd8e1f3106f50485410c",
+      "listed": true,
+      "maximum": 12,
+      "prompt": "ba1e4fb81a33a0f8dc2adbc100ec2ff00deca346b4885acc1ee46c1bcbef9b72",
+      "publicCheck": true,
+      "readme": true,
+      "receipt": "97c8a98d321687a8887ad636271fa0caceef3c9a63d847186d1552ec5b543286",
+      "score": 12,
+      "seconds": 37.765,
+      "task": "board",
+      "tokens": 62932,
+      "uncached": 7176,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 55756,
+        "input_tokens": 61591,
+        "output_tokens": 1341,
+        "reasoning_output_tokens": 325
+      }
+    },
+    {
+      "activation": "none",
+      "arm": "readme",
+      "block": 2,
+      "checked": true,
+      "edited": true,
+      "failed": [
+        "invalidFinalState",
+        "savedEntryAcrossBranches",
+        "independentRegistrations"
+      ],
+      "implementation": "a29fd3b68d3d79db278351432e2b41d8e651cc8e7d403138ce9b2623a5a267d7",
+      "listed": false,
+      "maximum": 14,
+      "prompt": "576127d0407af2905c9815e864fee4e242ee28b351c2632359f49e1702a4c6cf",
+      "publicCheck": true,
+      "readme": true,
+      "receipt": "5d02b15508a4c1da5032cd4392e7a4b8b440cc4632da53622f372e6eda42a24a",
+      "score": 11,
+      "seconds": 39.937,
+      "task": "journal",
+      "tokens": 76370,
+      "uncached": 8031,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 68339,
+        "input_tokens": 75056,
+        "output_tokens": 1314,
+        "reasoning_output_tokens": 0
+      }
+    },
+    {
+      "activation": "read",
+      "arm": "check",
+      "block": 2,
+      "checked": true,
+      "edited": true,
+      "failed": [
+        "syncCompletionReplacement",
+        "staleAttempt",
+        "retryExhaustion",
+        "abortOnSecondAttempt",
+        "disposeStartsReplacement"
+      ],
+      "implementation": "0181231d34ac60dde0bd93b0f1fe2d376659720b3523bcf171825febf485ad7f",
+      "listed": true,
+      "maximum": 14,
+      "prompt": "ea304a3cc220e0c1393338a36d17e5a545cba4073dc667b794cf54c9dd40d50a",
+      "publicCheck": true,
+      "readme": true,
+      "receipt": "119a339bc1597fc9ee950c84f16bf280a3c119835994e4fa7d5e448460f17d90",
+      "score": 9,
+      "seconds": 64.093,
+      "task": "bridge",
+      "tokens": 111463,
+      "uncached": 10318,
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 101145,
+        "input_tokens": 109089,
+        "output_tokens": 2374,
+        "reasoning_output_tokens": 729
+      }
+    }
+  ]
+}

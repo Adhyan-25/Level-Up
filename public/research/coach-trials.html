@@ -21,6 +21,67 @@ li+li{margin-top:8px}ul{padding-left:20px}
 <nav><a href="../index.html#home">← Level Up</a><span>1 Jan 2027</span></nav>
 <main>
 <h1>Coach trials</h1>
+<p class="lead"><mark>Start with the README rule.</mark> Coach Check passed four more checks with 3.4% fewer uncached tokens, but its lead came from one printer retry task. It also opened the guide on both runs of a simple progress label task.</p>
+<p>In Codex, the <a href="../downloads/level-up-coach-auto/readme-rule.md" download>README rule</a> asks the agent to read the requirements, code and tests together and verify the saved change. Each trial below compares that rule with a different project instruction and installed guide. The tasks differ between trials.</p>
+<p>Uncached counts input after subtracting cached input, plus output. Total includes cached input. Neither measures price or quota. <a href="#focus">See Focus</a>, <a href="#auto">Coach Auto</a> or <a href="#earlier">earlier Codex and Claude trials</a>.</p>
+<section id="check">
+<h2>Coach Check · Read before changing behavior</h2>
+<p>Check asked Codex to open the guide during its first inspection unless the change affected only wording or display. It did so on <strong>6/6 intended runs</strong>. It also opened the guide on both progress label runs (<strong>0/2 skipped</strong>). The label involved rounding as well as formatting.</p>
+<div class="grid">
+<table><caption>README rule</caption>
+<thead><tr><th>Task</th><th>Checks</th><th>Uncached</th><th>Total</th></tr></thead><tbody>
+<tr><th>Progress</th><td>12/14</td><td>10,987</td><td>118,592</td></tr>
+<tr><th>Cards</th><td>22/24</td><td>13,713</td><td>97,663</td></tr>
+<tr><th>History</th><td>23/28</td><td>16,243</td><td>152,234</td></tr>
+<tr><th>Printer</th><td>13/28</td><td>17,328</td><td>140,496</td></tr>
+<tr><th>Total</th><td>70/94</td><td>58,271</td><td>508,985</td></tr>
+</tbody></table>
+<table><caption>Coach Check</caption>
+<thead><tr><th>Task</th><th>Checks</th><th>Uncached</th><th>Total</th></tr></thead><tbody>
+<tr><th>Progress</th><td>8/14</td><td>9,825</td><td>70,662</td></tr>
+<tr><th>Cards</th><td>22/24</td><td>13,985</td><td>125,319</td></tr>
+<tr><th>History</th><td>22/28</td><td>14,197</td><td>102,062</td></tr>
+<tr><th>Printer</th><td>22/28</td><td>18,262</td><td>175,726</td></tr>
+<tr><th>Total</th><td>74/94</td><td>56,269</td><td>473,769</td></tr>
+</tbody></table>
+</div>
+<p>Check led 40–31 in the first round and trailed 34–39 in the second. Printer retries gained nine checks overall, cards tied, history lost one and progress lost four. Each setup fully solved 1/8 runs.</p>
+<p>On the second progress run, Codex read the guide and reported success without editing the file or running the test. The unchanged file scored 2/7. That pair accounted for 1,139 of the 2,002 tokens saved. On the six intended runs alone, Check scored 66/80 against 58/80 and used 46,444 uncached tokens against 47,284.</p>
+<p><a href="coach-check.json" download>Check records (JSON)</a> · <a href="../downloads/level-up-coach-check/level-up-coach-check.zip" download>Experimental Check kit (ZIP)</a></p>
+</section>
+<section id="focus">
+<h2>Coach Focus · Read for interacting rules</h2>
+<p>Focus targeted tasks with ordering, shared state or interacting rules. Codex read the guide on the first inspection in 3/6 intended runs and before editing in <strong>5/6</strong>. It skipped the guide on <strong>2/2 file size runs</strong> and missed the first packing run.</p>
+<div class="grid">
+<table><caption>README rule</caption>
+<thead><tr><th>Task</th><th>Checks</th><th>Uncached</th><th>Total</th></tr></thead><tbody>
+<tr><th>File size</th><td>14/14</td><td>11,073</td><td>94,796</td></tr>
+<tr><th>Packing</th><td>22/22</td><td>13,958</td><td>123,476</td></tr>
+<tr><th>Exports</th><td>26/26</td><td>14,479</td><td>123,968</td></tr>
+<tr><th>Leases</th><td>26/26</td><td>16,925</td><td>140,903</td></tr>
+<tr><th>Total</th><td>88/88</td><td>56,435</td><td>483,143</td></tr>
+</tbody></table>
+<table><caption>Coach Focus</caption>
+<thead><tr><th>Task</th><th>Checks</th><th>Uncached</th><th>Total</th></tr></thead><tbody>
+<tr><th>File size</th><td>13/14</td><td>10,345</td><td>82,539</td></tr>
+<tr><th>Packing</th><td>21/22</td><td>13,924</td><td>100,468</td></tr>
+<tr><th>Exports</th><td>22/26</td><td>16,235</td><td>143,897</td></tr>
+<tr><th>Leases</th><td>25/26</td><td>15,575</td><td>103,526</td></tr>
+<tr><th>Total</th><td>81/88</td><td>56,079</td><td>430,430</td></tr>
+</tbody></table>
+</div>
+<p>The README rule fully solved 8/8 runs and Focus solved 4/8. Focus missed singular wording, rejected-item order, duplicate exports and a repeated release during a callback. Its 0.6% uncached saving came from file size alone. On the six intended runs it passed 68/74 against 74/74 and used 45,734 uncached tokens against 45,362.</p>
+<p><a href="coach-focus.json" download>Focus records (JSON)</a> · <a href="../downloads/level-up-coach-focus/level-up-coach-focus.zip" download>Experimental Focus kit (ZIP)</a></p>
+</section>
+<details>
+<summary>How we tested the two guides and how to try them</summary>
+<p>Each comparison used four fresh tasks, two setups and two rounds in reverse order. Codex CLI ran 32 fresh projects with GPT-6 Luna at low effort. Astra Ultra subagents helped build the tasks. We fixed the prompts, checks and schedules before each comparison. Every assigned run counted, including missed reads. No task was rerun to improve its score.</p>
+<p>Both setups received the same ordinary request and starter files for each task. We counted a guide read only when the complete text appeared in a tool result. A listing alone was insufficient. The second progress run is marked “late” in the records because there was no edit to time it against. Its first command returned the guide. We checked the saved files independently. Several checks can fail from a single error.</p>
+<p>Compared with each README baseline, cached input fell from 450,714 to 417,500 for Check and from 426,708 to 374,351 for Focus. Summed CLI time fell from 345.499 to 300.045 seconds for Check and from 323.955 to 284.625 seconds for Focus. Up to three runs overlapped, so these sums exceed the elapsed time.</p>
+<p>The project rule and the guide changed together. We would need consistent gains on hard tasks in both rounds, accurate routing, fewer uncached tokens, no task regressions or extra simple-task tokens, and another independent comparison to change the default. Neither version met that standard.</p>
+<p>To try the README rule, merge its text into your project’s <code>AGENTS.md</code>. To try one experimental kit instead, extract it outside your project. Review the enclosed <code>AGENTS.md</code>, merge its instructions without overwriting your own and copy its skill folder into <code>.agents/skills/</code>. Use one setup at a time. Start a new Codex session and ask for the change normally.</p>
+</details>
+<h2 id="auto">Earlier Coach Auto comparison</h2>
 <p class="lead">In Codex, <mark>Coach Auto passed 38/45 checks</mark> against 32/45 for plain prompts. A simple README rule passed 43/45. Naming the full Coach passed 44/45.</p>
 <p>Auto used 25% fewer total tokens than plain prompts. The entire reduction came from cached input. Counting only uncached input and output, Auto used 31,136 tokens against 30,564 for plain prompts, about 1.9% more. We cannot infer a price or quota saving.</p>
 <p>These are five matched runs per setup. The tasks were small, and one failed edit affected several scores. <a href="#earlier">See the earlier Codex and Claude trials</a>.</p>

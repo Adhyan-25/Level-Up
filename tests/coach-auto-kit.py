@@ -21,3 +21,18 @@ assert (kit / "project-rule.md").read_text(encoding="utf8").strip() == study["po
 assert (kit / "readme-rule.md").read_text(encoding="utf8").strip() == study["controlRule"]
 assert (kit / "SKILL.md").read_bytes().startswith(b"---\nname: level-up-coach-auto\n")
 print("Coach Auto archive and measured project instructions match")
+
+baseline = hashlib.sha256((kit / "readme-rule.md").read_bytes()).hexdigest()
+for version in ("focus", "check"):
+    name = "level-up-coach-" + version
+    evidence = json.loads((public / f"research/coach-{version}.json").read_bytes())
+    assert evidence["baselineSha256"] == baseline
+    measured = {
+        f"{name}/AGENTS.md": evidence["ruleSha256"],
+        f"{name}/.agents/skills/{name}/SKILL.md": evidence["skillSha256"],
+    }
+    with ZipFile(public / "downloads" / name / f"{name}.zip") as archive:
+        assert sorted(archive.namelist()) == sorted(measured)
+        for entry, digest in measured.items():
+            assert hashlib.sha256(archive.read(entry)).hexdigest() == digest
+    print(name, "matches study")

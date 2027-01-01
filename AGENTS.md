@@ -36,7 +36,7 @@ Show Codex and Claude results together in Coach. Label the host, revision, condi
 
 For installed Coach trials, separate installation alone, a conditional project rule and explicit invocation. Check the skill file hash and what reached the model before the first edit. Record partial reads when tool output was truncated. Verify persisted changes and test commands independently of the final message. Grade the unchanged starter when the agent had working access but made no edit.
 
-When comparing token use, show total tokens and uncached input plus output if the host reports cached input. State when the comparison changes direction. Avoid inferring cost or subscription savings from either count.
+When comparing token use, show total tokens and uncached input plus output if the host reports cached input. State when the comparison changes direction. Flag savings from incomplete work. For selective guides, report reads on intended tasks and skips on simple tasks separately. A full read without an edit counts as delivery, with no pre-edit timing available. Avoid inferring cost or subscription savings from either count.
 
 Maintain the task, skill, MCP and rule table in `src/coach/task-guide.md`. The site renders it at build time. Keep any copy in the current Coach download in sync. Distinguish recommendations from observed use and measured results. Preserve local alternatives and scope each connection to the requested task. A Coach change needs the file checksum updated in `src/home/page.html` and `tests/coach-installer.ps1`. Review the Codex and Claude Code commands, update both command digests in the same test and run it in Windows PowerShell 5.1.
 

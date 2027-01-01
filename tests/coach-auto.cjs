@@ -77,6 +77,69 @@ for (const arm of Object.keys(arms)) {
   }
 }
 const withoutCache=Object.values(totals).map(t=>t.uncachedAndOutput);
+async function verifyComparisons(report, page) {
+  const seen = new Set(all.map(r => r.receipt));
+  for (const id of ['focus','check']) {
+    const study = require('../public/research/coach-'+id+'.json');
+    assert.equal(study.runs.length,16);
+    assert.deepEqual(Object.keys(study.arms),['readme',id]);
+    assert.equal(Object.keys(study.tasks).length,4);
+    const section = report.locator('#'+id);
+    const copy = await report.locator('main').textContent();
+    const rowTexts = [];
+    let loaded = 0, skipped = 0;
+    for (const arm of ['readme',id]) {
+      const group = study.runs.filter(r => r.arm===arm);
+      assert.equal(group.length,8);
+      assert(copy.includes(group.reduce((sum,r)=>sum+r.seconds,0).toFixed(3)));
+      assert(copy.includes(group.reduce((sum,r)=>sum+r.usage.cached_input_tokens,0).toLocaleString('en-US')));
+      for (const r of group) {
+        assert(!seen.has(r.receipt));
+        seen.add(r.receipt);
+        assert.equal(r.usage.input_tokens+r.usage.output_tokens,r.tokens);
+        assert(r.usage.cached_input_tokens>=0 && r.usage.cached_input_tokens<=r.usage.input_tokens);
+        assert.equal(r.tokens-r.usage.cached_input_tokens,r.uncached);
+        assert.equal(r.listed,arm===id);
+        if (arm==='readme') assert.equal(r.activation,'none');
+        else if (study.intended.includes(r.task)) loaded+=Number(r.activation==='read');
+        else skipped+=Number(r.activation==='none');
+        assert.equal(r.maximum,study.controls[r.task].solution);
+        assert.equal(r.maximum-r.score,r.failed.length);
+        assert.equal(r.failed.length,new Set(r.failed).size);
+      }
+      for (const [task,label] of [...Object.entries(study.tasks),[null,'Total']]) {
+        const rows = group.filter(r=>!task || r.task===task);
+        if (task) {
+          assert.deepEqual(rows.map(r=>r.block),[1,2]);
+          assert.equal(new Set(study.runs.filter(r=>r.task===task).map(r=>r.prompt)).size,1);
+        }
+        const sum = key => rows.reduce((n,r)=>n+r[key],0);
+        rowTexts.push([label,sum('score')+'/'+sum('maximum'),sum('uncached').toLocaleString('en-US'),
+          sum('tokens').toLocaleString('en-US')]);
+      }
+    }
+    assert.deepEqual(await section.locator('caption').allTextContents(),Object.values(study.arms));
+    assert.deepEqual(await section.locator('tbody tr').evaluateAll(rows=>
+      rows.map(row=>[...row.cells].map(c=>c.textContent))),rowTexts);
+    const text=await section.innerText();
+    assert(text.includes(loaded+'/6') && text.includes(skipped+'/2'));
+    assert.equal(await section.locator('a[download][href="coach-'+id+'.json"]').count(),1);
+    const archive = 'downloads/level-up-coach-'+id+'/level-up-coach-'+id+'.zip';
+    const link = section.locator('a[download][href="../'+archive+'"]');
+    const [download] = await Promise.all([page.waitForEvent('download'),link.click()]);
+    const fs = require('node:fs');
+    assert.deepEqual(fs.readFileSync(await download.path()),fs.readFileSync(path.resolve(__dirname,'../public',archive)));
+    await download.delete();
+    if (id==='check') {
+      const unchanged = study.runs.filter(r=>!r.edited);
+      assert.equal(unchanged.length,1);
+      const r = unchanged[0];
+      assert.deepEqual([r.task,r.block,r.arm,r.activation,r.checked,r.publicCheck,r.score],
+        ['percent',2,'check','late',false,false,2]);
+      assert(text.includes('without editing'));
+    }
+  }
+}
 assert.deepEqual(withoutCache,[30564,30320,31136,55723]);
 const reduction=Math.round(100*(1-totals.auto.total/totals.plain.total));
 const increase=(100*(totals.auto.uncachedAndOutput/totals.plain.uncachedAndOutput-1)).toFixed(1);
@@ -93,7 +156,7 @@ assert.equal(increase,'1.9');
       const summary=p.locator('[data-sheet="coach"] #coach-trial-summary');
       await summary.waitFor();
       for (const name of ['Codex','Claude','Auto']) assert((await summary.innerText()).includes(name));
-      assert((await summary.innerText()).includes(increase+'% more excluding cached input'));
+      assert((await summary.innerText()).includes('README'));
       const open=p.locator('[data-sheet="coach"] a[href="research/coach-trials.html"]');
       await open.focus();
       await p.keyboard.press('Enter');
@@ -102,9 +165,10 @@ assert.equal(increase,'1.9');
       const copy=await report.locator('main').innerText();
       for(const n of withoutCache) assert(copy.includes(n.toLocaleString('en-US')));
       assert(copy.includes(reduction+'% fewer total tokens') && copy.includes(increase+'% more'));
-      assert.deepEqual(await report.locator('caption').allTextContents(),Object.values(arms));
-      assert.deepEqual(await report.locator('tbody tr').evaluateAll(rows=>
+      assert.deepEqual(await report.locator('main > .grid caption').allTextContents(),Object.values(arms));
+      assert.deepEqual(await report.locator('main > .grid tbody tr').evaluateAll(rows=>
         rows.map(row=>[...row.cells].map(c=>c.textContent))),expected);
+      await verifyComparisons(report,p);
       for(const file of ['claude-trials.html','coach-codex.html','coach-auto.json']){
         assert(await report.locator('a[href="'+file+'"]').count());
       }

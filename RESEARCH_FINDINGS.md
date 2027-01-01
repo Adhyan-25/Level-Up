@@ -21,6 +21,25 @@ Level Up compares coding-agent techniques under matched tasks, then uses the evi
 
 These measurements were obtained in different studies with different protocols. They should not be pooled or used as a cross-study leaderboard. A full-score tie is reported rather than turned into an invented ranking. Unless shown, token, time and cost figures are unknown; elapsed orchestration time, file bytes and test counts are not substitutes.
 
+## README baseline in Codex
+
+On 1 January 2027 we compared two experimental project rules and installed skills with the same [published README rule](public/downloads/level-up-coach-auto/readme-rule.md). [Coach trials](public/research/coach-trials.html) presents each comparison separately. Each had four new tasks, two setups and two rounds in reversed order. Codex CLI 0.180.0 recorded GPT-6 Luna low in fresh workspaces. GPT-6.3 Astra Ultra subagents helped prepare tasks. We fixed inputs, checks and schedules before each series. Identical ordinary requests within a task, no pilots or replacements. Each change combines a new project instruction with a guide, so the effect of the trigger alone is unknown.
+
+| Comparison | Checks | Full runs | Uncached input + output | Cached input | Total tokens | CLI seconds |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| README on Focus tasks | 88/88 | 8/8 | 56,435 | 426,708 | 483,143 | 323.955 |
+| [Focus](public/research/coach-focus.json) | 81/88 | 4/8 | 56,079 | 374,351 | 430,430 | 284.625 |
+| README on Check tasks | 70/94 | 1/8 | 58,271 | 450,714 | 508,985 | 345.499 |
+| [Check](public/research/coach-check.json) | 74/94 | 1/8 | 56,269 | 417,500 | 473,769 | 300.045 |
+
+Uncached input plus output is the primary measure. Total includes cached input once. Reasoning is part of output. CLI seconds are sums across sessions, up to three running concurrently. Price and quota impact unknown. We checked persisted files and reran the public checks on every result. We counted complete guide text in tool output separately from listing the skill or loading AGENTS.md.
+
+**Focus.** The guide appeared on first inspection on 3/6 intended runs and before editing on 5/6. Both simple runs skipped it. The README itself appeared before edits on 7/8 baseline and 8/8 Focus runs. Focus tied four runs and lost four. All 16 saved files passed the public checks. Focus saved 356 uncached tokens overall. On intended tasks it cost 372 extra and scored 68/74 against 74/74. Starter, partial and reference scores were 3/4/7 for size, 3/7/11 for packing, 2/5/13 for exports and 2/8/13 for leases.
+
+**Check.** All 16 first inspections returned the README. The guide arrived on all six intended first inspections and on both progress labels. Seven reads preceded edits. The second progress run read the full guide but issued no edit or test, then reported success. The recorded `late` means the verifier lacked a first edit to compare against. The starter scored 2/7 and failed the public test. That pair contributed 1,139 of 2,002 uncached tokens saved. Across intended tasks alone, 58/80 rose to 66/80 and 47,284 tokens fell to 46,444. One win, four ties and three losses overall. Printer retries rose from 3 to 13 in round one and fell from 10 to 9 in round two. Cards tied, history lost one and progress lost four. Starter, partial and reference scores were 2/3/7 for progress, 2/4/12 for cards, 1/8/14 for history and 1/6/14 for printer retries.
+
+Neither version met the default criteria. Check opened too broadly, regressed on two tasks and failed to gain in both rounds. Keep both kits optional. The records include protocol and input hashes. Separate post-run verifier and exporter SHA-256 values for Focus are `5820c73e7caa722c1493e569e6557678dfb595644adcf2d6d4fccdada6dd1dee` and `bb646ea141c98e142fc05f51b6bd8ec3b28651923061ed1542de7c60b644ca88`. For Check they are `9cf55c888973268c62d503530ba68c11064f55d542dc43eeaa73fac904193b6d` and `e67db00a833b88ee39a52a47b363056519c4395d11c38bf3444067fe3d61cf57`.
+
 ## Coach Auto
 
 [Combined trials](public/research/coach-trials.html) and [Auto records](public/research/coach-auto.json), 1 January 2027. Codex prepared a button label task. Three subagents created subtitle export, seat reservations and event delivery tasks. The four starters, partial fixes and references scored 1/5/6, 2/6/10, 4/8/13 and 4/8/13 respectively. Six excluded plain pilots scored 6, 12, 10 of 13 for seats and 13, 11, 13 of 13 for events. Only seats qualified with at least two imperfect pilots.

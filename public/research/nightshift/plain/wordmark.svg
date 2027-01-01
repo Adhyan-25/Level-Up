@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 865 164" fill="#201b26">
+  <title>Nightshift</title>
+  <defs>
+    <path id="i" d="M0 2h39v160H0z"/>
+    <path id="h" d="M0 2h36v61h18V2h36v160H54V97H36v65H0z"/>
+    <path id="t" d="M0 2h87v34H62v126H25V36H0z"/>
+  </defs>
+  <g transform="translate(24 0) skewX(-8)">
+    <path d="M0 2h36l22 75V2h33v160H56L33 84v78H0z"/>
+    <use href="#i" x="98"/>
+    <path transform="translate(143)" d="M94 61H56V41q0-11-9-11t-9 11v82q0 11 9 11t9-11v-20H46V75h48v87H72l-4-12q-9 14-29 14C10 164 0 146 0 120V45Q0 0 47 0q47 0 47 45z"/>
+    <use href="#h" x="244"/>
+    <use href="#t" x="340"/>
+    <path transform="translate(430)" d="M90 54H54V39q0-10-9-10t-9 10q0 9 15 20l20 15q21 16 21 43 0 47-46 47-46 0-46-41v-17h36v17q0 12 10 12t10-11q0-11-15-22L21 87Q1 72 1 45 1 0 46 0q44 0 44 40z"/>
+    <use href="#h" x="528"/>
+    <use href="#i" x="625"/>
+    <path d="M671 2h76v34h-39v31h35v33h-35v62h-37z"/>
+    <use href="#t" x="753"/>
+  </g>
+</svg>

@@ -3,10 +3,22 @@ const assert=require('node:assert/strict');
 const path=require('node:path');
 const fs=require('node:fs');
 const {createHash}=require('node:crypto');
-const url=process.argv[2]||require('node:url').pathToFileURL(path.resolve(__dirname,'../dist/index.html')).href;
+// Chrome needs a real origin for the report's iframe downloads.
+const dist=path.resolve(__dirname,'../dist');
+const server=require('node:http').createServer((req,res)=>{
+ const name=new URL(req.url,'http://localhost').pathname;
+ const file=path.resolve(dist,'.'+(name==='/'?'/index.html':name));
+ if(!file.startsWith(dist+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())return res.writeHead(404).end();
+ const type={'.js':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.md':'text/plain'};
+ res.writeHead(200,{'Content-Type':type[path.extname(file)]||'application/octet-stream'}).end(fs.readFileSync(file));
+});
 const evidence=path.resolve(__dirname,'../public/research/coach-home.json');
 const study=JSON.parse(fs.readFileSync(evidence,'utf8'));
 const {runs}=study;
+const folder=path.resolve(__dirname,'../public/research/nightshift');
+const api=JSON.parse(fs.readFileSync(path.join(folder,'timing.json')));
+const ms=n=>(n/1000).toFixed(3)+' ms';
+const titles=['JustPrompt','Coach'];
 assert.equal(runs.length,6);
 assert.equal(new Set(runs.filter(r=>r.receipt).map(r=>r.receipt)).size,4);
 assert(runs.filter(r=>r.receipt).every(r=>/^[0-9a-f]{64}$/.test(r.receipt)));
@@ -55,6 +67,8 @@ const statusLabel={'completed':'Completed','credit-stop':'Credit stop','not-star
 (async()=>{
  const browser=await chromium.launch(process.env.LEVEL_UP_CHROME?{executablePath:process.env.LEVEL_UP_CHROME}:{channel:'chrome'});
  try{
+  if(!process.argv[2])await new Promise(done=>server.listen(0,'127.0.0.1',done));
+  const url=process.argv[2]||'http://127.0.0.1:'+server.address().port+'/index.html';
   for(const [width,height] of [[320,568],[390,844],[844,390],[1366,768]]){
    const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
    const errors=[];p.on('pageerror',e=>errors.push(e.message));
@@ -69,8 +83,8 @@ const statusLabel={'completed':'Completed','credit-stop':'Credit stop','not-star
    await box.waitFor();
    assert(await box.evaluate(el=>el.scrollHeight<=el.clientHeight+1&&el.scrollWidth<=el.clientWidth+1));
    assert.deepEqual(await box.locator('section').evaluateAll(nodes=>nodes.map(el=>[...el.children].map(c=>c.textContent))),
-    groups.map(([r],i)=>[i?'With Coach':'Just prompt',r.passed+'/15','checks passed',seconds(r.ms),tokens(r.total_tokens)+' total tokens']));
-   assert.match(await p.locator('.lab-report').innerText(),/1 of 3 pairs completed/);
+    api.results.map((r,i)=>[titles[i],ms(r.medianUs),'median response','p95 '+ms(r.p95Us),r.passed+'/'+api.cases+' routes']));
+   assert.match(await p.locator('.lab-report').innerText(),/1,792 local requests each/);
    const geometry=await p.evaluate(()=>{
      const art=document.querySelector('#home .lab-art'),nav=document.querySelector('header nav');
      const floor=getComputedStyle(nav).position==='fixed'?nav.getBoundingClientRect().top:innerHeight;
@@ -81,8 +95,8 @@ const statusLabel={'completed':'Completed','credit-stop':'Credit stop','not-star
    await toggle.focus();
    await toggle.press('Enter');await p.locator('#home-stores').waitFor();
    assert(await box.isHidden());
-   assert.equal(await p.getByRole('link',{name:'Open Just Prompt page',exact:true}).count(),1);
-   assert.equal(await p.getByRole('link',{name:'Open With Coach page',exact:true}).count(),1);
+   assert.equal(await p.getByRole('link',{name:'Open JustPrompt page',exact:true}).count(),1);
+   assert.equal(await p.getByRole('link',{name:'Open Coach page',exact:true}).count(),1);
    const slider=p.locator('.lab-wipe');
    await slider.press('End');
    assert.equal(await slider.inputValue(),'100');
@@ -92,6 +106,37 @@ const statusLabel={'completed':'Completed','credit-stop':'Credit stop','not-star
    await link.focus();
    await link.press('Enter');
    const report=p.frameLocator('#viewer iframe');
+   await report.locator('#metrics').waitFor();
+   assert(await report.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+   const cells=await report.locator('#metrics tr').evaluateAll(rows=>rows.map(row=>[...row.querySelectorAll('td')].map(cell=>cell.textContent)));
+   assert.deepEqual(cells,[api.results.map(r=>ms(r.medianUs)),api.results.map(r=>ms(r.p95Us)),api.results.map(r=>r.passed+'/'+api.cases)]);
+   const ui=JSON.parse(fs.readFileSync(path.join(folder,'results.json')));
+   assert.deepEqual(await report.locator('#checks tr').evaluateAll(rows=>rows.map(row=>[...row.cells].map(c=>c.textContent))),
+     ui.checks.map(row=>[row.name,...row.passed.map(ok=>ok?'Pass':'Fail')]));
+   assert.equal(await report.locator('blockquote').textContent(),fs.readFileSync(path.join(folder,'prompt.txt'),'utf8').trim());
+   for(const suffix of ['-clash','-phone','']) {
+    await report.locator('.views button[data-view="'+suffix+'"]').click();
+    const images=report.locator('.pair img');
+    await images.evaluateAll(nodes=>Promise.all(nodes.map(n=>n.decode())));
+    assert.deepEqual(await images.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('src'))),['plain','coach'].map(arm=>arm+suffix+'.webp'));
+    assert(await report.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+   }
+   for (const arm of ['plain','coach','plain']) {
+    await report.locator('nav [data-app='+arm+']').click();
+    const active=report.locator('iframe:visible');
+    assert.equal(await active.getAttribute('id'),arm);
+    await report.frameLocator('#'+arm).locator('input[type=range]').first().waitFor({state:'attached'});
+   }
+   await report.locator('nav a[href="#results"]').click();
+   assert.equal(await report.locator('iframe:visible').count(),0);
+   await report.locator('nav a').first().press('Enter');
+   await p.waitForFunction(()=>location.hash==='#home'&&!location.search.includes('demo='));
+   if(url.startsWith('http')){
+    await p.waitForFunction(()=>document.activeElement===document.querySelector('.lab-report a'));
+    assert.equal(await p.evaluate(()=>scrollY),0);
+   }
+   await p.evaluate(()=>{location.hash='studies'});
+   await p.locator('#studies a[href="research/coach-home.html"]').click();
    await report.locator('#totals').waitFor();
    assert.equal(await report.locator('blockquote').innerText(),study.prompt);
    assert(await report.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
@@ -114,14 +159,10 @@ const statusLabel={'completed':'Completed','credit-stop':'Credit stop','not-star
    await revisionLink.click();
    assert.equal(createHash('sha256').update(fs.readFileSync(await (await revisionPromise).path())).digest('hex'),study.skill);
    await report.locator('nav a').press('Enter');
-   await p.waitForFunction(()=>location.hash==='#home'&&!location.search.includes('demo='));
-   if(url.startsWith('http')){
-    await p.waitForFunction(()=>document.activeElement===document.querySelector('.lab-report a'));
-    assert.equal(await p.evaluate(()=>scrollY),0);
-   }
+   await p.waitForFunction(()=>['#home','#studies'].includes(location.hash)&&!location.search.includes('demo='));
    assert.deepEqual(errors,[]);
    await p.close();
    console.log('Home and all six assignments match',width,height);
   }
- }finally{await browser.close()}
+ }finally{server.close();await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'), fs=require('node:fs'), path=require(
 const {chromium}=require('playwright');
 const dist=path.resolve(process.argv[2]||path.join(__dirname,'../dist'));
 const origin='http://levelup.invalid', base=origin+'/index.html';
-const asset='research/barber/plain.webp';
+const asset='research/nightshift/plain.webp';
 const types={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json',svg:'image/svg+xml',png:'image/png',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg',woff2:'font/woff2',mp4:'video/mp4',pdf:'application/pdf'};
 const manifest=new Map(), changed=[];
 function scan(dir=''){
@@ -27,7 +27,7 @@ function capture(rel){
   x.bytes=bytes;return bytes;
 }
 scan();
-for(const rel of manifest.keys())if(!rel.includes('/')||rel.startsWith('vendor/')||rel===asset||rel==='research/barber/coach.webp') {
+for(const rel of manifest.keys())if(!rel.includes('/')||rel.startsWith('vendor/')||rel===asset||rel==='research/nightshift/coach.webp') {
   if(!/\.(mp4|zip|pdf|srt)$/i.test(rel))capture(rel);
 }
 const passed=[], failed=[];
@@ -79,21 +79,21 @@ async function browserPage(b,{width=1280,reducedMotion='no-preference',gate,abor
   return {p,c};
 }
 async function landing(p,name){
-  assert.deepEqual(await p.locator('#home-scores strong').allTextContents(),['Just prompt','With Coach']);
+  assert.deepEqual(await p.locator('#home-scores strong').allTextContents(),['JustPrompt','Coach']);
   const labels=await p.locator('#home .lab-result').allTextContents();
   const links=await p.locator('#home .lab-screen-link').evaluateAll(nodes=>nodes.map(n=>[n.getAttribute('href'),n.getAttribute('aria-label')]));
   const kicker=await p.locator('#home .lab-kicker span').first().textContent();
-  check(name+' monitor labels',()=>assert.deepEqual(labels.map(s=>s.trim()),['Just Prompt','With Coach']));
-  check(name+' monitor destinations',()=>assert.deepEqual(links.map(x=>x[0]),['research/barber/plain/index.html','research/barber/coach/index.html']));
-  check(name+' accessible monitor names',()=>assert.deepEqual(links.map(x=>x[1]),['Open Just Prompt page','Open With Coach page']));
-  check(name+' same-brief heading',()=>assert.equal(kicker.trim().toLowerCase(),'same prompt, two builds'));
+  check(name+' monitor labels',()=>assert.deepEqual(labels.map(s=>s.trim()),['JustPrompt','Coach']));
+  check(name+' monitor destinations',()=>assert.deepEqual(links.map(x=>x[0]),['research/nightshift/plain/index.html','research/nightshift/coach/index.html']));
+  check(name+' accessible monitor names',()=>assert.deepEqual(links.map(x=>x[1]),['Open JustPrompt page','Open Coach page']));
+  check(name+' same-brief heading',()=>assert.equal(kicker.trim().toLowerCase(),'festival planner'));
   const prior=await p.locator('#home-lab-status,#home .method-note,#home-preview-motion').count();
   check(name+' old instructional controls removed',()=>assert.equal(prior,0));
   const wordCounts=await p.locator('#studies .landing-card p').evaluateAll(nodes=>nodes.map(n=>n.textContent.trim().split(/\s+/).length));
   check(name+' card descriptions shortened',()=>assert(wordCounts.reduce((n,x)=>n+x,0)<155,'Old baseline has 155 description words'));
   await group(name+' actual accessible link roles',async()=>{
-    assert.equal(await p.getByRole('link',{name:'Open Just Prompt page',exact:true}).count(),1);
-    assert.equal(await p.getByRole('link',{name:'Open With Coach page',exact:true}).count(),1);
+    assert.equal(await p.getByRole('link',{name:'Open JustPrompt page',exact:true}).count(),1);
+    assert.equal(await p.getByRole('link',{name:'Open Coach page',exact:true}).count(),1);
   });
   console.log(name+' card-description word counts:',wordCounts);
   await group(name+' loaded preview images remain visibly usable',()=>p.waitForFunction(()=>[...document.querySelectorAll('#home .store-preview')].length===2&&[...document.querySelectorAll('#home .store-preview')].every(img=>img.complete&&img.naturalWidth>0&&getComputedStyle(img).visibility==='visible'&&img.getClientRects().length),{},{timeout:7000}));

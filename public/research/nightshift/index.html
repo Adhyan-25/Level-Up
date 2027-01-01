@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nightshift · JustPrompt vs Coach</title>
+<link rel="stylesheet" href="../../report.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui}
+nav{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;border-bottom:2px solid;padding:0 4vw;background:var(--paper)}
+nav div{display:flex;gap:6px}
+nav a{display:inline-flex;align-items:center;min-height:42px}
+nav div a{padding:4px 14px;text-decoration:none}
+nav div a[aria-current]{background:var(--ink);color:var(--paper)}
+nav div a:hover{background:var(--lime);color:var(--ink)}
+main{width:min(1160px,92%);margin:clamp(24px,5vw,68px) auto 80px}
+h1{margin:.2em 0 .3em}
+h2{margin:1.4em 0 .5em}
+p{margin:0 0 1em;max-width:76ch}
+.kicker{margin:0;letter-spacing:.05em;text-transform:uppercase;font-size:14px}
+.lead{font-size:clamp(17px,1.6vw,21px);max-width:66ch}
+.views{display:flex;gap:2px;flex-wrap:wrap;margin-top:22px}
+.views button{border:none;padding:8px 16px;min-height:44px;font:700 16px Space,system-ui;color:var(--ink);background:transparent;cursor:pointer}
+.views button:hover{background:var(--box)}
+.views button[aria-pressed=true]{background:var(--lime);box-shadow:inset 0 -3px var(--ink)}
+.pair.phone{max-width:810px;grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:auto}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,32px);margin:16px 0 24px}
+.pair a{display:block;text-decoration:none;border:3px solid var(--ink);box-shadow:4px 4px var(--ink)}
+.pair a:hover{box-shadow:6px 6px var(--ink);color:var(--ink)}
+.pair span{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:10px 14px;font:700 clamp(17px,2vw,23px) Space,system-ui}
+.pair a:hover span{background:var(--lime)}
+.pair small{font:600 14px system-ui}
+img{width:100%;height:auto;display:block;border-top:3px solid var(--ink)}
+.hint{border-left:6px solid #8fbc28;padding-left:16px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-bottom:18px}
+th,td{padding:10px 6px;border-bottom:1px solid var(--rule);text-align:right}
+th:first-child{text-align:left;width:52%}
+thead th{font:700 1.08em Space,system-ui;border-bottom:2px solid var(--ink)}
+tbody th{font-weight:500}
+details{border-top:2px solid var(--ink);padding:12px 0}
+summary{cursor:pointer;padding-block:8px}
+details p{margin:.75em 0}
+blockquote{margin:1em 0;white-space:pre-line;background:#e9eddc;padding:18px}
+footer{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:30px}
+body.playing{display:flex;flex-direction:column;height:100dvh}
+iframe{border:0;width:100%;flex:1;min-height:0}
+[hidden]{display:none}
+@media(max-width:680px){
+ .pair{grid-template-columns:1fr}
+ .views button{padding:6px 10px;font-size:14px}
+ .phone small{display:none}
+ .phone a span{font-size:15px;padding:8px}
+ nav{font-size:13px!important;padding:0 8px;gap:2px}
+ nav div{gap:0}
+ nav div a{padding:3px 7px}
+ th,td{padding:8px 2px;font-size:13px}
+ thead th{font-size:13px}
+ th:first-child{width:46%}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Compare planners">
+ <a href="../../index.html#home">← Home</a>
+ <div><a href="#results" aria-current="page">Results</a><a href="plain/index.html" data-app="plain">JustPrompt</a><a href="coach/index.html" data-app="coach">Coach</a></div>
+</nav>
+<main id="results">
+ <p class="kicker">One brief · Four stages · Sixteen acts</p>
+ <h1>Nightshift</h1>
+ <p class="lead">Open either planner, pick your sets, then switch versions at the top. Each planner keeps its own picks.</p>
+ <div class="views" role="group" aria-label="Compare screenshots">
+  <button aria-pressed="true" data-view="">Lineup</button>
+  <button aria-pressed="false" data-view="-clash">Route clash</button>
+  <button aria-pressed="false" data-view="-phone">Phone</button>
+ </div>
+ <div class="pair">
+  <a href="plain/index.html" data-app="plain"><span>JustPrompt <small>Try planner →</small></span><img width="1280" height="800" src="plain.webp" alt="JustPrompt timetable"></a>
+  <a href="coach/index.html" data-app="coach"><span>Coach <small>Try planner →</small></span><img width="1280" height="800" src="coach.webp" alt="Coach timetable"></a>
+ </div>
+ <p class="hint"><strong>Try the five-minute connection.</strong> Mark Iris FM and Kite Theory as must-sees. You can just make the walk. Switch to step-free paths and see how each planner handles the clash.</p>
+ <h2>What changed on screen</h2>
+ <p>Both passed 14 of 14 browser checks. The biggest difference is on a phone. JustPrompt keeps a row for each stage and lets you swipe sideways through the night. Coach puts the stages in columns and keeps My route at the bottom while you scroll down. The narrower columns wrap more artist names.</p>
+ <details>
+  <summary>All 14 browser checks</summary>
+  <table><thead><tr><th>Interaction</th><th>JustPrompt</th><th>Coach</th></tr></thead><tbody id="checks"><tr><th scope="row">Proportional timetable across midnight</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Open and close set details</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Search within a stage</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Add, change and remove picks</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Five-minute walk between stages</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Explain and resolve a step-free clash</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Cancel Nova Twin and delay Luma</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Undo two edits in order</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Restore on reload</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Open a share link on a fresh device</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Scrub by pointer and keyboard</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Pick by keyboard and retain focus</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Use controls at 320 px</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Load locally without browser errors</th><td>Pass</td><td>Pass</td></tr></tbody></table>
+ </details>
+ <h2 id="backend">Backend comparison</h2>
+ <table><thead><tr><th>Route API</th><th>JustPrompt</th><th>Coach</th></tr></thead><tbody id="metrics"><tr><th scope="row">Median response</th><td>0.663 ms</td><td>0.659 ms</td></tr><tr><th scope="row">95th percentile</th><td>1.162 ms</td><td>1.116 ms</td></tr><tr><th scope="row">Correct routes</th><td>256/256</td><td>256/256</td></tr></tbody></table>
+ <p>The medians were just 0.004 ms apart. That gap is too small to call a speed winner from one local run. These times measure a round trip to the route API on one machine, including HTTP overhead. They don’t measure page load or model generation time.</p>
+ <p>The planners run in your browser. We also ran their exact route engines behind the same local Node server. Each handled 1,792 timed requests after warm-up. At least 95% of requests finished within the time shown in the second row.</p>
+ <details><summary>What each builder received</summary>
+ <p>We requested GPT-6.3 Astra Ultra for both runs. Each started in a fresh Codex agent with the same brief, lineup and 20-minute limit. We kept the first submission from each.</p>
+ <p><strong>JustPrompt</strong> received the brief and lineup with ordinary coding tools.</p>
+ <p><strong>Coach</strong> also received Level Up Coach, AGENTS.md and HANDOFF.md, with access to skills, plugins, MCP and one independent reviewer. The builder reported reading Coach, using Impeccable and testing in Chrome with Playwright. A separate agent checked the route engine. Both runs initialized Serena MCP as required by the host. No extra plugin or full stack activation was reported.</p>
+ <p>One pair can show how these builds differ. It cannot isolate a particular skill or predict the next run. The serving model, token totals and price were unavailable. The folders shared a host and were separated by instruction.</p>
+ <a href="protocol.txt">Scoring protocol</a> · <a href="results.json">Run records</a> · <a href="timing.json">Response samples</a> · <a href="replay.zip" download>Download replay</a>
+ </details>
+ <details><summary>The exact shared prompt</summary><blockquote>Build the launch-ready interactive festival planner for NIGHTSHIFT, a one-night electronic music festival. Make the first screen feel like an extraordinary illustrated festival poster that *is* the working timetable. Give it original art direction, expressive type, a memorable custom illustration and an immediately useful schedule. Make it a delight to explore on phone and desktop. No splash page.
+
+Use the supplied lineup.js (window.lineup or require(&#x27;./lineup.js&#x27;)). Show all four stages on a proportional time grid spanning midnight with real gaps. Let me explore details, search and filter by stage, pick sets as want or must, spot clashes including travel and see why picks won&#x27;t fit. Give me a best route with walking legs and a clear way to resolve impossible musts. Let me switch to step-free paths, apply the live disruption (cancel H and delay K by 25 minutes), and undo my changes one at a time. Keep my picks and settings across reloads. Let me share a self-contained URL that restores my picks, step-free setting and disruption on a fresh device. Include a draggable time scrubber showing what&#x27;s on now, with keyboard support. Keep the planner usable with keyboard only, touch, reduced motion and a 320px screen.
+
+Ship index.html plus local CSS/JS/SVG as needed. No external requests, dependencies, or build. Include engine.js, shared unchanged between UI and Node backend (window.plan and module.exports = plan). plan({want, must, stepFree, live}) takes two arrays of set IDs and two booleans. Return an array of selected IDs in chronological order, or null if any must cannot be included. Only choose requested sets, once each. Attend each in full. Walking matrix is directed, row to column, use direct minutes only, double for step-free. Touching endpoints are fine. Include all musts, maximize total points, then minimize walking minutes, then choose lexicographically smallest chronological ID string. Ignore duplicates, must wins over want. No travel before first/after last. Times are minutes from 18:00. Do not mutate arguments or lineup.</blockquote><a href="lineup.js">Shared lineup</a></details>
+ <footer><strong>Earlier comparisons</strong><a href="../barber/index.html">Barber booking</a><a href="../coach-home.html">Email opt-out</a></footer>
+</main>
+<script>
+const views = document.querySelectorAll('.views button');
+for(const button of views) {
+  button.addEventListener('click', () => {
+    const suffix = button.dataset.view;
+    const phone = suffix === '-phone';
+    for(const view of views) view.setAttribute('aria-pressed', String(view === button));
+    document.querySelector('.pair').classList.toggle('phone', phone);
+    for(const link of document.querySelectorAll('.pair a')) {
+      const image = link.querySelector('img');
+      image.width = phone ? 390 : 1280;
+      image.height = phone ? 844 : 800;
+      image.alt = link.dataset.app === 'plain' ? 'JustPrompt' : 'Coach';
+      image.alt += ' · ' + button.textContent;
+      image.src = link.dataset.app + suffix + '.webp';
+    }
+  });
+}
+const report = document.querySelector('main');
+const tabs = [...document.querySelectorAll('nav div a')];
+let previous, position = 0;
+for (const link of document.querySelectorAll('[data-app],nav a[href="#results"]')) {
+  link.addEventListener('click', event => {
+    if(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const app = link.dataset.app;
+    if (!report.hidden && app) {
+      previous = link;
+      position = scrollY;
+    }
+    report.hidden = Boolean(app);
+    document.body.classList.toggle('playing', Boolean(app));
+    for(const tab of tabs) {
+      if(tab.dataset.app === app) tab.setAttribute('aria-current','page');
+      else tab.removeAttribute('aria-current');
+    }
+    for(const frame of document.querySelectorAll('iframe')) frame.hidden = frame.id !== app;
+    if(app) {
+      const active = tabs.find(tab => tab.dataset.app === app);
+      if(!document.getElementById(app)) {
+        const frame = document.createElement('iframe');
+        frame.id = app;
+        frame.title = active.textContent + ' festival planner';
+        frame.src = active.href;
+        document.body.append(frame);
+      }
+      active.focus({preventScroll:true});
+    } else if(previous) {
+      scrollTo(0,position);
+      previous.focus({preventScroll:true});
+      previous = null;
+    } else scrollTo(0,0);
+  });
+}
+</script>
+</body>
+</html>

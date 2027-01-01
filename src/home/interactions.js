@@ -8,16 +8,16 @@
   const title = home.querySelector('.lab-kicker span');
   const scores = home.querySelector('#home-scores');
   swap.addEventListener('click', () => {
-    const stores = display.hidden;  // true when the booking pages are coming back
-    scores.hidden = home.querySelector('.lab-report').hidden = stores;
-    display.hidden = home.querySelector('.lab-stores').hidden = !stores;
-    title.textContent = stores ? 'Same prompt, two builds' : 'Email opt-out fix';
-    swap.textContent = stores ? 'Backend test ↔' : 'Booking pages ↔';
+    const showPlanner = display.hidden;
+    scores.hidden = home.querySelector('.lab-report').hidden = showPlanner;
+    display.hidden = home.querySelector('.lab-stores').hidden = !showPlanner;
+    title.textContent = showPlanner ? 'Festival planner' : 'Route API';
+    swap.textContent = showPlanner ? 'Compare backend ↔' : 'See frontend ↔';
   });
-  // The slider position is the seam: Just Prompt to its left, With Coach to its right.
+  // The slider position is the seam: JustPrompt to its left, Coach to its right.
   function cut() {
     display.style.setProperty('--cut', wipe.value + '%');
-    wipe.setAttribute('aria-valuetext', wipe.value + '% Just Prompt, ' + (100 - wipe.value) + '% With Coach');
+    wipe.setAttribute('aria-valuetext', wipe.value + '% JustPrompt, ' + (100 - wipe.value) + '% Coach');
   }
   wipe.addEventListener('input', cut);
   cut();

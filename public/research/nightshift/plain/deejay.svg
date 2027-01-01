@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 592 274" fill="#fff4dd" stroke="#201b26" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <title>A grinning black cat in headphones spins two vinyl records at sunset</title>
+ <defs>
+  <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
+   <circle cx="2" cy="2" r="1.15" stroke="none" fill="#201b26"/>
+   <circle cx="5.5" cy="5.5" r="1.15" stroke="none" fill="#201b26"/>
+  </pattern>
+  <path id="flare" d="M0-20C2-5 5-2 17 0 5 2 2 4 0 20-2 4-5 2-17 0-5-2-2-5 0-20Z"/>
+  <g id="phone">
+   <rect x="-23" y="-36" width="38" height="72" rx="17" fill="#ff693d"/>
+   <rect x="-12" y="-43" width="34" height="87" rx="15" fill="#ff693d"/>
+   <rect x="5" y="-42" width="19" height="84" rx="9" fill="#201b26"/>
+   <path d="M-5-26v22m0 7v2" stroke="#fff4dd"/>
+   <path d="M13-27V5" stroke="#fff4dd" stroke-width="2"/>
+  </g>
+  <g id="disc">
+   <ellipse rx="94" ry="23" cy="4" fill="#201b26"/>
+   <ellipse rx="94" ry="23"/>
+   <ellipse rx="86" ry="21" fill="#201b26"/>
+   <path d="M-68 6C-84-2-54-13-17-14M-51 6C-63-1-39-9-16-9M33 13Q78 6 67-4M33 8Q59 4 52-4" fill="none" stroke="#fff4dd" stroke-width="1.8"/>
+   <path d="M-51-17-11 0-79-9ZM52 17 12 0l67 9Z" fill="#b398fa" stroke="none"/>
+   <ellipse rx="29" ry="8" fill="#ff693d" stroke-width="2"/>
+   <ellipse rx="6" ry="2.6" fill="#201b26" stroke="none"/>
+  </g>
+  <g id="puff" fill="#b398fa">
+   <path d="M12 263c16-3 26-10 26-21 0-9-7-14-16-13 15-18 52-8 46 15 20-9 20-39-14-40 19-14 44-9 54 8 15-7 17-24 9-39 22 2 39 12 42 37 12-20 31-23 52-21v75Z"/>
+   <path d="M80 206q15 5 14 25m32-44q12 13 5 31" fill="none" stroke-width="3"/>
+  </g>
+ </defs>
+
+ <!-- Sun, stars, and a trail of sound -->
+ <circle cx="302" cy="218" r="188" fill="#ff693d" stroke="none"/>
+ <path d="M114 217A188 188 0 0 1 166 88Q118 192 208 239L399 211Q453 136 417 69A188 188 0 0 1 490 217Z" fill="url(#dots)" stroke="none"/>
+ <g fill="none">
+  <path d="M61 151q27-6 53 9m-36-33 43 24m-16-28 22 19M445 83l48-38m-20 32 27-12m-43-11 10-17"/>
+  <path d="M57 177h75m302-6h105m-418 6h24m305 9h61" stroke="#fff4dd" stroke-width="8"/>
+ </g>
+ <use href="#flare" transform="translate(40 111) rotate(-13) scale(1.2)" fill="#ffcb46"/>
+ <use href="#flare" transform="translate(156 46) scale(.8)" fill="#201b26"/>
+ <use href="#flare" transform="translate(549 43) rotate(16) scale(1.1)" fill="#69d6ae"/>
+ <use href="#flare" transform="translate(567 147) scale(.72)" fill="#201b26"/>
+ <use href="#flare" transform="translate(76 191) scale(.63)" fill="#201b26"/>
+ <g fill="#201b26" stroke-width="2.5">
+  <path transform="translate(71 45) rotate(-16)" d="M0 40V4l42-6v42c0 11-23 14-23 3 0-7 11-11 17-9V11L6 15v30c0 11-23 14-23 3 0-7 11-11 17-8Z"/>
+  <path transform="translate(530 184) rotate(20) scale(.87)" d="M0 0v-45c6 13 27 10 20 29-3-9-8-9-14-12V5c0 12-24 16-24 4 0-7 10-11 18-9Z"/>
+ </g>
+ <circle cx="34" cy="63" r="3" fill="#201b26"/>
+ <circle cx="133" cy="87" r="5" fill="#ff693d" stroke-width="3"/>
+ <circle cx="517" cy="33" r="3" fill="#201b26"/>
+ <circle cx="565" cy="92" r="6" fill="#ffcb46" stroke-width="3"/>
+
+ <!-- Tail and shoulders -->
+ <path d="M344 230C507 281 538 92 467 98c-30 3-26 41-3 44 17 2 2 68-99 34Z" fill="#201b26"/>
+ <path d="M468 150q17-10 34 0l-5 18q-17-12-33-3Zm-10 25q18-4 34 6l-9 13q-17-11-35-7Z" stroke="none" fill="#ff693d"/>
+ <path d="M459 113q6-8 16-5" fill="none" stroke-width="3"/>
+ <path d="M148 238q17-71 89-74h116q86-4 76 74" fill="#201b26"/>
+ <use href="#puff"/>
+ <use href="#puff" transform="translate(597) scale(-1 1)"/>
+
+ <!-- Headset -->
+ <path d="M187 117C187-29 417-30 417 118" fill="none" stroke-width="24"/>
+ <path d="M187 117C187-29 417-30 417 118" fill="none" stroke="#ff693d" stroke-width="15"/>
+ <path d="M248 26Q299 3 348 25" fill="none" stroke="#fff4dd" stroke-width="3"/>
+ <use href="#phone" transform="translate(190 120) rotate(-8)"/>
+ <use href="#phone" transform="translate(411 120) scale(-1 1) rotate(-8)"/>
+
+ <!-- Cat -->
+ <path d="M211 96Q193 20 207 21q30 4 65 32 32-7 60 0 32-27 60-32 14-1-1 75c37 118-206 124-180 0Z" fill="#201b26"/>
+ <path fill="#ff916b" stroke="none" d="M220 83q-8-26-6-48 22 8 40 25l-13-3 5 7Zm159 0q9-25 6-48-24 9-39 25l12-3-5 7Z"/>
+ <path fill="#fff4dd" stroke="none" d="M226 46l11 7-3 5Zm146 0-10 7 3 5Z"/>
+ <g transform="rotate(-5 260 107)">
+  <ellipse cx="261" cy="108" rx="31" ry="35"/>
+  <ellipse cx="266" cy="113" rx="15" ry="25" fill="#201b26"/>
+  <ellipse cx="260" cy="101" rx="5.5" ry="7" stroke="none"/>
+ </g>
+ <g transform="rotate(5 340 107)">
+  <ellipse cx="339" cy="108" rx="31" ry="35"/>
+  <ellipse cx="338" cy="113" rx="15" ry="25" fill="#201b26"/>
+  <ellipse cx="332" cy="101" rx="5.5" ry="7" stroke="none"/>
+ </g>
+ <path d="M292 134q-1-5 8-5t8 5l-8 7Z" fill="#ff916b" stroke="none"/>
+ <path d="M286 155Q300 190 314 155" fill="#ff693d" stroke-width="2"/>
+ <path d="M278 156l4 10 4-9 14-6 13 6 4 9 4-10" stroke="none"/>
+ <path d="M270 147c6 13 22 11 30 1 8 10 24 12 30-1m-30 1v-7" fill="none" stroke="#fff4dd" stroke-width="3.4"/>
+ <path d="M216 140l-53-7m57 15-57 9m65-2-40 21m195-36 53-7m-57 15 57 9m-65-2 40 21" fill="none" stroke-width="6"/>
+ <path d="M243 144l-80-11m78 11-28-4m30 11-80 6m82-1-57 20m168-32 80-11m-80 18 80 6m-82-1 57 20" fill="none" stroke="#fff4dd" stroke-width="2.8"/>
+ <path d="M288 58l4 8 6-8 5 7 6-7" stroke="#fff4dd" stroke-width="2.5" fill="none"/>
+
+ <!-- Turntables -->
+ <path d="M44 266l70-63h370l69 63" fill="#68d5ad"/>
+ <use href="#disc" transform="translate(169 231)"/>
+ <use href="#disc" transform="translate(425 231)"/>
+ <path d="M260 266l8-63h59l9 63Z" fill="#ffcb46"/>
+ <path d="M278 222l-2 31m21-31v31m18-31 3 31" stroke-width="3"/>
+ <path d="M269 241h14m7-15h14m6 10h14" stroke-width="7"/>
+ <path d="M330 209l9 48 6 2m-81-50-9 48-6 2" fill="none" stroke-width="3"/>
+ <path d="M383 211l-27 5-3 18 22 4M66 254h14m5 0h9m420 0h14m-21 0h-6" fill="none"/>
+ <path d="M370 235l12 3" stroke-width="7"/>
+ <!-- Mittens -->
+ <path d="M160 211q1-29 33-34l19-3c17-2 40 21 40 39q0 14-12 14-4 16-22 10-13 9-26-3-13 1-14-10-18 3-18-13Z"/>
+ <path d="M178 224q-1-11 8-20m6 30q-6-13 2-23m24 26q-7-5-7-17m29 7q2-7-4-14" fill="none" stroke-width="3.4"/>
+ <path d="M347 192c4-22 30-29 46-17 13-4 31 9 30 24 0 11-8 17-22 13-5 11-19 12-28 5-13 5-23-2-22-12-6-1-8-7-4-13Z"/>
+ <path d="M351 205q1-6 6-10m16 22q-3-9 2-16m26 11q-6-6-4-13" fill="none" stroke-width="3.4"/>
+</svg>

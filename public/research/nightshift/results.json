@@ -1,0 +1,145 @@
+{
+  "requested_model": "gpt-6.3-astra",
+  "effort": "ultra",
+  "served_model": null,
+  "tokens": null,
+  "cost": null,
+  "host": "Codex",
+  "difficulty": "high",
+  "attempts_per_arm": 1,
+  "time_limit_minutes": 20,
+  "protocol_commit": "1667e52a594c19939407a84a7925f35478b7c8f1",
+  "checks": [
+    {
+      "name": "Proportional timetable across midnight",
+      "passed": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Open and close set details",
+      "passed": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Search within a stage",
+      "passed": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Add, change and remove picks",
+      "passed": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Five-minute walk between stages",
+      "passed": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Explain and resolve a step-free clash",
+      "passed": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Cancel Nova Twin and delay Luma",
+      "passed": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Undo two edits in order",
+      "passed": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Restore on reload",
+      "passed": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Open a share link on a fresh device",
+      "passed": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Scrub by pointer and keyboard",
+      "passed": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Pick by keyboard and retain focus",
+      "passed": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Use controls at 320 px",
+      "passed": [
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Load locally without browser errors",
+      "passed": [
+        true,
+        true
+      ]
+    }
+  ],
+  "observations": "Both passed 14 of 14 browser checks. The biggest difference is on a phone. JustPrompt keeps a row for each stage and lets you swipe sideways through the night. Coach puts the stages in columns and keeps My route at the bottom while you scroll down. The narrower columns wrap more artist names.",
+  "coach": "also received Level Up Coach, AGENTS.md and HANDOFF.md, with access to skills, plugins, MCP and one independent reviewer. The builder reported reading Coach, using Impeccable and testing in Chrome with Playwright. A separate agent checked the route engine. Both runs initialized Serena MCP as required by the host. No extra plugin or full stack activation was reported.",
+  "activation": "Project files supplied and read. No installer or hook test.",
+  "hashes": {
+    "coach/app.js": "4db63e7765f017593cff96c4f96e051d413719134823cd90740b7f04737ca4b0",
+    "coach/engine.js": "ceaa6a829e5b6c78bce5692829af23a4e0958daddf8235c07dbd69878382563c",
+    "coach/index.html": "ac44a40e1bc7d95f7ad428cc9df070a175093e1f986aae8bc9a917d1d06abffb",
+    "coach/lineup.js": "443d70f302eb547270502044322a88ce7836eb569e55fa17b0dcc2a31c6a8f9d",
+    "coach/mark.svg": "f53f685f5d030bbecbc953697ab2da3ffa280895eb3aaaa7bd31e11a3e87c2ba",
+    "coach/midnight.svg": "cbc7a58e6cf6c61d231faac8c51efb9e0304eb294ac7fac3b6eeb008fe716702",
+    "coach/sky.svg": "9de769443581d6f4e7c54157fa67f6b0079d4f711e846eba059a8197ad60677a",
+    "coach/stars.svg": "92053e200b79a56d49e68e95213e93e83c34c354618d05182a88621d2a8c66a8",
+    "coach/style.css": "7ec653639d87fce735da32985d2c722229e966248cd89fbb4dba6915a8824955",
+    "coach/title.svg": "d78375b210393ec444a16a7fdf1e077b44ff343431da9e633a6ea6b24440aefe",
+    "grade.cjs": "56538f2147c5d00b3934bd01e00ea1d97c5001011a19b1ba206bbacd5066ef57",
+    "lineup.js": "443d70f302eb547270502044322a88ce7836eb569e55fa17b0dcc2a31c6a8f9d",
+    "plain/deejay.svg": "d78f69b3968bfe0e038261cb003ab8dcb3ddb05b08a889373613510a6682effd",
+    "plain/engine.js": "fa91603fe783a6b9fbd06c901974fa2f12b82b222ece9f02d908902964b1059a",
+    "plain/index.html": "e210191c92ae907458fb9d95ce625556bce53e3989672b9b0509b549364b6eb3",
+    "plain/lineup.js": "443d70f302eb547270502044322a88ce7836eb569e55fa17b0dcc2a31c6a8f9d",
+    "plain/paper.svg": "bab7bb2d0e6757d4239578c3b015b4d5d2d91f864ea40aa952b177dc84febaae",
+    "plain/planner.js": "a428adb284f89f818f60135a4a7d786f69316e4ed292b07a9e81034822418224",
+    "plain/spark.svg": "b595f4814e1d72f2c822b999577b777e75047dd05c39d4b16161495336b46eef",
+    "plain/style.css": "74dca8a5196bad9ba95b91771d127750924bfad807ed2d97dd458f20a52f72ce",
+    "plain/wordmark.svg": "73199911a8223012417478a2ee68834b20657509fac32efd9e63a90acc2b6d0e",
+    "prompt.txt": "1bdd67df259e2dd4109685795ec7666fea02f6f68ea5f19503628ef5783a7b1e",
+    "protocol.txt": "8f29db9af84ae2a00e3927f33d0f6a59f3b032bbc7b98dcae6c9b1a8abc7dff7",
+    "replay.cjs": "43a98a7670e1c13f6e8b7ba2fa7d9de6a5fbb36a0810ab65b4b45d7b9b7e61ce",
+    "setup/AGENTS.md": "19b043c0b918de29f9ea9c2f2bbb534dfcd5aa9302fea29083fb99c14487782d",
+    "setup/HANDOFF.md": "d00224ecee0e5183a421acb8d5de2a9024f829c355cb396f6888894481225c90",
+    "setup/SKILL.md": "358f93bd61c52cc4bf11bb4ebdc9f151f3d7b4d073c91b03276f836bfc761eb7",
+    "timing.json": "fb381a9c8aca8abf8e66d13f0381985c99f428b2f6b40e4273dc371405988fae"
+  }
+}

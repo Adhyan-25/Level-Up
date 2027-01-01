@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 205" preserveAspectRatio="none">
+  <defs>
+    <path id="shine" d="M0-15Q1-2 11 0Q1 2 0 15Q-1 2-11 0Q-1-2 0-15" fill="#fff3d9"/>
+    <linearGradient id="ray"><stop stop-color="#926aff" stop-opacity="0"/><stop offset="1" stop-color="#9065ff"/></linearGradient>
+  </defs>
+  <path d="m10 123 251-113L14 132m51 70L341 58 69 189" fill="url(#ray)"/>
+  <path d="M78 149 286 58M92 80 230 13" stroke="#ac64e4" stroke-width="1"/>
+  <use href="#shine" transform="translate(54 54) scale(.45)"/>
+  <use href="#shine" transform="translate(79 126) scale(.75)"/>
+  <use href="#shine" transform="translate(161 60) scale(1.25)"/>
+  <use href="#shine" transform="translate(178 37) scale(.42)"/>
+  <circle cx="57" cy="101" r="1.4" fill="#ffc5fd"/>
+  <circle cx="109" cy="25" r="1.5" fill="#ffd075"/>
+  <circle cx="103" cy="152" r="1.1" fill="#ffdff1"/>
+  <circle cx="91" cy="172" r="1.2" fill="#f8affc"/>
+</svg>

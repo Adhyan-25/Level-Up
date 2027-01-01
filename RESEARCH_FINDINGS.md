@@ -354,3 +354,18 @@ Run on 2 January in Claude Code 2.1.231, Sonnet 5.6 medium, one run per side. [R
 ## NIGHTSHIFT festival planner
 
 The barber and shop examples do not test a poster-scale interactive timetable, cross-midnight routing or live cancellation recovery. The user's decision is what to show and try on Home. This high-difficulty pair compares visible behavior and local request times for one product. The [protocol](public/research/nightshift/protocol.txt), [brief](public/research/nightshift/prompt.txt), lineup and grader were fixed before generation. Reference and defective controls passed. One example cannot establish a default tool choice.
+
+[Try both planners](public/research/nightshift/index.html) · [Records and source hashes](public/research/nightshift/results.json) · [HTTP samples](public/research/nightshift/timing.json) · [Replay](public/research/nightshift/replay.zip)
+
+Two independent Codex agents were assigned GPT-6.3 Astra Ultra with the same brief, lineup and 20-minute limit. Both initialized Serena. JustPrompt used standard development tools and Edge. Coach had the current Coach skill (SHA-256 `358f93bd61c52cc4bf11bb4ebdc9f151f3d7b4d073c91b03276f836bfc761eb7`), project instructions and handoff, access to MCP and plugins, Impeccable, Chrome via Playwright and one read-only engine reviewer. The guide was supplied locally. No installer or hook was tested. No additional plugin or complete stack was reported active. Folders shared a Windows host with isolation by instruction. The serving model, provider timing, token counts and spend were unavailable.
+
+| Result | JustPrompt | Coach |
+| --- | ---: | ---: |
+| Browser checks | 14/14 | 14/14 |
+| Route cases | 256/256 | 256/256 |
+| Median HTTP response | 0.663 ms | 0.659 ms |
+| 95th percentile | 1.162 ms | 1.116 ms |
+
+Chrome tested the saved apps including fresh-context restoration, keyboard use and emulated touch. Each has an illustrated poster and a shared Node/browser solver. On phones, JustPrompt scrolls horizontally across each stage while Coach uses vertical time and keeps route controls at the bottom. These are observable differences. The rubric did not grade taste. A single pair cannot isolate a skill or determine which interface people prefer.
+
+The same adapter timed the exact submitted solvers locally on Node 22.23.2. One connection, two warm-up passes, seven timed passes and alternating first requests produced 1,792 measurements per arm. The 4 microsecond median difference gives no reliable speed winner. The website itself serves static apps. For playback, extract the ZIP and run `node grade.cjs` and `node replay.cjs`. Timing varies by machine. No change to Coach defaults.

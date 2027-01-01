@@ -4,7 +4,7 @@ Read [AGENTS.md](AGENTS.md) and check the branch and working tree before editing
 
 ## Right now · NIGHTSHIFT
 
-Codex is replacing the barber preview on request. See In progress. The [barber report](public/research/barber/index.html) and [migration report](public/research/coach-home.html) remain historical records.
+Codex replaced the Home comparison with two playable festival planners. See In progress and Release checkpoint. The [barber report](public/research/barber/index.html) and [migration report](public/research/coach-home.html) remain historical records.
 
 ## Start here
 
@@ -38,7 +38,9 @@ Update "In progress": move finished steps to **Done** with the numbers and file 
 
 ## In progress
 
-**NIGHTSHIFT** · Frozen files in `public/research/nightshift/`. Grader controls passed. Two isolated-by-instruction Astra 6.3 Ultra agents are working in sibling folders a (JustPrompt) and b (Coach), one submission each. Next, audit the outputs, run the fixed browser rubric and HTTP replay, and connect both surfaces to Home. Do not rerun either generation.
+**NIGHTSHIFT** · Codex completed one independent GPT-6.3 Astra Ultra assignment per arm, frozen in `1667e52`. [Report](public/research/nightshift/index.html), [data](public/research/nightshift/results.json) and [replay](public/research/nightshift/replay.zip). Both achieved 14/14 UI checks and 256/256 routes. Local HTTP medians were 0.663 ms and 0.659 ms. No reliable speed advantage. Phone layouts differ. No generation retries, no change to skill defaults.
+
+Home in `src/home/` and `build.py` uses both screenshots, app links and measured API results. The full comparison switches between the two working apps and compares phone and clash screenshots. The Coach guide links the example. `tests/nightshift.cjs` replays interactions and `tests/nightshift-evidence.py` checks the release archive and recorded samples. Tested on Chrome with viewport and touch emulation. No physical phone. Passed build preflight, release, archived v3 contract, Windows installer mocks, NIGHTSHIFT, coach-home, store-preview, landing-acceptance, redesign-access, home-edges, home-coach, coach-transition, focused-pages, skill-guide, return-path and hero-scale. An early local file download test timed out. The test now serves the build on loopback for same-origin downloads and passed. Next check the Vercel preview and verify the exact production commit and files.
 
 **Current priority, 1 January.** The project edition supplies an ordinary-prompt rule for Codex and Claude Code. Verify installation separately from agent performance. Reuse adequate evidence before considering new benchmarks. Follow the relevant OpenAI and Anthropic guidance in [When to run a benchmark](RESEARCH_FINDINGS.md#when-to-run-a-benchmark). No new trial is needed merely to fill catalog gaps.
 

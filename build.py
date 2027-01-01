@@ -17,19 +17,21 @@ COACH = ROOT / 'public/downloads/level-up-coach-current/SKILL.md'
 
 
 def home_scores():
-    study = json.loads((ROOT / 'public/research/coach-home.json').read_bytes())
+    data = json.loads((ROOT / 'public/research/nightshift/timing.json').read_bytes())
     columns = []
-    for arm, label in [('plain', 'Just prompt'), ('coach', 'With Coach')]:
-        rows = [r for r in study['runs'] if r['arm'] == arm]
-        if sorted(r['round'] for r in rows) != [1, 2, 3]:
-            raise ValueError('Expected three paired Coach rounds')
-        completed = [r for r in rows if r['status'] == 'completed']
-        if len(completed) != 1 or completed[0]['round'] != 1:
-            raise ValueError('Expected the one recorded complete Coach pair')
-        row = completed[0]
-        columns.append(f'<section><strong>{label}</strong><b>{row["passed"]}/{len(study["checks"])}</b>'
-                       f'<small>checks passed</small><span>{row["ms"] / 1000:,.1f} s</span>'
-                       f'<span>{row["total_tokens"]:,} total tokens</span></section>')
+    for arm, label in [('plain', 'JustPrompt'), ('coach', 'Coach')]:
+        row, = [r for r in data['results'] if r['arm'] == arm]
+        samples = sorted(row['samplesUs'])
+        n = len(samples)
+        if n != data['cases'] * data['timedPasses'] or data['cases'] != 256:
+            raise ValueError('Incomplete NIGHTSHIFT replay')
+        median = (samples[n // 2 - 1] + samples[n // 2]) / 2
+        p95 = samples[(n * 95 - 1) // 100]
+        if median != row['medianUs'] or p95 != row['p95Us']:
+            raise ValueError('Response times disagree with samples')
+        columns.append(f'<section><strong>{label}</strong><b>{median / 1000:.3f} ms</b>'
+                       f'<small>median response</small><span>p95 {p95 / 1000:.3f} ms</span>'
+                       f'<span>{row["passed"]}/{data["cases"]} routes</span></section>')
     return ''.join(columns)
 
 

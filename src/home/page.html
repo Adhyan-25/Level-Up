@@ -3,34 +3,34 @@
     <div class="scene" aria-hidden="true"><div class="dusk"></div><div class="sun"></div><div class="clouds"></div><div class="far"></div><div class="grove"></div><div class="near"></div><div class="shade"></div></div>
     <div class="pitch">
       <h1>Vibecode <span>better</span></h1>
-      <p>See what changes with skills and <button type="button" data-home-coach>Coach</button>.</p>
-      <div class="starts"><a class="play" href="#results">See results</a><a href="#studies">All tests</a></div>
+      <p>Same prompt, with and without <button type="button" data-home-coach>Coach</button>.</p>
+      <div class="starts"><a class="play" href="research/nightshift/index.html">Try both builds</a><a href="#studies">All tests</a></div>
     </div>
     <div class="lab-art" role="group" aria-label="Side-by-side comparisons">
-      <div class="lab-kicker"><span>Same prompt, two builds</span><button type="button" class="lab-switch" aria-controls="home-scores home-stores">Backend test ↔</button></div>
+      <div class="lab-kicker"><span>Festival planner</span><button type="button" class="lab-switch" aria-controls="home-scores home-stores">Compare backend ↔</button></div>
       <div class="lab-bezel">
-        <div class="lab-scoreboard" id="home-scores" aria-label="One of three paired rounds completed" hidden>{{HOME_SCORES}}</div>
+        <div class="lab-scoreboard" id="home-scores" aria-label="Festival route API, measured locally" hidden>{{HOME_SCORES}}</div>
         <div class="lab-display" id="home-stores">
           <div class="lab-screen">
             <span class="lab-wait">Opening recorded preview</span>
-            <img class="store-preview" src="research/barber/plain.webp" width="700" height="690" alt="Prompt alone barber booking page preview">
+            <img class="store-preview" src="research/nightshift/plain.webp" width="1280" height="800" alt="JustPrompt festival timetable">
           </div>
           <div class="lab-screen lab-guided">
             <span class="lab-wait">Opening recorded preview</span>
-            <img class="store-preview" src="research/barber/coach.webp" width="700" height="670" alt="With Coach barber booking page preview">
+            <img class="store-preview" src="research/nightshift/coach.webp" width="1280" height="800" alt="Coach festival timetable">
           </div>
           <span class="lab-handle" aria-hidden="true"></span>
-          <input class="lab-wipe" type="range" min="0" max="100" value="50" aria-label="Wipe between Just Prompt and With Coach">
+          <input class="lab-wipe" type="range" min="0" max="100" value="50" aria-label="Wipe between JustPrompt and Coach">
         </div>
       </div>
       <div class="lab-stand" aria-hidden="true"></div>
       <div class="lab-caption lab-report" hidden>
-        <span>1 of 3 pairs completed</span><a href="research/coach-home.html">Run details →</a>
+        <span>1,792 local requests each</span><a href="research/nightshift/index.html">Results →</a>
       </div>
       <div class="lab-caption lab-stores">
-        <a class="lab-screen-link" href="research/barber/plain/index.html" aria-label="Open Just Prompt page"><span class="lab-result">Just Prompt</span></a>
-        <a class="lab-compare" href="research/barber/index.html">Full comparison</a>
-        <a class="lab-screen-link lab-with-guidance" href="research/barber/coach/index.html" aria-label="Open With Coach page"><span class="lab-result">With Coach</span></a>
+        <a class="lab-screen-link" href="research/nightshift/plain/index.html" aria-label="Open JustPrompt page"><span class="lab-result">JustPrompt</span></a>
+        <a class="lab-compare" href="research/nightshift/index.html">Compare</a>
+        <a class="lab-screen-link lab-with-guidance" href="research/nightshift/coach/index.html" aria-label="Open Coach page"><span class="lab-result">Coach</span></a>
       </div>
     </div>
   </div>
@@ -201,6 +201,7 @@
     <a href="research/skill-checks.zip" download>Download test results (ZIP)</a></div>
   <section class="landing-band" aria-labelledby="group-design"><h2 id="group-design">Design</h2>
     <div class="landing-grid">
+      <a class="landing-card" href="research/nightshift/index.html"><h3>Festival planner</h3><span class="eyeline">JustPrompt vs Coach</span></a>
       <a class="landing-card" href="#results"><h3>8 skills, 2 designs each</h3><span class="eyeline">Frontend</span></a>
       <a class="landing-card" href="#scores"><h3>All eight skills</h3><span class="eyeline">Scores</span></a>
       <a class="landing-card" href="#design"><h3>Compare five designs</h3><span class="eyeline">Design</span></a>
@@ -226,5 +227,5 @@
       <a class="landing-card" href="research/upstream/index.html"><h3>13 more projects</h3><span class="eyeline">Catalog</span></a>
     </div>
   </section>
-<nav class="more-tests" aria-label="More comparisons"><strong>More tests</strong><a href="research/async-workshops.html">Async workshop study</a><a href="research/keywords.html">Prompt field guide</a><a href="research/context-migration.html">Context migration</a><button type="button" data-open="shipping">Shipping rules</button><button type="button" data-open="pdf">PDF search</button><button type="button" data-open="reading">Sources</button></nav>
+<nav class="more-tests" aria-label="More comparisons"><strong>More tests</strong><a href="research/barber/index.html">Barber booking</a><a href="research/coach-home.html">Email opt-out</a><a href="research/async-workshops.html">Async workshop study</a><a href="research/keywords.html">Prompt field guide</a><a href="research/context-migration.html">Context migration</a><button type="button" data-open="shipping">Shipping rules</button><button type="button" data-open="pdf">PDF search</button><button type="button" data-open="reading">Sources</button></nav>
 </section>

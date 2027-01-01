@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const url=process.argv[2]||require('node:url').pathToFileURL(require('node:path').resolve(__dirname,'../dist/index.html')).href;
 
-// One monitor holds both stores. The slider moves the seam between them.
+// One monitor holds both planners. The slider moves the seam between them.
 (async()=>{
   const browser=await chromium.launch({channel:'chrome'});
   try {
@@ -12,7 +12,7 @@ const url=process.argv[2]||require('node:url').pathToFileURL(require('node:path'
       page.setDefaultTimeout(8000);
       await page.goto(url);
       await page.waitForSelector('#initial-loader',{state:'hidden'});
-      const wipe=page.getByRole('slider',{name:'Wipe between Just Prompt and With Coach'});
+      const wipe=page.getByRole('slider',{name:'Wipe between JustPrompt and Coach'});
       const box=await wipe.boundingBox();
       const seam=()=>page.evaluate(()=>{
         const screens=[...document.querySelectorAll('#home .lab-screen')],d=document.querySelector('.lab-display').getBoundingClientRect();
@@ -21,14 +21,14 @@ const url=process.argv[2]||require('node:url').pathToFileURL(require('node:path'
       });
       let s=await seam();
       assert.equal(await wipe.inputValue(),'50');
-      assert.deepEqual([s.left,s.right],[0,1],'Just Prompt sits left of the seam, With Coach right');
+      assert.deepEqual([s.left,s.right],[0,1],'JustPrompt sits left of the seam, Coach right');
       assert(Math.abs(s.handle-s.width/2)<4,JSON.stringify(s));
       await wipe.focus();
       await page.keyboard.press('ArrowRight');
       assert.equal(await wipe.inputValue(),'51');
       await page.keyboard.press('End');
       s=await seam();assert.deepEqual([s.left,s.right],[0,0]);
-      assert.equal(await wipe.getAttribute('aria-valuetext'),'100% Just Prompt, 0% With Coach');
+      assert.equal(await wipe.getAttribute('aria-valuetext'),'100% JustPrompt, 0% Coach');
       await page.keyboard.press('Home');
       s=await seam();assert.deepEqual([s.left,s.right],[1,1]);
       if(touch){

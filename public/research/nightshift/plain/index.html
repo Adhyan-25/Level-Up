@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff4dd">
+  <title>NIGHTSHIFT • Festival planner</title>
+  <link rel="icon" href="spark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="lineup.js" defer></script>
+  <script src="engine.js" defer></script>
+  <script src="planner.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="ico-search-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+      <symbol id="ico-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="ico-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="ico-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+      <symbol id="ico-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3.3 6.5 7.2 1-5.2 5.1 1.2 7.2-6.5-3.4-6.5 3.4 1.2-7.2-5.2-5.1 7.2-1Z"/></symbol>
+      <symbol id="ico-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      <symbol id="ico-undo" viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12h-4M9 4 4 9l5 5"/></symbol>
+      <symbol id="ico-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><circle cx="6" cy="12" r="3"/><path d="m8.5 10.5 7-4m-7 7 7 4"/></symbol>
+      <symbol id="ico-route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="3"/><circle cx="19" cy="6" r="3"/><path d="M8 18h9a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h9"/></symbol>
+      <symbol id="ico-filter" viewBox="0 0 24 24"><path d="M3 8h4m4 0h10M3 16h10m4 0h4"/><circle cx="9" cy="8" r="2"/><circle cx="15" cy="16" r="2"/></symbol>
+      <symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+      <symbol id="ico-warning" viewBox="0 0 24 24"><path d="M12 2 1 21h22Z"/><path d="M12 9v4m0 4h0"/></symbol>
+      <symbol id="ico-copy" viewBox="0 0 24 24"><path d="M8 8h13v13H8zM4 16H3V3h13v1"/></symbol>
+      <symbol id="ico-wave" viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-16v12m5-9v6"/></symbol>
+      <symbol id="ico-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="ico-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m5 13 2-4 5-1 4 4h4M12 8l-2 6 5 3 2 5m-7-8-2 5-4 2"/></symbol>
+      <symbol id="ico-spark" viewBox="0 0 24 24"><path d="M12 1v22M1 12h22M4 4l16 16M4 20 20 4" stroke-width="3.6"/></symbol>
+      <symbol id="ico-stage0" viewBox="0 0 60 60">
+        <circle cx="30" cy="30" r="19"/>
+        <path d="M11 29C-5 42-2 50 14 46c17-4 46-20 45-30 0-5-7-5-14-3 9 1 10 4 5 8C40 31 14 44 6 42c-3-1-1-5 5-13Z" paint-order="stroke fill" stroke="var(--paper)" stroke-width="4"/>
+        <path d="M13 12q-5-1-6-8-1 7-6 8 5 1 6 8 1-7 6-8Zm44 31q-7-1-8-10-1 9-8 10 7 1 8 10 1-9 8-10Z"/>
+        <path d="M19 24q2-5 8-6" stroke="var(--paper)" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="ico-stage1" viewBox="0 0 60 60">
+        <path d="M4 16 30 2l26 14-26 14ZM4 20l11 6v16l13 7v10L4 45ZM56 20 32 33v26l24-14v-9l-14 8v-6l14-8Z"/>
+        <path d="m19 28 9 5v12l-9-5Z"/>
+        <path d="m19 16 11-6 11 6-11 6Z" fill="var(--paper)"/>
+      </symbol>
+      <symbol id="ico-stage2" viewBox="0 0 60 60">
+        <path d="M22 12C22-3 38-3 38 12c11-10 22 1 11 11 15 0 15 15 0 15 11 10 0 22-11 11 0 15-16 15-16 0C11 60 0 48 11 38c-15 0-15-15 0-15C0 13 11 2 22 12Z"/>
+        <circle cx="30" cy="30" r="13" fill="var(--paper)"/>
+        <path d="M26 25v4m8-4v4m-10 5q6 7 12 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="ico-stage3" viewBox="0 0 60 60">
+        <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+          <path d="M5 25v10m8-18v26m8-34v42m9-48v54m9-44v34m8-26v18m8-12v6"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+  <main>
+    <header class="poster">
+      <div class="billing">
+        <h1><img src="wordmark.svg" alt="Nightshift"></h1>
+        <p><span>One night</span><svg class="icon"><use href="#ico-spark"/></svg>
+          <span>Four stages</span><svg class="icon"><use href="#ico-spark"/></svg>
+          <span>18:00 – 01:00</span></p>
+      </div>
+      <img class="art" src="deejay.svg" alt="A black cat DJ in headphones scratches a record under an orange sun.">
+    </header>
+
+    <div class="toolbar" aria-label="Planner controls" role="group">
+      <div class="filters">
+        <label class="search">
+          <svg class="icon"><use href="#ico-search-icon"/></svg>
+          <input type="search" id="search" aria-label="Search artists" placeholder="Search artists" autocomplete="off" maxlength="100">
+        </label>
+        <label class="stage-select">
+          <svg class="icon"><use href="#ico-filter"/></svg>
+          <select id="stage" aria-label="Filter by stage"><option value="all">All stages</option></select>
+          <svg class="icon"><use href="#ico-chevron"/></svg>
+        </label>
+      </div>
+      <div class="switches">
+        <label class="switch" title="Double walking times for step-free paths">
+          <input type="checkbox" role="switch" id="step"><span></span>Step-free
+        </label>
+        <label class="switch" title="Cancel Nova Twin and delay Luma by 25 minutes">
+          <input type="checkbox" role="switch" id="live"><span></span>Live changes
+        </label>
+      </div>
+      <div class="actions">
+        <button class="round" id="undo" title="Undo" aria-label="Undo" disabled><svg class="icon"><use href="#ico-undo"/></svg></button>
+        <button class="pill" id="share"><svg class="icon"><use href="#ico-share"/></svg>Share</button>
+        <button class="pill ink" id="route"><svg class="icon"><use href="#ico-route"/></svg>My route <b id="count">0</b></button>
+      </div>
+    </div>
+    <div id="alerts" aria-live="polite"></div>
+    <section aria-label="Festival timetable">
+      <div class="compact-time">
+        <output class="time" for="mobile-scrub"></output>
+        <div class="rail">
+          <div class="ticks"></div>
+          <div class="track"></div>
+          <input type="range" id="mobile-scrub" aria-label="Scrub festival time" min="0" max="420" step="1">
+        </div>
+      </div>
+      <div id="table" tabindex="0" aria-label="Timetable by stage, scroll horizontally for later sets" role="region">
+        <div class="grid">
+          <div class="axis">
+            <div class="nameplate">
+              <output class="time" for="scrub"></output>
+              <button id="jump" aria-label="Jump to selected time"><svg class="icon"><use href="#ico-clock"/></svg></button>
+            </div>
+            <div class="rail">
+              <div class="ticks"></div>
+              <div class="track"></div>
+              <input type="range" id="scrub" aria-label="Scrub festival time" min="0" max="420" step="1">
+            </div>
+          </div>
+          <div id="rows"></div>
+        </div>
+      </div>
+      <p id="empty" hidden>No sets match your filters. <button data-act="reset" class="link">Show all sets</button></p>
+      <div class="playing">
+        <div class="playing-label"><svg class="icon"><use href="#ico-wave"/></svg><span id="on-at"></span></div>
+        <div id="now"></div>
+        <span class="hint">Drag the dial to explore</span>
+      </div>
+    </section>
+    <footer>
+      <span><svg class="icon"><use href="#ico-spark"/></svg> NIGHTSHIFT <span>Electronic Music Festival</span></span>
+      <div class="legend"><span><svg class="icon"><use href="#ico-plus"/></svg> Add to wants</span><span><svg class="icon"><use href="#ico-star"/></svg> Set musts in artist details</span></div>
+    </footer>
+  </main>
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-scroll">
+      <button class="round dismiss" aria-label="Close" autofocus><svg class="icon"><use href="#ico-close"/></svg></button>
+      <div id="content"></div>
+    </div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>Enable JavaScript to use the interactive timetable.</noscript>
+</body>
+</html>

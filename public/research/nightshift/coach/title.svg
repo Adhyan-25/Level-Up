@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 146" fill-rule="evenodd">
+  <title>NIGHTSHIFT</title>
+  <defs>
+    <g id="word" transform="translate(38 6) skewX(-14)">
+      <path d="M0 0H32L57 65V0H85V120H53L28 55V120H0Z"/>
+      <path d="M91 0H122V120H91Z"/>
+      <path d="M145 0H194L209 15V43H179V26H159V94H179V77H168V53H209V105L194 120H144L129 105V15Z"/>
+      <path id="h" d="M216 0H246V45H265V0H295V120H265V72H246V120H216Z"/>
+      <path id="t" d="M300 0H378V26H354V120H324V26H300Z"/>
+      <path d="M398 0H446L461 15V39H431V26H412V42L461 64V105L446 120H397L382 105V81H412V94H431V78L382 56V15Z"/>
+      <use href="#h" x="252"/>
+      <path d="M554 0H585V120H554Z"/>
+      <path d="M592 0H661V26H622V47H653V74H622V120H592Z"/>
+      <use href="#t" x="366"/>
+    </g>
+    <clipPath id="cut"><path d="M0 0H750V45L600 47L750 48V146H0V98L121 95H0Z"/></clipPath>
+  </defs>
+  <use href="#word" x="-4" y="12" fill="#7340e3" stroke="#7340e3" stroke-width="4"/>
+  <use href="#word" x="-2" y="6" fill="#ff618c" stroke="#ff618c" stroke-width="4"/>
+  <use href="#word" fill="#fff9e1" stroke="#130d2c" stroke-width="2.5" clip-path="url(#cut)"/>
+</svg>

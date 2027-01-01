@@ -100,11 +100,11 @@ Resume unchecked native benchmarks in small batches on the existing subscription
 
 | Surface | Last verified state |
 | --- | --- |
-| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `61c623bc49a31255b45cbee4d5594995a4bb6e7e`, deployment `dpl_7JjrfTaAFKNJZHiekGCuQhLzsPXk`, project `level-up-lab` under the `adhyan-25` Vercel account |
+| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `7a52d23d708cb3f9ca31325e0755b7c321fd6f95`, deployment `dpl_G59P8APY7atVn7GznPvYoEYucM4G`, project `level-up-lab` under the `adhyan-25` Vercel account |
 | [Integration branch](https://github.com/Adhyan-25/Level-Up/tree/review/level-up-integration) | `review/level-up-integration` is the working branch. Later commits may hold documentation or trials that are not in production. |
-| This checkpoint | Released the token-saving results and the repeat trials. Next are Duet's repeats on new tasks. |
+| This checkpoint | Released the published findings. Continue from "In progress". |
 
-Eight live files matched the build byte for byte, including the page, trials, guide and both Coach files. Preflight, the archived contract, the installer mocks and all 33 browser checks passed locally, `home-mascot` only on rerun. It failed once in the parallel batch, reading a size of 31.36 against 32, then passed three times alone. `claude-trials`, `return-path`, `skill-guide`, `home-coach`, `redesign-access` and `home-mascot` passed against the public site. An earlier release saw one unexplained `redesign-access` failure in four live runs, for focus on the Home "Prompt alone" button at 390px. Physical phones and remote CI on this commit remain unconfirmed.
+Eight live files matched the build byte for byte, including the page, trials, guide and both Coach files. Preflight, the archived contract, the installer mocks and all 33 browser checks passed locally. In an earlier parallel batch `home-mascot` failed once, reading a size of 31.36 against 32, then passed three times alone. `claude-trials`, `return-path`, `skill-guide`, `home-coach` and `redesign-access` passed against the public site. An earlier release saw one unexplained `redesign-access` failure in four live runs, for focus on the Home "Prompt alone" button at 390px. Physical phones and remote CI on this commit remain unconfirmed.
 
 To release, push the branch and wait for its preview. Then create a Vercel deployment from that preview's ID with target `production`. The promote endpoint rejects preview builds. Do not release stale main, old PRs, recovery bundle `726ccc2` or earlier ZIPs over this tree.
 

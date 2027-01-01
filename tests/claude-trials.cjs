@@ -26,6 +26,10 @@ const shown=(row,maximum)=>[`${row.score}/${maximum}`,...(row.guard_maximum?[`Pr
    await p.goto(new URL('research/claude-trials.html',base).href);
    const cards=await p.locator('article').evaluateAll(nodes=>nodes.map(n=>[...n.querySelectorAll('b,small')].map(x=>x.textContent)));
    assert.deepEqual(cards,expected);
+   const plain=duet.token_saving.arms[0].total_tokens;
+   for(const arm of duet.token_saving.arms)assert.equal(Object.values(arm.tokens).reduce((a,b)=>a+b),arm.total_tokens);
+   assert.deepEqual(await p.locator('tbody tr').evaluateAll(rows=>rows.map(r=>[...r.cells].map(c=>c.textContent))),
+    duet.token_saving.arms.map((a,i)=>[a.name,`${a.score}/${a.maximum}`,a.total_tokens.toLocaleString('en-US'),i?`${((plain-a.total_tokens)/plain*100).toFixed(1)}% fewer`:'–',`${a.seconds} s`]));
    assert.match(await p.locator('#claude-code').innerText(),/Claude Code with Sonnet 5\.6/);
    assert.match(await p.locator('#duet').innerText(),/Claude Duet with Opus 5\.5/);
    assert.equal(code.model,'claude-sonnet-5-6');assert.equal(duet.model,'claude-opus-5-5');

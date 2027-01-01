@@ -35,6 +35,8 @@ These measurements were obtained in different studies with different protocols. 
 - Laziness protocol scored 15/16 guided and 10/16 plain. Both passed every behavior test. The gap is change size and structure, against limits set from Duet's own reference answers. One check also counted docstrings. Repeat before adopting.
 - Blast radius scored 16/16 guided and 13/16 plain. Plain lost three points to a missing findings file after naming the same breaks. Treat as a tie.
 
+**Token saving and ICM, Claude Duet.** Three techniques as supplied text on Opus 5.5, three noisy Python bug fixes, one run per arm and tier against one shared plain run. All four arms scored 15/15. Totals were 406,086 tokens plain, 371,030 with an ICM-style folder map (8.6% fewer), 374,063 with output filtering (7.9% fewer) and 386,368 with short replies (4.9% fewer). Times were 118.9, 251.3, 154.4 and 72.6 s. One folder-map run was slowed by a hung command. The map also contained filtering advice, so the two overlap. No repeats, so the order and size of the gaps are uncertain. The [ICM paper](https://arxiv.org/abs/2603.16021) states that no controlled comparison has been conducted. JetBrains reported about 8.5% fewer output tokens from short replies over 86 tasks, against a promoted 65%. rtk-ai's separate ICM memory tool and RTK were not installed. Session settings such as clearing, compaction and effort were not tested.
+
 No skill became a default. Coach gained scoped habits only. Ceiling ties show the tasks were too easy, not that a skill is useless.
 
 ## Native Codex trials
@@ -138,7 +140,7 @@ In the [paired review](public/research/stacks/results.json), four adapted instru
 
 ## Coach evidence edition
 
-The [current download](public/downloads/level-up-coach-current/SKILL.md) applies the workshop CSS comparison, Taskboard regression order, context preservation and HoldLedger coordination findings within their measured scope. Guidance is conditional on the job. A tied stack or untested pack stays optional. The [archived download](public/downloads/level-up-coach/SKILL.md) remains the subject of the v3 contract. On 1 January it gained six working habits from the Claude trials, each labeled as a single observation. Two of its rules tied with a plain prompt at 23/23. The edition as a whole has download integrity checks only and no native activation result.
+The [current download](public/downloads/level-up-coach-current/SKILL.md) applies the workshop CSS comparison, Taskboard regression order, context preservation and HoldLedger coordination findings within their measured scope. Guidance is conditional on the job. A tied stack or untested pack stays optional. The [archived download](public/downloads/level-up-coach/SKILL.md) remains the subject of the v3 contract. On 1 January it gained seven working habits from the Claude trials, each labeled as a single observation. Two of its rules tied with a plain prompt at 23/23. The edition as a whole has download integrity checks only and no native activation result.
 
 ## Next required matched studies
 

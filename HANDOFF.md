@@ -31,7 +31,7 @@ The `principle-fix-root-causes` trial is complete and published. Its tasks, chec
 Resume unchecked native benchmarks in small batches on the existing subscription. Keep Claude Code measurements separate from earlier Codex trials and match the model and effort within each pair. Skip completed rules and unchanged proof. Do not buy credits, start trials, change accounts, bypass approvals or silently install a stack.
 
 1. Repeat the root-causes High pair, the type-discipline prevention checks and the laziness-protocol pairs before making any of them a default. Use new frozen tasks with limits that do not come from the author's own answer.
-2. The person asked on 1 January for ICM and other token-saving advice to be checked. Duet is testing it in "Level Up / Duet benchmarks / Token saving and ICM". Review its numbers before using it in Coach or on the site. The type-discipline tasks, checker and runner are in `../native/types`. In the next runner, install the skill only for the guided arm, because one plain session read the installed file.
+2. Token saving and ICM are reviewed and published from Duet, all ties on quality with small unrepeated savings. Repeat the folder map, filtering and short replies with separate instructions and at least two runs each before claiming a saving. rtk-ai ICM and RTK need the person's approval to install. The type-discipline tasks, checker and runner are in `../native/types`. In the next runner, install the skill only for the guided arm, because one plain session read the installed file.
 3. Use the delegation guidance above for independent reviews. Avoid duplicate generations.
 4. If a task is blocked, log the attempted usage and reason separately and move to another eligible task. No timer or unattended schedule requested. A genuine subscription limit still applies.
 
@@ -39,9 +39,9 @@ Resume unchecked native benchmarks in small batches on the existing subscription
 
 | Surface | Last verified state |
 | --- | --- |
-| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `3dc92f8c3a20611c3b88bd3c0b629a61844db0b5`, deployment `dpl_9bLRepxj6jqt4RUUHTy8PZzFAQip`, project `level-up-lab` under the `adhyan-25` Vercel account |
+| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `b79c46356073408df82d58cb81bf177195b8233e`, deployment `dpl_Fg4uA7693p8wahcjHV4FjVLDPVfj`, project `level-up-lab` under the `adhyan-25` Vercel account |
 | [Integration branch](https://github.com/Adhyan-25/Level-Up/tree/review/level-up-integration) | `review/level-up-integration` is the working branch. Later commits may hold documentation or trials that are not in production. |
-| This checkpoint | Released the Claude trials page, the QA fixes and the Coach update. Next is the token-saving review. |
+| This checkpoint | Released the Claude trials page, the QA fixes and the Coach update. Next are the repeat pairs. |
 
 Fifteen live files matched the build byte for byte, including the page, scripts, trials and Coach. Preflight, the archived contract, the installer mocks and all 33 browser checks passed locally. `claude-trials`, `return-path`, `skill-guide` and `home-coach` also passed against the public site. `redesign-access` failed one of four live runs, reporting the Home "Prompt alone" button out of view on focus at 390px, then passed three in a row. The cause is unconfirmed. Physical phones and remote CI on this commit remain unconfirmed.
 
@@ -52,7 +52,7 @@ To release, push the branch and wait for its preview. Then create a Vercel deplo
 - **Home and navigation.** Browser-native touch and wheel scrolling across edges, header, cards and nested controls. Preserve explicit navigation, focus, reduced motion and loader Skip.
 - **Mascot and scenery.** Original layered SVG terrain, five reactive platforms and grounded jumps in `src/arrival`. Aligned header and visible mascot beside the wordmark across routes. Compact phone layout, green open and held hands, constrained drag and resize fixes in `src/mascot`, `src/shell` and `public/hand-*.svg`. Higgsfield rejected free generations from the workspace with zero credits. No provider asset was generated. Revisit only if access changes.
 - **[Coach](https://level-up-lab-red.vercel.app/?lab=coach#research).** The planner and typo form were removed. Nine task disclosures show relevant skills, MCP options and rules. The Task guide table in [current Coach](public/downloads/level-up-coach-current/SKILL.md) drives the page via `build.py`. Suggestions do not imply a connected tool or automatic skill activation.
-- **Downloads.** Current SHA-256 `c31123097b18a0aeced4fd7a647c7a173c8079b36be3eb585d44511bde89f56d`. If changed, update `src/home/page.html` and `tests/coach-installer.ps1` together. Preserve [archived v3](public/downloads/level-up-coach/SKILL.md) at `7da3bbf2bb9e45cf97108ca656b0977b79fe7e40d6355d10695a191fd62a73e2` and its frozen evidence.
+- **Downloads.** Current SHA-256 `74eaa437852fb1dc24b6168a5fb913c57066f0f1d7286b098b5d66847f163c4b`. If changed, update `src/home/page.html` and `tests/coach-installer.ps1` together. Preserve [archived v3](public/downloads/level-up-coach/SKILL.md) at `7da3bbf2bb9e45cf97108ca656b0977b79fe7e40d6355d10695a191fd62a73e2` and its frozen evidence.
 
 ## Evidence and limits
 

@@ -829,6 +829,72 @@
      }
     ]
    }
-  ]
+  ],
+  "token_saving": {
+   "date": "2027-01-01",
+   "frozen": "2027-01-01T05:05Z",
+   "tasks": "Low, mid and high bug fixes in Python projects with long test output and logs.",
+   "note": "One plain run per tier is the control for all three techniques. One run per side, in parallel within a tier.",
+   "limits": [
+    "The folder map also told agents to filter output and to leave legacy files alone, so it overlaps the filter technique.",
+    "One high run with the folder map was slow because a command hung.",
+    "No repeat runs, so gaps of 5 to 9% may be noise."
+   ],
+   "not_tested": "rtk-ai ICM and RTK were not installed.",
+   "arms": [
+    {
+     "name": "Just prompt",
+     "score": 15,
+     "maximum": 15,
+     "tokens": {
+      "low": 131541,
+      "mid": 134839,
+      "high": 139706
+     },
+     "total_tokens": 406086,
+     "seconds": 118.9,
+     "tool_calls": 23
+    },
+    {
+     "name": "Folder map (ICM style)",
+     "score": 15,
+     "maximum": 15,
+     "tokens": {
+      "low": 120802,
+      "mid": 122249,
+      "high": 127979
+     },
+     "total_tokens": 371030,
+     "seconds": 251.3,
+     "tool_calls": 28
+    },
+    {
+     "name": "Filter long output",
+     "score": 15,
+     "maximum": 15,
+     "tokens": {
+      "low": 123483,
+      "mid": 125686,
+      "high": 124894
+     },
+     "total_tokens": 374063,
+     "seconds": 154.4,
+     "tool_calls": 28
+    },
+    {
+     "name": "Short replies",
+     "score": 15,
+     "maximum": 15,
+     "tokens": {
+      "low": 130191,
+      "mid": 121435,
+      "high": 134742
+     },
+     "total_tokens": 386368,
+     "seconds": 72.6,
+     "tool_calls": 17
+    }
+   ]
+  }
  }
 }

@@ -44,8 +44,9 @@ Update "In progress": move finished steps to **Done** with the numbers and file 
 - Root-causes High scored 6/10 in both arms. Draft 1 told the agent to report a related fault instead of fixing it.
 - The person's own Claude Code setup gained a short user-level `CLAUDE.md` with five rules: plain first, run a real check, type habit, subagent limits and a handoff. There was no such file before, so deleting it undoes the change. Settings, skills and the gateway were left alone. Its effect is not benchmarked.
 
+- The host selector and advice update passed build preflight, release, archived Coach contract, 14 PowerShell 5.1 mock cases and Chrome checks (`home-coach`, `coach-transition`, `claude-trials`, `coach-v3-download`, `home-edges`, `redesign-access`, `skill-guide`). Preview files matched the build apart from Vercel’s injected feedback script. Production matched all five files byte for byte and passed home-coach at 320, 390, 844 and 1366 CSS pixels. No live Claude invocation was tested.
+
 **Half done**
-- The host selector and advice update passed build preflight, release, archived Coach contract, 14 PowerShell 5.1 mock cases and Chrome checks (`home-coach`, `coach-transition`, `claude-trials`, `coach-v3-download`, `home-edges`, `redesign-access`, `skill-guide`). Verify the preview before releasing. No live Claude invocation was tested.
 - Draft 2 and its pointer line (`draft-2.md`, `pointer-2.md`) are written but untested. The line keeps easy tasks plain and loads Coach only for hard ones. The installer would need to add the line to CLAUDE.md or AGENTS.md, with the change shown to the user first.
 
 **Next**
@@ -102,9 +103,9 @@ Resume unchecked native benchmarks in small batches on the existing subscription
 
 | Surface | Last verified state |
 | --- | --- |
-| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `7a52d23d708cb3f9ca31325e0755b7c321fd6f95`, deployment `dpl_G59P8APY7atVn7GznPvYoEYucM4G`, project `level-up-lab` under the `adhyan-25` Vercel account |
+| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `5dbace8f76d50476e686bbd0d9e592e001b93f8c`, deployment `dpl_JCtC9Zj2RCXXprFGzc8ijuHQ8KMN`, project `level-up-lab` under the `adhyan-25` Vercel account |
 | [Integration branch](https://github.com/Adhyan-25/Level-Up/tree/review/level-up-integration) | `review/level-up-integration` is the working branch. Later commits may hold documentation or trials that are not in production. |
-| This checkpoint | Released the published findings. Continue from "In progress". |
+| This checkpoint | Released the host selector, explicit installation guide and engineering advice. Current SKILL.md SHA-256 is `25e185f188f9fcfa5582f9dc287bd23833996326bf951dee5eb88b95380afed0`. Draft 2 remains unpublished. |
 
 Eight live files matched the build byte for byte, including the page, trials, guide and both Coach files. Preflight, the archived contract, the installer mocks and all 33 browser checks passed locally. In an earlier parallel batch `home-mascot` failed once, reading a size of 31.36 against 32, then passed three times alone. `claude-trials`, `return-path`, `skill-guide`, `home-coach` and `redesign-access` passed against the public site. An earlier release saw one unexplained `redesign-access` failure in four live runs, for focus on the Home "Prompt alone" button at 390px. Physical phones and remote CI on this commit remain unconfirmed.
 

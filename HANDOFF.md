@@ -50,7 +50,7 @@ Frozen inputs SHA-256 `31fbe434b240c0e524ecece701a326c049276f130468142fe7e4a9f23
 - Root-causes High scored 6/10 in both arms. Draft 1 told the agent to report a related fault instead of fixing it.
 - The person's own Claude Code setup gained a short user-level `CLAUDE.md` with five rules: plain first, run a real check, type habit, subagent limits and a handoff. There was no such file before, so deleting it undoes the change. Settings, skills and the gateway were left alone. Its effect is not benchmarked.
 
-- The host selector and advice update passed build preflight, release, archived Coach contract, 14 PowerShell 5.1 mock cases and Chrome checks (`home-coach`, `coach-transition`, `claude-trials`, `coach-v3-download`, `home-edges`, `redesign-access`, `skill-guide`). Preview files matched the build apart from Vercel’s injected feedback script. Production matched all five files byte for byte and passed home-coach at 320, 390, 844 and 1366 CSS pixels. No live Claude invocation was tested.
+- Earlier host selector release `5dbace8` verified both installer paths and the guide. No live Claude invocation was tested.
 
 - Codex added [draft 2 preparation](tools/coach-next/draft2.py). Four offline tests passed with disposable synthetic controls (`python -B tests/coach-draft2.py -v`). They cover isolated folders, pilot selection and reversed order, frozen inputs and rejecting a symptom-only pass. These are infrastructure checks only.
 
@@ -111,11 +111,11 @@ Resume unchecked native benchmarks in small batches on the existing subscription
 
 | Surface | Last verified state |
 | --- | --- |
-| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `5dbace8f76d50476e686bbd0d9e592e001b93f8c`, deployment `dpl_JCtC9Zj2RCXXprFGzc8ijuHQ8KMN`, project `level-up-lab` under the `adhyan-25` Vercel account |
+| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `256c3d165c82d27f26817ea1fd2bc6014454f75c`, deployment `dpl_sZtyfgdVXAL98dVx1QJoJP3R1uBk`, project `level-up-lab` under the `adhyan-25` Vercel account |
 | [Integration branch](https://github.com/Adhyan-25/Level-Up/tree/review/level-up-integration) | `review/level-up-integration` is the working branch. Later commits may hold documentation or trials that are not in production. |
-| This checkpoint | Released the host selector, explicit installation guide and engineering advice. Current SKILL.md SHA-256 is `25e185f188f9fcfa5582f9dc287bd23833996326bf951dee5eb88b95380afed0`. Draft 2 remains unpublished. |
+| This checkpoint | Released the [Codex Coach report and team studies](https://level-up-lab-red.vercel.app/research/coach-codex.html) and evidence edition guidance. Draft 2 remains experimental. |
 
-Local release candidate for Codex Coach passed preflight, release, archived contract, both Windows PowerShell 5.1 installer mocks (14 cases), and Chrome tests for Coach setup, guide, download and the new report. The HTTP report check restored the opener and focus at 320, 390 and 1366 pixels. Verify preview, release and compare production bytes before updating the release row. Physical phones and remote CI are unconfirmed.
+Passed preflight, release, archived contract, 14 Windows PowerShell 5.1 installer mock cases and Chrome checks for setup, guide, download and report. Preview `dpl_7o3Qx5BAvMem2Anny3tUFedNan4w` matched the four changed files apart from the Vercel feedback script. Six production files matched local bytes, including index, report HTML and JSON, both Coach downloads and the separate Claude records. Live `coach-codex.cjs` passed at 320, 390 and 1366 pixels including Back and focus. Live `home-coach.cjs` also passed at those sizes and 844. Physical phones and remote CI are unconfirmed.
 
 To release, push the branch and wait for its preview. Then create a Vercel deployment from that preview's ID with target `production`. The promote endpoint rejects preview builds. Do not release stale main, old PRs, recovery bundle `726ccc2` or earlier ZIPs over this tree.
 
@@ -124,7 +124,7 @@ To release, push the branch and wait for its preview. Then create a Vercel deplo
 - **Home and navigation.** Browser-native touch and wheel scrolling across edges, header, cards and nested controls. Preserve explicit navigation, focus, reduced motion and loader Skip.
 - **Mascot and scenery.** Original layered SVG terrain, five reactive platforms and grounded jumps in `src/arrival`. Aligned header and visible mascot beside the wordmark across routes. Compact phone layout, green open and held hands, constrained drag and resize fixes in `src/mascot`, `src/shell` and `public/hand-*.svg`. Higgsfield rejected free generations from the workspace with zero credits. No provider asset was generated. Revisit only if access changes.
 - **[Coach](https://level-up-lab-red.vercel.app/?lab=coach#research).** The planner and typo form were removed. Nine task disclosures show relevant skills, MCP options and rules. The [task table](src/coach/task-guide.md) drives the page via `build.py`. The current download also contains a copy. Suggestions do not imply a connected tool or automatic skill activation.
-- **Downloads.** Current SHA-256 `25e185f188f9fcfa5582f9dc287bd23833996326bf951dee5eb88b95380afed0`. If changed, update `src/home/page.html` and `tests/coach-installer.ps1` together. Preserve [archived v3](public/downloads/level-up-coach/SKILL.md) at `7da3bbf2bb9e45cf97108ca656b0977b79fe7e40d6355d10695a191fd62a73e2` and its frozen evidence.
+- **Downloads.** Current SHA-256 `e5960eb2cb0e9b4f3da87c0e7ed711bc448da4f4200d312f3a0977f7497bffd2`. If changed, update `src/home/page.html` and `tests/coach-installer.ps1` together. Preserve [archived v3](public/downloads/level-up-coach/SKILL.md) at `7da3bbf2bb9e45cf97108ca656b0977b79fe7e40d6355d10695a191fd62a73e2` and its frozen evidence.
 
 ## Evidence and limits
 

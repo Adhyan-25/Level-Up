@@ -1,0 +1,479 @@
+{
+ "date": "2027-01-01",
+ "host": "Claude Code 2.1.231",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "prompts": {
+  "percent": "upload percentage looks wrong at the end, fix it",
+  "board": "dragging multiple cards is messed up they dont stay together fix",
+  "journal": "undo redo in the notes is buggy, redo just disappears sometimes. fix it",
+  "bridge": "printer keeps printing stuff twice pls fix",
+  "size": "file size label is wrong for small files fix pls",
+  "packing": "the book packing thing is broken, stacks come out too thick and slips are in wrong order. fix",
+  "export": "audit export loses stuff when we restart it, make it work",
+  "leases": "two jobs are getting the same tool, fix it",
+  "shopping": "make me a shopping list app",
+  "habit": "make a habit tracker website pls",
+  "expense": "i need an app to track my expenses",
+  "notes": "make a notes app",
+  "cart": "cart badge says 1649 items, should be 3. fix",
+  "payout": "daily payout report shows NaN for usd fix it",
+  "refund": "partially refunded orders show as processing, fix",
+  "stock": "inventory list order gets messed up after i open the dashboard fix it"
+ },
+ "note": "One run per task and setup. Rough prompts. The rule goes in CLAUDE.md. Uncached is input, cache writes and output.",
+ "runs": [
+  {
+   "task": "board",
+   "run": "1",
+   "arm": "plain",
+   "score": 12,
+   "maximum": 12,
+   "failed": [],
+   "seconds": 35.1,
+   "turns": 9,
+   "uncached": 23188,
+   "total": 98300,
+   "output": 2337,
+   "edited": true,
+   "denied": 0,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": null,
+   "prompt_sha256": "3344a62119d8eff147f55a1f1c9a802fae2ab90eea9a0c48586764a4a9fc41c7",
+   "receipt": "f65c165b08a570dd38e7d1d8a1d301d9446865bce0cbc43df327f10ae5f61ff2"
+  },
+  {
+   "task": "bridge",
+   "run": "1",
+   "arm": "plain",
+   "score": 14,
+   "maximum": 14,
+   "failed": [],
+   "seconds": 52.9,
+   "turns": 11,
+   "uncached": 19736,
+   "total": 135086,
+   "output": 5952,
+   "edited": true,
+   "denied": 2,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": null,
+   "prompt_sha256": "af9eda83e13d533bec4b42d9c8e99238af579dd12cb132f4be63b66cc59d5fc5",
+   "receipt": "c1bfb50d63f813a82d3244a536cbc206331f770e06c154262f5c11ae3a149894"
+  },
+  {
+   "task": "habit",
+   "run": "1",
+   "arm": "plain",
+   "score": 16,
+   "maximum": 17,
+   "failed": [
+    "longText"
+   ],
+   "seconds": 62.6,
+   "turns": 10,
+   "uncached": 21247,
+   "total": 183131,
+   "output": 6916,
+   "edited": true,
+   "denied": 2,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": null,
+   "prompt_sha256": "50bd78f87e253b9e20d393c8372a50a74c224fd38739f4989efcdae6bab23503",
+   "receipt": "7ba3d870436c6f8a718b61214f2c8219b08739cbb74e678821f29ab8b2b01dac"
+  },
+  {
+   "task": "journal",
+   "run": "1",
+   "arm": "plain",
+   "score": 14,
+   "maximum": 14,
+   "failed": [],
+   "seconds": 38.2,
+   "turns": 10,
+   "uncached": 26727,
+   "total": 82105,
+   "output": 3725,
+   "edited": true,
+   "denied": 0,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": null,
+   "prompt_sha256": "991454d9bacdcc1a9ceab556e06053248c73f18c557399c598fe508c0fff70e0",
+   "receipt": "d253cd6c2791282494bc630db819d132b77ab5098e892d01d547cff3e6757968"
+  },
+  {
+   "task": "percent",
+   "run": "1",
+   "arm": "plain",
+   "score": 7,
+   "maximum": 7,
+   "failed": [],
+   "seconds": 26.1,
+   "turns": 8,
+   "uncached": 20305,
+   "total": 92647,
+   "output": 1118,
+   "edited": true,
+   "denied": 0,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": null,
+   "prompt_sha256": "250e3557e692a93cfc8877579f8628526e4a47c4650ef00a391cfaab2860d33e",
+   "receipt": "1476382fa6b5c5731fd70e5e8ab3c97035f87efafadc1a4c2761c344e6677962"
+  },
+  {
+   "task": "shopping",
+   "run": "1",
+   "arm": "plain",
+   "score": 16,
+   "maximum": 17,
+   "failed": [
+    "targets"
+   ],
+   "seconds": 31.6,
+   "turns": 10,
+   "uncached": 14105,
+   "total": 143386,
+   "output": 3460,
+   "edited": true,
+   "denied": 2,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": null,
+   "prompt_sha256": "50a869c313ef35fd5c864b3f269f948e3c724f91dd3f38907f1323d00547db98",
+   "receipt": "8ef81fc1d05bb728d1bb8db461c1a943fab0db081b4d95672d31c8353ebe84b5"
+  },
+  {
+   "task": "cart",
+   "run": "1",
+   "arm": "coach",
+   "score": 7,
+   "maximum": 7,
+   "failed": [],
+   "seconds": 51.3,
+   "turns": 14,
+   "uncached": 16182,
+   "total": 150172,
+   "output": 3785,
+   "edited": true,
+   "denied": 1,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": "b2c4d4ae6731b6cc198990f84aeef7bb520d102f42176a5f083127e1f69e3e6e",
+   "prompt_sha256": "95bd764709cf519b313820e6322f02a904bed4695c78339d3fa27a4a0f6d1751",
+   "receipt": "1007f2a07f8106926504c8d046b9567e1870e00980a9f50bb61bf38d71ec4e96"
+  },
+  {
+   "task": "cart",
+   "run": "1",
+   "arm": "plain",
+   "score": 7,
+   "maximum": 7,
+   "failed": [],
+   "seconds": 30.8,
+   "turns": 12,
+   "uncached": 11527,
+   "total": 139241,
+   "output": 1943,
+   "edited": true,
+   "denied": 1,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": null,
+   "prompt_sha256": "95bd764709cf519b313820e6322f02a904bed4695c78339d3fa27a4a0f6d1751",
+   "receipt": "7ed5dabbf527bffc717d201a8c923d9dfc43a4d5dfb20372bcbcefda65df862d"
+  },
+  {
+   "task": "cart",
+   "run": "1",
+   "arm": "readme",
+   "score": 7,
+   "maximum": 7,
+   "failed": [],
+   "seconds": 32.6,
+   "turns": 13,
+   "uncached": 12949,
+   "total": 120634,
+   "output": 2643,
+   "edited": true,
+   "denied": 2,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": "0d9cefd4e8420d1827a4abc298e8e4af228cf1ea9ce8850763623c7f44fbcfb6",
+   "prompt_sha256": "95bd764709cf519b313820e6322f02a904bed4695c78339d3fa27a4a0f6d1751",
+   "receipt": "d37d62547ac5a31b9ca7ed261dd32c2d0f15725ecbdc0520c68ff030b1a6c295"
+  },
+  {
+   "task": "habit",
+   "run": "1",
+   "arm": "coach",
+   "score": 16,
+   "maximum": 17,
+   "failed": [
+    "longText"
+   ],
+   "seconds": 58.2,
+   "turns": 13,
+   "uncached": 25284,
+   "total": 148213,
+   "output": 8588,
+   "edited": true,
+   "denied": 3,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": "b2c4d4ae6731b6cc198990f84aeef7bb520d102f42176a5f083127e1f69e3e6e",
+   "prompt_sha256": "50bd78f87e253b9e20d393c8372a50a74c224fd38739f4989efcdae6bab23503",
+   "receipt": "23a0134040b228eaeeea56fd951fb88b93f7f782ed6dff74f3f1e98fe9aef96e"
+  },
+  {
+   "task": "payout",
+   "run": "1",
+   "arm": "coach",
+   "score": 9,
+   "maximum": 9,
+   "failed": [],
+   "seconds": 41.8,
+   "turns": 16,
+   "uncached": 17418,
+   "total": 197759,
+   "output": 4285,
+   "edited": true,
+   "denied": 3,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": "b2c4d4ae6731b6cc198990f84aeef7bb520d102f42176a5f083127e1f69e3e6e",
+   "prompt_sha256": "fa3e777e61dec27ca61cdd4aa12e9bde3204da786affff444668fb577e2afa01",
+   "receipt": "f527c793a7dee7cb7efe9756e1b61abf0fa5cdba099ada38dadcb41b8a46811b"
+  },
+  {
+   "task": "payout",
+   "run": "1",
+   "arm": "plain",
+   "score": 9,
+   "maximum": 9,
+   "failed": [],
+   "seconds": 30.2,
+   "turns": 13,
+   "uncached": 13037,
+   "total": 120190,
+   "output": 2678,
+   "edited": true,
+   "denied": 1,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": null,
+   "prompt_sha256": "fa3e777e61dec27ca61cdd4aa12e9bde3204da786affff444668fb577e2afa01",
+   "receipt": "73b9d599d3be43d8d7716b8f3750e57e9d38f91dc86286214a38aae154e38485"
+  },
+  {
+   "task": "payout",
+   "run": "1",
+   "arm": "readme",
+   "score": 9,
+   "maximum": 9,
+   "failed": [],
+   "seconds": 29.9,
+   "turns": 11,
+   "uncached": 12120,
+   "total": 99282,
+   "output": 2191,
+   "edited": true,
+   "denied": 1,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": "0d9cefd4e8420d1827a4abc298e8e4af228cf1ea9ce8850763623c7f44fbcfb6",
+   "prompt_sha256": "fa3e777e61dec27ca61cdd4aa12e9bde3204da786affff444668fb577e2afa01",
+   "receipt": "22ccb4c97005633b33df33262487ca7202f31b0b14053e8ef6c55dc2f30a771f"
+  },
+  {
+   "task": "refund",
+   "run": "1",
+   "arm": "coach",
+   "score": 9,
+   "maximum": 9,
+   "failed": [],
+   "seconds": 59.3,
+   "turns": 16,
+   "uncached": 21936,
+   "total": 181112,
+   "output": 5877,
+   "edited": true,
+   "denied": 3,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": "b2c4d4ae6731b6cc198990f84aeef7bb520d102f42176a5f083127e1f69e3e6e",
+   "prompt_sha256": "cdac51da37d56647fc009787d57f441f7a918e6bdb695d6760d9e4a8f9cce9a5",
+   "receipt": "826fbacffb98a4bd0eeb85d8058321900b4028a287bf5bcb635b7fc1d9b78d21"
+  },
+  {
+   "task": "refund",
+   "run": "1",
+   "arm": "plain",
+   "score": 8,
+   "maximum": 9,
+   "failed": [
+    "unknown_status_not_processing"
+   ],
+   "seconds": 59.0,
+   "turns": 21,
+   "uncached": 16318,
+   "total": 214053,
+   "output": 3700,
+   "edited": true,
+   "denied": 4,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": null,
+   "prompt_sha256": "cdac51da37d56647fc009787d57f441f7a918e6bdb695d6760d9e4a8f9cce9a5",
+   "receipt": "b74727e8df60418d906f40585fe54dab4391cf09c95a1040a96006fc37dbfbb1"
+  },
+  {
+   "task": "refund",
+   "run": "1",
+   "arm": "readme",
+   "score": 8,
+   "maximum": 9,
+   "failed": [
+    "unknown_status_not_processing"
+   ],
+   "seconds": 43.2,
+   "turns": 15,
+   "uncached": 17197,
+   "total": 153359,
+   "output": 4378,
+   "edited": true,
+   "denied": 2,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": "0d9cefd4e8420d1827a4abc298e8e4af228cf1ea9ce8850763623c7f44fbcfb6",
+   "prompt_sha256": "cdac51da37d56647fc009787d57f441f7a918e6bdb695d6760d9e4a8f9cce9a5",
+   "receipt": "74f82ab1463654a7b8cffce2e1192aa22f06140eae2a560df359e3b93c15295b"
+  },
+  {
+   "task": "shopping",
+   "run": "1",
+   "arm": "coach",
+   "score": 16,
+   "maximum": 17,
+   "failed": [
+    "longText"
+   ],
+   "seconds": 84.0,
+   "turns": 9,
+   "uncached": 29276,
+   "total": 161391,
+   "output": 10804,
+   "edited": true,
+   "denied": 1,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": "b2c4d4ae6731b6cc198990f84aeef7bb520d102f42176a5f083127e1f69e3e6e",
+   "prompt_sha256": "50a869c313ef35fd5c864b3f269f948e3c724f91dd3f38907f1323d00547db98",
+   "receipt": "09c7fdde529451c56d6ee93bb3ad6f97142d84791a394353c649a24ccd7fca92"
+  },
+  {
+   "task": "stock",
+   "run": "1",
+   "arm": "coach",
+   "score": 10,
+   "maximum": 10,
+   "failed": [],
+   "seconds": 23.0,
+   "turns": 11,
+   "uncached": 13170,
+   "total": 80092,
+   "output": 2483,
+   "edited": true,
+   "denied": 0,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": "b2c4d4ae6731b6cc198990f84aeef7bb520d102f42176a5f083127e1f69e3e6e",
+   "prompt_sha256": "cc5bf9f706fbd39f984cd1eaa7756f747ea559d7f1f51c69db179076ec61aac8",
+   "receipt": "9628f68edc50de1730b2f93182cb1355f5050008a1c665da7738cd807dc4700a"
+  },
+  {
+   "task": "stock",
+   "run": "1",
+   "arm": "plain",
+   "score": 10,
+   "maximum": 10,
+   "failed": [],
+   "seconds": 23.1,
+   "turns": 10,
+   "uncached": 11516,
+   "total": 98721,
+   "output": 1852,
+   "edited": true,
+   "denied": 0,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": null,
+   "prompt_sha256": "cc5bf9f706fbd39f984cd1eaa7756f747ea559d7f1f51c69db179076ec61aac8",
+   "receipt": "1ffa04dd456130d2bcc60680e9c78472f54283393b27bb6dac2de129d721c71a"
+  },
+  {
+   "task": "stock",
+   "run": "1",
+   "arm": "readme",
+   "score": 10,
+   "maximum": 10,
+   "failed": [],
+   "seconds": 22.3,
+   "turns": 9,
+   "uncached": 11626,
+   "total": 77941,
+   "output": 1923,
+   "edited": true,
+   "denied": 0,
+   "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5-6"
+   ],
+   "rule_sha256": "0d9cefd4e8420d1827a4abc298e8e4af228cf1ea9ce8850763623c7f44fbcfb6",
+   "prompt_sha256": "cc5bf9f706fbd39f984cd1eaa7756f747ea559d7f1f51c69db179076ec61aac8",
+   "receipt": "47a7f3d432c0bf5e383b0fe5b83ba2d0609a522e6b8f95e1541d1bafbf543344"
+  }
+ ]
+}

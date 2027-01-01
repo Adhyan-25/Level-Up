@@ -94,14 +94,14 @@ Frozen inputs SHA-256 `31fbe434b240c0e524ecece701a326c049276f130468142fe7e4a9f23
 
 **Next**
 - When capacity is available, only consider a trial for the project edition if comparable evidence is still missing. Check actual pre-edit reads, simple skips, authorization, saved outcomes, time and uncached input plus output against the README baseline. For a future authorized continuity check distinguish hook firing, note updates, verified recovery and correct next action. Keep all assigned runs and distinguish a host block from a failed task.
-0. Check Claude Duet for “Level Up / Duet benchmarks / Rough prompts” and the completed hard-task write-up before any new runs. Verify the model, project instructions, independent saved outputs, paired checks and token definitions. Keep `expense`, `notes`, `packing`, `export` and `leases` unused for confirmation. Check very long entries and small tap targets. Keep the shorter rule unless gains repeat. The proposed longer multi-session test is separate and has not been approved.
+0. Duet's "Rough prompts" and "laziness-protocol repeat" results were reviewed on 1 January and published ([Coach](public/research/coach-trials.html#duet-rough), [records](public/research/duet-rough.json)). No new default rule. Smaller models are still untested, because Duet offered only Opus and Fable for helpers. Keep `expense`, `notes`, `packing`, `export` and `leases` unused for confirmation. The proposed longer multi-session test is separate and has not been approved.
 1. Check what the existing reports and published comparisons already resolve. Only if a material gap remains for an authorized Coach comparison, keep the exact README rule as baseline. Reentrant callbacks and retry ordering are possible cases. Require evidence of a saved change and a passing test before a success claim. Distinguish a read without an edit from a late read. Keep all 32 existing rows frozen.
 2. In future graders, check exact public queue records after a failed send and repeated nested flushes. For saved projects, check empty edits and unrelated state. Treat these as new controls. Do not change frozen scores. Keep the experimental draft unpublished until gains repeat.
 3. Review any new Duet records when available. For Claude Code only, the offline `tools/coach-next/draft2.py` helper uses CLAUDE.md and .claude/skills. Keep each runtime’s preparations and counts separate.
 
 ### Requests waiting with Duet
 
-**First: "Level Up / Duet benchmarks / Rough prompts"**, requested 1 January, 09:24 UTC. It covers step 0 above: plain against the README rule on the smallest model Duet can select, with one-line prompts, one easy fix, two hard changes across files and one new app, at least two runs each. It absorbs item 1 below. Items 3 to 5 can wait. Item 2 is done.
+**"Rough prompts" is finished** and recorded above. Do not request it again. Items 2 and 4 below are also done.
 
 Duet is a separate Claude agent. Its 1 January handoff lists the tasks below as pending. Claude Code reported 100% of the five-hour limit and Duet also showed a usage pause. No model calls were made for this checkpoint. Check current status before running anything. Leave existing account settings alone.
 

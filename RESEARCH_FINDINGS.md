@@ -331,3 +331,10 @@ Read on 1 January 2027 and not retested here. Models and tasks differ from ours.
 Duet’s 38-item market map supplied leads. The [advice section](public/research/claude-trials.html#advice) draws on three original sources. Lauren Tan’s [Pstack introduction](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/README.md) favors understanding the problem before adding code. Andrej Karpathy’s [MenuGen account](https://karpathy.bearblog.dev/vibe-coding-menugen/) illustrates why version-sensitive API calls need checking. Simon Willison’s [red/green workflow](https://simonwillison.net/guides/agentic-engineering-patterns/red-green-tdd/) checks that a test exposes the original failure. These are practitioner perspectives. No score or default follows from them.
 
 On 1 January Codex reviewed three private Duet documents, “Superpowers plan-and-execute”, “Spec Kit” and “Stakes or tip prompt”. The [transcribed tables](public/research/duet-planning.json) share the same plain controls. All four approaches passed 7/7, 17/17 and 21/21 on three Python billing tasks. Superpowers planning instructions added 12–23% to helper totals, Spec Kit templates 29–33% and a combined career-stakes and tip prompt 1–11%. Totals include roughly 125,000 starting tokens per agent. The last plain figure averages two runs. The reports describe the same model at default effort and Claude’s handoff identifies Opus 5.5. No separate cache split or independent replay. These supplied instructions do not establish installed-stack performance. A lightweight BMAD result remains unverified.
+
+## Duet rough prompts and laziness repeat
+
+Reviewed on 1 January from two Duet documents. Opus 5.5, default effort, two runs per side, graded by Duet and not regraded here. [Totals](public/research/duet-rough.json).
+
+- Rough one-line requests: plain 76/86, README rule 78/86, Duet's own rule 82/86. The own-rule gain came from a miss already known when it was written. App checks read files only. No new default.
+- Laziness repeat on new tasks: plain 28/30, supplied skill 30/30. The gain was on the high task only. Low and mid hit the ceiling.

@@ -175,6 +175,20 @@ li+li{margin-top:8px}ul{padding-left:20px}
 <p>Some test commands were denied. We checked the saved files independently. The runner changed after the initial manifest. A grader crashed when an unknown status omitted a field. We corrected it, checked it against 15 controls and used it on the saved answers for all three refund setups. The original sessions were kept. <a href="claude-rough.json" download>Download the Claude Code records (JSON)</a>.</p>
 </details>
 </section>
+<section id="duet-rough">
+<h2>Claude Duet · One-line requests</h2>
+<p class="lead">Neither rule <mark>earned a place as a default</mark>. The README rule passed two more checks than plain. Duet’s own rule passed six more, on a miss it already knew about.</p>
+<p>Duet ran one easy fix, two changes across several files and one new app, twice per setup, on Opus 5.5 at default effort. The rule was placed before the request. Duet graded its own runs with checks frozen beforehand. We did not regrade them.</p>
+<table><caption>Eight runs per setup</caption>
+<thead><tr><th scope="col">Setup</th><th scope="col">Checks</th><th scope="col">Tokens</th><th scope="col">Time</th></tr></thead>
+<tbody>
+<tr><th scope="row">Plain</th><td>76/86</td><td>1,001,783</td><td>416 s</td></tr>
+<tr><th scope="row">README</th><td>78/86</td><td>988,625</td><td>316 s</td></tr>
+<tr><th scope="row">Duet rule</th><td>82/86</td><td>1,048,606</td><td>839 s</td></tr>
+</tbody></table>
+<p>This was not a blind test of Duet’s rule. No browser was available, so the app checks only read the files. Token totals include each helper’s starting context.</p>
+<p><a href="duet-rough.json" download>Download the prompts, rules and totals (JSON)</a>.</p>
+</section>
 <section id="duet-planning">
 <h2>Claude Duet · Planning and prompt wording</h2>
 <p>Plain requests, supplied Superpowers planning steps, supplied GitHub Spec Kit templates and a prompt combining high stakes and a promised tip all passed <strong>7/7, 17/17 and 21/21</strong> on the same three billing tasks. These covered money formatting and two vague plan changes, one with extra edge cases.</p>

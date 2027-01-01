@@ -1,0 +1,54 @@
+{
+ "date": "2027-01-01",
+ "host": "Claude Duet",
+ "model": "claude-opus-5-5",
+ "effort": "default",
+ "runs_per_task": 2,
+ "graded_by": "Claude Duet. Not regraded here.",
+ "note": "Totals transcribed from two Duet documents. Tokens are helper run totals and include about 120,000 starting tokens per run.",
+ "rough_prompts": {
+  "maximum": 86,
+  "rules": {
+   "readme": "For code changes, read the relevant README, implementation and test together in your first inspection. When practical, make the edit and verify it in one tool turn. Check the saved result before reporting briefly.",
+   "duet_own": "Before editing, find who calls the code you change and what data it touches: other modules, jobs, old versions still running, saved files. Keep those working. Fix every place the same cause shows up, not just the one named. Then run the tests, check the saved result, and report briefly what you changed and anything left unsafe."
+  },
+  "prompts": [
+   "cant login after signing up with capital letters in my email?? fix",
+   "someone who turned off marketing emails still got one this week. fix pls",
+   "ppl can see private docs in search that arent shared with them?? fix",
+   "build a simple expense tracker app i can use on my phone"
+  ],
+  "totals": {
+   "plain": {
+    "score": 76,
+    "tokens": 1001783,
+    "seconds": 416
+   },
+   "readme": {
+    "score": 78,
+    "tokens": 988625,
+    "seconds": 316
+   },
+   "duet_own": {
+    "score": 82,
+    "tokens": 1048606,
+    "seconds": 839
+   }
+  }
+ },
+ "laziness_repeat": {
+  "maximum": 30,
+  "plain": {
+   "score": 28,
+   "tokens": 756799,
+   "seconds": 255,
+   "changed_lines": 168
+  },
+  "guided": {
+   "score": 30,
+   "tokens": 746692,
+   "seconds": 284,
+   "changed_lines": 145
+  }
+ }
+}

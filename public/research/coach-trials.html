@@ -21,7 +21,8 @@ li+li{margin-top:8px}ul{padding-left:20px}
 <nav><a href="../index.html#home">← Level Up</a><span>1 Jan 2027</span></nav>
 <main>
 <h1>Coach trials</h1>
-<p class="lead">In Codex, <mark>Coach Auto used 25% fewer tokens</mark> than plain prompts and passed 38/45 checks against 32/45. A simple README rule passed 43/45. Naming the full Coach passed 44/45.</p>
+<p class="lead">In Codex, <mark>Coach Auto passed 38/45 checks</mark> against 32/45 for plain prompts. A simple README rule passed 43/45. Naming the full Coach passed 44/45.</p>
+<p>Auto used 25% fewer total tokens than plain prompts. The entire reduction came from cached input. Counting only uncached input and output, Auto used 31,136 tokens against 30,564 for plain prompts, about 1.9% more. We cannot infer a price or quota saving.</p>
 <p>These are five matched runs per setup. The tasks were small, and one failed edit affected several scores. <a href="#earlier">See the earlier Codex and Claude trials</a>.</p>
 <h2>When did Coach Auto load?</h2>
 <p>We gave Codex a short project rule and a 940-byte coding guide. The prompt never named Coach. We counted a load only when the full guide reached the model before the first edit.</p>
@@ -71,7 +72,7 @@ li+li{margin-top:8px}ul{padding-left:20px}
 <tr><th>Total</th><td>44/45</td><td>433,801</td><td>227.2 s</td></tr>
 </tbody></table>
 </div>
-<p><strong>The README rule was the best balance here.</strong> It came within one check of the full Coach while using 40% fewer tokens. Auto used the fewest tokens, but lost five label checks against the README rule. A failed PowerShell command left both the plain and Auto label files unchanged in round two.</p>
+<p><strong>The README rule was the best balance here.</strong> It came within one check of the full Coach while using 40% fewer total tokens. Uncached input plus output was 30,320 for the README rule and 55,723 for the full Coach. Auto used the fewest total tokens, but lost five label checks against the README rule. A failed PowerShell command left both the plain and Auto label files unchanged in round two.</p>
 <p>Auto and the README rule each missed a zero-length mute and a retry that reused a booking key with different seats. Neither method consistently fixed those problems. Auto remains optional.</p>
 <details><summary>How we counted runs and tokens</summary>
 <p>Codex CLI 0.180.0 reported GPT-6 Luna at low effort. Three subagents designed fresh tasks. We froze the prompts, checks and controls, then ran six plain pilots. Reservations scored 6, 12 and 10 out of 13. Event delivery scored 13, 11 and 13. Only reservations met the rule of missing checks in at least two pilots.</p>

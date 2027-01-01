@@ -11,13 +11,17 @@ assert.equal(data.skillSha256,previous.skillSha256);
 assert.equal(pilots.length, 6);
 assert.equal(runs.length,23);
 assert.deepEqual(data.unscored.map(r=>[r.task,r.block,r.arm,r.activation]),[['desk',2,'auto','read']]);
-assert(!('score' in data.unscored[0]));
+for (const field of ['score','usage','tokens']) assert(!(field in data.unscored[0]));
+assert.match(data.unscored[0].status,/quota/i);
+assert.match(data.unscored[0].receipt,/^[0-9a-f]{64}$/);
 assert(!all.some(r=>r.receipt===data.unscored[0].receipt));
 assert.equal(new Set([...all,...previous.runs,...previous.pilots].map(r=>r.receipt)).size,all.length+33);
 assert.deepEqual(Object.keys(tasks),['label','range','desk']);
 assert.deepEqual(Object.keys(arms),['plain','readme','auto','explicit']);
 for (const r of all) {
   assert.equal(r.tokens, r.usage.input_tokens+r.usage.output_tokens);
+  assert(Number.isSafeInteger(r.usage.cached_input_tokens) && r.usage.cached_input_tokens>=0);
+  assert(r.usage.cached_input_tokens<=r.usage.input_tokens);
   assert.equal(r.maximum, controls[r.task].solution);
   assert(controls[r.task].starter<r.maximum && controls[r.task].symptom<r.maximum);
   assert.equal(r.failed.length,r.maximum-r.score);
@@ -39,9 +43,23 @@ assert.deepEqual(runs.filter(r=>r.arm==='auto' && r.activation==='read').map(r=>
 assert(runs.filter(r=>r.arm==='explicit').every(r=>r.activation==='invoked'));
 assert(runs.filter(r=>['auto','readme'].includes(r.arm)).every(r=>r.readme));
 assert.equal(runs.filter(r=>!r.edited).length,2);
+const attempts=[...runs,...data.unscored].filter(r=>r.arm==='auto');
+const intended=attempts.filter(r=>r.task!=='label');
+assert.equal(attempts.length,6);
+assert.equal(intended.length,4);
+assert.equal(intended.filter(r=>r.activation==='read').length,3);
+assert(attempts.filter(r=>r.task==='label').every(r=>r.activation==='none'));
+// Match task and block across assigned setups, even when the guide never loaded.
+const matched=runs.filter(r=>!data.unscored.some(u=>u.task===r.task && u.block===r.block));
+assert.equal(matched.length,20);
+assert.equal(runs.length-matched.length,3);
+const totals={};
 const expected=[];
 for (const arm of Object.keys(arms)) {
-  const group=runs.filter(r=>r.arm===arm && !(r.task==='desk' && r.block===2));
+  const group=matched.filter(r=>r.arm===arm);
+  const total=group.reduce((n,r)=>n+r.tokens,0);
+  const cached=group.reduce((n,r)=>n+r.usage.cached_input_tokens,0);
+  totals[arm]={total,cached,uncachedAndOutput:total-cached};
   assert.equal(group.length,5);
   assert.equal(runs.filter(r=>r.arm===arm && r.task==='desk' && r.block===2).length,arm==='auto'?0:1);
   for (const [task,label] of [...Object.entries(tasks),[null,'Total']]) {
@@ -58,6 +76,12 @@ for (const arm of Object.keys(arms)) {
       (Math.round(ms/100)/10).toFixed(1)+' s']);
   }
 }
+const withoutCache=Object.values(totals).map(t=>t.uncachedAndOutput);
+assert.deepEqual(withoutCache,[30564,30320,31136,55723]);
+const reduction=Math.round(100*(1-totals.auto.total/totals.plain.total));
+const increase=(100*(totals.auto.uncachedAndOutput/totals.plain.uncachedAndOutput-1)).toFixed(1);
+assert.equal(reduction,25);
+assert.equal(increase,'1.9');
 (async()=>{
   const browser=await chromium.launch({channel:'chrome'});
   try {
@@ -69,11 +93,15 @@ for (const arm of Object.keys(arms)) {
       const summary=p.locator('[data-sheet="coach"] #coach-trial-summary');
       await summary.waitFor();
       for (const name of ['Codex','Claude','Auto']) assert((await summary.innerText()).includes(name));
+      assert((await summary.innerText()).includes(increase+'% more excluding cached input'));
       const open=p.locator('[data-sheet="coach"] a[href="research/coach-trials.html"]');
       await open.focus();
       await p.keyboard.press('Enter');
       const report=p.frameLocator('#viewer iframe');
       await report.locator('h1').waitFor();
+      const copy=await report.locator('main').innerText();
+      for(const n of withoutCache) assert(copy.includes(n.toLocaleString('en-US')));
+      assert(copy.includes(reduction+'% fewer total tokens') && copy.includes(increase+'% more'));
       assert.deepEqual(await report.locator('caption').allTextContents(),Object.values(arms));
       assert.deepEqual(await report.locator('tbody tr').evaluateAll(rows=>
         rows.map(row=>[...row.cells].map(c=>c.textContent))),expected);

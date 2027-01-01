@@ -6,6 +6,8 @@ Read [AGENTS.md](AGENTS.md) and check the branch and working tree before editing
 
 The person asked to see a front-end difference, the same short prompt with and without Coach, with Coach using the skills and rules it should. Claude Code (Sonnet 5.6, medium) built a barber booking page once per side. Both passed 18 of 19 fixed checks, so there is **no clear winner**: plain allows double booking, Coach loads web fonts and used more time and tokens. Published on Home and at [the comparison page](public/research/barber/index.html), with [records](public/research/barber/results.json). Private prompt, checker, runner and logs: `../native/front-1`. Read the limits on that page before repeating the claim.
 
+Release: commit `a0e390e` is in production (deployment `dpl_ASfzS6JXy1EtqTYJZJQaeW7zgGdP`). Six live files matched the local build by hash, and the live coach-home, store-preview and home-coach tests passed. The first live coach-home try timed out loading and passed on rerun.
+
 Nothing is owed unless the person asks. Codex finished its backend comparison in c0ff138 ([HOME_RECOVERY.md](HOME_RECOVERY.md)); Home now opens on the booking pages and shows that scoreboard behind the Backend test switch. The local branch `astra/home-compare-wip` is an older draft of it and can be ignored. The camera store comparison stays linked from the prompt comparison page and the booking report. In `tests/focused-pages.cjs` the 390px chapter scroll check fails now and then; rerun before treating it as a fault.
 
 ## Start here

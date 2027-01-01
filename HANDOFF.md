@@ -91,7 +91,6 @@ Frozen inputs SHA-256 `31fbe434b240c0e524ecece701a326c049276f130468142fe7e4a9f23
   - [Claude Code results](public/research/claude-rough.json) and [three Duet report tables](public/research/duet-planning.json) appear together in [Coach](public/research/coach-trials.html#claude-rough). Duet reported full scores for all methods on three billing tasks. The comparison used supplied planning text and a stakes prompt, with shared plain scores. No raw Duet replay. No model launches for this review.
 
 **Half done**
-- Verify the Duet report links and summary tables on the production alias.
 - The earlier Auto quota interruption remains unscored. Both later Codex comparisons shipped in `146f018`. The separate Duet hard-task document is complete. Only independent validation of its artifacts remains open.
 
 **Next**
@@ -154,7 +153,7 @@ Resume unchecked native benchmarks in small batches on the existing subscription
 
 | Surface | Last verified state |
 | --- | --- |
-| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `f68c487d5faed33f2d957da88693374299e241ff`, promoted from preview `dpl_GLsQwm42ZU48m8W5Y5FctpusC5BL`, project `level-up-lab` under the `adhyan-25` Vercel account. Claude Sonnet 5.6 verified six live files and the Claude trials, Coach and Home browser tests on 1 January. It adds Duet's rough prompt and laziness repeat results. |
+| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `73cf7206023323d7c47c704e7a0b63ae2d038b1b`, deployment `dpl_9LA2PYRhy2ucFCS2CaQXsvgKmL6r`, preview `dpl_DxHtFnsUYy8s9W5tXmet86jUzeLy` in project `level-up-lab`. Both live report suites passed in Chrome at 320, 390 and 1366. Both reports, Duet totals, Coach download, style and index matched the build. The earlier `f68c487` release introduced the Duet results. |
 | [Integration branch](https://github.com/Adhyan-25/Level-Up/tree/review/level-up-integration) | `review/level-up-integration` is the working branch. Later commits may hold documentation or trials that are not in production. |
 | This checkpoint | [Project Coach](https://level-up-lab-red.vercel.app/#playbook) adds a checkpoint rule and an optional reminder for compact and resume events through Home setup. [Skills](https://level-up-lab-red.vercel.app/?lab=catalog#research) opens with nine picks. Expanded comparisons show scores, available time and token differences, model and effort. Full notes retain the original reviews. Expand Frontend (15 tested), Backend (6), Workflow (53) or Documents (3), show all 77 tested or browse [all 133 entries](https://level-up-lab-red.vercel.app/research/catalog.json). Deployment and Creative have no matching tests. |
 

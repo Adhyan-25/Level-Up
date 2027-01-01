@@ -83,6 +83,8 @@ Frozen inputs SHA-256 `31fbe434b240c0e524ecece701a326c049276f130468142fe7e4a9f23
 
 ### Requests waiting with Duet
 
+**First: "Level Up / Duet benchmarks / Rough prompts"**, requested 1 January, 09:24 UTC. It covers step 0 above: plain against the README rule on the smallest model Duet can select, with one-line prompts, one easy fix, two hard changes across files and one new app, at least two runs each. It absorbs item 1 below. Items 3 to 5 can wait. Item 2 is done.
+
 Duet is a separate Claude agent. Its 1 January handoff lists the tasks below as pending. Claude Code reported 100% of the five-hour limit and Duet also showed a usage pause. No model calls were made for this checkpoint. Check current status before running anything. Leave existing account settings alone.
 
 1. **"Level Up / Hard tasks for Coach"**: one easy, one medium and three hard coding tasks. Each has a prompt, starter, symptom-only patch and full solution. Run plain at least three times on each hard task and keep only those where plain usually misses something that matters. Write prompts as a normal user would, without hinting at the hidden requirement. Good sources are a repeated retry, old and new versions running together, a race, or a cause several files from the symptom. Write them before reading the Coach drafts.
@@ -112,6 +114,8 @@ The redesign is complete on the integration branch. The idea is a small pixel wo
 **Conserve my Claude Code allowance.** Check whether Claude Duet and its subagents are available and how their usage counts against my limits. Whenever doing so saves Claude Code usage, use Duet directly for self-contained work and Duet subagents for independent tasks such as mobile QA, accessibility review, isolated fixes and benchmark preparation. Give each worker distinct scope and ask for a short result with evidence. Keep one integration owner and avoid repeating completed work. If limits are shared or unclear, choose the lowest-overhead approach and do not assume savings.
 
 Use Sonnet 5.6 for subagents wherever selectable, with effort matched to each task. Reserve Opus 5.6 at medium effort for genuinely difficult work that needs it. Verify model availability and disclose missing options before substituting models. Keep the runtime, model and effort fixed within each scored benchmark pair. Record Duet runs separately from Claude Code and Codex runs.
+
+On 1 January the person added: "use duet and only use opus in claude code when needed". Send new tests and research to Duet first. In Claude Code, use Sonnet 5.6 by default and Opus only for work that needs it. Claude Code reviews results, integrates and releases.
 
 ## Next: skill trials
 

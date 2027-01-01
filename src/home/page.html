@@ -92,8 +92,8 @@
       <p aria-live="polite">Install below, then start a new project chat and ask normally. For manual use, save SKILL.md in <code id="coach-folder">.agents/skills/level-up-coach/</code> and use <code id="coach-invoke">$level-up-coach</code>.</p>
       <a href="#playbook">Read the skill and setup guide</a>
       <details class="coach-command">
-        <summary>Install with PowerShell</summary>
-        <p>Run from the project root. This verifies Coach and adds a short rule to <code id="coach-rule-path">AGENTS.md</code>. It preserves existing instructions. Other tools may require approval.</p>
+        <summary>Install with reminders · PowerShell</summary>
+        <p>Run from the project root. Adds a rule to <code id="coach-rule-path">AGENTS.md</code> and a hook in <code id="coach-hooks-path">.codex/hooks.json</code>. It reminds the agent to check notes after compaction or resume. Review it in your host. Existing settings stay intact.</p>
         <button type="button" data-copy-coach hidden>Copy command</button>
         <span class="coach-copy-status" role="status"></span>
         <pre><code id="coach-install-command" tabindex="0" aria-label="PowerShell install command">&amp; {
@@ -104,10 +104,16 @@
   $rule = if ($claude) { '.claude/rules/level-up-coach.md' } else { 'AGENTS.md' }
   $file = Join-Path $project $rule
   $dest = Join-Path $project "$path/SKILL.md"
-  $expected = 'bfc28824f09f1d8be1dd3ef8672d5a2f3a90e35b4037e1a26cd17c5dbc9de389'
+  $previous = 'bfc28824f09f1d8be1dd3ef8672d5a2f3a90e35b4037e1a26cd17c5dbc9de389'
+  $expected = '358f93bd61c52cc4bf11bb4ebdc9f151f3d7b4d073c91b03276f836bfc761eb7'
+  $hooks = if ($claude) { '.claude/settings.local.json' } else { '.codex/hooks.json' }
+  $settings = Join-Path $project $hooks
+  $reminder = 'echo Level Up Coach. On continuation read project rules and HANDOFF.md or its project equivalent. Verify against disk and resume the current request. Refresh verified progress during authorized multi-step work.'
+  $hook = '{"hooks":{"SessionStart":[{"matcher":"^(compact|resume)$","hooks":[{"type":"command","command":"' + $reminder + '"}]}]}}'
+  $checkpoint = 'Coach continuity: On resume or after compaction, check HANDOFF.md or its project equivalent against disk. For authorized multi-step work, create or refresh it at verified milestones, before known compaction and at completion. Record checks and next steps. Keep verified recurring conventions in the project instructions. Skip note edits on read-only tasks.'
   $line = "Level Up Coach ($($path.Split('/')[0])): For ordinary tasks, use the README, relevant code and nearest check together. Handle tiny edits directly. Before other project work or tool setup, read $path/SKILL.md and apply Level Up Coach to choose tools, model effort and verification. Respect host permissions and project limits."
   $utf8 = [Text.UTF8Encoding]::new($false,$true)
-  foreach ($target in "$path/SKILL.md",$rule) {
+  foreach ($target in "$path/SKILL.md",$rule,$hooks) {
     $part = $project
     foreach ($name in $target.Split('/')) {
       $part = Join-Path $part $name
@@ -119,20 +125,28 @@
     throw 'Review AGENTS.override.md and merge the Coach rule manually.'
   }
   $exists = Test-Path -LiteralPath $dest
-  if ($exists -and (Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash -ne $expected) {
+  $hash = if ($exists) { (Get-FileHash -LiteralPath $dest -Algorithm SHA256).Hash } else { '' }
+  $upgrade = $hash -eq $previous
+  if ($exists -and !$upgrade -and $hash -ne $expected) {
     'Existing skill left unchanged. Review and move it aside before upgrading.'; return
   }
   $hasRule = Test-Path -LiteralPath $file
   $before = if ($hasRule) { $utf8.GetString([IO.File]::ReadAllBytes($file)) } else { '' }
   if ($before.Contains([char]0)) { throw 'Project rules must be UTF-8 text without NUL characters.' }
-  $installed = ($before -split '\r?\n') -ccontains $line
-  if (!$installed -and ($before.Contains('Level Up Coach (') -or ($claude -and $hasRule))) {
+  $lines = $before -split '\r?\n'
+  $routed = $lines -ccontains $line
+  $saved = $lines -ccontains $checkpoint
+  $installed = $routed -and $saved
+  if (!$routed -and ($before.Contains('Level Up Coach (') -or ($claude -and $hasRule))) {
     throw 'Existing Coach rule differs. Review it before merging.'
   }
-  if (!$installed -and !$claude -and $utf8.GetByteCount($before + $line) -gt 32760) {
+  if (!$saved -and $before.Contains('Coach continuity:')) { throw 'Review the existing continuity rule before merging.' }
+  if ($upgrade -and (!$routed -or (Test-Path -LiteralPath "$dest.previous"))) { throw 'Review the previous Coach rule and backup before upgrading.' }
+  $addition = if ($routed) { $checkpoint } elseif ($saved) { $line } else { $line + "`r`n" + $checkpoint }
+  if (!$installed -and !$claude -and $utf8.GetByteCount($before + $addition) -gt 32760) {
     throw 'Project instructions too long. Merge a short Coach pointer manually.'
   }
-  if (!$exists) {
+  if (!$exists -or $upgrade) {
     $url = 'https://level-up-lab-red.vercel.app/downloads/level-up-coach-current/SKILL.md'
     $tmp = New-TemporaryFile
     try {
@@ -142,7 +156,13 @@
       if ((Get-FileHash -LiteralPath $tmp.FullName -Algorithm SHA256).Hash -ne $expected) {
         throw 'Coach checksum mismatch.'
       }
-      [IO.File]::Copy($tmp.FullName,$dest)
+      if ($upgrade) {
+        $backup = "$dest.previous"
+        if ((Get-FileHash -LiteralPath $dest).Hash -ne $previous) { throw 'Skill changed. Review it first.' }
+        [IO.File]::Move($dest,$backup)
+        try { [IO.File]::Copy($tmp.FullName,$dest) }
+        catch { if (![IO.File]::Exists($dest)) { [IO.File]::Move($backup,$dest) }; throw }
+      } else { [IO.File]::Copy($tmp.FullName,$dest) }
     } finally { Set-Location -LiteralPath $project; $tmp.Delete() }
   }
   if (!$installed) {
@@ -153,10 +173,19 @@
       $old = [byte[]]::new($stream.Length)
       if ($stream.Read($old,0,$old.Length) -ne $old.Length -or $utf8.GetString($old) -cne $before) { throw 'Project rules changed. Retry.' }
       $prefix = if ($before.Length) { "`r`n`r`n" } else { '' }
-      $bytes = $utf8.GetBytes($prefix + $line + "`r`n")
+      $bytes = $utf8.GetBytes($prefix + $addition + "`r`n")
       $stream.Write($bytes,0,$bytes.Length)
     } finally { $stream.Dispose() }
   }
+  if (!(Test-Path -LiteralPath $settings)) {
+    [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($settings))
+    $out = [IO.File]::Open($settings,'CreateNew','Write','None')
+    try { $bytes = $utf8.GetBytes($hook); $out.Write($bytes,0,$bytes.Length) } finally { $out.Dispose() }
+  }
+  if ([IO.File]::ReadAllText($settings) -cne $hook) {
+    "Preserved $hooks. To enable the resume reminder, review and merge this SessionStart entry:"
+    $hook
+  } else { "Review the Coach reminder in $hooks and approve it in the host if prompted. In Codex use /hooks." }
   "Coach ready. Review $rule and start a new project chat."
 }</code></pre>
       </details>

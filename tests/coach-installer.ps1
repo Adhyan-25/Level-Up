@@ -12,12 +12,12 @@ $blocks = [regex]::Matches($html, '<code id="coach-install-command"[^>]*>([^<]*)
 if ($blocks.Count -ne 1) { throw 'Expected one Coach install command' }
 $text = [Net.WebUtility]::HtmlDecode($blocks[0].Groups[1].Value.Replace("`r`n", "`n"))
 $pins = @{
-  '.agents' = '6da5fd87dc44e0660eb11185ad8a071ce5c082cae1bf26526f2dcb5cc562a373'
-  '.claude' = '061477704b892a471e9efec12a7e2bdcbeda4b80273a28401309504a72845758'
+  '.agents' = 'cc7a1cfb34c210d8b6757dfb98ed9f0d7b543ff86d7cc3df96135912042fdd43'
+  '.claude' = '627775cf12cb7efe85c2ca9fee5d45f01626cfa3247b93a24a79e2d896a6d3f5'
 }
 $fixture = Join-Path $repo 'public/downloads/level-up-coach-current/SKILL.md'
 $archivedFixture = Join-Path $repo 'public/downloads/level-up-coach/SKILL.md'
-$expected = 'bfc28824f09f1d8be1dd3ef8672d5a2f3a90e35b4037e1a26cd17c5dbc9de389'
+$expected = '358f93bd61c52cc4bf11bb4ebdc9f151f3d7b4d073c91b03276f836bfc761eb7'
 if ((Get-FileHash -LiteralPath $fixture -Algorithm SHA256).Hash -ne $expected) { throw 'Invalid fixture' }
 if ((Get-FileHash -LiteralPath $archivedFixture -Algorithm SHA256).Hash -ne '7da3bbf2bb9e45cf97108ca656b0977b79fe7e40d6355d10695a191fd62a73e2') { throw 'Invalid archived fixture' }
 
@@ -44,15 +44,26 @@ $origin = $PWD.Path
 $root = Join-Path ([IO.Path]::GetTempPath()) ('Coach test ' + [guid]::NewGuid().ToString())
 [void][IO.Directory]::CreateDirectory($root)
 try {
-  foreach ($caseName in 'valid','corrupt','unavailable','existing','existing [brackets]','existing v3','project [x]','missing rule','binary','conflict') {
+  foreach ($caseName in 'valid','corrupt','unavailable','existing','existing [brackets]','existing v3','project [x]','missing rule','binary','conflict','custom hooks','prior rule') {
     $folder = Join-Path $root $caseName
     [void][IO.Directory]::CreateDirectory($folder)
     Set-Location -LiteralPath $folder
     $before = $PWD.Path
     $dest = Join-Path $folder "$baseFolder\skills\level-up-coach\SKILL.md"
     $isClaude = $baseFolder -eq '.claude'
+    $hookFile = if ($isClaude) { Join-Path $folder '.claude\settings.local.json' } else { Join-Path $folder '.codex\hooks.json' }
+    $notes = Join-Path $folder 'HANDOFF.md'
+    [IO.File]::WriteAllText($notes,'# Work in progress')
+    if ($caseName -eq 'custom hooks') {
+      [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($hookFile))
+      [IO.File]::WriteAllText($hookFile,'{"hooks":{"Stop":[]}}')
+    }
     $ruleFile = if ($isClaude) { Join-Path $folder '.claude\rules\level-up-coach.md' } else { Join-Path $folder 'AGENTS.md' }
     $prior = if ($isClaude) { Join-Path $folder 'CLAUDE.md' } else { $ruleFile }
+    if ($caseName -eq 'prior rule') {
+      [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($ruleFile))
+      [IO.File]::WriteAllText($ruleFile,"Level Up Coach ($baseFolder): For ordinary tasks, use the README, relevant code and nearest check together. Handle tiny edits directly. Before other project work or tool setup, read $baseFolder/skills/level-up-coach/SKILL.md and apply Level Up Coach to choose tools, model effort and verification. Respect host permissions and project limits.")
+    }
     if ($caseName -eq 'valid') { [IO.File]::WriteAllText($prior,'# Existing rules') }
     if ($caseName -eq 'missing rule') {
       [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($dest))
@@ -81,6 +92,8 @@ try {
     $script:tempFile = $null
     $failure = $null
     try { & $command } catch { $failure = $_.Exception.Message }
+    if ([IO.File]::ReadAllText($notes) -cne '# Work in progress') { throw 'Setup touched handoff' }
+    if (($failure -or $caseName.StartsWith('existing')) -and [IO.File]::Exists($hookFile)) { throw 'Hook installed on failure or skip' }
     if ($PWD.Path -ne $before) { throw "Location changed in $caseName" }
     if ($script:tempFile -and [IO.File]::Exists($script:tempFile)) { throw 'Temporary file leaked' }
     if ($caseName -in 'binary','conflict') {
@@ -103,14 +116,28 @@ try {
     if ($caseName -eq 'project [x]' -and [IO.File]::ReadAllText($sibling) -cne 'preserve me') {
       throw 'Sibling file changed'
     }
-    if ($caseName -in 'valid','project [x]','missing rule') {
+    if ($caseName -in 'valid','project [x]','missing rule','custom hooks','prior rule') {
       $written = [IO.File]::ReadAllText($ruleFile)
+      if (!$written.Contains('HANDOFF.md') -or !$written.Contains('before known compaction') -or [regex]::Matches($written,'Level Up Coach \(').Count -ne 1) { throw 'Missing continuity rule or duplicate pointer' }
+      $hookText = [IO.File]::ReadAllText($hookFile)
+      if ($caseName -eq 'custom hooks') {
+        if ($hookText -cne '{"hooks":{"Stop":[]}}') { throw 'Modified arbitrary hook settings' }
+      } else {
+        $hooks = ($hookText | ConvertFrom-Json).hooks
+        $entry = $hooks.SessionStart[0]
+        if ($hooks.SessionStart.Count -ne 1 -or $entry.hooks.Count -ne 1 -or $entry.hooks[0].type -ne 'command') { throw 'Incorrect event registration' }
+        if ('compact' -notmatch $entry.matcher -or 'resume' -notmatch $entry.matcher -or 'startup' -match $entry.matcher -or 'fork' -match $entry.matcher) { throw 'Unexpected reminder scope' }
+        $echo = $entry.hooks[0].command
+        if ($echo -cnotmatch '^echo [a-zA-Z0-9. -]+$' -or !$echo.Contains('HANDOFF.md') -or !$echo.Contains('Verify against disk')) { throw 'Unexpected hook command' }
+        if ((& ([scriptblock]::Create($echo))) -join ' ' -cne $echo.Substring(5)) { throw 'Unexpected reminder output' }
+      }
       if (!$written.Contains("read $baseFolder/skills/level-up-coach/SKILL.md") -or !$written.Contains('Handle tiny edits directly')) { throw 'Wrong routing rule' }
       if ($caseName -eq 'valid') {
         if ($isClaude -and [IO.File]::ReadAllText($prior) -cne '# Existing rules') { throw 'Changed CLAUDE.md' }
         if (!$isClaude -and !$written.StartsWith("# Existing rules`r`n`r`nLevel Up Coach")) { throw 'Lost AGENTS.md content' }
       }
       & $command
+      if ([IO.File]::ReadAllText($hookFile) -cne $hookText -or [IO.File]::ReadAllText($notes) -cne '# Work in progress') { throw 'Repeat install changed notes or hook' }
       if ([IO.File]::ReadAllText($ruleFile) -cne $written -or $script:downloads -ne $expectedDownloads) { throw 'Repeat install changed setup' }
     } elseif ([IO.File]::Exists($ruleFile)) { throw 'Unexpected rule on skipped or failed install' }
     Write-Output "PASS $baseFolder $caseName"

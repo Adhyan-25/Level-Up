@@ -4745,7 +4745,7 @@
       "source": "https://level-up-lab-red.vercel.app/downloads/level-up-coach-current/SKILL.md",
       "role": "Choose a workflow and verify a saved change.",
       "evidence": "Reference",
-      "review": "Home project setup adds a rule for normal prompts. Coach can choose available models, set up authorized skills, plugins and MCP tools, and update useful project notes. The host controls access. Activation and gains remain unmeasured.",
+      "review": "Project setup asks the agent to save milestones in HANDOFF.md and keep reusable rules in AGENTS.md or CLAUDE.md. An approved hook reminds it to check notes after compaction or resume. Model and tool choices depend on host permissions. Actual activation and gains remain unmeasured.",
       "availability": "Project instructions",
       "date": "2027-01-01",
       "reports": [
@@ -4756,9 +4756,17 @@
         {
           "label": "Claude Code project rules",
           "href": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "label": "Codex reminders",
+          "href": "https://developers.openai.com/codex/hooks/"
+        },
+        {
+          "label": "Claude Code reminders",
+          "href": "https://code.claude.com/docs/en/hooks"
         }
       ],
-      "pin": "bfc28824f09f1d8be1dd3ef8672d5a2f3a90e35b4037e1a26cd17c5dbc9de389"
+      "pin": "358f93bd61c52cc4bf11bb4ebdc9f151f3d7b4d073c91b03276f836bfc761eb7"
     },
     {
       "id": "karpathy-guidelines",

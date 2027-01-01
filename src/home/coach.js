@@ -15,6 +15,7 @@
     folder.textContent = claude ? codexFolder.replace('.agents/', '.claude/') : codexFolder;
     invoke.textContent = claude ? '/level-up-coach' : '$level-up-coach';
     document.getElementById('coach-rule-path').textContent = claude ? '.claude/rules/level-up-coach.md' : 'AGENTS.md';
+    document.getElementById('coach-hooks-path').textContent = claude ? '.claude/settings.local.json' : '.codex/hooks.json';
     command.textContent = claude ? codexCommand.replace('.agents/', '.claude/') : codexCommand;
     command.scrollTop = 0;
     status.textContent = '';

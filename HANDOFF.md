@@ -46,11 +46,15 @@ Update "In progress": move finished steps to **Done** with the numbers and file 
 
 - The host selector and advice update passed build preflight, release, archived Coach contract, 14 PowerShell 5.1 mock cases and Chrome checks (`home-coach`, `coach-transition`, `claude-trials`, `coach-v3-download`, `home-edges`, `redesign-access`, `skill-guide`). Preview files matched the build apart from Vercel’s injected feedback script. Production matched all five files byte for byte and passed home-coach at 320, 390, 844 and 1366 CSS pixels. No live Claude invocation was tested.
 
+- Codex added [draft 2 preparation](tools/coach-next/draft2.py). Four offline tests passed with disposable synthetic controls (`python -B tests/coach-draft2.py -v`). They cover isolated folders, pilot selection and reversed order, frozen inputs and rejecting a symptom-only pass. These are infrastructure checks only.
+
 **Half done**
-- Draft 2 and its pointer line (`draft-2.md`, `pointer-2.md`) are written but untested. The line keeps easy tasks plain and loads Coach only for hard ones. The installer would need to add the line to CLAUDE.md or AGENTS.md, with the change shown to the user first.
+- Draft 2 and its pointer line (`draft-2.md`, `pointer-2.md`) are untested on real tasks. The line is intended to keep easy tasks plain and load Coach only for hard ones. No real fixtures have been frozen for this trial. The historical `runner-example.py` installed draft 1 in both arms by design. Do not use it unchanged for draft 2.
 
 **Next**
-1. Get hard tasks from Duet and confirm in a pilot that plain often falls short. Then compare plain with draft 2 plus its line on new easy, medium and hard tasks, at least two runs each. `tools/coach-next/runner-example.py` is a copy of the runner. It needs a folder with tasks, `checker.py` and `frozen.json`, as in `../native/types`. Write the checker yourself, freeze it before any scored run, and confirm it passes the solution and fails the starter and the symptom-only patch. Ship only if easy tasks cost about the same as plain and hard tasks score higher.
+1. Get Duet’s task set. Review it and create a private trial folder with `easy`, `medium`, `hard1`, `hard2`, `hard3` and an independent `checker.py` as described in `tools/coach-next/draft2.py`. Run `python -B tools/coach-next/draft2.py TRIAL --freeze` once, then omit `--freeze` to recheck. This calibrates and hashes the fixtures, checker and treatment. It starts no model.
+   - Adapt the Claude session loop separately. Freeze that runner, model, effort, budget, meaningful failure criteria and easy-task token tolerance before any generation. Use `prepare(task, project, arm)` for every fresh project. Check the actual transcripts for unwanted global rules, model changes and skill activation. Keep non-activation in the results.
+   - Run three plain pilots per hard task. Feed the reviewed material-miss booleans to `schedule` to retain hard tasks with at least two misses and counterbalance two new rounds. Exclude pilots from scores. Compare total tokens, time and correctness. Release only if easy costs stay close to plain and hard scores improve.
 2. Review any new results from Duet. Check supporting records before changing the published scores.
 3. Only if draft 2 meets the release criteria, update the download and the installation flow with explicit review of any project rule changes. Refresh the file checksum and both command digests. The site’s task table is already independent.
 

@@ -60,7 +60,7 @@ Frozen inputs SHA-256 `31fbe434b240c0e524ecece701a326c049276f130468142fe7e4a9f23
 - Codex added [draft 2 preparation](tools/coach-next/draft2.py). Four offline tests passed with disposable synthetic controls (`python -B tests/coach-draft2.py -v`). They cover isolated folders, pilot selection and reversed order, frozen inputs and rejecting a symptom-only pass. These are infrastructure checks only.
 
 **Half done**
-- The installed comparison is complete. Live publishing is pending the verified preview. Claude Code and Duet are separate and pending.
+- The installed comparison is complete. The playbook keeps invocation optional and the report explains both missed thresholds. Live publishing is pending the verified preview. Claude Code and Duet are separate and pending.
 
 **Next**
 1. For a future comparison, separate reading the task README from the effect of naming Coach. Use fresh tasks, matched checks, a README-only prompt and a check for whether mutating a returned receipt changes later results. Keep the measured download pinned.

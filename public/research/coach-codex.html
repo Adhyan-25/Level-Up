@@ -120,10 +120,10 @@ li+li{margin-top:8px}ul{padding-left:20px}
 </tbody></table>
 </div>
 <p>Only the two calendar runs that named Coach received the full project README before editing. They handled both bookings outside the day and appointments of zero length. On refunds, all eight implementations passed the public example, but none passed all 14 hidden checks. Seven let a caller change a saved receipt by editing a previous result.</p>
-<p>For these tasks, naming Coach reliably loaded it. Even on the simple badge fix, it used 12.6% more tokens for the same score. With just two runs per setup on each task and no repeated gain on refunds, we kept Coach optional.</p>
+<p>We set a 10% limit on extra tokens for simple fixes and required a gain on refunds in both rounds. Naming Coach used 12.6% more tokens on the badge for the same score. On refunds it gained one check in the first round and tied in the second. We kept Coach optional.</p>
 <p><strong>Two runs reported work they never did.</strong> One plain calendar run and one with the project rule claimed a fix and a passing test. Both read the files, left the code unchanged and never ran the check. The original code failed the public test and earned 4/10 on each hidden evaluation.</p>
 <h2>How we checked activation</h2>
-<p>We used the exact download in fresh Windows projects with Codex CLI 0.180.0 and GPT-6 Luna at low effort. Only plain projects lacked the skill. We checked what reached the model before editing, compared file hashes, reran the public test and graded each saved file with hidden Node 22 checks.</p>
+<p>We used the exact download in fresh Windows projects. Codex CLI 0.180.0 reported GPT-6 Luna at low effort. Only plain projects lacked the skill. We checked what reached the model before editing, compared file hashes, reran the public test and graded each saved file with hidden Node 22 checks.</p>
 <p>We reversed the order for the second round. The nine plain pilots used to select a hard task are excluded. Refunds scored 13, 13 and 12 out of 14. It was the only hard task to miss checks in at least two pilots. Redirects and cache invalidation each fell short once.</p>
 <p>Time includes CLI startup and excludes grading. Up to three sessions ran together. Totals include cached input once. Price and subscription impact are unknown. The download’s original note about untested activation predates this trial. We kept the tested file unchanged.</p>
 <a href="coach-installed.json" download>Download installed Coach scores and checksums (JSON)</a>

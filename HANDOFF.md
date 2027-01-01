@@ -80,7 +80,6 @@ Frozen inputs SHA-256 `31fbe434b240c0e524ecece701a326c049276f130468142fe7e4a9f23
   - [Claude Code results](public/research/claude-rough.json) and [three Duet report tables](public/research/duet-planning.json) appear together in [Coach](public/research/coach-trials.html#claude-rough). Duet reported full scores for all methods on three billing tasks. The comparison used supplied planning text and a stakes prompt, with shared plain scores. No raw Duet replay. No model launches for this review.
 
 **Half done**
-- Verify the short comparisons on the public alias.
 - The earlier Auto seat run interrupted by a credit limit remains unscored. Both later Codex comparisons shipped in `146f018`. Claude Code showed 100% usage and Duet showed a pause until 7:40 PM local time on 1 January. Duet confirmed the rough-prompt request was queued behind the hard-task write-up. Its hard-task document still held placeholders. Do not score the chat preview.
 
 **Next**
@@ -142,9 +141,13 @@ Resume unchecked native benchmarks in small batches on the existing subscription
 
 | Surface | Last verified state |
 | --- | --- |
-| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `9ad522eb733c9fc29fe7c6290f1a90d3fc02e494`, deployment `dpl_Foyf1knBCHDFUtCLSRcV7LJWC16U`, project `level-up-lab` under the `adhyan-25` Vercel account |
+| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `a862eafe4824b173af4371f52c2d2cc1a14070d2`, deployment `dpl_B4BxeNuJBid7Z6y7pFxou3qa6Qwc`, project `level-up-lab` under the `adhyan-25` Vercel account |
 | [Integration branch](https://github.com/Adhyan-25/Level-Up/tree/review/level-up-integration) | `review/level-up-integration` is the working branch. Later commits may hold documentation or trials that are not in production. |
-| This checkpoint | [Skills](https://level-up-lab-red.vercel.app/?lab=catalog#research) opens with nine picks. Expand Frontend (15 tested), Backend (6), Workflow (53) or Documents (3), show all 77 tested or browse [all 128 entries](https://level-up-lab-red.vercel.app/research/catalog.json). Deployment and Creative have no matching tests. |
+| This checkpoint | [Skills](https://level-up-lab-red.vercel.app/?lab=catalog#research) opens with nine picks. All tested entries show compact scores and a Full notes toggle. Expand Frontend (15 tested), Backend (6), Workflow (53) or Documents (3), show all 77 tested or browse [all 128 entries](https://level-up-lab-red.vercel.app/research/catalog.json). Deployment and Creative have no matching tests. |
+
+Preview `dpl_ELt2xMjWKpLhbPBj6K5NHYMip8be` matched the catalog JSON, catalog.js, lab.js and style.css. All 29 production files checked matched the build. Live Chrome passed the catalog and study menu at 320, 390 and 1366 pixels, including the AGENTS.md tie, keyboard notes toggle, score layout and JSON download. Desktop emulation only. Remote CI unverified.
+
+Earlier release `9ad522e` introduced the compact Skills view.
 
 Preview `dpl_GJ7AfyuM2aniaCyjkENuRQF6uara` matched the four changed assets apart from the Vercel feedback script. All 29 production files checked matched the build, including the original catalog, reports and Coach downloads. Live Chrome passed catalog keyboard expansion, view switching, full search, filter reset, JSON download, trial navigation and study menu at 320, 390 and 1366 pixels. The [guide](https://level-up-lab-red.vercel.app/research/skill-guide.html) passed at those widths and 844. Desktop emulation only. Remote CI status unverified.
 

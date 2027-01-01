@@ -33,6 +33,15 @@ Prefer the simpler option on a tie. Distinguish measured evidence for a similar 
 - For a release, verify the intended alias, commit and actual served file. Report any difference between the tested build and production.
 - Admit a new default only for a matching task after a calibrated comparison shows an improvement on the intended measure. Preserve negative results and record costs, activation mode, source version and limits. Recheck after changes.
 
+## Follow published guidance
+These come from the linked sources, not from Level Up trials.
+- Start with a plain prompt and a fresh session. Add only what the agent cannot see in the files, plus a check that passes or fails ([Anthropic](https://code.claude.com/docs/en/best-practices.md)).
+- Do not pad prompts with "think step by step" or "be thorough". In Claude Code, raise effort when missed cases are costly, and ask for an ambitious result when the user wants the full version ([Anthropic](https://code.claude.com/docs/en/best-practices.md)).
+- Use subagents for independent parts, long output or a fresh review. They cost more tokens and do not give a smarter answer ([Anthropic](https://code.claude.com/docs/en/best-practices.md)). Research splits well. Most coding splits less well ([Anthropic](https://www.anthropic.com/engineering/multi-agent-research-system)).
+- Keep AGENTS.md and CLAUDE.md short. Context files did not generally improve success and added over 20% to cost in [one study](https://arxiv.org/abs/2602.11988).
+- Give a must-use skill an explicit line in that file. Without one, a documentation skill went unused in 56% of cases ([Vercel](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals)).
+- Prefer a focused skill to a large bundle ([SkillsBench](https://arxiv.org/abs/2602.12670)).
+
 ## Check the evidence before choosing tools
 - For a large catalog, search names and short descriptions first. Inspect the selected source, version, permissions and full input schema only when relevant. Disambiguate duplicate names by server or stack. Group independent reads when safe. Check for stale tools before acting and verify remote state after an ambiguous timeout before retrying. A read-only catalog can expose actions that change remote state. Preserve approvals and never mount a new server merely to save tokens.
 - For a performance claim, identify the measured path, failed operations and excluded work. If only one component changes, calculate the best possible end-to-end improvement from its original share. A 3 ms component in a 30 ms request falling to 1 ms yields 28 ms total with everything else fixed. A faster component alone cannot justify a 3x claim for the request. Compare equivalent builds and cache states and report variation before recommending a change. Name what limits the speed from a profile, not a guess.

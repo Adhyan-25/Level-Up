@@ -2,6 +2,36 @@
 
 Read [AGENTS.md](AGENTS.md) and check the branch and working tree before editing. This replaces the old action lists. The [previous handoff](https://github.com/Adhyan-25/Level-Up/blob/1c7d0255c6b3fcadd02270c78ea722028ba71d8e/HANDOFF.md) preserves the release history and recovery notes. Keep [RESEARCH_FINDINGS.md](RESEARCH_FINDINGS.md) as the detailed evidence log.
 
+## Start here
+
+You may be any agent: Claude, ChatGPT, Codex or another. "Continue the work" means this:
+
+1. Work in the local folder `Documents/Codex/2026-12-31/continue-work-on-level/work/site` under the person's home folder if you can reach it. Otherwise clone `https://github.com/Adhyan-25/Level-Up` and check out `review/level-up-integration`. Never start from `main`, which is out of date.
+2. Run `git fetch` and `git status`. Pull if the branch is behind. Keep any uncommitted work you find, and say that you found it.
+3. Read [AGENTS.md](AGENTS.md) and "In progress" below. Take the first numbered step under "Next" that you have the access for.
+4. Work without asking about routine choices. Commit small, tested pieces to this branch and push them.
+5. At each milestone, and before you stop, follow "Leave it ready for the next agent".
+
+**The person's standing limits.** No purchases, trials, account changes or new schedules. Do not install unreviewed tools, and do not enter or read credentials. Keep unrelated work. Keep Level Up's tone; the rest of the design is open. Tested releases to the existing Vercel project are approved without asking each time. Use as little of the Claude Code allowance as possible. Anything that deletes data or goes to other people needs the person's yes.
+
+**How to talk to the person.** Lead with the result, in plain words and short sentences. Say what you could not check.
+
+### What you may not have
+
+| Missing | Needed for | Do this instead |
+| --- | --- | --- |
+| Python 3.10+ | Build and the four build checks | Edit only, and list the checks as not run |
+| Node, Playwright and Chrome | Browser tests in `tests/*.cjs` | On the person's laptop, set `NODE_PATH` to `.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules` under the home folder. Elsewhere, leave the release for an agent with a browser |
+| Windows PowerShell 5.1 | `tests/coach-installer.ps1` | Do not release a Coach or installer change |
+| Vercel access to `adhyan-25` | Production release | Push the branch, which builds a preview, and record "ready to release" with the commit |
+| The `../native` folder beside this checkout | Frozen trial tasks, checkers and raw results | It is only on the laptop. Use the summaries in this repository. Do not rebuild old trials |
+| A signed-in Claude Code command line | Scored Claude Code trials | Do the other steps. Trials on another tool or model are welcome, but record them as a separate set and never mix them with Claude results |
+| Claude Docs or Claude Duet | Duet's drafts and tests | Use "Requests waiting with Duet" and do that work yourself if you can |
+
+### Leave it ready for the next agent
+
+Update "In progress": move finished steps to **Done** with the numbers and file paths, describe anything unfinished under **Half done**, and put the exact next action first under **Next**. Name the tool and model that did the work. After a release, update "Release checkpoint" too. Remove what is no longer true. Commit and push with the work, then check that `git status` is clean.
+
 ## In progress
 
 **Goal from the person, 1 January:** install Coach, type a normal prompt, get the best output for the fewest tokens. Easy tasks should stay close to a plain prompt. Coach adds a method only on hard tasks where it earns its tokens. Test on tasks hard enough that plain often falls short. Cite published Anthropic and OpenAI findings instead of retesting them, and label engineers' advice as advice. Apply what is proven to the person's own Claude setup. Use Duet and its subagents where possible.
@@ -9,17 +39,29 @@ Read [AGENTS.md](AGENTS.md) and check the branch and working tree before editing
 **Done**
 - The published Coach does not load in Claude Code. The Home installer writes to `.agents/skills`, and Claude Code reads `.claude/skills`. Not fixed yet.
 - Draft 1 (`tools/coach-next/draft-1.md`, 1,108 words against 3,053) was tried on four known tasks with plain prompts. Installed as a skill it started 0 of 4 times. With one CLAUDE.md line it started 4 of 4 times. Both arms scored 26/30, with 3 of 5 prevention checks. Reading it took 662,690 tokens against 378,121, and 118.4 s against 85.9 s. **Do not ship draft 1.** Records are in `tools/coach-next/results-1.json`.
+- Six published findings are in Coach, on the Claude trials page and in RESEARCH_FINDINGS.md, cited and not retested. Keep them when Coach is shortened.
 - Root-causes High scored 6/10 in both arms. Draft 1 told the agent to report a related fault instead of fixing it.
-
 - The person's own Claude Code setup gained a short user-level `CLAUDE.md` with five rules: plain first, run a real check, type habit, subagent limits and a handoff. There was no such file before, so deleting it undoes the change. Settings, skills and the gateway were left alone. Its effect is not benchmarked.
 
 **Half done**
 - Draft 2 and its pointer line (`draft-2.md`, `pointer-2.md`) are written but untested. The line keeps easy tasks plain and loads Coach only for hard ones. The installer would need to add the line to CLAUDE.md or AGENTS.md, with the change shown to the user first.
 
 **Next**
-1. Get hard tasks from Duet and confirm in a pilot that plain often falls short. Then compare plain with draft 2 plus its line on new easy, medium and hard tasks, at least two runs each. `../native/types/coach.py` is the runner. Ship only if easy tasks cost about the same as plain and hard tasks score higher.
+1. Get hard tasks from Duet and confirm in a pilot that plain often falls short. Then compare plain with draft 2 plus its line on new easy, medium and hard tasks, at least two runs each. `tools/coach-next/runner-example.py` is a copy of the runner. It needs a folder with tasks, `checker.py` and `frozen.json`, as in `../native/types`. Write the checker yourself, freeze it before any scored run, and confirm it passes the solution and fails the starter and the symptom-only patch. Ship only if easy tasks cost about the same as plain and hard tasks score higher.
 2. Review "Level Up / Market map" and "Level Up / Duet handoff" in Claude Docs, then copy what matters into RESEARCH_FINDINGS.md.
 3. Release the new Coach with the installer, both checksums, the site page and its tests. `build.py` and `coach-transition.cjs` read the nine-row Task guide table from Coach, so move the table to its own source file before shortening Coach.
+
+### Requests waiting with Duet
+
+Duet is a separate Claude agent that the person uses. None of these had been received by 1 January 2027, 05:56 UTC. Results arrive as Claude Docs with the titles shown. If you cannot open them, ask the person to paste them, or do the item yourself.
+
+1. **"Level Up / Hard tasks for Coach"**: one easy, one medium and three hard coding tasks. Each has a prompt, starter, symptom-only patch and full solution. Run plain at least three times on each hard task and keep only those where plain usually misses something that matters. Write prompts as a normal user would, without hinting at the hidden requirement. Good sources are a repeated retry, old and new versions running together, a race, or a cause several files from the symptom. Write them before reading the Coach drafts.
+2. **"Level Up / Market map"**: popular skills, prompting styles, rule files, stacks, MCP servers and plugins, sorted into proven, promising and hype. Include advice from respected engineers, linked to the original source and labeled as advice. The person named "Lauren" and "Dugarpati", read as Lauren Tan (poteto) and Andrej Karpathy, which they have not confirmed.
+3. **"Level Up / Type discipline fixtures 2"** and **"Level Up / Root causes fixtures 2"**: new low, mid and high tasks for those two skills, with the same four parts.
+4. **"Level Up / Duet benchmarks / laziness-protocol repeat"**: new tasks, two runs per side, with size limits that do not come from the author's own solution.
+5. **"Level Up / Duet benchmarks / Token saving repeat"**: plain, folder map, output filtering and short replies, two runs each. The folder map must leave out filtering advice and hints about legacy files.
+
+Duet's own notes are in "Level Up / Duet handoff".
 
 ## Current frontend
 
@@ -49,7 +91,7 @@ The `principle-fix-root-causes` trial is complete and published. Its tasks, chec
 
 Resume unchecked native benchmarks in small batches on the existing subscription. Keep Claude Code measurements separate from earlier Codex trials and match the model and effort within each pair. Skip completed rules and unchanged proof. Do not buy credits, start trials, change accounts, bypass approvals or silently install a stack.
 
-1. Root-causes High is repeated and tied, so do not adopt it. Type-discipline prevention held over two rounds on the same tasks. Confirm it on new tasks, and repeat laziness-protocol, before making either a default. Duet was asked for "Level Up / Type discipline fixtures 2", "Root causes fixtures 2", "laziness-protocol repeat" and "Token saving repeat". Use new frozen tasks with limits that do not come from the author's own answer.
+1. Root-causes High is repeated and tied, so do not adopt it. Type-discipline prevention held over two rounds on the same tasks. Confirm it on new tasks, and repeat laziness-protocol, before making either a default. See "Requests waiting with Duet". Use new frozen tasks with limits that do not come from the author's own answer.
 2. Token saving and ICM are reviewed and published from Duet, all ties on quality with small unrepeated savings. Repeat the folder map, filtering and short replies with separate instructions and at least two runs each before claiming a saving. rtk-ai ICM and RTK need the person's approval to install. The type-discipline tasks, checker and runner are in `../native/types`. Use `repeat.py` there as the runner template. It gives the skill only to the guided arm, because one plain session read the installed file.
 3. Use the delegation guidance above for independent reviews. Avoid duplicate generations.
 4. If a task is blocked, log the attempted usage and reason separately and move to another eligible task. No timer or unattended schedule requested. A genuine subscription limit still applies.
@@ -71,7 +113,7 @@ To release, push the branch and wait for its preview. Then create a Vercel deplo
 - **Home and navigation.** Browser-native touch and wheel scrolling across edges, header, cards and nested controls. Preserve explicit navigation, focus, reduced motion and loader Skip.
 - **Mascot and scenery.** Original layered SVG terrain, five reactive platforms and grounded jumps in `src/arrival`. Aligned header and visible mascot beside the wordmark across routes. Compact phone layout, green open and held hands, constrained drag and resize fixes in `src/mascot`, `src/shell` and `public/hand-*.svg`. Higgsfield rejected free generations from the workspace with zero credits. No provider asset was generated. Revisit only if access changes.
 - **[Coach](https://level-up-lab-red.vercel.app/?lab=coach#research).** The planner and typo form were removed. Nine task disclosures show relevant skills, MCP options and rules. The Task guide table in [current Coach](public/downloads/level-up-coach-current/SKILL.md) drives the page via `build.py`. Suggestions do not imply a connected tool or automatic skill activation.
-- **Downloads.** Current SHA-256 `63dc7d09a0c94221eb8e93bb0d1a6c5664ce77b1321a8444a6bffb14ac95927f`. If changed, update `src/home/page.html` and `tests/coach-installer.ps1` together. Preserve [archived v3](public/downloads/level-up-coach/SKILL.md) at `7da3bbf2bb9e45cf97108ca656b0977b79fe7e40d6355d10695a191fd62a73e2` and its frozen evidence.
+- **Downloads.** Current SHA-256 `d33b53ab94ea4a512029213d4238bcdb35320e42a47e4fbad153c800a76a5cea`. If changed, update `src/home/page.html` and `tests/coach-installer.ps1` together. Preserve [archived v3](public/downloads/level-up-coach/SKILL.md) at `7da3bbf2bb9e45cf97108ca656b0977b79fe7e40d6355d10695a191fd62a73e2` and its frozen evidence.
 
 ## Evidence and limits
 

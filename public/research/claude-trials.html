@@ -90,5 +90,15 @@
 </tbody></table>
 <p>The folder map follows the <a href="https://arxiv.org/abs/2603.16021">Interpretable Context Methodology</a>, or ICM. It tells the agent which files each job needs. Its authors say they have not run a controlled comparison. For short replies, <a href="https://www.infoworld.com/article/4193775/talk-like-a-caveman-prompts-save-tokens-but-far-less-than-promised.html">JetBrains measured</a> about 8.5% fewer output tokens across 86 tasks, against a promoted 65%.</p>
 <details><summary>Limits of this test</summary><p>The folder map also told agents to filter output, so those two overlap. One of its runs was slow because a command hung. Most of each total is fixed overhead that no tip can reduce. A different tool also called ICM, from rtk-ai, stores memory between sessions. It was not installed or tested.</p></details>
+<h2 id="published">What do trusted sources already show?</h2>
+<p>We use these findings without testing them again. Their models and tasks differ from ours.</p>
+<ul>
+<li><strong>Start plain.</strong> <a href="https://code.claude.com/docs/en/best-practices.md">Anthropic</a> says a plain prompt already works in most cases. Add what the agent cannot see, and a check it can run.</li>
+<li><strong>Skip magic words.</strong> Anthropic treats “think step by step” as ordinary text. Effort level is the main control.</li>
+<li><strong>Use subagents for separate work.</strong> They suit independent parts and fresh reviews. They use more tokens. On Anthropic’s own research test, <a href="https://www.anthropic.com/engineering/multi-agent-research-system">a team of agents</a> beat one agent by 90.2%. It says most coding work splits less well.</li>
+<li><strong>Keep rule files short.</strong> In <a href="https://arxiv.org/abs/2602.11988">one study</a>, context files did not generally raise success and added over 20% to cost.</li>
+<li><strong>Tell the agent when to use a skill.</strong> <a href="https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals">Vercel</a> found a documentation skill went unused in 56% of cases. With a clear instruction, use rose above 95%.</li>
+<li><strong>Choose focused skills.</strong> Across 87 tasks, <a href="https://arxiv.org/abs/2602.12670">chosen skills</a> raised passes from 33.9% to 50.5%. Focused ones beat large bundles.</li>
+</ul>
 <h2>What changed in Coach?</h2><p>Coach now says to check what else uses the same data after a fix, and to ask before repairing anything outside the request. It also says to open a file before reporting it, reread the diff when a small change matters, ask before deleting data, and let the compiler catch a repeat when the code has types.</p><p>For long jobs, Coach suggests filtering noisy output, listing which files matter and keeping replies short. It makes no promise about how much that saves.</p><p>These are working habits, and most come from single runs. No skill became a default. The root-cause skill lost its lead when repeated. The type skill kept a smaller lead. Smaller changes still need repeat runs.</p>
 <footer><a href="claude-trials.json">All measurements and checksums</a></footer></html>

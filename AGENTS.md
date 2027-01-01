@@ -28,6 +28,8 @@ When order is irrelevant, use separately named answers and score each decision i
 ## Evidence adoption
 Apply the task-specific guidance in [current Coach](public/downloads/level-up-coach-current/SKILL.md). It holds the full rules for API changes, cleanup, exactly-once effects, performance claims and bug fixes, so do not copy them here. After each reviewed benchmark, update the evidence page and JSON, RESEARCH_FINDINGS.md, the guide labels, Coach and HANDOFF.md together. Coach may record a useful habit from a single run if it says so. A skill becomes a default only after a repeated gain. Keep ties, losses and untested bundles visible and optional.
 
+Findings published by a verified source, such as Anthropic, OpenAI or a controlled study, go straight into Coach and the site with a link and no benchmark of their own. Read the source first and keep its limits. Engineers' opinions are labeled as advice.
+
 ## Coach task guide
 Maintain the task, skill, MCP and rule table in the current Coach download. The site renders it at build time. Distinguish recommendations from observed use and measured results. Preserve local alternatives and scope each connection to the requested task. A Coach change also needs its checksum updated in `src/home/page.html` and `tests/coach-installer.ps1`. That also changes the displayed install command, so review it and then update its pinned digest in the same test.
 

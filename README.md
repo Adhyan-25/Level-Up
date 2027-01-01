@@ -1,63 +1,81 @@
 # Level Up
 
-Level Up compares AI coding skills on the same task. This folder contains the editable website and the published evidence. It runs without model access.
+**AI coding skills, rules and plugins, compared on the same task.**
 
-## Run locally
+[Live site](https://level-up-lab-red.vercel.app) · [Results method](RESEARCH_FINDINGS.md) · [Contributing](#development)
 
-From this directory, use Python 3.10 or later.
+![Level Up comparing two builds of the same brief, on desktop and mobile, then listing all scores](docs/media/demo.gif)
 
-    python build.py --serve
+## Overview
 
-Open http://127.0.0.1:4173/ in Chrome. Run `python build.py` to build without serving. Only the generated `dist` directory goes to production.
+Advice about AI coding add-ons is mostly opinion. Level Up gives each one the same brief, shows what it built next to a plain-prompt baseline, and publishes the checks, time and token counts behind the score. The site is static and needs no model access to run.
 
-## Edit the site
+## Features
 
-- Edit the introduction in `src/home/page.html`. The landing, navigation and splash styles live in `src/home`, `src/shell` and `src/arrival`.
-- The Piixpal sprite, movement and preferences live in `src/mascot`.
-- The skill comparison uses `src/results` for the verdicts and `src/preview` for the paired frames.
-- The library, coach and walkthrough each have a folder under `src`. Earlier studies live under `src/studies`.
-- Keep the benchmark inputs in `src/data` and `public/research` synchronized. The evidence ZIP contains the frozen graders adapted only for portable starter paths, CSS and workshop starter. A rerun is required to publish a new score.
-- Static downloads and third-party assets live in `public`. The build copies them unchanged.
+- **Paired live previews** of the same brief, in desktop and mobile widths.
+- **Published evidence**: test records and downloadable archives for the recorded runs.
+- **Level Up Coach**: a downloadable `SKILL.md` you can give to your own coding agent.
+- **Honest reporting**: ties and failures are shown, not filtered out.
 
-The file order in `entries.json` defines each browser bundle. A source file can include a local fragment with `/* INCLUDE folder/name.js */`. The output uses classic scripts for compatibility with the offline viewer. Build from this directory after each edit.
+## Architecture
 
-## Production checks
+```mermaid
+flowchart LR
+  subgraph Source
+    SRC["src/<br/>HTML, CSS, JS fragments"]
+    PUB["public/<br/>evidence, downloads, assets"]
+    MAP["entries.json<br/>bundle order"]
+  end
+  SRC --> B["build.py"]
+  MAP --> B
+  PUB --> B
+  B --> DIST["dist/<br/>static site"]
+  DIST --> G{"tests/release.py<br/>bundles parse and<br/>evidence is consistent"}
+  G -- pass --> V["Vercel"]
+```
 
-Vercel builds pushes to main with `python3 tests/release.py`. The build stops if a generated JavaScript bundle fails to parse or the booking, workshop or design evidence checks fail. GitHub Actions separately runs browser checks on pull requests and pushes to main. The browser job does not delay Vercel production deployments.
+There is no framework and no backend. `build.py` concatenates source fragments in the order `entries.json` gives, copies `public/` unchanged and refuses unexpected files in `dist/`.
 
-To reproduce locally, install Python 3.10+, Node 22 and Google Chrome, then run these commands from the repository root.
+## Tech stack
 
-    python tests/build-preflight.py
-    python tests/release.py
-    npm install --no-save --no-package-lock --ignore-scripts playwright@1.66.0
-    node tests/landing-spacing.cjs
-    node tests/landing-acceptance.cjs
-    node tests/sheet-history.cjs
-    node tests/arrival-focus.cjs
-    node tests/arrival-motion.cjs
-    node tests/pixel-interaction.cjs
-    node tests/nav-pet-test.cjs
+HTML, CSS and vanilla JavaScript · Python 3.10+ build · Playwright browser checks · GitHub Actions · Vercel
 
-## Verify
+## Getting started
 
-    python tests/verify-arena.py dist/research --require-complete
+Requires Python 3.10 or later.
 
-For browser checks, use Node with Playwright and Google Chrome installed. Build first.
+```bash
+git clone https://github.com/Adhyan-25/Level-Up.git
+cd Level-Up
+python build.py --serve      # http://127.0.0.1:4173
+```
 
-    node tests/complete-test.cjs
-    node tests/nav-pet-test.cjs
-    node tests/arrival-test.cjs
-    node tests/begin-test.cjs
-    node tests/result-test.cjs
-    node tests/lab-test.cjs
+## Development
 
-The tests use local snapshots of the published results. They never send prompts to a model. The two interrupted design-arena sessions are available for inspection and excluded from all verdicts.
+| To change | Edit |
+| --- | --- |
+| Introduction, navigation, splash | `src/home`, `src/shell`, `src/arrival` |
+| Skill comparison | `src/results` (verdicts), `src/preview` (paired frames) |
+| Library, Coach, walkthrough | `src/lab`, `src/coach`, `src/guide` |
+| Mascot | `src/mascot` |
+| Benchmark inputs | `src/data` and `public/research`, kept in sync |
 
+A source file can include a fragment with `/* INCLUDE folder/name.js */`. The output uses classic scripts so the offline viewer works. A changed score needs a new recorded run.
 
-## Camera comparison and local studies
+The camera store comparison lives at `forma/index.html` in the built site, with its sources in `tools/forma`. Local studies are under `public/research`.
 
-Open `forma/index.html` in the built site for the two camera stores. The original plain prompt, response timing and Blender modeling sources live in `tools/forma`. The rotatable model loads on demand. Its build steps are separate from the static site build.
+## Testing
 
-The five local experiments live under `public/research` in `coach-local`, `compression-local`, `motion-local`, `review-local` and `runtime-local`. Each includes a report and downloadable evidence. The upstream catalog is a new selection of untested projects. These are local studies prepared when the original cloud fixtures were unavailable.
+Vercel runs `python3 tests/release.py` on every push to `main`. GitHub Actions also runs browser checks, which do not delay the deployment.
 
-The build validates the planned files and renders the bundles before writing to dist. To check this behavior, run `python tests/build-preflight.py`. To check keyboard replay and Coach edits after a build, run `node tests/arrival-focus.cjs` and `node tests/coach-transition.cjs` with Playwright and Chrome installed.
+```bash
+python tests/build-preflight.py
+python tests/release.py
+python tests/coach-v3-contract.py
+
+# browser checks (Node 22 and Google Chrome)
+npm install --no-save --no-package-lock --ignore-scripts playwright@1.66.0
+node tests/landing-acceptance.cjs
+```
+
+The other browser checks are the `tests/*.cjs` files. They use saved snapshots of published results and never send prompts to a model.

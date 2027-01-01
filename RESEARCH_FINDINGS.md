@@ -21,6 +21,25 @@ Level Up compares coding-agent techniques under matched tasks, then uses the evi
 
 These measurements were obtained in different studies with different protocols. They should not be pooled or used as a cross-study leaderboard. A full-score tie is reported rather than turned into an invented ranking. Unless shown, token, time and cost figures are unknown; elapsed orchestration time, file bytes and test counts are not substitutes.
 
+## Coach Auto
+
+[Combined trials](public/research/coach-trials.html) and [Auto records](public/research/coach-auto.json), 1 January 2027. Codex prepared a button label task. Three subagents created subtitle export, seat reservations and event delivery tasks. The four starters, partial fixes and references scored 1/5/6, 2/6/10, 4/8/13 and 4/8/13 respectively. Six excluded plain pilots scored 6, 12, 10 of 13 for seats and 13, 11, 13 of 13 for events. Only seats qualified with at least two imperfect pilots.
+
+Codex CLI 0.180.0 reported GPT-6 Luna low. Fresh Windows Git projects, Node 22.23.2, workspace-write, automatic review, prefer_mxc enabled, web search, nested agents and memory reads disabled. Two rounds reversed submission order with up to three concurrent sessions. Same prompt except the explicit full Coach prefix. The README rule in AGENTS.md requested a combined first inspection and verification after editing. Auto used that same instruction plus the conditional guide path. It tests the combined setup. Full README exposure occurred in 3/5 matched plain sessions, 5/5 README, 5/5 Auto and 4/5 explicit. We checked pre-edit skill delivery, artifacts, runtime usage and public and hidden tests independently.
+
+| Setup | Checks | Complete solves | CLI seconds | Tokens | Cached input included |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Plain | 32/45 | 3/5 | 191.843 | 321,636 | 291,072 |
+| README rule | 43/45 | 3/5 | 173.969 | 260,287 | 229,967 |
+| Auto | 38/45 | 2/5 | 168.923 | 239,889 | 208,753 |
+| Full Coach by name | 44/45 | 4/5 | 227.219 | 433,801 | 378,078 |
+
+The 300-second runs had a 400,000-token review threshold. One quota failure among 24 attempts stopped the second Auto seat session after reading and editing. That attempt is unscored with no final token count. After the interruption we restricted the comparison to the five matched task-round combinations per setup. The other seat results remain in the records and report. No replacement runs. CLI time includes startup and excludes grading. Prices and subscription effects are unknown.
+
+Codex read Auto twice in five completed runs, once more before interruption, and skipped both simple changes. Searching for the path without reading it in the second subtitle run counts as a miss. Two failed PowerShell writes on the label task, plain and Auto, left the starter unchanged at 1/6. Both had successful prior reads. One plain response incorrectly claimed success. Auto reported the failure. A compound command including a test does not prove the test executed. Score the actual saved files. The subtitle and seat misses shared by README and Auto concerned an empty mute and conflicting retries.
+
+Auto saved 25.4% of reported tokens against plain and 44.7% against full Coach. It did not beat README on correctness or completely cover the intended triggers. No repeated hard improvement was established. The [tested option](public/downloads/level-up-coach-auto/coach-auto.zip) and [README rule](public/downloads/level-up-coach-auto/readme-rule.md) remain voluntary. No Claude Auto trial was run. Preserve earlier study denominators when showing them together.
+
 ## Installed Coach in Codex
 
 [Report](public/research/coach-codex.html#installed) and [33 run records](public/research/coach-installed.json), 1 January 2027. This tests the current downloadable file, SHA-256 `e5960eb2cb0e9b4f3da87c0e7ed711bc448da4f4200d312f3a0977f7497bffd2`. The installation, project rule and explicit invocation are three separate interventions. Keep this series apart from draft 2, the earlier individual skill trials, Claude Code and Duet.

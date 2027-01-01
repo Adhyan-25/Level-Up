@@ -6,6 +6,7 @@ import sys
 root = Path(__file__).resolve().parents[1]
 for args in [
     ["build.py"],
+    ["tests/coach-auto-kit.py"],
     ["tests/study-evidence.py"],
     ["tests/verify-arena.py", "dist/research", "--require-complete"],
 ]:

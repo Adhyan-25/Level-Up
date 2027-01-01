@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coach trials · Level Up</title>
+<link rel="stylesheet" href="../report.css">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:960px;padding:24px 5% 80px;font:17px/1.55 system-ui}
+nav{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid;padding-bottom:16px}
+h1{margin:48px 0 16px}h2{margin:36px 0 16px}p{max-width:73ch}
+.lead{font-size:clamp(19px,2.4vw,24px);line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+table{width:100%;border-collapse:collapse;font-size:clamp(14px,2.5vw,16px);font-variant-numeric:tabular-nums}
+caption{font:700 18px/1.3 Space,system-ui;background:var(--ink);color:var(--paper);text-align:left;padding:12px}
+th,td{text-align:right;padding:10px 5px;border-bottom:1px solid var(--rule)}
+tr>:first-child{text-align:left}tbody tr:last-child{background:var(--box)}
+summary{cursor:pointer;padding-block:12px}details{border-block:1px solid var(--ink);margin:32px 0}
+li+li{margin-top:8px}ul{padding-left:20px}
+</style>
+<nav><a href="../index.html#home">← Level Up</a><span>1 Jan 2027</span></nav>
+<main>
+<h1>Coach trials</h1>
+<p class="lead">In Codex, <mark>Coach Auto used 25% fewer tokens</mark> than plain prompts and passed 38/45 checks against 32/45. A simple README rule passed 43/45. Naming the full Coach passed 44/45.</p>
+<p>These are five matched runs per setup. The tasks were small, and one failed edit affected several scores. <a href="#earlier">See the earlier Codex and Claude trials</a>.</p>
+<h2>When did Coach Auto load?</h2>
+<p>We gave Codex a short project rule and a 940-byte coding guide. The prompt never named Coach. We counted a load only when the full guide reached the model before the first edit.</p>
+<ul>
+<li><strong>Simple button label.</strong> Codex skipped the guide both times, as intended.</li>
+<li><strong>Subtitle timing.</strong> Codex read the guide once in two runs. The second run searched for the file and never read it.</li>
+<li><strong>Seat reservations.</strong> Codex read the guide in both runs. The second stopped after editing when credits ran out. We verified its read but left it unscored.</li>
+</ul>
+<p>Across the five completed Auto runs, Codex read the guide twice, skipped two simple fixes and missed one trigger. Including the interrupted run, it read the guide in three of the four intended cases. The project rule was present in every Auto run.</p>
+<h2>Which setup helped?</h2>
+<p>The README rule asked Codex to inspect requirements, code and tests together and verify the saved edit. Auto added a conditional instruction to open the coding guide. The full version used the same download as the earlier trial, called explicitly with <code>$level-up-coach</code>.</p>
+<div class="grid">
+<table>
+<caption>Plain</caption>
+<thead><tr><th>Task</th><th>Checks</th><th>Tokens</th><th>Time</th></tr></thead>
+<tbody>
+<tr><th>Label</th><td>7/12</td><td>102,894</td><td>54.0 s</td></tr>
+<tr><th>Subtitles</th><td>12/20</td><td>145,678</td><td>89.9 s</td></tr>
+<tr><th>Seats</th><td>13/13</td><td>73,064</td><td>48.0 s</td></tr>
+<tr><th>Total</th><td>32/45</td><td>321,636</td><td>191.8 s</td></tr>
+</tbody></table>
+<table>
+<caption>README rule</caption>
+<thead><tr><th>Task</th><th>Checks</th><th>Tokens</th><th>Time</th></tr></thead>
+<tbody>
+<tr><th>Label</th><td>12/12</td><td>90,745</td><td>50.4 s</td></tr>
+<tr><th>Subtitles</th><td>19/20</td><td>108,194</td><td>77.5 s</td></tr>
+<tr><th>Seats</th><td>12/13</td><td>61,348</td><td>46.1 s</td></tr>
+<tr><th>Total</th><td>43/45</td><td>260,287</td><td>174.0 s</td></tr>
+</tbody></table>
+<table>
+<caption>Coach Auto</caption>
+<thead><tr><th>Task</th><th>Checks</th><th>Tokens</th><th>Time</th></tr></thead>
+<tbody>
+<tr><th>Label</th><td>7/12</td><td>103,999</td><td>57.8 s</td></tr>
+<tr><th>Subtitles</th><td>19/20</td><td>97,612</td><td>73.5 s</td></tr>
+<tr><th>Seats</th><td>12/13</td><td>38,278</td><td>37.7 s</td></tr>
+<tr><th>Total</th><td>38/45</td><td>239,889</td><td>168.9 s</td></tr>
+</tbody></table>
+<table>
+<caption>Full Coach by name</caption>
+<thead><tr><th>Task</th><th>Checks</th><th>Tokens</th><th>Time</th></tr></thead>
+<tbody>
+<tr><th>Label</th><td>11/12</td><td>147,082</td><td>81.9 s</td></tr>
+<tr><th>Subtitles</th><td>20/20</td><td>183,940</td><td>99.9 s</td></tr>
+<tr><th>Seats</th><td>13/13</td><td>102,779</td><td>45.4 s</td></tr>
+<tr><th>Total</th><td>44/45</td><td>433,801</td><td>227.2 s</td></tr>
+</tbody></table>
+</div>
+<p><strong>The README rule was the best balance here.</strong> It came within one check of the full Coach while using 40% fewer tokens. Auto used the fewest tokens, but lost five label checks against the README rule. A failed PowerShell command left both the plain and Auto label files unchanged in round two.</p>
+<p>Auto and the README rule each missed a zero-length mute and a retry that reused a booking key with different seats. Neither method consistently fixed those problems. Auto remains optional.</p>
+<details><summary>How we counted runs and tokens</summary>
+<p>Codex CLI 0.180.0 reported GPT-6 Luna at low effort. Three subagents designed fresh tasks. We froze the prompts, checks and controls, then ran six plain pilots. Reservations scored 6, 12 and 10 out of 13. Event delivery scored 13, 11 and 13. Only reservations met the rule of missing checks in at least two pilots.</p>
+<p>Each setup used fresh Windows projects in two rounds with reversed order. We graded saved files with hidden Node checks, including edits that failed. Of 24 attempts, 23 completed. We compared only the 20 with a matching run for every setup. That leaves two label runs, two subtitle runs and one seat run per setup.</p>
+<p>The other second-round seat scores were 6/13 for plain, 12/13 with the README rule and 12/13 with the full Coach. We kept them in the records. We did not replace the interrupted run.</p>
+<p>Times add CLI sessions including startup and exclude external grading. Up to three sessions ran together. Total tokens count cached input once. Price and subscription impact are unknown. The small sample and the missing second seat comparison limit what we can conclude.</p>
+</details>
+<p><a download href="coach-auto.json">Download run records and checksums (JSON)</a></p>
+<h2>Try it in a Codex project</h2>
+<p>Choose one setup. Review the files first and keep your existing project instructions.</p>
+<ul>
+<li><a download href="../downloads/level-up-coach-auto/readme-rule.md">README rule</a>. Merge the text into <code>AGENTS.md</code> at the project root. This version needs no extra skill.</li>
+<li><a download href="../downloads/level-up-coach-auto/coach-auto.zip">Coach Auto for Codex</a>. Unzip outside your project. From the extracted folder, copy <code>.agents/skills/level-up-coach-auto/</code> to the same location in your project and merge the included <code>AGENTS.md</code> into your project rules. The hidden folder may need to be shown first.</li>
+</ul>
+<p>Start a new session and describe your change normally. For Auto, look for a guide read before editing on tasks with interacting rules, shared state or timing. The regular Coach download remains available for explicit use.</p>
+<h2 id="earlier">Earlier Coach trials</h2>
+<p>These studies had different tasks and scoring rules. Each score belongs to its own comparison.</p>
+<p><strong>Codex.</strong> The full installed Coach loaded on 0/6 ordinary requests. Naming it loaded it on 6/6, moving from 50/60 to 58/60 checks with 67% more tokens. An earlier supplied draft moved from 66/76 to 67/76. <a href="coach-codex.html">See Codex checks and team studies</a>.</p>
+<p><strong>Claude Code.</strong> On Sonnet 5.6, one project instruction raised draft 1 loading from 0/4 to 4/4. Both setups scored 26/30 and 3/5 on separate prevention checks. Tokens rose from 378,121 to 662,690.</p>
+<p><strong>Claude Duet.</strong> Two Coach excerpts on maintenance and performance claims each tied plain prompts at 23/23. The Auto guide has only been tested in Codex. <a href="claude-trials.html">See Claude Code and Duet results</a>.</p>
+</main></html>

@@ -152,7 +152,7 @@ Resume unchecked native benchmarks in small batches on the existing subscription
 
 | Surface | Last verified state |
 | --- | --- |
-| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `751eab71f2af081269c9dce3374bbc422c472d1f`, deployment `dpl_9fPWfipCsGh186ec615qiKQP8nQP`, project `level-up-lab` under the `adhyan-25` Vercel account |
+| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `f68c487d5faed33f2d957da88693374299e241ff`, promoted from preview `dpl_GLsQwm42ZU48m8W5Y5FctpusC5BL`, project `level-up-lab` under the `adhyan-25` Vercel account. Claude Sonnet 5.6 verified six live files and the Claude trials, Coach and Home browser tests on 1 January. It adds Duet's rough prompt and laziness repeat results. |
 | [Integration branch](https://github.com/Adhyan-25/Level-Up/tree/review/level-up-integration) | `review/level-up-integration` is the working branch. Later commits may hold documentation or trials that are not in production. |
 | This checkpoint | [Project Coach](https://level-up-lab-red.vercel.app/#playbook) adds a checkpoint rule and an optional reminder for compact and resume events through Home setup. [Skills](https://level-up-lab-red.vercel.app/?lab=catalog#research) opens with nine picks. Expanded comparisons show scores, available time and token differences, model and effort. Full notes retain the original reviews. Expand Frontend (15 tested), Backend (6), Workflow (53) or Documents (3), show all 77 tested or browse [all 133 entries](https://level-up-lab-red.vercel.app/research/catalog.json). Deployment and Creative have no matching tests. |
 

@@ -1,0 +1,77 @@
+{
+ "date": "2027-01-02",
+ "host": "Claude Code 2.1.231",
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "runs_per_side": 1,
+ "prompt": "make me a booking page for my barber shop. people pick a service, a day and a time and book it. make it look really good on phone and desktop.",
+ "skill_sha256": "358f93bd61c52cc4bf11bb4ebdc9f151f3d7b4d073c91b03276f836bfc761eb7",
+ "design_skill": "Impeccable 4.13.8, copied into the Coach project before the run",
+ "checker_fixes": [
+  "A missing favicon no longer counts as a page error",
+  "Page load limit raised from 2.5 s to 30 s",
+  "Disabled controls are exempt from the contrast check"
+ ],
+ "sides": {
+  "plain": {
+   "page_checks": {
+    "noSideScroll320": true,
+    "noSideScroll390": true,
+    "contrast390": true,
+    "noSideScroll1366": true,
+    "contrast1366": true,
+    "titleLangViewport": true,
+    "oneMainHeading": true,
+    "names": true,
+    "targets24": true,
+    "focus": true,
+    "reducedMotion": true,
+    "noErrors": true,
+    "worksOffline": true
+   },
+   "journey_checks": {
+    "J1_books_and_confirms": true,
+    "J4_slot_taken_after_reload": false,
+    "J2_empty_submit_explains": true,
+    "J3_no_past_days": true,
+    "J5_long_name_no_side_scroll": true,
+    "J6_keyboard_only": true
+   },
+   "seconds": 53.4,
+   "uncached_tokens": 37322,
+   "total_tokens": 105343,
+   "turns": 6,
+   "blocked_commands": 3
+  },
+  "coach": {
+   "page_checks": {
+    "noSideScroll320": true,
+    "noSideScroll390": true,
+    "contrast390": true,
+    "noSideScroll1366": true,
+    "contrast1366": true,
+    "titleLangViewport": true,
+    "oneMainHeading": true,
+    "names": true,
+    "targets24": true,
+    "focus": true,
+    "reducedMotion": true,
+    "noErrors": true,
+    "worksOffline": false
+   },
+   "journey_checks": {
+    "J1_books_and_confirms": true,
+    "J4_slot_taken_after_reload": true,
+    "J2_empty_submit_explains": true,
+    "J3_no_past_days": true,
+    "J5_long_name_no_side_scroll": true,
+    "J6_keyboard_only": true
+   },
+   "seconds": 136.1,
+   "uncached_tokens": 68511,
+   "total_tokens": 685646,
+   "turns": 32,
+   "blocked_commands": 2
+  }
+ }
+}

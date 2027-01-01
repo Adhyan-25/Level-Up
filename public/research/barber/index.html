@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barber page, with and without Coach · Level Up</title>
+<link rel="stylesheet" href="../../report.css">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:960px;padding:24px 5% 80px;font:17px/1.55 system-ui}
+nav{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid;padding-bottom:16px}
+h1{margin:48px 0 16px}h2{margin:36px 0 16px}p{max-width:73ch}
+.lead{font-size:clamp(19px,2.4vw,24px);line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+table{width:100%;border-collapse:collapse;font-size:clamp(14px,2.5vw,16px);font-variant-numeric:tabular-nums}
+caption{font:700 18px/1.3 Space,system-ui;background:var(--ink);color:var(--paper);text-align:left;padding:12px}
+th,td{text-align:right;padding:10px 5px;border-bottom:1px solid var(--rule)}
+tr>:first-child{text-align:left}tbody tr:last-child{background:var(--box)}
+summary{cursor:pointer;padding-block:12px}details{border-block:1px solid var(--ink);margin:32px 0}
+li+li{margin-top:8px}ul{padding-left:20px}
+</style>
+<style>figure{margin:0}figure img{display:block;width:100%;height:auto;border:2px solid var(--ink)}figcaption{padding:10px 0;font-weight:700}.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2vw,20px);align-items:start}td,th{vertical-align:top}</style>
+<nav><a href="../../index.html#home">← Level Up</a><span>2 Jan 2027</span></nav>
+<main>
+<h1>One request, two builds</h1>
+<p class="lead">“make me a booking page for my barber shop. people pick a service, a day and a time and book it. make it look really good on phone and desktop.”</p>
+<p class="lead"><mark>No clear winner.</mark> Each build passed 18 of 19 checks. They missed different things, and Coach cost more.</p>
+<div class="pair">
+<figure><a href="plain/index.html"><img src="plain.webp" width="700" height="690" alt="Page built from the prompt alone: dark theme with numbered steps"></a><figcaption><a href="plain/index.html">Open Just Prompt page</a></figcaption></figure>
+<figure><a href="coach/index.html"><img src="coach.webp" width="700" height="670" alt="Page built with Coach: blue and white theme with shop details"></a><figcaption><a href="coach/index.html">Open With Coach page</a></figcaption></figure>
+</div>
+<table><caption>What happened</caption>
+<thead><tr><th scope="col"></th><th scope="col">Just prompt</th><th scope="col">With Coach</th></tr></thead>
+<tbody>
+<tr><th scope="row">Page checks</th><td>13/13</td><td>12/13</td></tr>
+<tr><th scope="row">Booking journeys</th><td>5/6</td><td>6/6</td></tr>
+<tr><th scope="row">Missed</th><td>The same time can be booked again</td><td>Loads web fonts, so not self-contained</td></tr>
+<tr><th scope="row">Time</th><td>53 s</td><td>136 s</td></tr>
+<tr><th scope="row">New tokens</th><td>37,322</td><td>68,511</td></tr>
+<tr><th scope="row">All tokens</th><td>105,343</td><td>685,646</td></tr>
+</tbody></table>
+<p>The Just Prompt page can hand a request to WhatsApp once a number is added. The Coach page blocks a taken time, but only on the same device, and needs a booking service to take real bookings.</p>
+<h2>What Coach actually used</h2>
+<ul>
+<li>Its project rule loaded, then it opened the Coach skill and the Impeccable design skill.</li>
+<li>Impeccable read the project, took phone and desktop screenshots, ran its design detector and Coach edited the page from what it saw.</li>
+<li>It wrote a short handoff note.</li>
+<li>No MCP connector or plugin. None was connected, and Coach uses the local browser when there is one. It did not try a keyboard-only pass.</li>
+</ul>
+<h2>Read this before comparing</h2>
+<ul>
+<li>One run per side, on Sonnet 5.6 at medium effort in Claude Code. A second run could come out differently.</li>
+<li>The Coach project had Impeccable copied in before the run. Just Prompt had an empty folder.</li>
+<li>Just Prompt tried to test its page, but the test setup blocked its commands. Coach’s design skill had a screenshot tool that was allowed. This favours Coach.</li>
+<li>The request and checks were fixed before the runs. We then fixed three faults in the checker, the same way for both: a missing favicon counted as an error, a short load limit and a contrast rule applied to disabled buttons.</li>
+<li>Looks are a matter of taste and were not scored.</li>
+</ul>
+<p><a href="results.json" download>Download the checks and usage (JSON)</a>. <a href="../../forma/index.html">See the earlier camera store comparison</a>.</p>
+</main>
+</html>

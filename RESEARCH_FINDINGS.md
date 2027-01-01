@@ -342,3 +342,11 @@ Reviewed on 1 January from two Duet documents. Opus 5.5, default effort, two run
 ## Personal instructions leaked into the Claude Code rough-prompt runs
 
 Found on 1 January. `--setting-sources project` does not stop Claude Code 2.1.231 from loading `~/.claude/CLAUDE.md`. A personal file written at 11:25 loaded in all 20 rough-prompt sessions (from 15:02), in every setup. The type and root-cause trials ran before it existed. For isolated runs, also pass `--settings` with `claudeMdExcludes` naming that file, and check with a marker prompt.
+
+## Barber booking page, with and without Coach
+
+Run on 2 January in Claude Code 2.1.231, Sonnet 5.6 medium, one run per side. [Report](public/research/barber/index.html), [records](public/research/barber/results.json).
+
+- Plain: 13/13 page checks, 5/6 booking journeys, 37,322 new tokens, 53 s. Coach with Impeccable: 12/13 and 6/6, 68,511 new tokens, 136 s.
+- Coach opened its skill and Impeccable, took screenshots, ran the detector and edited from them. No MCP or plugin.
+- Plain tried to test its page and was blocked by the test permissions. This favours Coach. No clear winner, no default change.

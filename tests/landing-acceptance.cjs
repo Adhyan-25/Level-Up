@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'), fs=require('node:fs'), path=require(
 const {chromium}=require('playwright');
 const dist=path.resolve(process.argv[2]||path.join(__dirname,'../dist'));
 const origin='http://levelup.invalid', base=origin+'/index.html';
-const asset='forma/plain.webp';
+const asset='research/barber/plain.webp';
 const types={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json',svg:'image/svg+xml',png:'image/png',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg',woff2:'font/woff2',mp4:'video/mp4',pdf:'application/pdf'};
 const manifest=new Map(), changed=[];
 function scan(dir=''){
@@ -27,7 +27,7 @@ function capture(rel){
   x.bytes=bytes;return bytes;
 }
 scan();
-for(const rel of manifest.keys())if(!rel.includes('/')||rel.startsWith('vendor/')||rel===asset||rel==='forma/everything.webp') {
+for(const rel of manifest.keys())if(!rel.includes('/')||rel.startsWith('vendor/')||rel===asset||rel==='research/barber/coach.webp') {
   if(!/\.(mp4|zip|pdf|srt)$/i.test(rel))capture(rel);
 }
 const passed=[], failed=[];
@@ -79,23 +79,21 @@ async function browserPage(b,{width=1280,reducedMotion='no-preference',gate,abor
   return {p,c};
 }
 async function landing(p,name){
-  await p.locator('#home-scores').waitFor();
   assert.deepEqual(await p.locator('#home-scores strong').allTextContents(),['Just prompt','With Coach']);
-  await p.locator('.lab-switch').click();
   const labels=await p.locator('#home .lab-result').allTextContents();
   const links=await p.locator('#home .lab-screen-link').evaluateAll(nodes=>nodes.map(n=>[n.getAttribute('href'),n.getAttribute('aria-label')]));
   const kicker=await p.locator('#home .lab-kicker span').first().textContent();
-  check(name+' monitor labels',()=>assert.deepEqual(labels.map(s=>s.trim()),['Just Prompt','Optimized']));
-  check(name+' monitor destinations',()=>assert.deepEqual(links.map(x=>x[0]),['forma/plain/index.html','forma/everything/index.html']));
-  check(name+' accessible monitor names',()=>assert.deepEqual(links.map(x=>x[1]),['Open Just Prompt store','Open Optimized store']));
-  check(name+' different workflows label',()=>assert.equal(kicker.trim().toLowerCase(),'different workflows'));
+  check(name+' monitor labels',()=>assert.deepEqual(labels.map(s=>s.trim()),['Just Prompt','With Coach']));
+  check(name+' monitor destinations',()=>assert.deepEqual(links.map(x=>x[0]),['research/barber/plain/index.html','research/barber/coach/index.html']));
+  check(name+' accessible monitor names',()=>assert.deepEqual(links.map(x=>x[1]),['Open Just Prompt page','Open With Coach page']));
+  check(name+' same-brief heading',()=>assert.equal(kicker.trim().toLowerCase(),'same prompt, two builds'));
   const prior=await p.locator('#home-lab-status,#home .method-note,#home-preview-motion').count();
   check(name+' old instructional controls removed',()=>assert.equal(prior,0));
   const wordCounts=await p.locator('#studies .landing-card p').evaluateAll(nodes=>nodes.map(n=>n.textContent.trim().split(/\s+/).length));
   check(name+' card descriptions shortened',()=>assert(wordCounts.reduce((n,x)=>n+x,0)<155,'Old baseline has 155 description words'));
   await group(name+' actual accessible link roles',async()=>{
-    assert.equal(await p.getByRole('link',{name:'Open Just Prompt store',exact:true}).count(),1);
-    assert.equal(await p.getByRole('link',{name:'Open Optimized store',exact:true}).count(),1);
+    assert.equal(await p.getByRole('link',{name:'Open Just Prompt page',exact:true}).count(),1);
+    assert.equal(await p.getByRole('link',{name:'Open With Coach page',exact:true}).count(),1);
   });
   console.log(name+' card-description word counts:',wordCounts);
   await group(name+' loaded preview images remain visibly usable',()=>p.waitForFunction(()=>[...document.querySelectorAll('#home .store-preview')].length===2&&[...document.querySelectorAll('#home .store-preview')].every(img=>img.complete&&img.naturalWidth>0&&getComputedStyle(img).visibility==='visible'&&img.getClientRects().length),{},{timeout:7000}));
@@ -140,7 +138,6 @@ function deferred(){let resolve;const promise=new Promise(r=>resolve=r);return {
       try{
         await ready(p);
         let timeout;try{await Promise.race([seen.promise,new Promise((_,rej)=>{timeout=setTimeout(()=>rej(Error('Preview request was not intercepted')),7000)})])}finally{clearTimeout(timeout)}
-        await p.locator('.lab-switch').click();
         const screen=p.locator('#home .lab-screen').first();
         const img=screen.locator('.store-preview');
         assert.equal(await img.evaluate(i=>i.complete),false,'held actual image unexpectedly completed');
@@ -157,7 +154,6 @@ function deferred(){let resolve;const promise=new Promise(r=>resolve=r);return {
       const {p,c}=await browserPage(b,{abort:true});
       try{
         await ready(p);
-        await p.locator('.lab-switch').click();
         const screen=p.locator('#home .lab-screen').first();
         await p.waitForFunction(()=>{const i=document.querySelector('#home .store-preview');return i?.complete&&!i.naturalWidth});
         const waiting=await screen.locator('.lab-wait').isVisible();

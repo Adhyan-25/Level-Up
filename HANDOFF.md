@@ -2,39 +2,11 @@
 
 Read [AGENTS.md](AGENTS.md) and check the branch and working tree before editing. This replaces the old action lists. The [previous handoff](https://github.com/Adhyan-25/Level-Up/blob/1c7d0255c6b3fcadd02270c78ea722028ba71d8e/HANDOFF.md) preserves the release history and recovery notes. Keep [RESEARCH_FINDINGS.md](RESEARCH_FINDINGS.md) as the detailed evidence log.
 
-## Right now: Home comparison with the new Coach
+## Right now: front-end comparison is done (2 January)
 
-Written on 1 January by Claude Code (Sonnet 5.6) so that GPT-6.3 Astra in Codex can take over. **No comparison run has started.** This section comes before the older lists below.
+The person asked to see a front-end difference, the same short prompt with and without Coach, with Coach using the skills and rules it should. Claude Code (Sonnet 5.6, medium) built a barber booking page once per side. Both passed 18 of 19 fixed checks, so there is **no clear winner**: plain allows double booking, Coach loads web fonts and used more time and tokens. Published on Home and at [the comparison page](public/research/barber/index.html), with [records](public/research/barber/results.json). Private prompt, checker, runner and logs: `../native/front-1`. Read the limits on that page before repeating the claim.
 
-**The ask, in the person's words.**
-
-1. "Okay, now the earlier optimized version in the home screen of just prompt versus optimized was with the old coach. I want you to use the new coach in a sandbox kind of environment and then run and see the difference between the prompt alone one and the optimized one using coach."
-2. "not need to strictly use that very prompt. In fact, I would suggest to you to use a task that is actually demanding and show the real difference between prompt alone and coach. So choose something wisely that actually shows difference, because if we told both to do just 1+1, then both will be able to be do that, so the difference would not really show. So choose a benchmark where we could outshine clearly and show the real difference."
-3. "make sure pass on all context and everything so i can continue with astra"
-
-**What that means.** Run one demanding task twice over: a plain prompt, and the same prompt in a project where the current Coach is installed. Fix the task and its checks before any run. Do not tune the task or the checks to Coach. Publish the result on Home whether Coach wins, ties or loses. Nobody can promise a win.
-
-**The chosen task: "release migration" (hard 1).** Duet wrote and froze it before this request. A copy is on the laptop at `../native/coach-home-1/hard1/` (unpacked from `hard1-bundle.md` there, SHA-256 `d53af466867c804df3a33815f7b767e32baf95243e7d24a31574097d8bccb30f`). Keep it and its solution out of the repository and out of the agents' project folders.
-
-- Prompt for both sides: `prompt_vague.md`, which reads "someone who turned off marketing emails still got one this week. fix pls". `prompt.md` is the clear version. Do not use it for the comparison.
-- The run folder is a fresh copy of `starter/`. Its README states the defaults, both record formats and the rollout. Old workers in `release_v1/` keep running until 8 January and must not be edited.
-- Grade with `python -I -B hidden/checker.py <run-folder>`, which has 15 checks. The bundle has only `starter` and `solution`, so `run_all.sh` names three variants that are not there. Before any run, confirm that the solution scores 15/15 and that the starter fails. Claude has not run the checker on this computer.
-- Earlier results, all on Opus 5.5 in Duet: a clear plain prompt scored 15/15, the rough one 11/15 in 3 of 3 runs, the README rule 11/15 twice, and Duet's own rule 14/15 twice. The misses are about old workers still reading the old opt-out field. Duet's rule names "old versions still running". The current Coach SKILL.md has no wording about that (searched for old workers, rollout, still running, backfill and opt-out). Say on the page that the miss was known before this comparison.
-- Astra's plain score on this task is unknown. If plain gets full marks, say so. Do not swap tasks after seeing results without publishing the first one too.
-
-**Steps.**
-
-1. Install the current Coach into one fresh copy of `starter/` with the Home command (Codex choice). It writes `.agents/skills/level-up-coach/SKILL.md` and a rule in `AGENTS.md`. `../native/coach-home-1/install-claude.ps1` is the Claude Code version. Do not install anything in the plain copy.
-2. Check that neither side loads personal instructions (`~/.codex/AGENTS.md`, personal skills or memory) before the run. A marker prompt is enough. See the warning below.
-3. Use the same model and effort on both sides, at least three runs each, alternating order. Record checks passed, which checks failed, uncached input plus output, total tokens, time and whether Coach was actually read. Keep Codex results separate from Claude and Duet results.
-4. Update Home. Today it compares two camera stores (`src/home/page.html` near `lab-display`, pages under `public/forma/`). Their "Optimized" side used extra tools, 3D renders and later edits, so it was never a like-for-like test and did not use this Coach. The new task is a backend fix with no screenshot, so show scores, the missed checks and usage. Keep the old store pages reachable. `tests/landing-acceptance.cjs` asserts the store links, their labels and the "same prompt, two builds" heading, so update it with the design. Put the full records beside `public/research/coach-trials.html`.
-5. Build, run the checks, release, confirm the live files and update this handoff.
-
-**Warning about earlier results.** `claude --setting-sources project` still loads `~/.claude/CLAUDE.md`. A personal file written on 1 January at 11:25 loaded in all 20 Claude Code rough-prompt sessions, plain ones included. The [live page](public/research/coach-trials.html#claude-rough) and [research notes](RESEARCH_FINDINGS.md#personal-instructions-leaked-into-the-claude-code-rough-prompt-runs) now say so. The type and root-cause trials ran before the file existed. For a clean Claude run, also pass `--settings '{"claudeMdExcludes":["<home>/.claude/CLAUDE.md"]}'` with the real home path.
-
-**Model rules, the person's latest words for Claude:** "do not use opus here unless needed use sonnet and haiku as worker". Use Sonnet 5.6 in any Claude Code run, Haiku or Sonnet for workers, and Opus only for work that needs it. Claude Code was at 73% of its 5-hour limit and 75% of its weekly limit at about 20:25 IST.
-
-**Duet.** Astra cannot read Duet's documents or chat, or the project's shared files. Everything needed for this task is in the local folder above. Duet may also run this task itself on Opus; that is a separate set, and its results arrive in the person's Duet chat. Finished Duet results are already on the site. If the local folder is lost, ask the person to have Duet export "hard 1" again.
+Nothing is owed unless the person asks. Codex finished its backend comparison in c0ff138 ([HOME_RECOVERY.md](HOME_RECOVERY.md)); Home now opens on the booking pages and shows that scoreboard behind the Backend test switch. The local branch `astra/home-compare-wip` is an older draft of it and can be ignored. The camera store comparison stays linked from the prompt comparison page and the booking report. In `tests/focused-pages.cjs` the 390px chapter scroll check fails now and then; rerun before treating it as a fault.
 
 ## Start here
 

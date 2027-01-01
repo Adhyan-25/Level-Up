@@ -12,8 +12,7 @@ const url=process.argv[2]||require('node:url').pathToFileURL(require('node:path'
       page.setDefaultTimeout(8000);
       await page.goto(url);
       await page.waitForSelector('#initial-loader',{state:'hidden'});
-      await page.locator('.lab-switch').click();
-      const wipe=page.getByRole('slider',{name:'Wipe between Just Prompt and Optimized'});
+      const wipe=page.getByRole('slider',{name:'Wipe between Just Prompt and With Coach'});
       const box=await wipe.boundingBox();
       const seam=()=>page.evaluate(()=>{
         const screens=[...document.querySelectorAll('#home .lab-screen')],d=document.querySelector('.lab-display').getBoundingClientRect();
@@ -22,14 +21,14 @@ const url=process.argv[2]||require('node:url').pathToFileURL(require('node:path'
       });
       let s=await seam();
       assert.equal(await wipe.inputValue(),'50');
-      assert.deepEqual([s.left,s.right],[0,1],'Just Prompt sits left of the seam, Optimized right');
+      assert.deepEqual([s.left,s.right],[0,1],'Just Prompt sits left of the seam, With Coach right');
       assert(Math.abs(s.handle-s.width/2)<4,JSON.stringify(s));
       await wipe.focus();
       await page.keyboard.press('ArrowRight');
       assert.equal(await wipe.inputValue(),'51');
       await page.keyboard.press('End');
       s=await seam();assert.deepEqual([s.left,s.right],[0,0]);
-      assert.equal(await wipe.getAttribute('aria-valuetext'),'100% Just Prompt, 0% Optimized');
+      assert.equal(await wipe.getAttribute('aria-valuetext'),'100% Just Prompt, 0% With Coach');
       await page.keyboard.press('Home');
       s=await seam();assert.deepEqual([s.left,s.right],[1,1]);
       if(touch){

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>Book a chair</title>
+<style>
+:root{
+  --bg:#14110f;--card:#1e1a17;--line:#37302a;--text:#f4ede3;--muted:#a89d90;
+  --accent:#d9a45b;--accent-ink:#1b130a;--red:#b5483b;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+
+header{text-align:center;padding:56px 20px 40px;background:radial-gradient(ellipse at top,#3a2a1b 0,transparent 70%)}
+.pole{width:64px;height:8px;margin:0 auto 20px;border-radius:8px;background:repeating-linear-gradient(-45deg,var(--red) 0 6px,var(--text) 6px 12px,#3d5a80 12px 18px,var(--text) 18px 24px)}
+h1{font:600 clamp(2.2rem,7vw,3.8rem)/1.1 var(--serif);letter-spacing:.01em}
+header p{color:var(--muted);margin-top:10px}
+
+main{max-width:1060px;margin:0 auto;padding:0 16px 140px;display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
+h2{font:600 1.35rem var(--serif);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+h2 span{width:28px;height:28px;border:1px solid var(--accent);color:var(--accent);border-radius:50%;display:grid;place-items:center;font:600 .85rem system-ui}
+section{margin-bottom:40px;scroll-margin-top:16px}
+
+.choice{background:var(--card);border:1px solid var(--line);border-radius:14px;transition:border-color .15s,background .15s,transform .1s}
+.choice:hover:not(:disabled){border-color:var(--accent)}
+.choice:active:not(:disabled){transform:scale(.98)}
+.choice[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.choice[aria-pressed=true] small{color:var(--accent-ink)}
+.choice:disabled{opacity:.3;cursor:not-allowed}
+small{color:var(--muted);font-size:.85rem}
+
+#services{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+#services .choice{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:18px}
+#services b{display:block;font-weight:600}
+.price{font:600 1.2rem var(--serif);white-space:nowrap}
+
+#days{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 10px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#days .choice{flex:0 0 72px;padding:10px 0;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center}
+#days b{font:600 1.5rem var(--serif)}
+
+#times{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+#times .choice{padding:12px 4px;font-variant-numeric:tabular-nums}
+.empty{color:var(--muted);grid-column:1/-1}
+
+label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:14px}
+input{display:block;width:100%;margin-top:6px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--text)}
+input:focus{border-color:var(--accent);outline:none}
+
+aside{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+aside h3{font:600 1.25rem var(--serif);margin-bottom:12px}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px dashed var(--line)}
+dt{color:var(--muted)}dd{text-align:right}
+.primary{display:block;width:100%;margin-top:20px;padding:15px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-align:center;text-decoration:none}
+#error{color:#ff9d8f;font-size:.9rem;margin-top:10px;min-height:1.35em}
+aside>small{display:block;text-align:center}
+
+#bar{position:fixed;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(30,26,23,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+#bar .primary{width:auto;margin:0;padding:12px 24px}
+#barText{min-width:0}
+#barText b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+dialog{margin:auto;width:min(420px,calc(100% - 32px));background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:28px}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h3{font:600 1.5rem var(--serif);margin-bottom:8px}
+dialog p{white-space:pre-line;margin-top:8px}
+.plain{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline}
+
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:0 16px 110px;margin-top:-100px}
+
+@media(min-width:900px){
+  main{grid-template-columns:minmax(0,1fr) 340px;padding-bottom:60px}
+  aside{position:sticky;top:24px;align-self:start}
+  #bar{display:none}
+  footer{padding-bottom:32px;margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="pole" aria-hidden="true"></div>
+  <h1 id="shopName"></h1>
+  <p>Pick your cut, pick your time.</p>
+</header>
+
+<main>
+  <form id="form" novalidate>
+    <section id="s1">
+      <h2><span>1</span>Service</h2>
+      <div id="services"></div>
+    </section>
+    <section id="s2">
+      <h2><span>2</span>Day</h2>
+      <div id="days"></div>
+    </section>
+    <section id="s3">
+      <h2><span>3</span>Time</h2>
+      <div id="times"></div>
+    </section>
+    <section id="s4">
+      <h2><span>4</span>Your details</h2>
+      <label>Name<input id="name" autocomplete="name"></label>
+      <label>Phone<input id="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+    </section>
+  </form>
+
+  <aside id="summary">
+    <h3>Your booking</h3>
+    <dl>
+      <div><dt>Service</dt><dd id="sumService"></dd></div>
+      <div><dt>Day</dt><dd id="sumDay"></dd></div>
+      <div><dt>Time</dt><dd id="sumTime"></dd></div>
+      <div><dt>Price</dt><dd id="sumPrice"></dd></div>
+    </dl>
+    <button class="primary" type="submit" form="form">Book appointment</button>
+    <p id="error" role="alert"></p>
+    <small>Pay at the shop</small>
+  </aside>
+</main>
+
+<footer id="footer"></footer>
+
+<div id="bar">
+  <div id="barText"><b id="barTitle"></b><small id="barSub"></small></div>
+  <button class="primary" type="submit" form="form">Book</button>
+</div>
+
+<dialog id="done" aria-labelledby="doneTitle">
+  <h3 id="doneTitle"></h3>
+  <p id="doneText"></p>
+  <a class="primary" id="send" target="_blank" rel="noopener">Send on WhatsApp</a>
+  <button class="plain" id="close">Close</button>
+</dialog>
+
+<script>
+// ---------- EDIT YOUR SHOP HERE ----------
+const SHOP = {
+  name: "The Barber Shop",
+  whatsapp: "",            // your number with country code, digits only, e.g. "919876543210"
+  address: "Your address here",
+  currency: "₹",
+  services: [
+    { name: "Haircut",          mins: 30, price: 250 },
+    { name: "Beard trim",       mins: 20, price: 150 },
+    { name: "Haircut + beard",  mins: 50, price: 350 },
+    { name: "Hot towel shave",  mins: 30, price: 200 },
+    { name: "Kids' cut",        mins: 30, price: 180 },
+    { name: "Head massage",     mins: 20, price: 150 },
+  ],
+  // 0 = Sunday ... 6 = Saturday. [open, close] in 24h time, null = closed
+  hours: {
+    0: ["10:00", "16:00"],
+    1: null,
+    2: ["10:00", "20:00"],
+    3: ["10:00", "20:00"],
+    4: ["10:00", "20:00"],
+    5: ["10:00", "20:00"],
+    6: ["09:00", "20:00"],
+  },
+  slotMinutes: 30,
+  daysAhead: 14,
+};
+// -----------------------------------------
+
+const $ = id => document.getElementById(id);
+const state = { service: null, day: null, time: null };
+
+const toMins = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const fmtTime = m => new Date(2000, 0, 1, 0, m).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+const fmtDay = d => d.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" });
+const money = n => SHOP.currency + n;
+
+// A slot must be in the future and the service must finish before closing.
+function slotsFor(day) {
+  const hours = SHOP.hours[day.getDay()];
+  if (!hours) return [];
+  const length = state.service ? state.service.mins : SHOP.slotMinutes;
+  const now = new Date();
+  const out = [];
+  for (let m = toMins(hours[0]); m + length <= toMins(hours[1]); m += SHOP.slotMinutes) {
+    const start = new Date(day);
+    start.setHours(0, m);
+    if (start > now) out.push(m);
+  }
+  return out;
+}
+
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text != null) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function choice(onPick, ...children) {
+  const b = el("button", null, "choice");
+  b.type = "button";
+  b.setAttribute("aria-pressed", "false");
+  b.append(...children);
+  b.onclick = () => {
+    onPick();
+    for (const other of b.parentNode.children) other.setAttribute("aria-pressed", other === b);
+    update();
+  };
+  return b;
+}
+
+function renderTimes() {
+  const box = $("times");
+  box.replaceChildren();
+  if (!state.day) return box.append(el("p", "Choose a day to see times.", "empty"));
+  const slots = slotsFor(state.day);
+  if (!slots.includes(state.time)) state.time = null;
+  if (!slots.length) return box.append(el("p", "No times left this day. Try another.", "empty"));
+  for (const m of slots) {
+    const b = choice(() => state.time = m, fmtTime(m));
+    b.setAttribute("aria-pressed", m === state.time);
+    box.append(b);
+  }
+}
+
+function renderDays() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const buttons = [];
+  for (let i = 0; i < SHOP.daysAhead; i++) {
+    const day = new Date(today);
+    day.setDate(today.getDate() + i);
+    const open = slotsFor(day).length > 0;
+    const b = choice(() => { state.day = day; renderTimes(); },
+      el("small", i === 0 ? "Today" : day.toLocaleDateString([], { weekday: "short" })),
+      el("b", day.getDate()),
+      el("small", open ? day.toLocaleDateString([], { month: "short" }) : "Closed"));
+    b.disabled = !open;
+    b.setAttribute("aria-label", fmtDay(day) + (open ? "" : ", unavailable"));
+    b.setAttribute("aria-pressed", !!state.day && +day === +state.day);
+    buttons.push(b);
+  }
+  $("days").replaceChildren(...buttons);
+}
+
+function update() {
+  const { service, day, time } = state;
+  $("sumService").textContent = service ? `${service.name} (${service.mins} min)` : "—";
+  $("sumDay").textContent = day ? fmtDay(day) : "—";
+  $("sumTime").textContent = time != null ? fmtTime(time) : "—";
+  $("sumPrice").textContent = service ? money(service.price) : "—";
+  $("barTitle").textContent = service ? `${service.name} · ${money(service.price)}` : "Choose a service";
+  $("barSub").textContent = [day && fmtDay(day), time != null && fmtTime(time)].filter(Boolean).join(", ");
+  $("error").textContent = "";
+}
+
+$("services").append(...SHOP.services.map(s => {
+  const info = el("span");
+  info.append(el("b", s.name), el("small", s.mins + " min"));
+  // A longer service can remove late slots, so days and times are redrawn.
+  return choice(() => { state.service = s; renderDays(); renderTimes(); }, info, el("span", money(s.price), "price"));
+}));
+
+$("form").onsubmit = e => {
+  e.preventDefault();
+  const name = $("name").value.trim();
+  const phone = $("phone").value.trim();
+
+  // The page may have been open long enough for the chosen slot to pass.
+  if (state.time != null && !slotsFor(state.day).includes(state.time)) {
+    state.time = null;
+    renderDays(); renderTimes(); update();
+  }
+
+  const problem =
+    !state.service ? ["s1", "Choose a service."] :
+    !state.day ? ["s2", "Choose a day."] :
+    state.time == null ? ["s3", "Choose a time."] :
+    !name ? ["s4", "Enter your name.", "name"] :
+    phone.replace(/\D/g, "").length < 7 ? ["s4", "Enter a valid phone number.", "phone"] : null;
+
+  if (problem) {
+    const [section, message, field] = problem;
+    $("error").textContent = message;
+    $(section).scrollIntoView();
+    if (field) $(field).focus({ preventScroll: true });
+    if (!matchMedia("(min-width:900px)").matches) {
+      $("barTitle").textContent = message;
+    }
+    return;
+  }
+
+  const details = `${state.service.name} (${money(state.service.price)})\n${fmtDay(state.day)} at ${fmtTime(state.time)}`;
+  const live = !!SHOP.whatsapp;
+  $("doneTitle").textContent = live ? "One last step" : "Preview only";
+  $("doneText").textContent = details + "\n\n" + (live
+    ? "Send this request on WhatsApp. Your time is confirmed when the shop replies."
+    : "Online booking isn't switched on yet, so nothing has been sent.");
+  $("send").hidden = !live;
+  $("send").href = `https://wa.me/${SHOP.whatsapp}?text=` +
+    encodeURIComponent(`Hi, I'd like to book:\n${details}\nName: ${name}\nPhone: ${phone}`);
+  $("done").showModal();
+};
+
+$("close").onclick = () => $("done").close();
+
+$("shopName").textContent = SHOP.name;
+document.title = "Book · " + SHOP.name;
+$("footer").textContent = SHOP.address;
+renderDays();
+renderTimes();
+update();
+</script>
+</body>
+</html>

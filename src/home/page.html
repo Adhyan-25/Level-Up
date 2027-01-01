@@ -7,30 +7,30 @@
       <div class="starts"><a class="play" href="#results">See results</a><a href="#studies">All tests</a></div>
     </div>
     <div class="lab-art" role="group" aria-label="Side-by-side comparisons">
-      <div class="lab-kicker"><span>Email opt-out fix</span><button type="button" class="lab-switch" aria-controls="home-scores home-stores">Earlier camera demo ↔</button></div>
+      <div class="lab-kicker"><span>Same prompt, two builds</span><button type="button" class="lab-switch" aria-controls="home-scores home-stores">Backend test ↔</button></div>
       <div class="lab-bezel">
-        <div class="lab-scoreboard" id="home-scores" aria-label="One of three paired rounds completed">{{HOME_SCORES}}</div>
-        <div class="lab-display" id="home-stores" hidden>
+        <div class="lab-scoreboard" id="home-scores" aria-label="One of three paired rounds completed" hidden>{{HOME_SCORES}}</div>
+        <div class="lab-display" id="home-stores">
           <div class="lab-screen">
             <span class="lab-wait">Opening recorded preview</span>
-            <img class="store-preview" src="forma/plain.webp" width="700" height="1220" alt="Prompt alone camera store preview">
+            <img class="store-preview" src="research/barber/plain.webp" width="700" height="690" alt="Prompt alone barber booking page preview">
           </div>
           <div class="lab-screen lab-guided">
             <span class="lab-wait">Opening recorded preview</span>
-            <img class="store-preview" src="forma/everything.webp" width="700" height="1031" alt="Tools + guidance camera store preview">
+            <img class="store-preview" src="research/barber/coach.webp" width="700" height="670" alt="With Coach barber booking page preview">
           </div>
           <span class="lab-handle" aria-hidden="true"></span>
-          <input class="lab-wipe" type="range" min="0" max="100" value="50" aria-label="Wipe between Just Prompt and Optimized">
+          <input class="lab-wipe" type="range" min="0" max="100" value="50" aria-label="Wipe between Just Prompt and With Coach">
         </div>
       </div>
       <div class="lab-stand" aria-hidden="true"></div>
-      <div class="lab-caption lab-report">
+      <div class="lab-caption lab-report" hidden>
         <span>1 of 3 pairs completed</span><a href="research/coach-home.html">Run details →</a>
       </div>
-      <div class="lab-caption lab-stores" hidden>
-        <a class="lab-screen-link" href="forma/plain/index.html" aria-label="Open Just Prompt store"><span class="lab-result">Just Prompt</span></a>
-        <a class="lab-compare" href="forma/index.html">Full comparison</a>
-        <a class="lab-screen-link lab-with-guidance" href="forma/everything/index.html" aria-label="Open Optimized store"><span class="lab-result">Optimized</span></a>
+      <div class="lab-caption lab-stores">
+        <a class="lab-screen-link" href="research/barber/plain/index.html" aria-label="Open Just Prompt page"><span class="lab-result">Just Prompt</span></a>
+        <a class="lab-compare" href="research/barber/index.html">Full comparison</a>
+        <a class="lab-screen-link lab-with-guidance" href="research/barber/coach/index.html" aria-label="Open With Coach page"><span class="lab-result">With Coach</span></a>
       </div>
     </div>
   </div>

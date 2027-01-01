@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1733a6">
+<title>Book a chair</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1733a6;
+    --blue-deep: #0e2070;
+    --on-blue-soft: #c3cdf7;
+    --tile: #f3f5fa;
+    --white: #fff;
+    --ink: #101736;
+    --ink-soft: #4b5478;
+    --line: #d5daea;
+    --red: #c91f37;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-bottom: 180px; scrollbar-color: var(--blue) var(--tile); }
+  body {
+    font: 400 1rem/1.5 "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--tile);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--blue); color: var(--white); }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  .shop { background: var(--blue); color: var(--white); position: relative; overflow: hidden; }
+  .pole {
+    height: 12px;
+    background: repeating-linear-gradient(-45deg, var(--red) 0 14px, var(--white) 14px 28px, var(--blue-deep) 28px 42px, var(--white) 42px 56px);
+  }
+  .shop-inner { padding: 28px 20px 30px; }
+  h1 {
+    font-size: clamp(3.25rem, 15vw, 5.75rem);
+    font-stretch: 75%;
+    font-weight: 800;
+    line-height: .9;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+  }
+  .tagline { margin-top: 14px; color: var(--on-blue-soft); font-size: 1.125rem; max-width: 30ch; }
+  .facts { margin-top: 20px; display: grid; gap: 4px; font-style: normal; }
+  .facts a { color: inherit; text-underline-offset: 4px; }
+
+  main { padding: 8px 20px 170px; max-width: 720px; width: 100%; margin: 0 auto; }
+  fieldset { border: 0; min-width: 0; padding-top: 36px; }
+  legend, .h {
+    float: left; width: 100%;
+    font-size: 1.75rem; font-weight: 750; font-stretch: 85%; line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  legend + * { clear: both; }
+  .choice { position: relative; display: block; cursor: pointer; }
+  .choice input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+  .choice > span {
+    display: block; height: 100%;
+    background: var(--white); border: 2px solid var(--line); border-radius: 12px;
+    transition: border-color .2s, background-color .2s, color .2s, transform .2s var(--ease);
+  }
+  .choice:hover > span { border-color: var(--blue); }
+  .choice:active > span { transform: scale(.98); }
+  .choice input:checked + span { background: var(--blue); border-color: var(--blue); color: var(--white); }
+  .choice input:focus-visible + span { outline: 3px solid var(--red); outline-offset: 3px; }
+  .choice input:disabled { cursor: not-allowed; }
+  .choice input:disabled + span { background: transparent; border-style: dashed; color: #666e8c; text-decoration: line-through; transform: none; }
+
+  .services { display: grid; gap: 10px; }
+  .services .choice > span { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; padding: 16px 18px; }
+  .services b { font-size: 1.2rem; font-weight: 700; }
+  .services small { grid-column: 1; color: var(--ink-soft); font-size: .95rem; }
+  .services em { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; font-size: 1.6rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+  .services input:checked + span small { color: var(--on-blue-soft); }
+
+  .days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .days .choice > span { padding: 10px 2px; text-align: center; }
+  .days small, .days b { display: block; }
+  .days small { font-size: .85rem; }
+  .days b { font-size: 1.5rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+
+  .period { font-size: 1rem; color: var(--ink-soft); margin: 16px 0 8px; font-weight: 600; }
+  .period:first-child { margin-top: 0; }
+  .times { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+  .times .choice > span { padding: 11px 4px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .empty { background: var(--white); border-radius: 12px; padding: 18px; color: var(--ink-soft); }
+
+  .fields { display: grid; gap: 14px; }
+  .fields label { display: grid; gap: 6px; font-weight: 600; }
+  .fields input {
+    font: inherit; color: inherit; caret-color: var(--blue);
+    padding: 13px 14px; border: 2px solid var(--line); border-radius: 12px; background: var(--white); width: 100%;
+  }
+  .fields input:focus { border-color: var(--blue); }
+  .fields input[aria-invalid="true"] { border-color: var(--red); }
+  .error { color: var(--red); font-weight: 600; font-size: .95rem; }
+  .error:empty { display: none; }
+
+  .bar {
+    position: fixed; inset: auto 0 0 0; z-index: 2;
+    background: var(--white); border-top: 2px solid var(--line);
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    display: grid; gap: 8px;
+  }
+  .summary { font-size: .95rem; line-height: 1.35; }
+  .summary strong { display: block; font-size: 1.05rem; }
+  .btn {
+    font: inherit; font-weight: 750; font-size: 1.15rem; cursor: pointer;
+    background: var(--red); color: var(--white); border: 0; border-radius: 999px; padding: 14px 24px;
+    transition: background-color .2s;
+  }
+  .btn:hover { background: #a9152b; }
+  .btn:disabled { opacity: .65; cursor: wait; }
+  .preview { font-size: .8rem; color: var(--ink-soft); text-align: center; }
+
+  .done { padding-top: 40px; }
+  .done h2 { font-size: clamp(2.5rem, 10vw, 4rem); font-stretch: 75%; line-height: .95; font-weight: 800; color: var(--blue); }
+  .done h2:focus { outline: none; }
+  .ticket { margin: 24px 0; background: var(--white); border: 2px dashed var(--blue); border-radius: 12px; padding: 8px 20px; }
+  .ticket div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; }
+  .ticket div + div { border-top: 1px solid var(--line); }
+  .ticket dt { color: var(--ink-soft); }
+  .ticket dd { font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+  .done p { margin-bottom: 20px; max-width: 55ch; }
+  .done .btn { animation: none; }
+  @keyframes print { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  .done .ticket { animation: print .7s var(--ease) both; }
+
+  @media (min-width: 520px) {
+    .days { grid-template-columns: repeat(7, 1fr); }
+  }
+  @media (min-width: 940px) {
+    .page { display: grid; grid-template-columns: minmax(360px, 2fr) 3fr; align-items: start; }
+    .shop { position: sticky; top: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+    .pole { height: 18px; flex: none; }
+    .shop-inner { flex: 1; display: flex; flex-direction: column; padding: 48px 44px; overflow-y: auto; }
+    h1 { font-size: clamp(4rem, 7vw, 6rem); }
+    .facts { margin-top: auto; padding-top: 24px; }
+    main { padding: 20px 48px 0; }
+    .bar {
+      position: sticky; bottom: 0; margin-top: 40px;
+      border: 2px solid var(--line); border-bottom: 0; border-radius: 16px 16px 0 0; padding: 16px 20px;
+      grid-template-columns: 1fr auto; align-items: center; column-gap: 20px;
+    }
+    .preview { grid-column: 1 / -1; text-align: left; }
+    .services { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-height: 520px) {
+    .bar { position: static; margin-top: 32px; }
+    main { padding-bottom: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="shop">
+    <div class="pole" aria-hidden="true"></div>
+    <div class="shop-inner">
+      <h1 id="shopName"></h1>
+      <p class="tagline">Pick your cut, pick your time, and the chair is yours.</p>
+      <address class="facts">
+        <span id="address"></span>
+        <span id="hours"></span>
+        <a id="phone"></a>
+      </address>
+    </div>
+  </header>
+
+  <main>
+    <noscript><p class="empty">Online booking needs JavaScript. Please turn it on or call the shop.</p></noscript>
+    <form id="form" novalidate>
+      <fieldset id="serviceSet">
+        <legend>Pick a service</legend>
+        <div class="services" id="services"></div>
+        <p class="error" id="serviceError" role="alert"></p>
+      </fieldset>
+
+      <fieldset id="daySet">
+        <legend>Pick a day</legend>
+        <div class="days" id="days"></div>
+        <p class="error" id="dayError" role="alert"></p>
+      </fieldset>
+
+      <fieldset id="timeSet">
+        <legend>Pick a time</legend>
+        <div id="times" aria-live="polite"></div>
+        <p class="error" id="timeError" role="alert"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your details</legend>
+        <div class="fields">
+          <label>Name
+            <input id="name" name="name" autocomplete="name" maxlength="60" aria-describedby="nameError">
+            <span class="error" id="nameError" role="alert"></span>
+          </label>
+          <label>Phone number
+            <input id="tel" name="tel" type="tel" autocomplete="tel" maxlength="20" aria-describedby="telError">
+            <span class="error" id="telError" role="alert"></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="bar">
+        <p class="summary" id="summary" aria-live="polite"></p>
+        <button class="btn" id="submit">Book appointment</button>
+        <p class="error" id="sendError" role="alert"></p>
+        <p class="preview" id="previewNote">Preview mode: bookings stay on this device and do not reach the shop.</p>
+      </div>
+    </form>
+
+    <section class="done" id="done" hidden>
+      <h2 id="doneTitle" tabindex="-1"></h2>
+      <dl class="ticket" id="ticket"></dl>
+      <p id="doneNote"></p>
+      <button class="btn" type="button" id="again">Book another</button>
+    </section>
+  </main>
+</div>
+
+<script>
+// EDIT THIS: everything about your shop. All values below are placeholders.
+const SHOP = {
+  name: "Your Barber Shop",
+  address: "123 Main Street, Your Town",
+  phone: "000 000 0000",
+  currency: "$",
+  // 0 = Sunday ... 6 = Saturday. [open, close] in 24h time; null = closed.
+  hours: [null, ["09:00","19:00"], ["09:00","19:00"], ["09:00","19:00"], ["09:00","19:00"], ["09:00","19:00"], ["09:00","17:00"]],
+  hoursText: "Mon to Fri 9 to 7, Sat 9 to 5, Sun closed",
+  services: [
+    { id: "cut",   name: "Haircut",           note: "Scissor or clipper", minutes: 30, price: 25 },
+    { id: "fade",  name: "Skin fade",         note: "Blended to the skin", minutes: 45, price: 32 },
+    { id: "beard", name: "Beard trim",        note: "Shape and line up",  minutes: 30, price: 15 },
+    { id: "both",  name: "Haircut and beard", note: "The full tidy up",   minutes: 60, price: 38 },
+    { id: "shave", name: "Hot towel shave",   note: "Straight razor",     minutes: 45, price: 30 },
+    { id: "kids",  name: "Kids cut",          note: "12 and under",       minutes: 30, price: 18 },
+  ],
+  // URL that accepts a JSON POST. Leave empty for preview mode.
+  bookingEndpoint: "",
+};
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const dateKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const clock = m => new Date(2000, 0, 1, 0, m).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+const longDate = d => d.toLocaleDateString([], { weekday: "long", month: "long", day: "numeric" });
+const STORE = "barber-bookings";
+
+function loadBookings() {
+  try { return JSON.parse(localStorage.getItem(STORE)) || []; } catch { return []; }
+}
+
+const state = { service: null, date: null, time: null };
+
+function choice(name, value, html, checked, disabled) {
+  const label = document.createElement("label");
+  label.className = "choice";
+  label.innerHTML = `<input type="radio" name="${name}" value="${value}"><span>${html}</span>`;
+  label.firstChild.checked = checked;
+  label.firstChild.disabled = disabled;
+  return label;
+}
+
+function slotsFor(date, minutes) {
+  const hours = SHOP.hours[date.getDay()];
+  if (!hours) return [];
+  const [open, close] = hours.map(toMin);
+  const now = new Date();
+  const midnight = new Date(date).setHours(0, 0, 0, 0);
+  const taken = loadBookings().filter(b => b.date === dateKey(date));
+  const slots = [];
+  for (let t = open; t + minutes <= close; t += 30) {
+    const past = midnight + t * 60000 <= now.getTime();
+    const clash = taken.some(b => t < b.start + b.minutes && b.start < t + minutes);
+    slots.push({ t, free: !past && !clash });
+  }
+  return slots;
+}
+
+const dayList = Array.from({ length: 14 }, (_, i) => {
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() + i);
+  return d;
+});
+
+function renderDays() {
+  const minutes = state.service ? state.service.minutes : 30;
+  $("days").replaceChildren(...dayList.map(d => {
+    const open = slotsFor(d, minutes).some(s => s.free);
+    const key = dateKey(d);
+    if (!open && state.date && dateKey(state.date) === key) state.date = null;
+    const el = choice("day", key,
+      `<small>${d.toLocaleDateString([], { weekday: "short" })}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString([], { month: "short" })}</small>`,
+      !!state.date && dateKey(state.date) === key, !open);
+    el.firstChild.setAttribute("aria-label", longDate(d) + (open ? "" : ", unavailable"));
+    return el;
+  }));
+}
+
+function renderTimes() {
+  const box = $("times");
+  if (!state.service || !state.date) {
+    state.time = null;
+    box.innerHTML = `<p class="empty">Choose a service and a day to see open times.</p>`;
+    return;
+  }
+  const slots = slotsFor(state.date, state.service.minutes);
+  if (!slots.some(s => s.free && s.t === state.time)) state.time = null;
+  box.replaceChildren();
+  [["Morning", 0, 720], ["Afternoon", 720, 1020], ["Evening", 1020, 1440]].forEach(([title, from, to]) => {
+    const group = slots.filter(s => s.t >= from && s.t < to);
+    if (!group.length) return;
+    const h = document.createElement("h3");
+    h.className = "period";
+    h.textContent = title;
+    const grid = document.createElement("div");
+    grid.className = "times";
+    grid.append(...group.map(s => choice("time", s.t, clock(s.t), s.t === state.time, !s.free)));
+    box.append(h, grid);
+  });
+}
+
+function renderSummary() {
+  const { service, date, time } = state;
+  const when = [date && date.toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" }), time !== null && clock(time)].filter(Boolean).join(", ");
+  $("summary").innerHTML = service
+    ? `<strong>${service.name}, ${SHOP.currency}${service.price}</strong>${when || "Now pick a day and time"}`
+    : `<strong>Nothing picked yet</strong>Start with a service`;
+}
+
+function setError(key, message) {
+  $(key + "Error").textContent = message;
+  const input = $(key);
+  if (input && input.tagName === "INPUT") input.setAttribute("aria-invalid", !!message);
+}
+
+function validate() {
+  const name = $("name").value.trim();
+  const tel = $("tel").value.trim();
+  const checks = [
+    ["service", state.service ? "" : "Pick a service to continue.", () => $("services").querySelector("input")],
+    ["day", state.date ? "" : "Pick a day to continue.", () => $("days").querySelector("input:not(:disabled)")],
+    ["time", state.time !== null ? "" : "Pick a time to continue.", () => $("times").querySelector("input:not(:disabled)")],
+    ["name", name ? "" : "Enter your name.", () => $("name")],
+    ["tel", tel.replace(/\D/g, "").length >= 7 ? "" : "Enter a phone number with at least 7 digits.", () => $("tel")],
+  ];
+  checks.forEach(([key, message]) => setError(key, message));
+  const bad = checks.find(c => c[1]);
+  if (bad) {
+    const target = bad[2]();
+    if (target) {
+      target.focus({ preventScroll: true });
+      (target.closest("fieldset") || target).scrollIntoView({ block: "start" });
+    }
+  }
+  return !bad;
+}
+
+$("form").addEventListener("change", e => {
+  const { name, value } = e.target;
+  if (name === "service") {
+    state.service = SHOP.services.find(s => s.id === value);
+    setError("service", "");
+    renderDays();
+    renderTimes();
+  } else if (name === "day") {
+    state.date = dayList.find(d => dateKey(d) === value);
+    setError("day", "");
+    renderTimes();
+  } else if (name === "time") {
+    state.time = Number(value);
+    setError("time", "");
+  }
+  renderSummary();
+});
+
+["name", "tel"].forEach(id => $(id).addEventListener("input", () => setError(id, "")));
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("sendError").textContent = "";
+  // The slot may have passed, or been booked in another tab, since it was picked.
+  renderDays();
+  renderTimes();
+  renderSummary();
+  if (!validate()) return;
+
+  const booking = {
+    service: state.service.name,
+    date: dateKey(state.date),
+    start: state.time,
+    minutes: state.service.minutes,
+    name: $("name").value.trim(),
+    phone: $("tel").value.trim(),
+  };
+  const button = $("submit");
+  button.disabled = true;
+  button.textContent = "Booking...";
+  try {
+    if (SHOP.bookingEndpoint) {
+      const res = await fetch(SHOP.bookingEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(booking),
+      });
+      if (!res.ok) throw new Error(res.status);
+    } else {
+      // Name and phone are deliberately not stored in the browser.
+      const { date, start, minutes } = booking;
+      try { localStorage.setItem(STORE, JSON.stringify([...loadBookings(), { date, start, minutes }])); } catch {}
+    }
+    showDone(booking);
+  } catch {
+    $("sendError").textContent = `Your booking did not go through. Try again or call ${SHOP.phone}.`;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Book appointment";
+  }
+});
+
+function showDone(booking) {
+  const live = !!SHOP.bookingEndpoint;
+  $("doneTitle").textContent = live ? "You're booked." : "Preview booking saved.";
+  $("ticket").replaceChildren(...[
+    ["Service", booking.service],
+    ["Day", longDate(state.date)],
+    ["Time", clock(booking.start)],
+    ["Price", SHOP.currency + state.service.price],
+    ["Name", booking.name],
+  ].map(([k, v]) => {
+    const row = document.createElement("div");
+    row.append(Object.assign(document.createElement("dt"), { textContent: k }), Object.assign(document.createElement("dd"), { textContent: v }));
+    return row;
+  }));
+  $("doneNote").textContent = live
+    ? `Need to change it? Call ${SHOP.phone}.`
+    : "This is a preview, so the shop has not received anything. Connect a booking service to take real appointments.";
+  $("form").hidden = true;
+  $("done").hidden = false;
+  window.scrollTo(0, 0);
+  $("doneTitle").focus({ preventScroll: true });
+}
+
+$("again").addEventListener("click", () => {
+  $("form").reset();
+  Object.assign(state, { service: null, date: null, time: null });
+  renderDays();
+  renderTimes();
+  renderSummary();
+  $("done").hidden = true;
+  $("form").hidden = false;
+  window.scrollTo(0, 0);
+});
+
+document.title = `Book a chair at ${SHOP.name}`;
+$("shopName").textContent = SHOP.name;
+$("address").textContent = SHOP.address;
+$("hours").textContent = SHOP.hoursText;
+$("phone").textContent = SHOP.phone;
+$("phone").href = "tel:" + SHOP.phone.replace(/[^\d+]/g, "");
+$("previewNote").hidden = !!SHOP.bookingEndpoint;
+$("services").append(...SHOP.services.map(s =>
+  choice("service", s.id, `<b>${s.name}</b><small>${s.note}, ${s.minutes} min</small><em>${SHOP.currency}${s.price}</em>`, false, false)));
+renderDays();
+renderTimes();
+renderSummary();
+</script>
+</body>
+</html>

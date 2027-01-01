@@ -59,9 +59,9 @@ const url = process.argv[2] || pathToFileURL(path.resolve(__dirname,'../dist/ind
         await route(id);
       }
     }
-    await page.evaluate(() => location.hash = 'home');
-    await page.locator('.lab-switch').click();
-    await page.locator('.lab-compare').click();
+    // Home now shows the booking pages; the earlier camera comparison is opened by its address.
+    await page.goto(url + '?demo=forma/index.html#viewer');
+    await ready();
     await route('viewer');
     const back = page.frameLocator('#viewer iframe').locator('a[href="../index.html#home"]');
     await back.waitFor();

@@ -62,7 +62,10 @@ const statusLabel={'completed':'Completed','credit-stop':'Credit stop','not-star
    await p.goto(width===320?url:url+'#home');
    await p.locator('#initial-loader').waitFor({state:'hidden'});
    await p.evaluate(()=>document.fonts.ready);
-   const box=p.locator('#home-scores');
+   const box=p.locator('#home-scores'),toggle=p.locator('.lab-switch');
+   assert(await box.isHidden());
+   await toggle.focus();
+   await toggle.press('Enter');
    await box.waitFor();
    assert(await box.evaluate(el=>el.scrollHeight<=el.clientHeight+1&&el.scrollWidth<=el.clientWidth+1));
    assert.deepEqual(await box.locator('section').evaluateAll(nodes=>nodes.map(el=>[...el.children].map(c=>c.textContent))),
@@ -75,12 +78,11 @@ const statusLabel={'completed':'Completed','credit-stop':'Credit stop','not-star
      return {top:rect.top,bottom:rect.bottom,floor,left:rect.left,right:rect.right,width:innerWidth,header:document.querySelector('header').offsetHeight,overflow:document.documentElement.scrollWidth-innerWidth};
    });
    assert(geometry.top>=geometry.header-1&&geometry.bottom<=geometry.floor+1&&geometry.left>=-1&&geometry.right<=geometry.width+1&&geometry.overflow===0,JSON.stringify({width,height,...geometry}));
-   const toggle=p.locator('.lab-switch');
    await toggle.focus();
    await toggle.press('Enter');await p.locator('#home-stores').waitFor();
    assert(await box.isHidden());
-   assert.equal(await p.getByRole('link',{name:'Open Just Prompt store',exact:true}).count(),1);
-   assert.equal(await p.getByRole('link',{name:'Open Optimized store',exact:true}).count(),1);
+   assert.equal(await p.getByRole('link',{name:'Open Just Prompt page',exact:true}).count(),1);
+   assert.equal(await p.getByRole('link',{name:'Open With Coach page',exact:true}).count(),1);
    const slider=p.locator('.lab-wipe');
    await slider.press('End');
    assert.equal(await slider.inputValue(),'100');

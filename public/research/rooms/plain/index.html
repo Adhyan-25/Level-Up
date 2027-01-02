@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121316">
+<title>Rigroom — 3D gaming room designer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 0 31 8v10l-7 4 7 4-8 5-7-5v-9l7-4v-1l-7-4-7 4v18l-8-4V8Z' fill='%23c3fb64'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 0 31 8v10l-7 4 7 4-8 5-9-5v-9l9-5-7-4-7 4v19l-8-5V8Z"/></svg>Rigroom</div>
+ <i class="sep"></i>
+ <button id="name" title="Rename room"><span id="roomTitle">Midnight Loft</span><i data-ic="pencil"></i></button>
+ <span id="status"><i data-ic="cloud"></i><span>Saved</span></span>
+ <div class="spacer"></div>
+ <button class="ico" id="undo" title="Undo (Ctrl + Z)" data-ic="undo" aria-label="Undo"></button>
+ <button class="ico" id="redo" title="Redo (Ctrl + Shift + Z)" data-ic="redo" aria-label="Redo"></button>
+ <i class="sep"></i>
+ <button class="frameBtn" id="snapshot" title="Download snapshot"><i data-ic="camera"></i><span>Snapshot</span></button>
+ <button class="lime" id="walk"><i data-ic="walk"></i><span>Walk mode</span></button>
+</header>
+<main>
+ <section id="stage">
+  <canvas id="world" aria-label="Interactive 3D gaming room. Drag the background to orbit, select furniture to customize, or use Walk mode to explore." tabindex="0"></canvas>
+  <div class="tools" id="tools">
+    <div class="bar">
+     <button id="view" aria-haspopup="true"><i data-ic="cube"></i><span>3D View</span><i data-ic="down"></i></button>
+     <i class="sep"></i><button class="ico" id="grid" title="Snap to grid (G)" data-ic="grid" aria-label="Snap to grid" aria-pressed="false"></button>
+    </div>
+    <div id="views" class="bar" hidden>
+      <button data-view="3d"><i data-ic="cube"></i>3D View</button>
+      <button data-view="plan"><i data-ic="plan"></i>Top down</button>
+      <button data-view="left"><i data-ic="desk"></i>Desk view</button>
+      <button data-view="front"><i data-ic="sofa"></i>Front view</button>
+    </div>
+  </div>
+  <div class="bar" id="zoom">
+    <button id="out" class="ico" title="Zoom out" aria-label="Zoom out" data-ic="minus"></button>
+    <button id="percent" title="Reset zoom">100%</button>
+    <button id="in" class="ico" title="Zoom in" aria-label="Zoom in" data-ic="plus"></button>
+    <i class="sep"></i><button id="fit" class="ico" title="Reset view (F)" aria-label="Reset view" data-ic="fit"></button>
+  </div>
+  <div class="bar" id="styles">
+   <button id="room"><i data-ic="room"></i>Room</button><i class="sep"></i>
+   <button id="light"><i data-ic="sun"></i>Lighting<span id="tint"></span></button>
+  </div>
+  <div id="tip"><span><i data-ic="mouse"></i>Drag to orbit</span><i></i><span><i data-ic="wheel"></i>Scroll to zoom</span><i></i><span><i data-ic="cursor"></i>Select to edit</span></div>
+  <button id="help" class="bar ico" data-ic="help" title="Controls and shortcuts" aria-label="Controls and shortcuts"></button>
+  <button class="bar" id="open" hidden><i data-ic="library"></i>Library</button>
+  <div id="fallback" hidden>3D rendering is unavailable. Enable hardware acceleration or open Rigroom in a WebGL 2 browser.</div>
+ </section>
+ <aside>
+  <div id="library">
+   <div class="row head"><h2>Object library</h2><button class="ico" id="close" data-ic="collapse" title="Hide library" aria-label="Hide library"></button></div>
+   <div class="tabs" id="tabs">
+    <button data-tab="Gear"><i data-ic="desk"></i>Gear</button>
+    <button data-tab="Furniture"><i data-ic="sofa"></i>Furniture</button>
+    <button data-tab="Decor"><i data-ic="plant"></i>Decor</button>
+    <button data-tab="Lights"><i data-ic="lamp"></i>Lights</button>
+   </div>
+   <label class="search"><i data-ic="search"></i><input id="search" type="search" placeholder="Search objects" aria-label="Search all objects"></label>
+   <div id="catalog"></div>
+   <div class="foot"><i data-ic="hand"></i>Click or drag an object to add it</div>
+  </div>
+  <div id="panel" hidden></div>
+ </aside>
+</main>
+<div id="hud" hidden>
+ <button id="exit" class="lime"><i data-ic="back"></i>Exit walk<span>Esc</span></button>
+ <button class="bar" id="photo" title="Download snapshot" aria-label="Download snapshot" data-ic="camera"></button>
+ <div id="reticle"></div>
+ <div class="bar" id="walkTip"><b>W</b><b>A</b><b>S</b><b>D</b> Move<i class="sep"></i><i data-ic="mouse"></i> Drag to look<i class="sep"></i><b>Shift</b> Sprint</div>
+ <div id="stick"><div></div></div>
+ <div id="touchHint">Drag to look around</div>
+</div>
+<dialog id="modal"><form method="dialog">
+  <div class="row head"><h2 id="caption"></h2><button class="ico" data-ic="x" value="cancel" type="button" id="cancel" aria-label="Close"></button></div>
+  <div id="body"></div>
+  <div class="row"><button class="lime" id="ok" value="ok"></button></div>
+</form></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

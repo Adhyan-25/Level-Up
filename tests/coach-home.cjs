@@ -84,6 +84,7 @@ const statusLabel={'completed':'Completed','credit-stop':'Credit stop','not-star
    assert(await box.evaluate(el=>el.scrollHeight<=el.clientHeight+1&&el.scrollWidth<=el.clientWidth+1));
    assert.deepEqual(await box.locator('section').evaluateAll(nodes=>nodes.map(el=>[...el.children].map(c=>c.textContent))),
     api.results.map((r,i)=>[titles[i],ms(r.medianUs),'median response','p95 '+ms(r.p95Us),r.passed+'/'+api.cases+' routes']));
+   assert.equal(await p.locator('.lab-kicker span').textContent(),'Festival route API');
    assert.match(await p.locator('.lab-report').innerText(),/1,792 local requests each/);
    const geometry=await p.evaluate(()=>{
      const art=document.querySelector('#home .lab-art'),nav=document.querySelector('header nav');

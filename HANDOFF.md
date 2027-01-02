@@ -4,7 +4,7 @@ Read [AGENTS.md](AGENTS.md) and check the branch and working tree before editing
 
 ## Right now · 3D room comparison
 
-The next Home example is two gaming room designers from one short beginner request. See In progress. NIGHTSHIFT remains the backend example and the last verified release.
+Home compares two gaming room designers from one short beginner request. See In progress. NIGHTSHIFT remains the backend example and the last verified release.
 
 ## Start here
 
@@ -38,7 +38,7 @@ Update "In progress": move finished steps to **Done** with the numbers and file 
 
 ## In progress
 
-**Gaming rooms** · The prompt, conditions and 12 check names were fixed before dispatch in the sibling room-study folder and copied under `public/research/rooms`. Two fresh Codex agents are working in room-a and room-b. Do not restart. Both were assigned GPT-6.3 Astra Ultra with up to 22 minutes. Next, verify the unchanged outputs, make matched captures and connect the study to Home. The previous [festival](public/research/nightshift/index.html), [barber](public/research/barber/index.html) and [migration](public/research/coach-home.html) reports must remain accessible.
+**Gaming rooms** · One fresh Codex run per condition requested GPT-6.3 Astra Ultra. Frozen protocol `ad16ed1`. Both sessions stopped early, JustPrompt at a usage limit and Coach at a network permission error. No retries or changes to the submitted apps. Both saved builds passed all 12 interaction checks. See [report](public/research/rooms/index.html) and [records](public/research/rooms/results.json). Home, Coach and All tests point to the room comparison. `public/research/rooms/studio.js` provides synchronized asset viewing and `tests/rooms.cjs` and `tests/rooms-evidence.py` check the player and downloadable source. Passed the build, archive, v3 contract and desktop/phone comparison checks. Next verify preview and production, then run the requested independent hard backend comparison with a short prompt. Keep NIGHTSHIFT historical results intact.
 
 **NIGHTSHIFT** · Codex completed one independent GPT-6.3 Astra Ultra assignment per arm, frozen in `1667e52`. [Report](public/research/nightshift/index.html), [data](public/research/nightshift/results.json) and [replay](public/research/nightshift/replay.zip). Both achieved 14/14 UI checks and 256/256 routes. Local HTTP medians were 0.663 ms and 0.659 ms. No reliable speed advantage. Phone layouts differ. No generation retries, no change to skill defaults.
 

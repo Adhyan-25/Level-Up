@@ -1,0 +1,36 @@
+const paths={
+ pencil:'M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4',
+ cloud:'M6.5 18H5a4 4 0 0 1-.6-8A7.5 7.5 0 0 1 19 9a4.7 4.7 0 0 1 1 9h-2m-9-2 2.5 2.5 5.5-6',
+ undo:'M9 5 3 11l6 6M4 11h10q6 0 6 6v2',
+ redo:'m15 5 6 6-6 6m5-6H10q-6 0-6 6v2',
+ camera:'M9 4h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2h3zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ walk:'M16 4a1.7 1.7 0 1 1-3.4 0A1.7 1.7 0 1 1 16 4ZM6 13l1.5-4 4.7-1.5L16 12h3M12 8l-2 6 5 3 1 5m-6-8-2 5-4 2',
+ cube:'M12 2 2.5 7.1v10L12 22l9.5-4.9v-10zM3 7.4l9 5.1 9-5.1M12 12.5V22',
+ down:'m6 9 6 6 6-6',
+ grid:'M8 3v18m8-18v18M3 8h18M3 16h18',
+ plan:'M3 3h18v18H3zM3 12h8m3 0h7M10 3v5m0 4v4',
+ desk:'M4 3h16q1 0 1 1v11q0 1-1 1H4q-1 0-1-1V4q0-1 1-1M12 16v5m-4 0h8',
+ sofa:'M5 10V7q0-3 3-3h8q3 0 3 3v3M3 17v-4q0-3 2-3t2 3v1h10v-1q0-3 2-3t2 3v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM6 19v2m12-2v2',
+ plant:'M7 14h10l-1 7H8zM12 14V8m0 3C5 11 3 8 3 4q9 0 9 7Zm0-2q0-7 9-7-1 8-9 7Z',
+ lamp:'M7 3h10l4 11H3zM12 14v7m-4 0h8m1-7v3',
+ plus:'M12 5v14M5 12h14',minus:'M5 12h14',fit:'M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5',
+ room:'M3 5h18M3 12h18M3 19h18M8 3v4m8 3v4m-6 3v4',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+ mouse:'M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0zM5 10h14M12 2v8',
+ wheel:'M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0zM12 7v4',
+ cursor:'M4 3l16 8-7 2-3 7z',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 4.2 2.7Q12 12 12 14m0 3v.2',
+ library:'M3 4h4v16H3zM10 4h3v16h-3zM15 5l3-1 4 15-3 1z',
+ collapse:'M4 4h16q1 0 1 1v14q0 1-1 1H4q-1 0-1-1V5q0-1 1-1ZM15 4v16m-8-11 3 3-3 3',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',
+ hand:'M8 13V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6q0 8-7 8-4 0-6-3l-4-6a1.5 1.5 0 0 1 2-2z',
+ back:'M4 12h16M11 5l-7 7 7 7',x:'M6 6l12 12M6 18 18 6',
+ remove:'M3 6h18m-13 0V3h8v3m3 0-1 15H6L5 6m5 4v7m4-7v7',
+ copy:'M9 9h12v12H9zM5 15H3V3h12v2',
+ left:'M4 10a8 8 0 1 1 1 8m-1-8h6M4 10V4',
+ right:'M20 10a8 8 0 1 0-1 8m1-8h-6m6 0V4',
+}
+export function icon(id){
+ return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[id]+'"/></svg>'
+}
+document.querySelectorAll('[data-ic]').forEach(el=>el.innerHTML=icon(el.dataset.ic))

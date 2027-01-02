@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dream gaming room · JustPrompt vs Coach</title>
+<link rel="stylesheet" href="../../report.css">
+<link rel="stylesheet" href="compare.css">
+<script type="importmap">
+{"imports":{"./coach/three.module.js":"./plain/vendor/three.module.min.js"}}
+</script>
+<script src="compare.js" defer></script>
+</head>
+<body>
+<nav class="top" aria-label="Comparison navigation">
+ <a href="../../index.html#home">← Level Up</a>
+ <a href="#checks">See checks ↓</a>
+</nav>
+<main>
+ <header>
+  <h1>Dream gaming room</h1>
+  <p>One prompt · Astra 6.3 Ultra</p>
+ </header>
+ <blockquote><span aria-hidden="true">&gt;</span> <q>can you make me a sick 3d website where i can design my dream gaming room and walk around in it</q></blockquote>
+ <div class="views" role="group" aria-label="Preview both builds">
+  <button type="button" aria-pressed="true" data-shot="desk">
+   <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h10v7H5zM10 10v3M1 13h18M3 13v5M17 13v5"/></svg>3D assets
+  </button>
+  <button type="button" aria-pressed="false" data-shot="room">
+   <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3h16v11H2zM5 17h10M10 14v3"/></svg>Room
+  </button>
+  <button type="button" aria-pressed="false" data-shot="walk">
+   <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m1 10 5-5h8l5 5-5 5H6zM9 9h2v2H9z"/></svg>Walk
+  </button>
+  <button type="button" aria-pressed="false" data-shot="phone">
+   <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h10v16H5zM9 15h2"/></svg>Phone
+  </button>
+ </div>
+ <div id="studio">
+  <div id="asset-controls" hidden>
+   <label>Model<select id="model">
+    <option value="station">Desk</option>
+    <option value="chair">Chair</option>
+    <option value="arcade">Arcade</option>
+   </select></label>
+   <label>Rotate<input id="angle" type="range" min="-180" max="180" value="24"></label>
+   <label>Zoom<input id="zoom" type="range" min="85" max="190" value="100"></label>
+   <button type="button" id="reset">Reset</button>
+  </div>
+  <p id="asset-status" role="status">Loading the original models…</p>
+ </div>
+ <div class="pair" data-showing="desk">
+  <a href="plain/index.html" data-app="plain">
+   <span><strong>JustPrompt</strong><span>Try room →</span></span>
+   <img width="1280" height="800" src="plain-desk.webp" alt="JustPrompt desk, matching camera and lighting">
+  </a>
+  <a href="coach/index.html" data-app="coach">
+   <span><strong>Coach</strong><span>Try room →</span></span>
+   <img width="1280" height="800" src="coach-desk.webp" alt="Coach desk, matching camera and lighting">
+  </a>
+ </div>
+ <p class="guide">Try adding a chair, then walking over to the desk. Use WASD or the touch joystick to move. Drag to look around. In Coach, use Save room before switching.</p>
+ <h2 id="checks">What changed?</h2>
+ <p class="difference">Coach modeled individual keys, a panoramic wallpaper across two monitors and a chair with cutouts and twin casters. JustPrompt offers 24 catalog items to Coach’s 14 and saves edits automatically. Both independently chose the name Rigroom and a dark editor.</p>
+ <table>
+  <caption>Hands-on checks in Chrome</caption>
+  <thead><tr><th scope="col">Interaction</th><th scope="col">JustPrompt</th><th scope="col">Coach</th></tr></thead>
+  <tbody><tr><th scope="row">Open a furnished 3D room</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Change the viewing angle in 3D</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Customize the room’s appearance</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Change a furnishing or piece of equipment</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Move an object to a chosen position</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Enter a first-person view</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Walk and look around independently</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">See edits from inside the room</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Return to editing without losing changes</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Reopen the saved design after a reload</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Make an edit by touch with no page overflow at 320 px</th><td>Pass</td><td>Pass</td></tr>
+<tr><th scope="row">Walk and look around by touch</th><td>Pass</td><td>Pass</td></tr></tbody>
+  <tfoot><tr><th scope="row">Checks passed</th><td>12/12</td><td>12/12</td></tr></tfoot>
+ </table>
+ <p class="limitations">Both sessions stopped early. We tested the two saved builds without changing them. They were hidden from both builders. They give no points for visual style.</p>
+ <details>
+  <summary>How we ran the comparison</summary>
+  <p>We gave two fresh Codex agents the same one-line request and a 22-minute limit. Both were assigned GPT-6.3 Astra Ultra. Each chose its own art direction, models and controls. Both had the same static hosting requirements and access to a cached copy of Three.js.</p>
+  <p><strong>JustPrompt</strong> had ordinary development tools and no extra design guide, project notes or helpers. The run stopped at a usage limit.</p>
+  <p><strong>Coach</strong> received Level Up Coach, AGENTS.md and HANDOFF.md, with access to optional skills, MCP and plugins. Project notes record a separate agent modeling the workstation and chair, and Chrome checks with Playwright through Node MCP. The run stopped when network permission was revoked.</p>
+  <p>We kept the last files saved during each run, with no retries or changes to either app. Both worked on the same computer in separate folders, isolated by instruction. We checked them at 1280 × 800 in Chrome and emulated phone screens at 390 and 320 pixels wide. Room, Walk and Phone show screenshots. We built the asset viewer separately using the original models. Open a room to try its controls.</p>
+  <p>One pair cannot tell us which individual tool caused a difference. Serving model, token totals and cost are unverified. We supplied Coach as project files and did not test its installer or verify pre-edit reads.</p>
+  <p>The interactive rooms require WebGL 2. To run a downloaded copy, extract the archive and follow the local server instructions in setup/README.txt.</p>
+  <p class="sources"><a href="prompt.txt">Prompt</a> <a href="protocol.txt">Protocol</a> <a href="results.json">Results</a> <a href="rooms.zip" download>Download both builds ↓</a></p>
+ </details>
+ <footer>Earlier comparisons <a href="../nightshift/index.html">Festival planner</a> <a href="../barber/index.html">Barber booking</a></footer>
+</main>
+<dialog aria-label="Try the rooms">
+ <div class="bar">
+  <button type="button" id="close">← Back</button>
+  <div role="group" aria-label="Active room">
+   <button type="button" data-room="plain" aria-pressed="false">JustPrompt</button>
+   <button type="button" data-room="coach" aria-pressed="false">Coach</button>
+  </div>
+  <a id="expand" href="plain/index.html" target="_blank" rel="noopener" aria-label="Open room in a new tab">↗</a>
+ </div>
+ <div id="stage"></div>
+</dialog>
+</body>
+</html>

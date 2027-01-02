@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101116">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<title>Rigroom • 3D gaming room planner</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <div class="project">
+    <div class="brand" aria-label="Rigroom"><img src="./mark.svg" alt=""><svg viewBox="0 0 170 24" aria-hidden="true">
+      <g fill="currentColor" transform="translate(4 1) skewX(-8)" fill-rule="evenodd">
+        <path id="r" d="M0 22V0H16Q21 0 21 5V10Q21 13 17 14L22 22H15L10 15H6V22ZM6 5V10H15V5Z"/>
+        <path d="M24 0H30V22H24ZM54 6H39V16H48V13H43V9H54V22H38Q33 22 33 17V5Q33 0 38 0H54Z"/>
+        <use href="#r" x="57"/>
+        <path id="o" d="M85 0H97Q102 0 102 5V17Q102 22 97 22H85Q80 22 80 17V5Q80 0 85 0ZM86 6V16H96V6Z"/>
+        <use href="#o" x="25"/>
+        <path d="M130 0H138L144 12L150 0H158V22H152V9L146 21H142L136 9V22H130Z"/>
+      </g>
+    </svg></div>
+    <span class="divider"></span>
+    <button id="rename" title="Rename room"><span id="name">Neon Loft</span><i data-icon="pen"></i></button>
+  </div>
+  <div class="modes">
+    <button id="design" aria-pressed="true"><i data-icon="design"></i>Design</button>
+    <button id="walk" aria-pressed="false"><i data-icon="walk"></i>Walk</button>
+  </div>
+  <div class="actions">
+    <button title="Undo" id="undo" data-icon="undo" disabled></button>
+    <button title="Redo" id="redo" data-icon="redo" disabled></button>
+    <span class="divider"></span>
+    <button title="Download snapshot" id="camera" data-icon="camera"></button>
+    <button title="Save room on this device" id="save"><i data-icon="save"></i><span>Save room</span></button>
+  </div>
+</header>
+<main>
+  <section id="stage" aria-label="Room workspace">
+    <canvas id="scene" tabindex="0" aria-label="Interactive room. Drag to orbit, scroll to zoom and select an object to edit."></canvas>
+    <div id="loading">Building your room…</div>
+    <div class="topTools edit">
+      <button id="view" class="float" aria-haspopup="true" aria-expanded="false"><i data-icon="box"></i><span>3D view</span><i data-icon="arrow"></i></button>
+      <div id="views" class="float" hidden>
+        <button data-view="3d"><i data-icon="box"></i>3D view</button>
+        <button data-view="top"><i data-icon="top"></i>Top view</button>
+        <button data-view="low"><i data-icon="eye"></i>Eye level</button>
+      </div>
+    </div>
+    <button id="full" class="float edit" title="Expand workspace" data-icon="full"></button>
+    <div class="zoom float edit">
+      <button id="out" title="Zoom out" data-icon="minus"></button>
+      <button id="percent" title="Reset zoom">100%</button>
+      <button id="in" title="Zoom in" data-icon="plus"></button>
+      <span class="divider"></span>
+      <button id="fit" title="Fit room" data-icon="fit"></button>
+      <button id="grid" title="Snap to grid" data-icon="grid" aria-pressed="false"></button>
+    </div>
+    <div id="selection" class="float edit" hidden>
+      <strong></strong>
+      <button id="custom" title="Customize object" data-icon="settings"></button>
+      <button id="rotate" title="Rotate 45°" data-icon="rotate"></button>
+      <button id="copy" title="Duplicate" data-icon="copy"></button>
+      <button id="delete" title="Delete" data-icon="trash"></button>
+      <span class="divider"></span>
+      <button id="deselect" title="Deselect" data-icon="close"></button>
+    </div>
+    <div id="customize" class="float edit" hidden>
+      <label class="line">Size <output id="scaleLabel"></output></label>
+      <input type="range" id="scale" min="60" max="130" step="5" aria-label="Object size">
+      <div class="line" id="colors"></div>
+    </div>
+    <button id="help" class="float" title="Controls and shortcuts" data-icon="help"></button>
+    <div class="walkUI">
+      <button class="float" id="exitWalk"><i data-icon="pointer"></i>Exit walk <kbd>Esc</kbd></button>
+      <div id="reticle"></div>
+      <div class="float" id="walkGuide"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span><span><i data-icon="mouse"></i> Drag to look</span><button id="lock">Lock mouse</button></div>
+      <div id="pad" aria-label="Move joystick"><span></span></div>
+      <div class="touchHint">Drag to look around</div>
+    </div>
+    <div id="toast" role="status" hidden></div>
+  </section>
+  <aside>
+    <nav aria-label="Design tools">
+      <button data-tab="catalog" aria-pressed="true"><i data-icon="sofa"></i>Objects</button>
+      <button data-tab="lighting" aria-pressed="false"><i data-icon="bulb"></i>Lighting</button>
+      <button data-tab="room" aria-pressed="false"><i data-icon="room"></i>Room</button>
+      <button title="Collapse tools" data-icon="down" id="collapse"></button>
+    </nav>
+    <section id="catalog" class="tab">
+      <div class="search"><i data-icon="search"></i><input id="query" type="search" autocomplete="off" aria-label="Search objects" placeholder="Search objects"></div>
+      <div id="filters" aria-label="Filter catalog"></div>
+      <div id="items"></div>
+    </section>
+    <section id="lighting" class="tab options" hidden>
+      <h2>Lighting scenes</h2>
+      <div id="presets"></div>
+      <h2>Custom lights</h2>
+      <label class="line">Primary <input type="color" id="primary" value="#ff458c"></label>
+      <label class="line">Secondary <input type="color" id="secondary" value="#7062ff"></label>
+      <label class="line">Brightness <output id="amount"></output></label>
+      <input id="brightness" type="range" min="20" max="160" step="5" aria-label="Brightness">
+    </section>
+    <section id="room" class="tab options" hidden>
+      <button id="renameSmall" class="wide" title="Rename room"><span>Neon Loft</span><i data-icon="pen"></i></button>
+      <h2>Room finishes</h2>
+      <label class="line">Wall color<select id="wall"><option>Nightshade</option><option>Charcoal</option><option>Plum</option><option>Silver</option></select></label>
+      <label class="line">Flooring<select id="floor"><option>Walnut</option><option>Ebony</option><option>Oak</option><option>Concrete</option></select></label>
+      <h2>Wall décor</h2>
+      <div id="wallItems"></div>
+      <h2>Placed objects</h2>
+      <div id="placed"></div>
+      <h2>Layout</h2>
+      <button id="empty" class="wide"><i data-icon="trash"></i>Clear objects</button>
+      <button id="reset" class="wide"><i data-icon="reset"></i>Restore starter room</button>
+    </section>
+  </aside>
+</main>
+<dialog id="dialog"><form method="dialog">
+  <div class="row"><h2></h2><button value="cancel" formnovalidate aria-label="Close" data-icon="close"></button></div>
+  <div id="details"></div>
+  <button value="ok" class="wide lime"></button>
+</form></dialog>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

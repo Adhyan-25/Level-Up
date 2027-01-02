@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'), fs=require('node:fs'), path=require(
 const {chromium}=require('playwright');
 const dist=path.resolve(process.argv[2]||path.join(__dirname,'../dist'));
 const origin='http://levelup.invalid', base=origin+'/index.html';
-const asset='research/nightshift/plain.webp';
+const asset='research/rooms/plain.webp';
 const types={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json',svg:'image/svg+xml',png:'image/png',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg',woff2:'font/woff2',mp4:'video/mp4',pdf:'application/pdf'};
 const manifest=new Map(), changed=[];
 function scan(dir=''){
@@ -27,7 +27,7 @@ function capture(rel){
   x.bytes=bytes;return bytes;
 }
 scan();
-for(const rel of manifest.keys())if(!rel.includes('/')||rel.startsWith('vendor/')||rel===asset||rel==='research/nightshift/coach.webp') {
+for(const rel of manifest.keys())if(!rel.includes('/')||rel.startsWith('vendor/')||rel===asset||rel==='research/rooms/coach.webp') {
   if(!/\.(mp4|zip|pdf|srt)$/i.test(rel))capture(rel);
 }
 const passed=[], failed=[];
@@ -84,9 +84,9 @@ async function landing(p,name){
   const links=await p.locator('#home .lab-screen-link').evaluateAll(nodes=>nodes.map(n=>[n.getAttribute('href'),n.getAttribute('aria-label')]));
   const kicker=await p.locator('#home .lab-kicker span').first().textContent();
   check(name+' monitor labels',()=>assert.deepEqual(labels.map(s=>s.trim()),['JustPrompt','Coach']));
-  check(name+' monitor destinations',()=>assert.deepEqual(links.map(x=>x[0]),['research/nightshift/plain/index.html','research/nightshift/coach/index.html']));
+  check(name+' monitor destinations',()=>assert.deepEqual(links.map(x=>x[0]),['research/rooms/plain/index.html','research/rooms/coach/index.html']));
   check(name+' accessible monitor names',()=>assert.deepEqual(links.map(x=>x[1]),['Open JustPrompt page','Open Coach page']));
-  check(name+' same-brief heading',()=>assert.equal(kicker.trim().toLowerCase(),'festival planner'));
+  check(name+' same-brief heading',()=>assert.equal(kicker.trim().toLowerCase(),'3d gaming room'));
   const prior=await p.locator('#home-lab-status,#home .method-note,#home-preview-motion').count();
   check(name+' old instructional controls removed',()=>assert.equal(prior,0));
   const wordCounts=await p.locator('#studies .landing-card p').evaluateAll(nodes=>nodes.map(n=>n.textContent.trim().split(/\s+/).length));

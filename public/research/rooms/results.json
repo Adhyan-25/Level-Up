@@ -1,0 +1,175 @@
+{
+  "prompt": "can you make me a sick 3d website where i can design my dream gaming room and walk around in it",
+  "requested_model": "gpt-6.3-astra",
+  "effort": "ultra",
+  "served_model": null,
+  "tokens": null,
+  "cost": null,
+  "host": "Codex",
+  "difficulty": "high",
+  "attempts_per_arm": 1,
+  "time_limit_minutes": 22,
+  "protocol_commit": "ad16ed129011860188080cb42e85a209b1231252",
+  "checks_hidden_from_builders": true,
+  "status": "Both generation sessions were interrupted. Scores describe the last saved builds, independently tested without repairs.",
+  "agent_status": {
+    "plain": "usage limit",
+    "coach": "network permission revoked"
+  },
+  "activation": "Supplied Coach and project files. No installer, pre-edit transcript or hook verification. No separate paid plugin run.",
+  "assessment": "Browser observations reviewed against the published rubric. No visual preference score.",
+  "observations": "Coach modeled individual keys, a panoramic wallpaper across two monitors and a chair with cutouts and twin casters. JustPrompt offers 24 catalog items to Coach’s 14 and saves edits automatically. Both independently chose the name Rigroom and a dark editor.",
+  "runs": {
+    "plain": {
+      "setup": "had ordinary development tools and no extra design guide, project notes or helpers. The run stopped at a usage limit.",
+      "checks": [
+        [
+          "Open a furnished 3D room",
+          true
+        ],
+        [
+          "Change the viewing angle in 3D",
+          true
+        ],
+        [
+          "Customize the room’s appearance",
+          true
+        ],
+        [
+          "Change a furnishing or piece of equipment",
+          true
+        ],
+        [
+          "Move an object to a chosen position",
+          true
+        ],
+        [
+          "Enter a first-person view",
+          true
+        ],
+        [
+          "Walk and look around independently",
+          true
+        ],
+        [
+          "See edits from inside the room",
+          true
+        ],
+        [
+          "Return to editing without losing changes",
+          true
+        ],
+        [
+          "Reopen the saved design after a reload",
+          true
+        ],
+        [
+          "Make an edit by touch with no page overflow at 320 px",
+          true
+        ],
+        [
+          "Walk and look around by touch",
+          true
+        ]
+      ],
+      "passed": 12,
+      "review": "Dragged the chair and orbited the room. Changed the wall finish, added a second racing chair, walked, turned and returned. The saved room reopened after reload. Touch input changed the view and position at 390 px. Added a chair by touch at 320 px without page overflow."
+    },
+    "coach": {
+      "setup": "received Level Up Coach, AGENTS.md and HANDOFF.md, with access to optional skills, MCP and plugins. Project notes record a separate agent modeling the workstation and chair, and Chrome checks with Playwright through Node MCP. The run stopped when network permission was revoked.",
+      "checks": [
+        [
+          "Open a furnished 3D room",
+          true
+        ],
+        [
+          "Change the viewing angle in 3D",
+          true
+        ],
+        [
+          "Customize the room’s appearance",
+          true
+        ],
+        [
+          "Change a furnishing or piece of equipment",
+          true
+        ],
+        [
+          "Move an object to a chosen position",
+          true
+        ],
+        [
+          "Enter a first-person view",
+          true
+        ],
+        [
+          "Walk and look around independently",
+          true
+        ],
+        [
+          "See edits from inside the room",
+          true
+        ],
+        [
+          "Return to editing without losing changes",
+          true
+        ],
+        [
+          "Reopen the saved design after a reload",
+          true
+        ],
+        [
+          "Make an edit by touch with no page overflow at 320 px",
+          true
+        ],
+        [
+          "Walk and look around by touch",
+          true
+        ]
+      ],
+      "passed": 12,
+      "review": "Dragged the chair and orbited the room. Changed the wall finish, added a second racing chair, saved the room, walked, turned and returned. The saved room reopened after reload. Touch input changed the view and position at 390 px. Added a chair by touch at 320 px without page overflow."
+    }
+  },
+  "hashes": {
+    "grade.cjs": "cb276d17a8fc3f180a8bae41899e1fe72c8b62f24934611c515ab789cd6dc8d4",
+    "protocol.txt": "76c457435ec4b23802e6d01a8784a7458da297dbaa2f1ed6c24af7aaf82b7710",
+    "prompt.txt": "0e46936d8ac225e8416512c195009d17a8a9fa5acd72a23a7c25ab143d99261d",
+    "setup/README.txt": "14e900f9b2e39274a31509be165e1feb79344dc75cc07c0e19f9f9a8019394e0",
+    "setup/AGENTS.md": "62119e67376d5ec1ab289c8630c2ab46b646b9ff8b0a555366a2ad9f571560b6",
+    "setup/HANDOFF.md": "be7f1065f0f58fd43b9b81cffd43bb5f27c3aa4e1365b2b584727e7f408f2996",
+    "setup/SKILL.md": "358f93bd61c52cc4bf11bb4ebdc9f151f3d7b4d073c91b03276f836bfc761eb7",
+    "plain/app.js": "907af1de7daf5e906703b96ec9d45a6c94881702e771df7a9a1f41783ec84abf",
+    "plain/art.js": "b8d39bc8e7f939bc199f63dd64ed6e58f730bbcb735802ba85e4f69c4b875ad7",
+    "plain/icons.js": "b97662237868f885df6bfc93ecd1e941ee689b91aec1ea209357811fb0ec0005",
+    "plain/index.html": "33b3d15afc28dbb6bc5d5dd3a4772dbbae944dafaf436ccbf35065de87eb5e73",
+    "plain/model.js": "ffacc002eb1d4c00ddbbdc88757c4b408dd0ce54f153974a93e9e0b7a285b95e",
+    "plain/style.css": "732f1222cd6e13f841f73ff683cb189404cf2337f40a8209f8dfc4abdecc530f",
+    "plain/vendor/LICENSE": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+    "plain/vendor/three.core.min.js": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de",
+    "plain/vendor/three.module.min.js": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6",
+    "coach/app.js": "798710d071903437d475b1a83b8f3f8af6b54c5cfd094904f33155cf4e6e1111",
+    "coach/art.js": "d1eabb3f97b2754f4c128011475c594dfc49f83305d3158221950bc3800564ce",
+    "coach/icons.js": "57182500f717acd8dc524f4b090ca4a462ff0d396a40cb2c9e47b01683afa5ba",
+    "coach/index.html": "5178676f857b34179ea14c86076181ae4b762a6dbbfb2a64bf9cddff8ddfd20f",
+    "coach/LICENSE.three.txt": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
+    "coach/mark.svg": "9c8327fa690b12c1b1a5b96f3aba0489f508cebebc738e00949025ae7f5769e7",
+    "coach/models.js": "48a6f60cc5000a0d09b490a820282b86d1455bfcb9df907c1d02ae94e8bedcb0",
+    "coach/style.css": "c2eca38948277ce0c8b7b61ce53cf8eff625943c0f1a97be8a15dbc2e7f1561f",
+    "coach/three.core.min.js": "61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de",
+    "coach/three.module.js": "e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6",
+    "coach/thumbs.js": "b3e88e548f5d93c3d564a4db723e6e599e6825d3db74a56d6d1ac9ccb6edcdc6",
+    "coach/workstation.js": "d7e5fb4d4a5e12ce81a114dcbdd8fbb4c9a993191914fd4ac16b492a588379a4",
+    "coach/world.js": "0c1dd9aeaafa757c6860ac7bd8226cc0c8b458e949488533c7ff457dc84f33c2"
+  },
+  "captures": {
+    "plain.webp": "b3edecea5698ab029aeae8d9f2ea7157b856111ad0d56e366a97516fd8ed4c9b",
+    "plain-walk.webp": "943cb9c7f48b09408f8f74866a199a9a494364eea90488c04887b53deab5a470",
+    "plain-desk.webp": "e13f1603d4f05b0a7e4e6b9bb477c5de9bf4027ee6f26c4b5b364de937604ba5",
+    "plain-phone.webp": "1322be52d03ab3670278e34653d3add5f2154950e7a12d705a9dd460403108dd",
+    "coach.webp": "33bb9dfe6133d9ae8d8a298c17c19b2f9c260d0bcdaa13d0b7f4bb24174b4f71",
+    "coach-walk.webp": "098433c1daad98ee63fd63d4e5c1b164bab13ea46cceedaa9d36aa4c16961edb",
+    "coach-desk.webp": "5aebeb978b8a8e74d10f7b551e691feb6a9aa634c6ba849872a728dcdf1e7e7d",
+    "coach-phone.webp": "bfb10a963c7de586759156196e7a01c8e2ed153670a6b3c6e148114bf2d443a1"
+  }
+}

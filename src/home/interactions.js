@@ -7,12 +7,41 @@
   const swap = home.querySelector('.lab-switch');
   const title = home.querySelector('.lab-kicker span');
   const scores = home.querySelector('#home-scores');
+  const view = home.querySelector('.lab-view');
+  const originals = frames.map(frame => ({src:frame.src, alt:frame.alt}));
+  let inside = false;
+  const roomTitle = () => inside ? 'Inside the room' : '3D gaming room';
+  view.addEventListener('click', async () => {
+    if (view.getAttribute('aria-busy') === 'true') return;
+    view.setAttribute('aria-busy', 'true');
+    view.textContent = 'Loading…';
+    // Decode both before changing either side, so the wipe always shows matched views.
+    try {
+      const next = frames.map((frame,i) => {
+        const image = new Image();
+        image.src = inside ? originals[i].src : frame.dataset.walk;
+        return image;
+      });
+      await Promise.all(next.map(image => image.decode()));
+      inside = !inside;
+      frames.forEach((frame,i) => {
+        frame.src = next[i].src;
+        frame.alt = originals[i].alt + (inside ? ', first-person view' : '');
+      });
+      if (!display.hidden) title.textContent = roomTitle();
+      view.textContent = inside ? 'Room view' : 'Walk view';
+    } catch {
+      view.textContent = inside ? 'Retry room' : 'Retry walk';
+    } finally {
+      view.removeAttribute('aria-busy');
+    }
+  });
   swap.addEventListener('click', () => {
-    const showPlanner = display.hidden;
-    scores.hidden = home.querySelector('.lab-report').hidden = showPlanner;
-    display.hidden = home.querySelector('.lab-stores').hidden = !showPlanner;
-    title.textContent = showPlanner ? 'Festival planner' : 'Route API';
-    swap.textContent = showPlanner ? 'Compare backend ↔' : 'See frontend ↔';
+    const showRoom = display.hidden;
+    scores.hidden = home.querySelector('.lab-report').hidden = showRoom;
+    display.hidden = home.querySelector('.lab-stores').hidden = !showRoom;
+    title.textContent = showRoom ? roomTitle() : 'Festival route API';
+    swap.textContent = showRoom ? 'Backend test ↔' : '3D rooms ↔';
   });
   // The slider position is the seam: JustPrompt to its left, Coach to its right.
   function cut() {
@@ -52,10 +81,13 @@
   }
   protect(document);
 
-  // Keep local demonstrations inside the same navigation shell. Only load
-  // HTML files linked by this page, never an arbitrary URL from a query.
+  // Keep the previous Home links working for people who bookmarked the viewer.
+  // Only these two archived apps and explicitly linked demos can open here.
   const viewer = document.getElementById('viewer');
-  const demos = new Map();
+  const demos = new Map([
+    ['research/nightshift/plain/index.html', 'JustPrompt festival planner'],
+    ['research/nightshift/coach/index.html', 'Coach festival planner']
+  ]);
   let opener;
   for (const link of document.querySelectorAll('main a[href$=".html"]:not([href*=":"]):not([href^="/"])')) {
     const path = link.getAttribute('href');

@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const url=process.argv[2]||require('node:url').pathToFileURL(require('node:path').resolve(__dirname,'../dist/index.html')).href;
 
-// One monitor holds both planners. The slider moves the seam between them.
+// One monitor holds both rooms. The slider moves the seam between them.
 (async()=>{
   const browser=await chromium.launch({channel:'chrome'});
   try {
@@ -42,8 +42,14 @@ const url=process.argv[2]||require('node:url').pathToFileURL(require('node:path'
       s=await seam();assert.deepEqual([s.left,s.right],[0,1]);
       assert.equal(await wipe.evaluate(el=>getComputedStyle(el).touchAction),'pan-y','vertical swipes keep scrolling the page');
       assert.equal(await page.locator('#home .store-preview').evaluateAll(n=>n.flatMap(i=>i.getAnimations()).length),0,'previews hold still');
+      const sides=await page.locator('.lab-screen-link').evaluateAll(nodes=>nodes.map((link,i)=>[
+        link.textContent.trim(),link.getAttribute('href'),document.querySelectorAll('.lab-screen img')[i].getAttribute('src')
+      ]));
+      assert.deepEqual(sides,[['JustPrompt','research/rooms/plain/index.html','research/rooms/plain.webp'],
+        ['Coach','research/rooms/coach/index.html','research/rooms/coach.webp']]);
       const links=page.locator('#home .lab-stores a');
-      assert.equal(await links.count(),3);
+      assert.equal(await links.count(),2);
+      assert.equal(await page.locator('.lab-view').textContent(),'Walk view');
       console.log(width,'wipe works by keyboard and '+(touch?'touch':'mouse')+', labels match sides');
       await page.close();
     }));

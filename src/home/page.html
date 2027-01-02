@@ -4,20 +4,20 @@
     <div class="pitch">
       <h1>Vibecode <span>better</span></h1>
       <p>Same prompt, with and without <button type="button" data-home-coach>Coach</button>.</p>
-      <div class="starts"><a class="play" href="research/nightshift/index.html">Try both builds</a><a href="#studies">All tests</a></div>
+      <div class="starts"><a class="play" href="research/rooms/index.html">Compare in 3D</a><a href="#studies">All tests</a></div>
     </div>
     <div class="lab-art" role="group" aria-label="Side-by-side comparisons">
-      <div class="lab-kicker"><span>Festival planner</span><button type="button" class="lab-switch" aria-controls="home-scores home-stores">Compare backend ↔</button></div>
+      <div class="lab-kicker"><span>3D gaming room</span><button type="button" class="lab-switch" aria-controls="home-scores home-stores">Backend test ↔</button></div>
       <div class="lab-bezel">
         <div class="lab-scoreboard" id="home-scores" aria-label="Festival route API, measured locally" hidden>{{HOME_SCORES}}</div>
         <div class="lab-display" id="home-stores">
           <div class="lab-screen">
             <span class="lab-wait">Opening recorded preview</span>
-            <img class="store-preview" src="research/nightshift/plain.webp" width="1280" height="800" alt="JustPrompt festival timetable">
+            <img class="store-preview" src="research/rooms/plain.webp" data-walk="research/rooms/plain-walk.webp" width="1280" height="800" alt="JustPrompt gaming room">
           </div>
           <div class="lab-screen lab-guided">
             <span class="lab-wait">Opening recorded preview</span>
-            <img class="store-preview" src="research/nightshift/coach.webp" width="1280" height="800" alt="Coach festival timetable">
+            <img class="store-preview" src="research/rooms/coach.webp" data-walk="research/rooms/coach-walk.webp" width="1280" height="800" alt="Coach gaming room">
           </div>
           <span class="lab-handle" aria-hidden="true"></span>
           <input class="lab-wipe" type="range" min="0" max="100" value="50" aria-label="Wipe between JustPrompt and Coach">
@@ -28,9 +28,9 @@
         <span>1,792 local requests each</span><a href="research/nightshift/index.html">Results →</a>
       </div>
       <div class="lab-caption lab-stores">
-        <a class="lab-screen-link" href="research/nightshift/plain/index.html" aria-label="Open JustPrompt page"><span class="lab-result">JustPrompt</span></a>
-        <a class="lab-compare" href="research/nightshift/index.html">Compare</a>
-        <a class="lab-screen-link lab-with-guidance" href="research/nightshift/coach/index.html" aria-label="Open Coach page"><span class="lab-result">Coach</span></a>
+        <a class="lab-screen-link" href="research/rooms/plain/index.html" aria-label="Open JustPrompt page"><span class="lab-result">JustPrompt</span></a>
+        <button class="lab-view" type="button" aria-controls="home-stores">Walk view</button>
+        <a class="lab-screen-link lab-with-guidance" href="research/rooms/coach/index.html" aria-label="Open Coach page"><span class="lab-result">Coach</span></a>
       </div>
     </div>
   </div>
@@ -201,6 +201,7 @@
     <a href="research/skill-checks.zip" download>Download test results (ZIP)</a></div>
   <section class="landing-band" aria-labelledby="group-design"><h2 id="group-design">Design</h2>
     <div class="landing-grid">
+      <a class="landing-card" href="research/rooms/index.html"><h3>Design a gaming room</h3><span class="eyeline">3D · JustPrompt vs Coach</span></a>
       <a class="landing-card" href="research/nightshift/index.html"><h3>Festival planner</h3><span class="eyeline">JustPrompt vs Coach</span></a>
       <a class="landing-card" href="#results"><h3>8 skills, 2 designs each</h3><span class="eyeline">Frontend</span></a>
       <a class="landing-card" href="#scores"><h3>All eight skills</h3><span class="eyeline">Scores</span></a>

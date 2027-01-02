@@ -18,10 +18,20 @@ async function check(browser,width){
   const initial=await page.locator('.lab-bezel').boundingBox();
   for(let i=1;i<=2;i++){
     await slider.waitFor();
-    await right();
-    const [value,cut,spoken]=await position();
-    assert(Math.abs(value-cut)<=.51 && spoken.startsWith(value+'% JustPrompt'));
-    await page.waitForFunction(()=>document.querySelector('.lab-wipe').valueAsNumber<24);
+    // Require four consecutive alternating extremes before the scores appear.
+    // Watching either edge catches an incorrect starting direction too.
+    const expected=i===1?['right','left','right','left']:['left','right','left','right'];
+    for(const edge of expected){
+      await page.waitForFunction(()=>{
+        const el=document.querySelector('.lab-wipe');
+        return el.parentElement.hidden || Math.abs(el.valueAsNumber-50)>27;
+      });
+      assert(await slider.isVisible(),'backend appeared before the sweep finished');
+      const [value,cut,spoken]=await position();
+      assert.equal(value>50?'right':'left',edge,'direction for room turn '+i);
+      assert(Math.abs(value-cut)<=.51 && spoken.startsWith(value+'% JustPrompt'));
+      await page.waitForFunction(()=>Math.abs(document.querySelector('.lab-wipe').valueAsNumber-50)<15);
+    }
     await scores.waitFor();
     assert(await slider.isHidden());
     assert.equal(await button.innerText(),'3D rooms ↔');
@@ -32,7 +42,7 @@ async function check(browser,width){
     await slider.waitFor();
     assert(await scores.isHidden());
     assert.equal(await button.innerText(),'Backend test ↔');
-    console.log(width,'automatic round trip',i);
+    console.log(width,'automatic round trip',i,expected.join(' → '),'→ backend → frontend');
   }
 
   // A real manual drag/tap must take over, then allow motion to resume.

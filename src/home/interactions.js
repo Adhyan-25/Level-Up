@@ -40,7 +40,8 @@
   const monitor = home.querySelector('.lab-art');
   const loader = document.getElementById('initial-loader');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const roomMs = 8000, backendMs = 6000;
+  const roomMs = 9600, backendMs = 6000;
+  let firstDirection = 1;
   let visible = false, pressed = false, timer = 0, animation = 0;
 
   // The range and the visible seam always agree, including during autoplay.
@@ -54,6 +55,7 @@
 
   function switchView() {
     const showRoom = display.hidden;
+    if (showRoom) firstDirection *= -1;
     scores.hidden = home.querySelector('.lab-report').hidden = showRoom;
     display.hidden = home.querySelector('.lab-stores').hidden = !showRoom;
     title.textContent = showRoom ? roomTitle() : 'Render queue crash';
@@ -65,6 +67,8 @@
   function sweep() {
     const start = performance.now();
     const from = wipe.valueAsNumber;
+    // Start toward the open side after a drag, even at the limits of the range.
+    const direction = from > 75 ? -1 : from < 25 ? 1 : firstDirection;
     function step(now) {
       const t = Math.max(0, (now - start) / roomMs);
       if (t >= 1) {
@@ -72,9 +76,10 @@
         switchView();
         return;
       }
-      // Blend in from a manually chosen position instead of jumping to center.
-      const target = 50 + 39 * Math.sin(t * 2 * Math.PI);
-      cut(from + (target - from) * Math.min(1, t * 8));
+      // Two full sweeps per turn, slowing naturally as the handle reverses.
+      const target = 50 + direction * 41 * Math.sin(4 * Math.PI * t);
+      const offset = (from - 50) * Math.max(0, 1 - t * 8);
+      cut(target + offset);
       animation = requestAnimationFrame(step);
     }
     animation = requestAnimationFrame(step);
@@ -88,7 +93,9 @@
     stop();
     if (!visible || document.hidden || !loader.hidden || reduced.matches || pressed ||
         monitor.querySelector(':focus-visible') || view.hasAttribute('aria-busy')) return;
-    timer = display.hidden ? setTimeout(switchView, backendMs) : setTimeout(sweep, 650);
+    if (display.hidden) timer = setTimeout(switchView, backendMs);
+    else if (wipe.valueAsNumber === 50) sweep();
+    else timer = setTimeout(sweep, 650);
   }
 
   // Give the visitor control until the pointer is released or keyboard focus leaves.

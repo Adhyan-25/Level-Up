@@ -11,6 +11,7 @@ for args in [
     ["tests/study-evidence.py"],
     ["tests/nightshift-evidence.py"],
     ["tests/rooms-evidence.py"],
+    ["tests/render-queue.py"],
     ["tests/verify-arena.py", "dist/research", "--require-complete"],
 ]:
     subprocess.run([sys.executable, *args], cwd=root, check=True)

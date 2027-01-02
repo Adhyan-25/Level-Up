@@ -18,6 +18,12 @@ const {runs}=study;
 const folder=path.resolve(__dirname,'../public/research/nightshift');
 const api=JSON.parse(fs.readFileSync(path.join(folder,'timing.json')));
 const ms=n=>(n/1000).toFixed(3)+' ms';
+const queueFolder=path.resolve(folder,'../render-queue');
+const measurements=JSON.parse(fs.readFileSync(path.join(queueFolder,'measurements.json')));
+const outage=JSON.parse(fs.readFileSync(path.join(queueFolder,'outage.json')));
+const arms=['plain','coach'];
+const totals=arms.map(arm=>outage[arm].map(r=>r.within3s).sort((a,b)=>a-b)[1]);
+const shortMs=n=>(n/1000).toFixed(1)+' ms';
 const titles=['JustPrompt','Coach'];
 assert.equal(runs.length,6);
 assert.equal(new Set(runs.filter(r=>r.receipt).map(r=>r.receipt)).size,4);
@@ -83,9 +89,10 @@ const statusLabel={'completed':'Completed','credit-stop':'Credit stop','not-star
    await box.waitFor();
    assert(await box.evaluate(el=>el.scrollHeight<=el.clientHeight+1&&el.scrollWidth<=el.clientWidth+1));
    assert.deepEqual(await box.locator('section').evaluateAll(nodes=>nodes.map(el=>[...el.children].map(c=>c.textContent))),
-    api.results.map((r,i)=>[titles[i],ms(r.medianUs),'median response','p95 '+ms(r.p95Us),r.passed+'/'+api.cases+' routes']));
-   assert.equal(await p.locator('.lab-kicker span').textContent(),'Festival route API');
-   assert.match(await p.locator('.lab-report').innerText(),/1,792 local requests each/);
+    arms.map((arm,i)=>[titles[i],fmt(totals[i]),'jobs in 3 seconds','Median '+shortMs(measurements[arm].medianUs),
+      'p95 '+shortMs(measurements[arm].p95Us),measurements[arm].passed+'/20 checks']));
+   assert.equal(await p.locator('.lab-kicker span').textContent(),'Render queue crash');
+   assert.match(await p.locator('.lab-report').innerText(),/1,200 jobs · Local test/);
    const geometry=await p.evaluate(()=>{
      const art=document.querySelector('#home .lab-art'),nav=document.querySelector('header nav');
      const floor=getComputedStyle(nav).position==='fixed'?nav.getBoundingClientRect().top:innerHeight;
@@ -107,6 +114,40 @@ const statusLabel={'completed':'Completed','credit-stop':'Credit stop','not-star
    await link.focus();
    await link.press('Enter');
    const report=p.frameLocator('#viewer iframe');
+   await report.locator('#replay').waitFor();
+   const counts=report.locator('#replay strong');
+   assert.deepEqual(await counts.allTextContents(),totals.map(fmt));
+   assert.equal(await report.locator('blockquote').innerText(),fs.readFileSync(path.join(queueFolder,'prompt.txt'),'utf8').trim());
+   assert.deepEqual(await report.locator('#metrics tbody tr').first().locator('td').allTextContents(),arms.map(a=>ms(measurements[a].medianUs)));
+   for(const n of [1,2,3]){
+    await report.locator('#pass').selectOption(String(n));
+    assert.deepEqual(await counts.allTextContents(),arms.map(a=>fmt(outage[a][n-1].within3s)));
+   }
+   await report.locator('#time').press('Home');
+   assert.deepEqual(await counts.allTextContents(),['0','0']);
+   await report.locator('#time').press('End');
+   assert.deepEqual(await counts.allTextContents(),arms.map(a=>fmt(outage[a][2].timesUs.filter(t=>t!==null).length)));
+   await report.locator('#reset').click();
+   assert.deepEqual(await counts.allTextContents(),totals.map(fmt));
+   if(width===390){
+    const downloadPromise=p.waitForEvent('download');
+    await report.locator('a[download][href="replay.zip"]').click();
+    const saved=await downloadPromise;
+    assert.equal(saved.suggestedFilename(),'replay.zip');
+    assert.deepEqual(fs.readFileSync(await saved.path()),fs.readFileSync(path.join(queueFolder,'replay.zip')));
+   }
+   await report.locator('#checks summary').click();
+   assert.deepEqual(await report.locator('#checks tbody tr').evaluateAll(rows=>rows.map(row=>[...row.cells].map(c=>c.textContent))),
+    measurements.plain.checks.map(([name],i)=>[name,...arms.map(a=>measurements[a].checks[i][1]?'Pass':'Fail')]));
+   assert(await report.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+   await report.locator('nav a').first().press('Enter');
+   await p.waitForFunction(()=>location.hash==='#home'&&!location.search.includes('demo='));
+   if(url.startsWith('http')){
+    await p.waitForFunction(()=>document.activeElement===document.querySelector('.lab-report a'));
+    assert.equal(await p.evaluate(()=>scrollY),0);
+   }
+   await p.evaluate(()=>{location.hash='studies'});
+   await p.locator('#studies a[href="research/nightshift/index.html"]').click();
    await report.locator('#metrics').waitFor();
    assert(await report.locator('html').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
    const cells=await report.locator('#metrics tr').evaluateAll(rows=>rows.map(row=>[...row.querySelectorAll('td')].map(cell=>cell.textContent)));
@@ -131,12 +172,7 @@ const statusLabel={'completed':'Completed','credit-stop':'Credit stop','not-star
    await report.locator('nav a[href="#results"]').click();
    assert.equal(await report.locator('iframe:visible').count(),0);
    await report.locator('nav a').first().press('Enter');
-   await p.waitForFunction(()=>location.hash==='#home'&&!location.search.includes('demo='));
-   if(url.startsWith('http')){
-    await p.waitForFunction(()=>document.activeElement===document.querySelector('.lab-report a'));
-    assert.equal(await p.evaluate(()=>scrollY),0);
-   }
-   await p.evaluate(()=>{location.hash='studies'});
+   await p.waitForFunction(()=>location.hash==='#studies'&&!location.search.includes('demo='));
    await p.locator('#studies a[href="research/coach-home.html"]').click();
    await report.locator('#totals').waitFor();
    assert.equal(await report.locator('blockquote').innerText(),study.prompt);
@@ -163,7 +199,7 @@ const statusLabel={'completed':'Completed','credit-stop':'Credit stop','not-star
    await p.waitForFunction(()=>['#home','#studies'].includes(location.hash)&&!location.search.includes('demo='));
    assert.deepEqual(errors,[]);
    await p.close();
-   console.log('Home and all six assignments match',width,height);
+   console.log('Home, queue replay, festival and migration records match',width,height);
   }
  }finally{server.close();await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

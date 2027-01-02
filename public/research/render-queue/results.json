@@ -1,0 +1,50 @@
+{
+  "requested_model": "gpt-6.3-astra",
+  "effort": "ultra",
+  "served_model": null,
+  "attempts_per_arm": 1,
+  "prompt": "build me a backend for my video render farm. lots of workers, scheduled jobs and retries. i don’t want lost jobs or duplicate results when things crash",
+  "setup": "JustPrompt got the request and common runtime rules. Coach also got the Level Up Coach skill, AGENTS.md, HANDOFF.md and access to other skills, MCP servers, plugins and a helper. Its builder reported reading Coach and Ponytail and using Serena’s instructions and a separate design reviewer. It chose Python for its API tests. Playwright was available but unused by the builder.",
+  "time_limit_minutes": 12,
+  "token_counts": null,
+  "costs": null,
+  "runs": {
+    "plain": {
+      "label": "JustPrompt",
+      "readme_at_cutoff": true,
+      "setup": "Common runtime rules only"
+    },
+    "coach": {
+      "label": "Coach",
+      "readme_at_cutoff": false,
+      "setup": "Supplied project instructions",
+      "helper": "Design reviewer",
+      "skill_read": "Builder report, no independent timing trace",
+      "playwright_used_by_builder": false
+    }
+  },
+  "host": "Windows, Python 3.10.11, local HTTP",
+  "hashes": {
+    "README.md": "2cfd4036ad350e50e21ef92afecca3bcd830b3d298969045b17dca5ac518bdeb",
+    "run.py": "25a2b07d3c4251bea1231b952cc2854b1327a183c8838ad52f9412479fa6d709",
+    "adapters.py": "139a2efc0443beb38efbf47fcab3c6e86e7a9352014f008969e48887e929f384",
+    "grade.py": "8621a4351217d473202546e63f03f318f21299a102789f3f55e9b08ac1285990",
+    "protocol.txt": "7809e3b3446465b55f1e18e605b680b0d29e1d8605d1f741bb799a1a36386903",
+    "prompt.txt": "106d758e0df7751fcf5f4d25ef5330eeacd0507f12c857bcaf3b01dbda0126d4",
+    "outage.txt": "8b8e2b328ebbe1ccecb22ba6848f27b8dfaaf2aa0c169fa175afb727b3f14351",
+    "outage.py": "730b27e887c32a399f13f45984b1ca08bde3ec5c0f72e4765701ee61a4dae197",
+    "setup/AGENTS.md": "a3b2168b514bf36e727f0f2cfbcbb2b7d9d68a10c8b0bbe0f09d6ac5805adb91",
+    "setup/HANDOFF.md": "6f52e9bb70ec4c5d5a96eceba20149e8a5f6bf06d9519dcf31c10e85a2a32920",
+    "setup/SKILL.md": "358f93bd61c52cc4bf11bb4ebdc9f151f3d7b4d073c91b03276f836bfc761eb7",
+    "plain/farm.py": "2217ca45b74d5ecd5db9b67cb2105f60286885b6ece0d535e8c78399707f4252",
+    "plain/README.md": "6fe415065145cffccc40e3d800ac232ad036319fe4c807fa2512b076d734a1fe",
+    "plain/server.py": "97e69f8b6c8318d2b0f21cd56baa0f6f0519726b97e0796cda6230d70b8fa159",
+    "plain/test_farm.py": "61bfb27d52dbc189dae4230b63048a2072c58282038a99d21926afef818e3b33",
+    "plain/test_http.py": "cec6b0cdc6349cd8d5379b3ce08b9964cc0ba96d28256dc3c4e7794359cf32b3",
+    "coach/farm.py": "e212cc6d673506256433e3bc7cea3590ed18ed90d070a2f49f2b6bf39e20b992",
+    "coach/server.py": "366166331b226b5dbb3e80e58aba11b0ab06c892c5b66e848980cf11487d08d6",
+    "coach/test_api.py": "c4ba75374185efc732256bada58e871b7854169f30e2f36b985b076756df6bd6",
+    "recorded/measurements.json": "9f75ed5665709acc4d014087d5ab4f652c0eeb7030dac2795c14d6d673e05800",
+    "recorded/outage.json": "d441b456614f1cd1a0c6f2b947121086497076d476240fe58c9b6a8972d2c1dd"
+  }
+}

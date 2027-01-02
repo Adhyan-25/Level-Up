@@ -17,21 +17,23 @@ COACH = ROOT / 'public/downloads/level-up-coach-current/SKILL.md'
 
 
 def home_scores():
-    data = json.loads((ROOT / 'public/research/nightshift/timing.json').read_bytes())
+    root = ROOT / 'public/research/render-queue'
+    data = json.loads((root / 'measurements.json').read_bytes())
+    outage = json.loads((root / 'outage.json').read_bytes())
     columns = []
     for arm, label in [('plain', 'JustPrompt'), ('coach', 'Coach')]:
-        row, = [r for r in data['results'] if r['arm'] == arm]
-        samples = sorted(row['samplesUs'])
-        n = len(samples)
-        if n != data['cases'] * data['timedPasses'] or data['cases'] != 256:
-            raise ValueError('Incomplete NIGHTSHIFT replay')
-        median = (samples[n // 2 - 1] + samples[n // 2]) / 2
-        p95 = samples[(n * 95 - 1) // 100]
+        row = data[arm]
+        samples = sorted(t for run in row['passes'] for t in run['samplesUs'])
+        counts = sorted(r['within3s'] for r in outage[arm])
+        if len(samples) != 720 or len(counts) != 3 or len(row['checks']) != 20:
+            raise ValueError('Incomplete render queue test')
+        median = (samples[359] + samples[360]) / 2
+        p95 = samples[683]
         if median != row['medianUs'] or p95 != row['p95Us']:
             raise ValueError('Response times disagree with samples')
-        columns.append(f'<section><strong>{label}</strong><b>{median / 1000:.3f} ms</b>'
-                       f'<small>median response</small><span>p95 {p95 / 1000:.3f} ms</span>'
-                       f'<span>{row["passed"]}/{data["cases"]} routes</span></section>')
+        columns.append(f'<section><strong>{label}</strong><b>{counts[1]:,}</b>'
+                       f'<small>jobs in 3 seconds</small><span>Median {median / 1000:.1f} ms</span>'
+                       f'<span>p95 {p95 / 1000:.1f} ms</span><span>{row["passed"]}/20 checks</span></section>')
     return ''.join(columns)
 
 

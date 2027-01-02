@@ -40,7 +40,7 @@
     const showRoom = display.hidden;
     scores.hidden = home.querySelector('.lab-report').hidden = showRoom;
     display.hidden = home.querySelector('.lab-stores').hidden = !showRoom;
-    title.textContent = showRoom ? roomTitle() : 'Festival route API';
+    title.textContent = showRoom ? roomTitle() : 'Render queue crash';
     swap.textContent = showRoom ? 'Backend test ↔' : '3D rooms ↔';
   });
   // The slider position is the seam: JustPrompt to its left, Coach to its right.

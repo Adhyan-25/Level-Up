@@ -9,7 +9,7 @@
     <div class="lab-art" role="group" aria-label="Side-by-side comparisons">
       <div class="lab-kicker"><span>3D gaming room</span><button type="button" class="lab-switch" aria-controls="home-scores home-stores">Backend test ↔</button></div>
       <div class="lab-bezel">
-        <div class="lab-scoreboard" id="home-scores" aria-label="Festival route API, measured locally" hidden>{{HOME_SCORES}}</div>
+        <div class="lab-scoreboard" id="home-scores" aria-label="Render queue after a server crash. Median jobs finished in three seconds and local submission times." hidden>{{HOME_SCORES}}</div>
         <div class="lab-display" id="home-stores">
           <div class="lab-screen">
             <span class="lab-wait">Opening recorded preview</span>
@@ -25,7 +25,7 @@
       </div>
       <div class="lab-stand" aria-hidden="true"></div>
       <div class="lab-caption lab-report" hidden>
-        <span>1,792 local requests each</span><a href="research/nightshift/index.html">Results →</a>
+        <span>1,200 jobs · Local test</span><a href="research/render-queue/index.html">Results →</a>
       </div>
       <div class="lab-caption lab-stores">
         <a class="lab-screen-link" href="research/rooms/plain/index.html" aria-label="Open JustPrompt page"><span class="lab-result">JustPrompt</span></a>
@@ -212,6 +212,7 @@
   </section>
   <section class="landing-band" aria-labelledby="group-code"><h2 id="group-code">Code</h2>
     <div class="landing-grid">
+      <a class="landing-card" href="research/render-queue/index.html"><h3>Survive a server crash</h3><span class="eyeline">Backend · JustPrompt vs Coach</span></a>
       <a class="landing-card" href="#backend"><h3>Fix a booking bug</h3><span class="eyeline">Code</span></a>
       <a class="landing-card" href="#workflow"><h3>Fix a broken filter</h3><span class="eyeline">Time</span></a>
       <a class="landing-card" href="research/hard-backend-study/index.html"><h3>Backend reliability</h3><span class="eyeline">Backend</span></a>

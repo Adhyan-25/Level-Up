@@ -1,0 +1,6 @@
+Why this pair
+NIGHTSHIFT tested two builds from a detailed timetable specification. It did not show how a beginner's short request changes creative decisions, 3D modeling and usable interactions. The decision here is which differences to show visitors on Home. No preferred winner.
+
+One independent Codex agent per treatment. Both assigned gpt-6.3-astra ultra, 22 minutes max, same prompt and static packaging instructions, empty creative starting point, same optional cached Three.js, local runtime and original assets only. No cross-reading. A has standard coding tools. B also gets the attached AGENTS, HANDOFF and current Level Up Coach files, optional skills, MCP, plugins and one extra agent. Standard host startup requirements apply to both. No resubmissions or polishing their outputs. Actual tools and limits will be reported separately. No assumption that a served model, token count or cost is known.
+
+Review the saved sites in Chrome over HTTP at 1280x800 and 390x844, with a 320px overflow check. Capture the default desktop, phone and a walking view where possible. The following observable tests are separate from taste, complexity, measured file size and subjective observations. They are evaluator choices, not extra customer requirements. A missing capability scores zero. Preserve and explain failures.

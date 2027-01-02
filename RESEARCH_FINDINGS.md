@@ -369,3 +369,9 @@ Two independent Codex agents were assigned GPT-6.3 Astra Ultra with the same bri
 Chrome tested the saved apps including fresh-context restoration, keyboard use and emulated touch. Each has an illustrated poster and a shared Node/browser solver. On phones, JustPrompt scrolls horizontally across each stage while Coach uses vertical time and keeps route controls at the bottom. These are observable differences. The rubric did not grade taste. A single pair cannot isolate a skill or determine which interface people prefer.
 
 The same adapter timed the exact submitted solvers locally on Node 22.23.2. One connection, two warm-up passes, seven timed passes and alternating first requests produced 1,792 measurements per arm. The 4 microsecond median difference gives no reliable speed winner. The website itself serves static apps. For playback, extract the ZIP and run `node grade.cjs` and `node replay.cjs`. Timing varies by machine. No change to Coach defaults.
+
+## Gaming rooms from a beginner prompt
+
+[Brief](public/research/rooms/prompt.txt) · [Protocol](public/research/rooms/protocol.txt) · [Check names](public/research/rooms/grade.cjs)
+
+The festival prompt prescribed a poster, timetable and interaction contract. It left too few design decisions open to answer the user's question about a one-line idea. This high-difficulty pair asks how two independent builders interpret a vague 3D design and walkthrough request. Use the result for the Home demonstration and keep personal preference separate from working features. The rubric was withheld. Positive, negative, mixed, order, missing and duplicate scoring controls passed before dispatch.

@@ -2,9 +2,9 @@
 
 Read [AGENTS.md](AGENTS.md) and check the branch and working tree before editing. This replaces the old action lists. The [previous handoff](https://github.com/Adhyan-25/Level-Up/blob/1c7d0255c6b3fcadd02270c78ea722028ba71d8e/HANDOFF.md) preserves the release history and recovery notes. Keep [RESEARCH_FINDINGS.md](RESEARCH_FINDINGS.md) as the detailed evidence log.
 
-## Right now · NIGHTSHIFT
+## Right now · 3D room comparison
 
-Codex replaced the Home comparison with two playable festival planners. See In progress and Release checkpoint. The [barber report](public/research/barber/index.html) and [migration report](public/research/coach-home.html) remain historical records.
+The next Home example is two gaming room designers from one short beginner request. See In progress. NIGHTSHIFT remains the backend example and the last verified release.
 
 ## Start here
 
@@ -37,6 +37,8 @@ You may be any agent: Claude, ChatGPT, Codex or another. "Continue the work" mea
 Update "In progress": move finished steps to **Done** with the numbers and file paths, describe anything unfinished under **Half done**, and put the exact next action first under **Next**. Name the tool and model that did the work. After a release, update "Release checkpoint" too. Remove what is no longer true. Commit and push with the work, then check that `git status` is clean.
 
 ## In progress
+
+**Gaming rooms** · The prompt, conditions and 12 check names were fixed before dispatch in the sibling room-study folder and copied under `public/research/rooms`. Two fresh Codex agents are working in room-a and room-b. Do not restart. Both were assigned GPT-6.3 Astra Ultra with up to 22 minutes. Next, verify the unchanged outputs, make matched captures and connect the study to Home. The previous [festival](public/research/nightshift/index.html), [barber](public/research/barber/index.html) and [migration](public/research/coach-home.html) reports must remain accessible.
 
 **NIGHTSHIFT** · Codex completed one independent GPT-6.3 Astra Ultra assignment per arm, frozen in `1667e52`. [Report](public/research/nightshift/index.html), [data](public/research/nightshift/results.json) and [replay](public/research/nightshift/replay.zip). Both achieved 14/14 UI checks and 256/256 routes. Local HTTP medians were 0.663 ms and 0.659 ms. No reliable speed advantage. Phone layouts differ. No generation retries, no change to skill defaults.
 

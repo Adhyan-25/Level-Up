@@ -1,5 +1,5 @@
 'use strict';
-// The effects respond, sleep when idle, stay out of the way, and stop for reduced motion or the pause button.
+// The effects respond, sleep when idle, stay out of the way, and stop for reduced motion.
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 const url=process.argv[2]||require('node:url').pathToFileURL(require('node:path').resolve(__dirname,'../dist/index.html')).href;
 const open=async(browser,options)=>{
@@ -21,16 +21,19 @@ const asleep=page=>page.waitForFunction(()=>document.getElementById('sparks').hi
       await page.waitForSelector('html[data-effects] .plant');
       assert.equal(await page.getByRole('heading',{level:1,name:'Vibecode better'}).count(),1);
       // Planting: a pointer picks the place, the keyboard works too, and a visit keeps its plants.
-      const plant=page.getByRole('button',{name:'Plant something on the hills'}),box=await plant.boundingBox();
+      const plant=page.getByRole('button',{name:'Plant something on the hills'});
+      // Short screens have a fixed bottom nav over part of the landscape.
+      await plant.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+      const box=await plant.boundingBox();
       if(width<900)await page.touchscreen.tap(width*.3,box.y+box.height/2);else await page.mouse.click(width*.3,box.y+box.height/2);
+      await page.locator('.grove svg').waitFor({state:'attached'});
       assert.equal(await page.locator('.grove svg').count(),1);
       const at=await page.locator('.grove svg').evaluate(el=>parseFloat(el.style.left));
       assert(Math.abs(at-30)<1,'planted under the pointer: '+at);
       await plant.focus();await page.keyboard.press('Enter');
       assert.equal(await page.locator('.grove svg').count(),2);
       await page.waitForTimeout(1700);await asleep(page);
-      // The opening nudge must hand the slider back exactly where it was.
-      assert.equal(await page.locator('.lab-display').evaluate(el=>getComputedStyle(el).getPropertyValue('--cut').trim()),'50%');
+      assert.equal(await page.locator('.still-toggle').count(),0);
       // A page change is usable immediately, and the canvas never takes a click.
       await page.evaluate(()=>{location.hash='studies'});
       await page.waitForTimeout(40);
@@ -48,18 +51,19 @@ const asleep=page=>page.waitForFunction(()=>document.getElementById('sparks').hi
       await page.goBack();
       await page.waitForFunction(y=>location.hash==='#studies'&&Math.abs(scrollY-y)<3,y);
       assert(await card.evaluate(el=>el===document.activeElement));
-      // Pausing stops every endless animation on Home and is remembered.
+      // A live change to the device preference stops motion and hides the mascot.
       await page.evaluate(()=>{location.hash='home'});
       await page.waitForTimeout(500);
       assert(await running(page)>0,'scenery moves');
-      await page.getByRole('button',{name:'Pause motion'}).click();
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await page.waitForSelector('html:not([data-effects])');
       assert.equal(await running(page),0);
       assert.equal(await page.locator('#traveller').count(),0);
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      await page.waitForSelector('html[data-effects] .plant');
       await page.reload();await page.waitForSelector('#initial-loader',{state:'hidden'});
-      await page.getByRole('button',{name:'Play motion'}).waitFor();
+      await page.waitForSelector('html[data-effects] .plant');
       assert.equal(await page.locator('.grove svg').count(),2);
-      assert.equal(await running(page),0);
-      await page.getByRole('button',{name:'Play motion'}).click();
       assert(await running(page)>0);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       assert.deepEqual(errors,[]);
@@ -78,6 +82,6 @@ const asleep=page=>page.waitForFunction(()=>document.getElementById('sparks').hi
     await page.locator('#catReset').click();
     assert.equal(await row.getAttribute('aria-pressed'),'false');
     assert.deepEqual(errors,[]);
-    console.log('Effects, planting, page dissolve, pause, reduced motion and study return passed');
+    console.log('Effects, planting, page dissolve, reduced motion and study return passed');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

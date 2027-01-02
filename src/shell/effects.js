@@ -7,7 +7,6 @@
     get(key){try{return localStorage.getItem(key)}catch{return null}},
     set(key,value){try{localStorage.setItem(key,value)}catch{}}
   };
-  const still=()=>reduced.matches||root.hasAttribute('data-still');
   const svg=(tag,attrs)=>{
     const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
     for(const key in attrs)el.setAttribute(key,attrs[key]);
@@ -47,7 +46,7 @@
     if(bits.length||veil)frame=requestAnimationFrame(draw);else rest();
   }
   function burst(x,y,count=12,{colors=limes,speed=210,g=620,life=.5}={}){
-    if(still())return;
+    if(reduced.matches)return;
     wake();
     for(let i=0;i<count&&bits.length<240;i++){
       const angle=Math.PI*2*(i+Math.random())/count,power=speed*(.45+Math.random()*.55);
@@ -72,7 +71,7 @@
     const next=pageNow();
     if(next===page)return;
     page=next;
-    if(still()||document.body.classList.contains('tour-running'))return;
+    if(reduced.matches||document.body.classList.contains('tour-running'))return;
     wake();
     const size=canvas.width<600?28:44,cells=[];
     const nav=document.querySelector('body>header nav');
@@ -97,7 +96,7 @@
   }
   const letters=[...title.querySelectorAll('i')];
   function hop(letter,delay=0){
-    if(still()||letter.hopping||!letter.animate)return;
+    if(reduced.matches||letter.hopping||!letter.animate)return;
     letter.hopping=true;
     const jump=letter.animate(
       [{transform:'none'},{transform:'translateY(-.16em)',offset:.35},{transform:'none',offset:.8},{transform:'scaleY(.94)',offset:.9},{transform:'none'}],
@@ -108,23 +107,10 @@
   title.addEventListener('pointerover',event=>{if(event.target.localName==='i')hop(event.target)});
   title.addEventListener('click',wave);
 
-  /* The comparison slides once by itself, so it reads as something to drag. */
+  /* Only a visitor dragging the comparison leaves a trail of pixels. */
   const display=hero.querySelector('.lab-display'),wipe=display.querySelector('.lab-wipe');
-  let demo=0;
-  function stopDemo(){if(demo){cancelAnimationFrame(demo);demo=0;display.style.setProperty('--cut',wipe.value+'%')}}
-  function showSlide(){
-    const start=performance.now();
-    demo=requestAnimationFrame(function step(now){
-      const t=Math.min(1,(now-start)/1500);
-      if(still())return stopDemo();
-      display.style.setProperty('--cut',Number(wipe.value)+Math.round(Math.sin(t*Math.PI*2)*(1-t)*26)+'%');
-      if(t<1)demo=requestAnimationFrame(step);else stopDemo();
-    });
-  }
-  for(const type of ['pointerdown','keydown','focus'])wipe.addEventListener(type,stopDemo);
   let dust=0;
   wipe.addEventListener('input',()=>{
-    stopDemo();
     if(performance.now()-dust<60)return;
     dust=performance.now();
     const r=display.getBoundingClientRect();
@@ -161,7 +147,7 @@
     seeds=[...seeds,seed].slice(-36);
     store.set('level-up-grove',seeds.join());
     delete plant.dataset.hint;
-    grow(seed,!still());
+    grow(seed,!reduced.matches);
     burst(r.left+x,r.bottom-parseFloat(getComputedStyle(grove).bottom),10,{speed:160,colors:['#1e231a','#526941','#c1f44d']});
   });
 
@@ -174,26 +160,9 @@
   },{threshold:[0,.2]});
   document.querySelectorAll('#home .home-stop').forEach(stop=>watch.observe(stop));
 
-  /* Anything that keeps moving can be paused, and the choice is remembered. */
-  const pause=document.createElement('button');
-  pause.type='button';pause.className='still-toggle';
-  pause.append(svg('svg',{viewBox:'0 0 9 9','aria-hidden':'true','shape-rendering':'crispEdges'}));
-  const icon=pause.firstChild.appendChild(svg('path',{}));
-  function setStill(on){
-    root.toggleAttribute('data-still',on);
-    pause.setAttribute('aria-label',on?'Play motion':'Pause motion');
-    pause.title=on?'Play motion':'Pause motion';
-    icon.setAttribute('d',on?'M2 1h2v7h-2zM4 2h2v5h-2zM6 3h1v3h-1z':'M1 1h3v7h-3zM5 1h3v7h-3z');
-    if(on)rest();
-  }
-  pause.addEventListener('click',()=>{
-    const on=!root.hasAttribute('data-still');
-    setStill(on);store.set('level-up-still',on?'1':'');
-  });
-  setStill(store.get('level-up-still')==='1');
-  hero.append(plant,pause);
+  hero.append(plant);
   root.setAttribute('data-effects','');
   reduced.addEventListener('change',()=>{root.toggleAttribute('data-effects',!reduced.matches);if(reduced.matches)rest()});
 
-  if(page==='home'&&!still()){wave();setTimeout(()=>{if(scrollY<40&&document.activeElement!==wipe&&!still())showSlide()},900)}
+  if(page==='home'&&!reduced.matches)wave();
 })();

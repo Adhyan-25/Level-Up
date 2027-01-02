@@ -34,22 +34,83 @@
       view.textContent = inside ? 'Retry room' : 'Retry walk';
     } finally {
       view.removeAttribute('aria-busy');
+      schedule();
     }
   });
-  swap.addEventListener('click', () => {
+  const monitor = home.querySelector('.lab-art');
+  const loader = document.getElementById('initial-loader');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const roomMs = 8000, backendMs = 6000;
+  let visible = false, pressed = false, timer = 0, animation = 0;
+
+  // The range and the visible seam always agree, including during autoplay.
+  function cut(percent) {
+    wipe.value = Math.round(percent);
+    display.style.setProperty('--cut', percent.toFixed(2) + '%');
+    wipe.setAttribute('aria-valuetext', wipe.value + '% JustPrompt, ' + (100 - wipe.value) + '% Coach');
+  }
+  cut(wipe.valueAsNumber);
+  wipe.addEventListener('input', () => cut(wipe.valueAsNumber));
+
+  function switchView() {
     const showRoom = display.hidden;
     scores.hidden = home.querySelector('.lab-report').hidden = showRoom;
     display.hidden = home.querySelector('.lab-stores').hidden = !showRoom;
     title.textContent = showRoom ? roomTitle() : 'Render queue crash';
     swap.textContent = showRoom ? 'Backend test ↔' : '3D rooms ↔';
-  });
-  // The slider position is the seam: JustPrompt to its left, Coach to its right.
-  function cut() {
-    display.style.setProperty('--cut', wipe.value + '%');
-    wipe.setAttribute('aria-valuetext', wipe.value + '% JustPrompt, ' + (100 - wipe.value) + '% Coach');
+    schedule();
   }
-  wipe.addEventListener('input', cut);
-  cut();
+  swap.addEventListener('click', switchView);
+
+  function sweep() {
+    const start = performance.now();
+    const from = wipe.valueAsNumber;
+    function step(now) {
+      const t = Math.max(0, (now - start) / roomMs);
+      if (t >= 1) {
+        cut(50);
+        switchView();
+        return;
+      }
+      // Blend in from a manually chosen position instead of jumping to center.
+      const target = 50 + 39 * Math.sin(t * 2 * Math.PI);
+      cut(from + (target - from) * Math.min(1, t * 8));
+      animation = requestAnimationFrame(step);
+    }
+    animation = requestAnimationFrame(step);
+  }
+
+  function stop() {
+    clearTimeout(timer);
+    cancelAnimationFrame(animation);
+  }
+  function schedule() {
+    stop();
+    if (!visible || document.hidden || !loader.hidden || reduced.matches || pressed ||
+        monitor.querySelector(':focus-visible') || view.hasAttribute('aria-busy')) return;
+    timer = display.hidden ? setTimeout(switchView, backendMs) : setTimeout(sweep, 650);
+  }
+
+  // Give the visitor control until the pointer is released or keyboard focus leaves.
+  monitor.addEventListener('pointerdown', () => { pressed = true; stop(); });
+  function release() {
+    if (!pressed) return;
+    pressed = false;
+    schedule();
+  }
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  window.addEventListener('blur', release);
+  monitor.addEventListener('focusin', schedule);
+  monitor.addEventListener('keydown', stop);
+  monitor.addEventListener('focusout', () => queueMicrotask(schedule));
+  reduced.addEventListener('change', schedule);
+  document.addEventListener('visibilitychange', schedule);
+  new MutationObserver(schedule).observe(loader, {attributes:true, attributeFilter:['hidden']});
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .25;
+    schedule();
+  }, {threshold:.25}).observe(monitor);
   for(const frame of frames){
     const screen=frame.parentElement, status=screen.querySelector('.lab-wait');
     screen.setAttribute('aria-busy','true');

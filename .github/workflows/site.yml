@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           set -e
-          for test in terrain header-lane behavior-map coach-transition coach-codex coach-auto coach-home rooms nightshift home-edges hero-scale complete-test score-tradeoffs skill-guide catalog claude-trials return-path home-coach home-scroll-eligibility store-preview return-home home-scroll focused-pages landing-spacing landing-acceptance sheet-history coach-v3-download arrival-focus arrival-motion pixel-interaction nav-pet-test home-mascot study-menu; do
+          for test in terrain header-lane behavior-map coach-transition coach-codex coach-auto coach-home rooms nightshift home-edges hero-scale complete-test score-tradeoffs skill-guide catalog claude-trials return-path home-coach home-scroll-eligibility store-preview monitor-cycle return-home home-scroll focused-pages landing-spacing landing-acceptance sheet-history coach-v3-download arrival-focus arrival-motion pixel-interaction nav-pet-test home-mascot study-menu; do
             node "tests/$test.cjs"
           done
 

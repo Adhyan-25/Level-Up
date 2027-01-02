@@ -162,8 +162,8 @@
 @media(prefers-reduced-motion:no-preference){
   @supports(animation-timeline:view()){
     @media(min-width:861px) and (hover:hover) and (pointer:fine){
-      html[data-effects]:not([data-still]) #home .back-stop{view-timeline:--race block}
-      html[data-effects]:not([data-still]) #home .time-bar i{animation:race linear both;animation-timeline:--race;animation-range:entry 30% entry 100%}
+      html[data-effects] #home .back-stop{view-timeline:--race block}
+      html[data-effects] #home .time-bar i{animation:race linear both;animation-timeline:--race;animation-range:entry 30% entry 100%}
       @keyframes race{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
     }
   }

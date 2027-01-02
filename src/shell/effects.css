@@ -1,4 +1,4 @@
-/* Moving scenery and pixel effects. They start once the intro has finished. Every rule that moves sits behind the motion query and the pause button. */
+/* Moving scenery and pixel effects. They start once the intro has finished. Motion follows the system preference. */
 #sparks{position:fixed;inset:0;z-index:40;pointer-events:none;image-rendering:pixelated}
 #home :is(.scene,.stars){image-rendering:pixelated;position:absolute;z-index:-1;inset:0 calc(50% - 50vw);overflow:hidden;pointer-events:none}
 #home .scene>*{position:absolute;inset:auto 0 0}
@@ -29,17 +29,11 @@
 #home .plant[data-hint]::before{
   content:"";position:absolute;left:46%;bottom:calc(var(--strip)*.2);width:28px;height:28px;image-rendering:pixelated;background:url(sprout.png) center/contain no-repeat
 }
-#home .still-toggle{
-  position:absolute;z-index:1;right:0;bottom:8px;display:grid;place-items:center;width:44px;height:min(44px,calc(var(--strip) - 8px));min-height:0;
-  padding:0;border:2px solid var(--ink);border-radius:0;background:var(--milk);color:var(--ink)
-}
-#home .still-toggle:hover{background:var(--lime)}
-#home .still-toggle svg{width:16px;height:16px;fill:currentColor}
-html:not([data-effects]) #home :is(.plant,.still-toggle){display:none}
+html:not([data-effects]) #home .plant{display:none}
 #home .pitch h1 i{display:inline-block;font-style:normal}
 
 @media(prefers-reduced-motion:no-preference){
-  html[data-effects]:not([data-still]){
+  html[data-effects]{
     & #home .clouds{animation:drift 80s linear infinite}
     & #home .stars::before{animation:twinkle-b 2.3s steps(3) infinite alternate}
     & #home .stars i{animation:shoot 9s 2s linear infinite}
@@ -62,7 +56,7 @@ html:not([data-effects]) #home :is(.plant,.still-toggle){display:none}
     & body>header nav [aria-current=page] .tab-icon{animation:pop .32s steps(4)}
   }
   @supports(animation-timeline:view()){
-    html[data-effects]:not([data-still]){
+    html[data-effects]{
       & #home>.intro{view-timeline:--day block}
       & #home .scene>:is(.sun,.dusk,.shade,.far,.near,.grove){animation-timing-function:linear;animation-fill-mode:both;animation-timeline:--day;animation-range:exit 0% exit 100%}
       & #home .scene .sun{animation-name:sunset}

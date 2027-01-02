@@ -2,13 +2,13 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const url=process.argv[2]||require('node:url').pathToFileURL(require('node:path').resolve(__dirname,'../dist/index.html')).href;
 
-// One monitor holds both rooms. The slider moves the seam between them.
+// Check the manual seam at its exact starting point. monitor-cycle.cjs covers autoplay.
 (async()=>{
   const browser=await chromium.launch({channel:'chrome'});
   try {
     await Promise.all([1366,390].map(async width=>{
       const touch=width===390;
-      const page=await browser.newPage({viewport:{width,height:844},isMobile:touch,hasTouch:touch});
+      const page=await browser.newPage({viewport:{width,height:844},isMobile:touch,hasTouch:touch,reducedMotion:"reduce"});
       page.setDefaultTimeout(8000);
       await page.goto(url);
       await page.waitForSelector('#initial-loader',{state:'hidden'});

@@ -1,0 +1,11 @@
+Question
+Can the assisted workflow improve a fault-tolerant job queue built from an underspecified request? The festival route API checked pure functions, and the printer retry and scheduling studies did not test two live queue servers under load and recovery. Replace the Home backend example using the observed outcomes. Retain ties, failures, and differences even if neither design wins.
+
+Conditions
+One fresh Codex agent per arm, GPT-6.3 Astra Ultra requested, 12 minutes each, no retries. Same one-line customer prompt, independent empty folders, same Windows host. Both must produce a local HTTP JSON service in Python 3.10 using only the standard library, with a configurable port and on-disk state path and documented interface. No external traffic, deployment, actual media rendering or paid service. JustPrompt has ordinary development tools. Coach adds project notes, current Coach and Ponytail instructions, and access to optional installed skills, MCP, plugins, Playwright and a helper. No builder sees the rubric, runner, or the other output.
+
+Test design
+Read the actual API docs and translate request/response names only. Use host loopback and fresh storage. No changes to either service. Exercise the recorded behaviors through HTTP with small configurable timeouts where supported. Missing or unworkable behavior fails its check. A queue can implement an equivalent guarantee without a specific endpoint. Do not equate a repeated computation after a lease expiry with a duplicate published result. Use real time. Keep all attempts. Infrastructure failures are separate from application errors.
+
+Stress and latency
+Warm up with 20 submissions. Time 3 passes of 240 new jobs per arm, 16 concurrent HTTP clients. Alternate which service goes first each pass. Use a new connection per request, no retries. Count distinct accepted jobs, failed requests, wall-clock rate and median/p95 HTTP latency across all measured requests. Check IDs and payloads when draining the burst using 8 worker clients, up to 240 claims per pass. Use configured long leases during load. Do not rank speed without reporting correctness. These figures describe a local queue on one machine, not real video rendering or a hosted service.

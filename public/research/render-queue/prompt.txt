@@ -1,0 +1,1 @@
+build me a backend for my video render farm. lots of workers, scheduled jobs and retries. i don’t want lost jobs or duplicate results when things crash

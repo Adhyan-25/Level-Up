@@ -383,3 +383,8 @@ One independent Codex run per arm requested GPT-6.3 Astra Ultra. Both had a 22-m
 Coach had the local Level Up Coach guide (SHA-256 `358f93bd61c52cc4bf11bb4ebdc9f151f3d7b4d073c91b03276f836bfc761eb7`), AGENTS.md and HANDOFF.md and authorization for skills, plugins, MCP and a helper. Its handoff records a dedicated workstation and chair modeler and Playwright through Node MCP. No pre-edit transcript or native installer verification. Keep these distinct from the installed studies.
 
 Each saved app met 12/12 evaluator checks. In Chrome we dragged the chair and orbited, changed the wall finish, added a racing chair, entered walk mode, looked and moved, returned to editing and reloaded. We used the Coach save button. The saved designs had 18 and 10 placed objects respectively. Touch emulation exercised looking and joystick movement at 390px and adding a chair at 320px without document overflow. No physical devices. JustPrompt has 24 catalog entries and automatic persistence. Coach has 14, with more visible geometric detail in its workstation and chair. Both chose the name Rigroom. The separately authored viewer reuses their original models under the same camera and lights. No claim of an overall preference, skill attribution or change in defaults.
+
+
+## Render farm queue
+
+NIGHTSHIFT tested a stateless route engine. The user requested a separate, more demanding backend example. This pair tests how two implementations handle time, contention and recovery through real HTTP APIs. [Prompt](public/research/render-queue/prompt.txt), [protocol](public/research/render-queue/protocol.txt) and [rubric](public/research/render-queue/grade.py) frozen before dispatch. The scoring controls passed. The comparison will inform the backend example on Home.

@@ -4,7 +4,7 @@ Read [AGENTS.md](AGENTS.md) and check the branch and working tree before editing
 
 ## Right now · 3D room comparison
 
-Home compares two gaming room designers from one short beginner request. See In progress. NIGHTSHIFT remains the backend example and the last verified release.
+Home compares two gaming room designers from one short beginner request. See In progress. NIGHTSHIFT remains the backend example until the new backend comparison is verified.
 
 ## Start here
 
@@ -38,7 +38,9 @@ Update "In progress": move finished steps to **Done** with the numbers and file 
 
 ## In progress
 
-**Gaming rooms** · One fresh Codex run per condition requested GPT-6.3 Astra Ultra. Frozen protocol `ad16ed1`. Both sessions stopped early, JustPrompt at a usage limit and Coach at a network permission error. No retries or changes to the submitted apps. Both saved builds passed all 12 interaction checks. See [report](public/research/rooms/index.html) and [records](public/research/rooms/results.json). Home, Coach and All tests point to the room comparison. `public/research/rooms/studio.js` provides synchronized asset viewing and `tests/rooms.cjs` and `tests/rooms-evidence.py` check the player and downloadable source. Passed the build, archive, v3 contract and desktop/phone comparison checks. Next verify preview and production, then run the requested independent hard backend comparison with a short prompt. Keep NIGHTSHIFT historical results intact.
+**Render queue** · Frozen evaluator rubric in `public/research/render-queue/`. Two independent Codex agents assigned GPT-6.3 Astra Ultra in render-a and render-b after room deployment. One generation per condition. Next inspect the actual output, run the HTTP tests and publish the backend comparison without replacing the room example.
+
+**Gaming rooms** · One fresh Codex run per condition requested GPT-6.3 Astra Ultra. Frozen protocol `ad16ed1`. Both sessions stopped early, JustPrompt at a usage limit and Coach at a network permission error. No retries or changes to the submitted apps. Both saved builds passed all 12 interaction checks. See [report](public/research/rooms/index.html) and [records](public/research/rooms/results.json). Home, Coach and All tests point to the room comparison. `public/research/rooms/studio.js` provides synchronized asset viewing and `tests/rooms.cjs` and `tests/rooms-evidence.py` check the player and downloadable source. Passed the build, archive, v3 contract and desktop/phone comparison checks. Chrome also passed the room viewer and wipe on production. Keep NIGHTSHIFT historical results intact.
 
 **NIGHTSHIFT** · Codex completed one independent GPT-6.3 Astra Ultra assignment per arm, frozen in `1667e52`. [Report](public/research/nightshift/index.html), [data](public/research/nightshift/results.json) and [replay](public/research/nightshift/replay.zip). Both achieved 14/14 UI checks and 256/256 routes. Local HTTP medians were 0.663 ms and 0.659 ms. No reliable speed advantage. Phone layouts differ. No generation retries, no change to skill defaults.
 
@@ -163,7 +165,7 @@ Resume unchecked native benchmarks in small batches on the existing subscription
 
 | Surface | Last verified state |
 | --- | --- |
-| [Vercel production](https://level-up-lab-red.vercel.app/) | READY on `015a5fffe8ed77d1af96e5f3467a366cc2516c86`, deployment `dpl_66f4DFepEHKgpqqY5MpryFxarbNb` from verified preview `dpl_DBMNUUdnZt4z4pvLcwLdbfnfUoJG`. Compared 48 public files with the build and ran coach-home, store-preview and nightshift in Chrome against the production alias. All matched or passed after retrying a dropped title.svg request and one report timeout. [Live planners](https://level-up-lab-red.vercel.app/research/nightshift/index.html). |
+| [Vercel production](https://level-up-lab-red.vercel.app/) | READY at `ba27f42cbafcc44ce40379889d3d9cb2a0907ca8` on `dpl_FM5FBk1gGbYp1un4TFsQefNHu18Q`. Verified five preview pages on `dpl_2rHtCN776M1TJrnTexUhfZMc33n1`, matched all 53 checked production files and passed live rooms and store-preview tests. |
 | [Integration branch](https://github.com/Adhyan-25/Level-Up/tree/review/level-up-integration) | `review/level-up-integration` is the working branch. Later commits may hold documentation or trials that are not in production. |
 | This checkpoint | [Project Coach](https://level-up-lab-red.vercel.app/#playbook) adds a checkpoint rule and an optional reminder for compact and resume events through Home setup. [Skills](https://level-up-lab-red.vercel.app/?lab=catalog#research) opens with nine picks. Expanded comparisons show scores, available time and token differences, model and effort. Full notes retain the original reviews. Expand Frontend (15 tested), Backend (6), Workflow (53) or Documents (3), show all 77 tested or browse [all 133 entries](https://level-up-lab-red.vercel.app/research/catalog.json). Deployment and Creative have no matching tests. |
 
